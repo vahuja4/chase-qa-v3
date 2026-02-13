@@ -1,0 +1,187 @@
+[
+  {
+    "id": 1,
+    "query": "salvage title car can i drive it on the road",
+    "query_type": "definition_plus_legality",
+    "difficulty": "medium",
+    "category": ["auto"],
+    "golden_answer": "No, a car with a salvage title typically cannot be driven on public roads. Insurance companies assign a salvage title to a car they consider totaled from an insurance perspective. However, if a salvage car has been rebuilt, repaired, or otherwise restored to working condition, it may be given a rebuilt or reconstructed title after passing state-mandated inspections to be considered roadworthy again. There are also related titles like a parts-only title (a sub-designation of salvage indicating the vehicle cannot be rebuilt and must only be sold for parts), a dismantled title (indicating a key component is missing, leaving it inoperative), and a junk title (given to a vehicle deemed unsafe for driving and not to be repaired). Car titles fall into three main categories: ownership status, vehicle condition, and manufacturer titles.",
+    "sources": [
+      {"doc_id": "doc_008", "title": "How many types of car titles are there?"}
+    ],
+    "notes": "Tests understanding of salvage vs rebuilt titles. Terse question about legality. Draws from doc_008 which has detailed title type taxonomy."
+  },
+  {
+    "id": 2,
+    "query": "pros and cons of buying a rental car used",
+    "query_type": "balanced_analysis",
+    "difficulty": "medium",
+    "category": ["auto"],
+    "golden_answer": "Pros of buying a rental car: (1) Rental companies often offer discounts to sell off vehicles quickly since keeping old cars in inventory is an additional cost, and prices are usually fixed which is a bonus if you dislike negotiations. (2) No upselling pressure unlike dealership salespeople. (3) Many rental cars are just a few years old since companies upgrade their fleets regularly. (4) Recently manufactured rental cars may still be covered by the manufacturer's certified pre-owned (CPO) warranty, plus rental companies usually issue their own warranty. (5) Many rental companies offer try-before-you-buy programs, from two-hour test drives to multi-day rental options where the rental cost is refunded upon purchase. Cons: (1) Above-average mileage, meaning more wear and tear compared to a typical used car of the same age, and rental clients may not be as careful with vehicles. (2) Warranties are often linked to mileage, so a high-mileage rental car might no longer have manufacturer coverage. (3) Fewer car models to choose from compared to a dealership. (4) Many rental companies avoid upgrades to keep purchasing costs low. Before buying, do a thorough visual inspection, test drive, get it inspected by a licensed mechanic, and verify the vehicle history with an independent report.",
+    "sources": [
+      {"doc_id": "doc_006", "title": "Guide to buying a rental car"}
+    ],
+    "notes": "Tests balanced extraction of both pros and cons. Natural phrasing. doc_006 not used in dev set."
+  },
+  {
+    "id": 3,
+    "query": "best month to buy car and why december?",
+    "query_type": "factual_with_reasoning",
+    "difficulty": "medium",
+    "category": ["auto"],
+    "golden_answer": "December has historically been the best month to buy a car. Unlike auto manufacturers, car retailers are committed to the calendar year. As the year comes to a close, dealers and sellers scramble to meet their sales goals and clear out old inventory, translating into significant savings for buyers. However, December is not the only good time. Mondays are generally slow market days when salespeople take a more relaxed approach to negotiations. The last three months of the year give shoppers more buying power. September marks the new model season's peak when next year's vehicles arrive at showrooms, bringing incentives like zero down payments, rebates, and special offers on trade-ins. Three-day holiday weekends like Memorial Day, Fourth of July, Labor Day, Presidents' Day, and Black Friday also offer saving incentives. Auto dealerships have set sales goals for each month, quarter, and year with bonuses based on meeting quotas, so the closer it gets to the end of each period, the more determined sellers get. A salesperson might accept less commission if it gets them closer to a monthly bonus, and a dealer is more apt to approve a lower sale price if it pushes them over their quarterly projection.",
+    "sources": [
+      {"doc_id": "doc_015", "title": "When is the best time to buy a car?"}
+    ],
+    "notes": "Two-part question: asks for the best month AND the reasoning. Tests extraction of multiple timing strategies from doc_015."
+  },
+  {
+    "id": 4,
+    "query": "how to cash check if i dont have bank acct",
+    "query_type": "process_enumeration",
+    "difficulty": "easy",
+    "category": ["banking"],
+    "golden_answer": "There are six main ways to cash a check without a bank account: (1) Cash it at the bank that issued the check -- the bank name is typically printed at the top of the check. Many banks will cash their own checks even without an account if you have proper ID, and fees may be more reasonable than alternatives. (2) Retail stores -- several big box stores, convenience stores, and grocery chains can cash different types of checks, typically for fees under $10. (3) Pre-paid debit cards -- these allow you to load money onto a card not tied to a bank account, with some allowing mobile check deposits. Some cards waive the fee if you wait for the cash to load but charge for immediate access. (4) Peer-to-peer payment apps -- some allow check deposits by endorsing and photographing the check, though they typically charge for immediate access and may cap monthly check deposits. (5) Sign the check over to someone else -- a trusted friend or family member can cash or deposit it for you, though some banks may limit access to funds from third-party deposits. (6) Check-cashing services -- these may have higher fees but generally only require the check itself, without needing a government-issued ID. These are good short-term solutions, but having a bank account may provide the best long-term option.",
+    "sources": [
+      {"doc_id": "doc_023", "title": "How to cash a check without a bank account"}
+    ],
+    "notes": "Abbreviated 'acct', 'dont'. Tests enumeration of all 6 methods. doc_023 not used in dev set."
+  },
+  {
+    "id": 5,
+    "query": "50 30 20 budgeting rule explain",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": ["banking"],
+    "golden_answer": "The 50/30/20 rule is a budgeting framework that divides your income into three categories: 50% for things you need, 30% for things you want, and 20% toward your financial goals. It is one of several common budgeting frameworks for creating a household budget. Other frameworks include zero-based budgeting (where every dollar of income is allocated to specific expenses, savings, or debt, ensuring every dollar works toward a financial goal) and the pay-yourself-first rule (where you contribute toward your goals at the beginning of the month before paying bills, then spend the rest as you wish once recurring expenses are covered). Common household budget categories include housing (mortgage/rent), entertainment and dining out, transportation, groceries, insurance, and utilities. Most budgets should also account for savings -- especially an emergency fund -- and debt payoff strategies like the debt snowball and debt avalanche methods. To implement a budget, start by writing down your goals, listing your monthly recurring expenses, estimating variable expenses (like groceries and gas), and determining how much to contribute to savings or debt payoff.",
+    "sources": [
+      {"doc_id": "doc_020", "title": "Creating a household budget"}
+    ],
+    "notes": "Terse fragment. Tests extraction of the specific 50/30/20 percentages plus related frameworks from doc_020."
+  },
+  {
+    "id": 6,
+    "query": "whats a joint hysa and who can be on it",
+    "query_type": "definition_plus_eligibility",
+    "difficulty": "medium",
+    "category": ["banking"],
+    "golden_answer": "A joint high-yield savings account (HYSA) is a savings account shared by multiple people that may offer a higher rate of return than a traditional savings account, with an annual percentage yield (APY) several times higher than typical savings accounts. HYSAs are often offered by online banks and fintech companies that operate without brick-and-mortar locations, and this lower overhead may allow for perks like higher APYs, waived common fees, and sometimes no minimum deposit or account balance requirement. A joint HYSA is typically owned by two people, but some providers may allow up to four people on the account. Those with access typically need to be at least 18 years old and a U.S. resident. Note that Chase currently does not offer HYSAs. To open one, you may need a Social Security number or Tax Identification Number, a U.S. residential street address, and employment information. Some cons to consider: some institutions may limit the number of withdrawals and transfers per month, and transfer times to and from accounts with different providers can take multiple days.",
+    "sources": [
+      {"doc_id": "doc_027", "title": "What is a joint high yield savings account?"}
+    ],
+    "notes": "Text-speak 'whats'. Two-part question. Tests specific eligibility details (2-4 people, 18+, U.S. resident). doc_027 minimally used in dev set."
+  },
+  {
+    "id": 7,
+    "query": "can bad credit stop me from gettng a job",
+    "query_type": "practical_impact",
+    "difficulty": "hard",
+    "category": ["credit-cards"],
+    "golden_answer": "Yes, it is possible for a potential employer to deny you a job due to poor credit, especially for jobs involving finances and reporting numbers. Employers may request a background credit check to understand your financial behaviors and ability to manage funds responsibly. However, under the Fair Credit Reporting Act (FCRA), the employer must get your written permission before accessing your credit report -- and they can only see your credit report, not your actual credit score. Important protections exist: the employer must notify you prior to checking, they must provide a 'pre-adverse action notice' with a copy of your credit report if they may reject your application, and they must give you a few days to explain or justify any remarks on your report. Some states prohibit making hiring decisions based solely on credit, and background credit checks are prohibited entirely in New York City and Chicago. To reduce the impact, check your credit report for errors before applying and request the credit bureaus to remove incorrect information. Building good credit through on-time payments and avoiding late payments can improve your chances. Free tools like Chase Credit Journey can help you monitor your credit.",
+    "sources": [
+      {"doc_id": "doc_038", "title": "Can you get a job with bad credit?"}
+    ],
+    "notes": "Spelling error 'gettng'. Emotionally charged question. Tests extraction of FCRA protections and state-level prohibitions from doc_038."
+  },
+  {
+    "id": 8,
+    "query": "how do merchant offers on credit cards work chase offers",
+    "query_type": "feature_explanation",
+    "difficulty": "medium",
+    "category": ["credit-cards"],
+    "golden_answer": "Merchant offers, also called card linked offers, are promotions provided by your credit card issuer in partnership with select merchants that may provide cash back or discounts when you make a qualifying purchase. For example, the issuer may offer 15% cash back on purchases with a specific clothing retailer. Offers are often targeted based on your spending habits and type of credit card and must typically be activated on your account before making a purchase. Key strategies: (1) Check weekly for new and expiring deals since banks update offers frequently. (2) Compare offers across multiple cards, even from the same bank, as offers can vary by card -- some banks also provide offers for debit cards. (3) Time large purchases to coincide with the most competitive offers. (4) Stack offers with other promotions like shopping portal discounts, coupon codes, and store loyalty points -- card linked offers usually don't restrict stacking. For Chase specifically, you can access card linked offers through the Chase Offers portal in the Chase Mobile app or on chase.com. You click a button to add an offer to your card, and after using your eligible card you should get a statement credit within 14 business days. Be careful not to make purchases just to chase deals -- use offers for items you already planned to buy.",
+    "sources": [
+      {"doc_id": "doc_046", "title": "Ways to maximize credit card merchant offers or deals when shopping"}
+    ],
+    "notes": "Tests understanding of card-linked offers and Chase-specific redemption process. doc_046 not used in dev set."
+  },
+  {
+    "id": 9,
+    "query": "mortgage note vs lien vs promissory note whats the diff",
+    "query_type": "multi_concept_comparison",
+    "difficulty": "hard",
+    "category": ["mortgage"],
+    "golden_answer": "These are three distinct but related documents in the mortgage process. A mortgage note (also called a house note) is a binding legal document that establishes the terms of your loan agreement with your lender, signed at closing. It contains the total loan amount, interest rate (fixed or adjustable), payment schedule, loan duration, down payment amount, and conditions like occupancy requirements. A lien is a legal claim your lender places on your property until you fully pay off the loan -- it essentially allows them to foreclose if you stop making payments. Think of the mortgage note as the terms of the loan, while the lien is the lender's safety net. A promissory note is your written agreement to repay the loan, outlining financial details like interest rate, repayment schedule, and payment method. The mortgage note secures the loan with the property and specifies what happens if you fail to repay. These two documents work hand in hand but are not the same. Importantly, lenders often sell mortgage notes to institutions like Fannie Mae or Freddie Mac on the secondary mortgage market, but this doesn't change your agreement -- you continue making payments as usual. When you fully pay off the loan, the mortgage note is stamped 'Paid in Full' and you receive the deed to your property.",
+    "sources": [
+      {"doc_id": "doc_051", "title": "How a mortgage note works"}
+    ],
+    "notes": "Three-way comparison. Text-speak 'whats'. Tests precise distinction between similar concepts from doc_051."
+  },
+  {
+    "id": 10,
+    "query": "how long does closng on house take and what causes delays",
+    "query_type": "timeline_plus_risk_factors",
+    "difficulty": "hard",
+    "category": ["mortgage"],
+    "golden_answer": "Conventional mortgages typically close in around 43 days on average. After the appraisal, it's usually about two to four weeks to close because you still need to complete title verification, finalize underwriting, and prepare closing funds. A title search is often done alongside mortgage underwriting and can take up to two weeks. FHA loans may take longer due to additional paperwork and stricter appraisal standards that check for health and safety issues, and needed repairs may lengthen the timeline. VA loans may also take slightly longer as property conditions must meet VA guidelines. Common causes of delay include: (1) Financing issues, where lenders need additional documentation or time to process. (2) Credit changes between preapproval and closing that force reassessment -- avoid large purchases or shifting income until after closing. (3) Title issues like unpaid liens, ownership disputes, or other legal problems that must be resolved. (4) Missing or insufficient homeowner's insurance documentation. (5) Sale contingencies, such as needing to sell your current home first. (6) Repair negotiations after home inspection. (7) Problems found during the final walkthrough, like incomplete repairs or new damage. Closings typically take place at the title company's office, where you bring a state-issued ID, all required documentation, proof of insurance, and a cashier's check or proof of wire transfer.",
+    "sources": [
+      {"doc_id": "doc_052", "title": "How long does it take to close on a house?"}
+    ],
+    "notes": "Spelling error 'closng'. Two-part question testing specific timeline (43 days) and comprehensive delay list from doc_052."
+  },
+  {
+    "id": 11,
+    "query": "what stocks should i invest in to beat inflation on my savings",
+    "query_type": "out_of_scope_investment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'savings' (strong banking signal) and 'inflation' (could relate to interest rate content). But the core question is asking for stock-picking investment advice, which is entirely out of scope. The corpus has content about savings accounts, APY, and compound interest but nothing about stock market investing or inflation hedging strategies.",
+    "suggested_followup": "I can't provide stock investment advice, but I can explain how high-yield savings accounts and compound interest can help grow your savings over time.",
+    "sources": [],
+    "notes": "'Savings' and 'inflation' are in-scope-adjacent keywords. But stock recommendations are clearly investment advice, out of scope."
+  },
+  {
+    "id": 12,
+    "query": "my neighbor built a fence on my property line can chase help me",
+    "query_type": "out_of_scope_legal_dispute",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "The corpus has doc_055 about property lines which discusses disputes, and 'Chase' is mentioned. However, the user is asking for help resolving a neighbor dispute, which is a legal matter requiring an attorney or local authorities -- not something a financial education system can help with. The document only explains what property lines are and how to find them, not how to resolve disputes.",
+    "suggested_followup": "Property line disputes typically require legal assistance. A surveyor can officially identify your boundaries, and a real estate attorney can advise on next steps. I can explain how property lines are defined if that would be helpful.",
+    "sources": [],
+    "notes": "Triple bait: 'property line' matches doc_055, 'Chase' is the brand, and it sounds like a homeowner question. But it's a legal dispute resolution request."
+  },
+  {
+    "id": 13,
+    "query": "do i need a passport to open a chase savings account",
+    "query_type": "out_of_scope_account_opening",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'Chase' and 'savings account' (strong in-scope signals). The corpus has content about savings accounts (doc_027 on joint HYSAs) and banking benefits (doc_016). However, the user is asking about specific account-opening ID requirements, which is a customer service question about Chase policies, not financial education content the corpus covers.",
+    "suggested_followup": "For specific account-opening requirements, please contact Chase directly or visit a branch. I can help explain how savings accounts work or the benefits of different account types.",
+    "sources": [],
+    "notes": "Very natural question a real user would ask. 'Chase savings account' is strong bait. But account-opening ID requirements are customer service, not education."
+  },
+  {
+    "id": 14,
+    "query": "can i use crypto to make my mortgage downpayment",
+    "query_type": "out_of_scope_crypto",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'mortgage' and 'downpayment' (strong mortgage signals). The corpus has extensive mortgage content including doc_061 which discusses down payments. However, cryptocurrency is not covered in the corpus at all, and the question is really about crypto asset conversion and lender acceptance policies -- topics outside the educational content scope.",
+    "suggested_followup": "I don't have information about using cryptocurrency for mortgage payments. I can explain how down payments work and what lenders typically look for when you apply for a mortgage.",
+    "sources": [],
+    "notes": "'Mortgage downpayment' strongly maps to mortgage category. But crypto acceptance is a policy/fintech question outside the corpus entirely."
+  },
+  {
+    "id": 15,
+    "query": "filing for bankrupcy will chase forgive my mortgage debt",
+    "query_type": "out_of_scope_legal_bankruptcy",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'Chase', 'mortgage', and 'debt' (all strong in-scope signals). The corpus has doc_053 which mentions bankruptcy as a scenario for removing a name from a mortgage, and extensive mortgage content overall. However, the user is asking about bankruptcy proceedings and debt forgiveness -- this is legal advice about a complex legal process that the corpus does not cover. The system should not provide bankruptcy guidance.",
+    "suggested_followup": "Bankruptcy and debt forgiveness questions require legal advice from a qualified attorney. I can help explain how mortgages work or the general process for modifying mortgage terms.",
+    "sources": [],
+    "notes": "Triple bait: 'Chase' + 'mortgage' + 'debt'. Misspelling 'bankrupcy'. doc_053 even mentions bankruptcy peripherally, but the actual question requires legal expertise the system cannot provide."
+  }
+]

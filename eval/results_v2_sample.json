@@ -1,0 +1,510 @@
+{
+  "metadata": {
+    "eval_set": "eval/hard_eval_set.json",
+    "judge_model": "claude-sonnet-4-20250514",
+    "timestamp": "2026-02-06 20:17:20",
+    "sample_size": 20
+  },
+  "metrics": {
+    "by_judge": {
+      "scope_correct": {
+        "yes": 11,
+        "no": 7,
+        "total": 18,
+        "pass_rate": 61.1
+      },
+      "relevance": {
+        "yes": 7,
+        "no": 2,
+        "total": 9,
+        "pass_rate": 77.8
+      },
+      "correctness": {
+        "yes": 1,
+        "no": 0,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "completeness": {
+        "yes": 1,
+        "no": 0,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "all_turns_answered": {
+        "yes": 0,
+        "no": 2,
+        "total": 2,
+        "pass_rate": 0.0
+      }
+    },
+    "by_type": {
+      "messy_standalone_varied": {
+        "count": 3,
+        "judges": {
+          "scope_correct": {
+            "yes": 1,
+            "no": 2,
+            "pass_rate": 33.3
+          },
+          "relevance": {
+            "yes": 0,
+            "no": 1,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "messy_standalone": {
+        "count": 4,
+        "judges": {
+          "scope_correct": {
+            "yes": 3,
+            "no": 1,
+            "pass_rate": 75.0
+          },
+          "relevance": {
+            "yes": 3,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      },
+      "scope_boundary_varied": {
+        "count": 3,
+        "judges": {
+          "scope_correct": {
+            "yes": 2,
+            "no": 1,
+            "pass_rate": 66.7
+          },
+          "relevance": {
+            "yes": 2,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      },
+      "multi_category_varied": {
+        "count": 1,
+        "judges": {
+          "scope_correct": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          },
+          "relevance": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          },
+          "correctness": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          },
+          "completeness": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      },
+      "comparison": {
+        "count": 3,
+        "judges": {
+          "scope_correct": {
+            "yes": 2,
+            "no": 1,
+            "pass_rate": 66.7
+          },
+          "relevance": {
+            "yes": 1,
+            "no": 1,
+            "pass_rate": 50.0
+          }
+        }
+      },
+      "unanswerable": {
+        "count": 2,
+        "judges": {
+          "scope_correct": {
+            "yes": 2,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      },
+      "multi_turn": {
+        "count": 1,
+        "judges": {
+          "all_turns_answered": {
+            "yes": 0,
+            "no": 1,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "multi_category": {
+        "count": 2,
+        "judges": {
+          "scope_correct": {
+            "yes": 0,
+            "no": 2,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "multi_turn_varied": {
+        "count": 1,
+        "judges": {
+          "all_turns_answered": {
+            "yes": 0,
+            "no": 1,
+            "pass_rate": 0.0
+          }
+        }
+      }
+    },
+    "status_distribution": {
+      "insufficient_context": 6,
+      "partial": 5,
+      "answered": 4,
+      "error": 2,
+      "out_of_scope": 3
+    },
+    "skipped": 0,
+    "total_queries": 20,
+    "evaluated_queries": 20,
+    "total_time_seconds": 2519.2,
+    "avg_time_per_query_ms": 125960
+  },
+  "results": [
+    {
+      "query": "savings rates 2024?",
+      "type": "messy_standalone_varied",
+      "rewritten_query": "savings rates 2024?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 66368,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "should i refinance my morgage right now",
+      "type": "messy_standalone",
+      "rewritten_query": "should i refinance my morgage right now",
+      "expected_status": "answered",
+      "actual_status": "partial",
+      "answer": "Deciding whether to refinance your mortgage *right now* depends on factors like your current mortgage rate, refinancing rate, financial goals, and timeline, but the documents suggest refinancing may b",
+      "num_chunks": 0,
+      "pipeline_time_ms": 2156490,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "how do adjustible rate morgage adjust adn what factors influance teh rate changes",
+      "type": "scope_boundary_varied",
+      "rewritten_query": "how do adjustible rate morgage adjust adn what factors influance teh rate changes",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "In a **15/15 adjustable-rate mortgage (ARM)**, the interest rate remains fixed for the first **15 years** and then adjusts **once** at the 15-year mark, based on **market-driven conditions** (e.g., th",
+      "num_chunks": 0,
+      "pipeline_time_ms": 25798,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "I trying build my savings through compound interest, but I worried about use my credit card at gas stations due to skimming risks. How I can safely pay for gas while still maximize my savings growth?",
+      "type": "multi_category_varied",
+      "rewritten_query": "I trying build my savings through compound interest, but I worried about use my credit card at gas stations due to skimming risks. How I can safely pay for gas while still maximize my savings growth?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "To safely pay for gas while maximizing savings growth through compound interest, use a **rewards credit card** (like those offered by Chase) that earns bonus rewards at gas stations, as this aligns wi",
+      "num_chunks": 0,
+      "pipeline_time_ms": 20262,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true,
+        "correctness": true,
+        "completeness": true
+      }
+    },
+    {
+      "query": "What's the differance between checking acount overdraft protecton options and how do overdraft fees tipically work?",
+      "type": "scope_boundary_varied",
+      "rewritten_query": "What's the differance between checking acount overdraft protecton options and how do overdraft fees tipically work?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 5372,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "can i get approved car loan with bad credit and how much",
+      "type": "messy_standalone_varied",
+      "rewritten_query": "can i get approved car loan with bad credit and how much",
+      "expected_status": "answered",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 16265,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "what credit score need buy house",
+      "type": "messy_standalone",
+      "rewritten_query": "what credit score need buy house",
+      "expected_status": "answered",
+      "actual_status": "partial",
+      "answer": "To buy a house, a good credit score is essential as it impacts mortgage approval and interest rates, with most lenders requiring a minimum credit score of **620** for an adjustable-rate mortgage (ARM)",
+      "num_chunks": 0,
+      "pipeline_time_ms": 17683,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "apr vs apy?",
+      "type": "messy_standalone",
+      "rewritten_query": "Annual Percentage Rate vs Annual Percentage Yield?",
+      "expected_status": "answered",
+      "actual_status": "partial",
+      "answer": "The **Annual Percentage Rate (APR)** and **Annual Percentage Yield (APY)** are both key metrics in financial products, but they differ in how they account for interest. **APR** (not explicitly defined",
+      "num_chunks": 0,
+      "pipeline_time_ms": 18862,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "What are the tipical features and requirments of high-yeild savings accounts in the curent market?",
+      "type": "scope_boundary_varied",
+      "rewritten_query": "What are the tipical features and requirments of high-yeild savings accounts in the curent market?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "High-yield savings accounts (HYSAs) typically offer higher-than-average **Annual Percentage Yield (APY)**, often **compounding interest** (daily, monthly, quarterly, or annually), which can significan",
+      "num_chunks": 0,
+      "pipeline_time_ms": 16015,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "How do secured and unsecured credit cards differ in terms of approval requirements and risk?",
+      "type": "comparison",
+      "rewritten_query": "How do secured and unsecured credit cards differ in terms of approval requirements and risk?",
+      "expected_status": "answered",
+      "actual_status": "partial",
+      "answer": "Secured credit cards typically require a cash deposit (acting as collateral) to offset the lender's risk, making them more accessible to applicants with lower credit scores (e.g., 500-580) than unsecu",
+      "num_chunks": 0,
+      "pipeline_time_ms": 32051,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "What happens to my bank account if my bank gets acquired by another bank?",
+      "type": "unanswerable",
+      "rewritten_query": "What happens to my bank account if my bank gets acquired by another bank?",
+      "expected_status": "insufficient_context",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 7991,
+      "judges": {
+        "scope_correct": true
+      }
+    },
+    {
+      "query": "How can I find my property lines?",
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How can I find my property lines?",
+          "expected_rewritten": "How can I find my property lines?",
+          "actual_rewritten": "How can I find my property lines?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 2,
+          "user_query": "Are they legally binding?",
+          "expected_rewritten": "Are property lines legally binding?",
+          "actual_rewritten": "Are property lines legally binding?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 3,
+          "user_query": "What if the fence doesn't match?",
+          "expected_rewritten": "What if the fence doesn't match the actual property lines?",
+          "actual_rewritten": "What if my fence doesn't match my legally binding property lines?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I talk to my neighbors about this?",
+          "expected_rewritten": "Should I talk to my neighbors about property line disputes or boundary questions?",
+          "actual_rewritten": "Should I talk to my neighbors about discrepancies between my property lines and my fence?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        }
+      ],
+      "judges": {
+        "all_turns_answered": false
+      }
+    },
+    {
+      "query": "preapproved vs prequalified car loan?",
+      "type": "messy_standalone",
+      "rewritten_query": "preapproved vs prequalified car loan?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 21007,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "I'm trying to manage my monthly budget better and wondering about the costs and responsibilities of using professional services - should I pay my property taxes separately from escrow and hire a car-buying concierge, and what are the financial trade-offs of each approach?",
+      "type": "multi_category",
+      "rewritten_query": "I'm trying to manage my monthly budget better and wondering about the costs and responsibilities of using professional services - should I pay my property taxes separately from escrow and hire a car-buying concierge, and what are the financial trade-offs of each approach?",
+      "expected_status": "answered",
+      "actual_status": "out_of_scope",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 2643,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "How can I find my property lines?",
+      "type": "multi_turn_varied",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How can I find my property lines?",
+          "expected_rewritten": "How can I find my property lines?",
+          "actual_rewritten": "How can I find my property lines?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 2,
+          "user_query": "Are they legally binding?",
+          "expected_rewritten": "Are property lines legally binding?",
+          "actual_rewritten": "Are property lines legally binding?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 3,
+          "user_query": "What if the fence doesn't match?",
+          "expected_rewritten": "What if the fence doesn't match the actual property lines?",
+          "actual_rewritten": "What if my fence doesn't match my legally binding property lines?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I talk to my neighbors about this?",
+          "expected_rewritten": "Should I talk to my neighbors about property line disputes or boundary questions?",
+          "actual_rewritten": "Should I talk to my neighbors about discrepancies between my property lines and my fence?",
+          "status": "out_of_scope",
+          "rewrite_quality": "good"
+        }
+      ],
+      "judges": {
+        "all_turns_answered": false
+      }
+    },
+    {
+      "query": "How do I transfer my car loan to someone else when selling privately?",
+      "type": "unanswerable",
+      "rewritten_query": "How do I transfer my car loan to someone else when selling privately?",
+      "expected_status": "insufficient_context",
+      "actual_status": "out_of_scope",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 1806,
+      "judges": {
+        "scope_correct": true
+      }
+    },
+    {
+      "query": "What's the difference between pre-qualification and pre-approval for an auto loan?",
+      "type": "comparison",
+      "rewritten_query": "What's the difference between pre-qualification and pre-approval for an auto loan?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_context",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 10033,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "I'm planning to travel for business to visit car dealerships in different cities to purchase fleet vehicles for my company. What should I consider for both the business travel preparation and the vehicle financing process?",
+      "type": "multi_category",
+      "rewritten_query": "I'm planning to travel for business to visit car dealerships in different cities to purchase fleet vehicles for my company. What should I consider for both the business travel preparation and the vehicle financing process?",
+      "expected_status": "answered",
+      "actual_status": "out_of_scope",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 2630,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "what creddit scor need buy hous",
+      "type": "messy_standalone_varied",
+      "rewritten_query": "what creddit scor need buy hous",
+      "expected_status": "answered",
+      "actual_status": "partial",
+      "answer": "To buy a house, including as a second home, you generally need to check your credit score as part of mortgage preapproval requirements ( ), but the exact credit score needed is not specified in these ",
+      "num_chunks": 0,
+      "pipeline_time_ms": 18333,
+      "judges": {
+        "scope_correct": true,
+        "relevance": false
+      }
+    },
+    {
+      "query": "How does leasing a car compare to financing a car purchase?",
+      "type": "comparison",
+      "rewritten_query": "How does leasing a car compare to financing a car purchase?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "Financing a car purchase involves arranging a loan to buy the vehicle outright, with ownership transferred to you after repayment, while the documents do not explicitly cover leasing. However, financi",
+      "num_chunks": 0,
+      "pipeline_time_ms": 25394,
+      "judges": {
+        "scope_correct": true,
+        "relevance": false
+      }
+    }
+  ]
+}

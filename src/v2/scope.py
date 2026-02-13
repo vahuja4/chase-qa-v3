@@ -1,0 +1,346 @@
+"""
+Scope Check and Category Detection for V2 Pipeline
+"""
+
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from llm_client import chat_completion
+
+
+SCOPE_PROMPT = """You are a scope checker for a Chase Bank financial education Q&A system.
+
+Determine if the user's question is in scope by reasoning through these questions.
+
+IN SCOPE topics:
+- Credit cards: credit scores, building credit, rewards, interest rates, APR
+- Banking: savings, checking, CDs, budgeting, APY, overdraft protection
+- Mortgages: home buying, loans, refinancing, down payments, escrow, PMI, LTV, ARM, FHA/VA
+- Auto: car buying, auto loans, EV financing, dealership vs bank loans
+- General financial literacy related to the above
+
+OUT OF SCOPE topics:
+- Investment advice, stocks, retirement planning (401k, IRA)
+- Tax advice
+- Legal advice (divorce, estate planning)
+- Insurance products (life, health, auto insurance)
+- Specific account issues ("Why was I charged $35?")
+- Competitor comparisons ("Is Chase better than...")
+
+IMPORTANT: Multi-topic questions ARE in scope (e.g., "How does credit score affect mortgage rate?")
+
+Respond with JSON using these reasoning keys:
+{
+  "user_intent": "What is the user trying to learn or understand?",
+  "topics_identified": "What financial topic(s) does this relate to?",
+  "matches_in_scope": "Which in-scope category does this match, if any?",
+  "matches_out_scope": "Which out-of-scope category does this match, if any?",
+  "in_scope": true/false,
+  "reason": "Brief explanation of the decision",
+  "suggested_followup": "Alternative question if out of scope, or null"
+}"""
+
+
+# Combined prompt for scope + category in one call
+SCOPE_AND_CATEGORY_PROMPT = """You are a query analyzer for a Chase Bank financial education Q&A system.
+
+IMPORTANT: This system contains Chase's official educational content. Questions asking "What does Chase recommend..." or "What should I do with..." related to money management ARE in scope - the educational articles contain this advice.
+
+TASK 1 - SCOPE CHECK:
+Determine if the query is in scope. When in doubt, lean toward IN SCOPE.
+
+IN SCOPE — our educational content covers ALL of these:
+- Credit cards: credit scores, building/improving credit, credit monitoring vs identity monitoring, using cards abroad, gas pump safety/skimmers, first card tips, credit utilization
+- Banking: savings accounts, checking, CDs, budgeting, money management, compound interest, APY vs interest rates, safe deposit boxes, money orders, bank scam awareness/fraud prevention, teaching kids about money
+- Mortgages: home buying, loan types (FHA/VA/ARM/conventional), PMI, escrow, refinancing, amortization, seller concessions, zoning, property titles, closing process, adding/removing names
+- Auto: car buying (new/used/rental), auto loans, EV charging/range/winter performance, car titles, dealerships vs brokers, bad credit car buying, car payments
+- General: anything related to personal finance education for the above categories
+
+IMPORTANT — these are IN SCOPE even though they seem unusual:
+- EV battery range, charging, winter performance → auto (we have EV articles)
+- Credit card skimmers, gas pump fraud → credit-cards (we have security articles)
+- Bank impersonation scams → banking (we have fraud prevention articles)
+- Safe deposit boxes, money orders → banking (we have articles on these)
+- Zoning laws for property → mortgage (we have a zoning article)
+
+OUT OF SCOPE:
+- Investment/stocks, retirement (401k/IRA), tax advice, legal advice (divorce, estate), insurance products, specific account issues ("why was I charged $X"), competitor comparisons ("Chase vs Bank of America")
+
+TASK 2 - CATEGORY DETECTION (only if in scope):
+
+STEP A — KEYWORD SCAN (mandatory, do this first):
+Check the query for these keywords and add the corresponding categories:
+- "house", "home", "mortgage", "down payment", "PMI", "escrow" → add mortgage
+- "credit score", "credit history", "FICO", "credit card", "credit report" → add credit-cards
+- "car", "auto", "vehicle", "EV", "dealership", "lease" → add auto
+- "budget", "save", "savings", "income", "salary", "debt" → add banking
+These stack: "buying car before house" → auto + mortgage.
+
+STEP B — TOPIC MATCH (refine if needed):
+- credit-cards: Credit SCORES (what is 600 score, how to improve), credit monitoring, using cards abroad, first card tips.
+- banking: Budgeting, financial planning, prioritizing goals, saving strategies, debt vs savings decisions, 50/30/20 rule, emergency funds.
+- mortgage: Home buying, down payments, loan types (FHA/VA/ARM), PMI, escrow, refinancing.
+- auto: Car buying, auto loans, EV financing, dealerships, car titles.
+
+SPECIAL CASES:
+- "credit card debt" about STRATEGY/PRIORITIZATION → banking (not credit-cards)
+- "credit card debt" about CREDIT SCORES → credit-cards
+- "save for house" → mortgage AND banking
+
+Return 1-3 categories. Cross-domain queries MUST return multiple categories.
+
+Respond with JSON:
+{
+  "in_scope": true/false,
+  "reason": "Brief explanation",
+  "suggested_followup": "Alternative if out of scope, or null",
+  "categories": ["category1", "category2"] // 1-3 categories if in scope, empty if out of scope
+}"""
+
+
+CATEGORY_PROMPT = """You are a query classifier for Chase Bank financial education.
+
+Identify which document categories would help answer this query.
+
+Categories and what they ACTUALLY CONTAIN:
+- credit-cards: Understanding credit SCORES (what is a 600 score, how to improve score), credit monitoring, using credit cards abroad, first credit card tips. NOT about debt strategy or paying off debt.
+- banking: Budgeting, financial planning, prioritizing goals, saving strategies, debt vs savings decisions, managing expenses, 50/30/20 rule, emergency funds. USE THIS for questions about financial prioritization.
+- mortgage: Home buying process, down payments, loan types (FHA, VA, ARM), PMI, escrow, refinancing, property. How debt affects mortgage approval.
+- auto: Car buying, auto loans, EV financing, dealerships, car titles.
+
+IMPORTANT: Match based on what information the user NEEDS, not surface keywords.
+- "credit card debt" questions about STRATEGY/PRIORITIZATION → banking (budgeting)
+- "credit card debt" questions about CREDIT SCORES → credit-cards
+- "save for house" questions → mortgage AND banking
+
+Respond with JSON:
+{
+  "query_normalized": "The query with typos fixed and abbreviations expanded",
+  "primary_topic": "The main topic the user is asking about",
+  "secondary_topics": "Any related topics, or null",
+  "category_rationale": "Why these categories were selected",
+  "categories": ["category1", "category2"]
+}
+
+Select 1-2 categories max. Avoid selecting categories just because a keyword appears."""
+
+
+def check_scope(query: str) -> dict:
+    """Check if query is in scope."""
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": SCOPE_PROMPT},
+            {"role": "user", "content": query}
+        ],
+        max_tokens=500,
+        temperature=0
+    )
+
+    try:
+        text = result.strip()
+
+        # Extract JSON from response - handle preamble text before code block
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        # Clean newlines inside JSON string values
+        def clean_json_string(match):
+            s = match.group(0)
+            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+        text = re.sub(r'"[^"]*"', clean_json_string, text)
+
+        parsed = json.loads(text)
+        return {
+            "in_scope": bool(parsed.get("in_scope", False)),
+            "reason": parsed.get("reason", ""),
+            "suggested_followup": parsed.get("suggested_followup")
+        }
+    except:
+        # Default to in-scope to avoid blocking legitimate queries
+        return {"in_scope": True, "reason": "Parse error - defaulting to in-scope", "suggested_followup": None}
+
+
+def detect_categories(query: str) -> list:
+    """Detect relevant categories for a query."""
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": CATEGORY_PROMPT},
+            {"role": "user", "content": query}
+        ],
+        max_tokens=400,
+        temperature=0
+    )
+
+    try:
+        text = result.strip()
+
+        # Extract JSON from response - handle preamble text before code block
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        # Clean newlines inside JSON string values
+        def clean_json_string(match):
+            s = match.group(0)
+            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+        text = re.sub(r'"[^"]*"', clean_json_string, text)
+
+        parsed = json.loads(text)
+        # Extract categories from ARQ response
+        categories = parsed.get("categories", [])
+        if isinstance(categories, str):
+            categories = [categories]
+        valid = ["credit-cards", "banking", "mortgage", "auto"]
+        return [c for c in categories if c in valid] or valid
+    except:
+        return ["credit-cards", "banking", "mortgage", "auto"]
+
+
+def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
+    """Combined scope check + category detection in ONE LLM call."""
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": SCOPE_AND_CATEGORY_PROMPT},
+            {"role": "user", "content": query}
+        ],
+        max_tokens=400,
+        temperature=0,
+        model=model
+    )
+
+    try:
+        text = result.strip()
+
+        # Extract JSON from response
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        # Clean newlines inside JSON string values
+        def clean_json_string(match):
+            s = match.group(0)
+            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+        text = re.sub(r'"[^"]*"', clean_json_string, text)
+
+        # Ministral sometimes injects stray markdown (bold **) into JSON values.
+        # Example: "value"**, → breaks JSON parsing. Remove stray ** outside quotes.
+        text = re.sub(r'\*\*(?=[,\s\n}])', '', text)
+
+        parsed = json.loads(text)
+
+        in_scope = bool(parsed.get("in_scope", False))
+        categories = parsed.get("categories", [])
+
+        # Validate categories
+        if isinstance(categories, str):
+            categories = [categories]
+        valid = ["credit-cards", "banking", "mortgage", "auto"]
+        categories = [c for c in categories if c in valid]
+
+        if not in_scope:
+            return {
+                "in_scope": False,
+                "reason": parsed.get("reason", ""),
+                "categories": [],
+                "suggested_followup": parsed.get("suggested_followup")
+            }
+
+        return {
+            "in_scope": True,
+            "reason": parsed.get("reason", ""),
+            "categories": categories or valid,  # fallback to all if none detected
+            "suggested_followup": None
+        }
+    except:
+        # Default to in-scope with all categories
+        return {
+            "in_scope": True,
+            "reason": "Parse error - defaulting to in-scope",
+            "categories": ["credit-cards", "banking", "mortgage", "auto"],
+            "suggested_followup": None
+        }
+
+
+# Deterministic keyword → category mapping using regex word boundaries.
+# The LLM sometimes misses cross-domain categories (e.g., "house" not triggering
+# mortgage, "EV" not triggering auto). This map ensures keywords always add the
+# correct category regardless of what the LLM returns. Applied as a post-processing
+# step after the LLM call — we merge these into the LLM's categories, never remove.
+#
+# Uses \b word boundaries so "car" matches "buying car" but NOT "credit card".
+# Patterns are compiled once at import time for speed.
+_KEYWORD_CATEGORY_RULES = [
+    # mortgage triggers
+    (r"\b(mortgage|house|home\s*loan|home\s*buying|down\s*payment|pmi|escrow|fha|va\s*loan)\b", "mortgage"),
+    # credit-cards triggers
+    (r"\b(credit\s*score|credit\s*history|credit\s*report|credit\s*card|fico)\b", "credit-cards"),
+    # auto triggers — "car" uses word boundary so it won't match inside "card"
+    (r"\b(car|auto\s*loan|vehicle|dealership|electric\s*vehicle|electric\s*car|lease)\b", "auto"),
+    (r"\bev\b", "auto"),  # "EV" as standalone word only
+    # banking triggers
+    (r"\b(budget|savings|checking|salary)\b", "banking"),
+]
+_COMPILED_RULES = [(re.compile(pattern, re.IGNORECASE), cat) for pattern, cat in _KEYWORD_CATEGORY_RULES]
+
+
+def _apply_keyword_categories(query: str, categories: list) -> list:
+    """
+    Merge keyword-based categories into LLM-detected categories.
+
+    This is a safety net: the LLM handles nuance (e.g., "credit card debt" about
+    strategy → banking), but sometimes misses obvious keyword matches (e.g., "house"
+    not triggering mortgage). This function scans the query with regex word boundaries
+    to ensure keywords always contribute their category, without overriding the LLM's
+    judgment on the primary topic.
+
+    Word boundaries (\b) prevent false positives like "car" matching inside "card".
+    """
+    merged = set(categories)
+    for pattern, cat in _COMPILED_RULES:
+        if pattern.search(query):
+            merged.add(cat)
+    valid = {"credit-cards", "banking", "mortgage", "auto"}
+    return sorted(merged & valid)
+
+
+def check_scope_and_categories(query: str, model: str = None) -> dict:
+    """Run combined scope + category in one call, with keyword-based category merging."""
+    result = check_scope_and_categories_combined(query, model=model)
+    if result["in_scope"] and result["categories"]:
+        result["categories"] = _apply_keyword_categories(query, result["categories"])
+    return result
+
+
+if __name__ == "__main__":
+    # Quick test
+    test_queries = [
+        "What credit score do I need for a mortgage?",
+        "Should I invest in Tesla stock?",
+        "What's the difference between checking and savings?",
+    ]
+
+    for q in test_queries:
+        result = check_scope_and_categories(q)
+        status = "IN" if result["in_scope"] else "OUT"
+        print(f"{status}: {q}")
+        print(f"  Categories: {result['categories']}")
+        print()

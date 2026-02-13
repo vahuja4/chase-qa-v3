@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "query": "salvage title car can i drive it on the road",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_008"
+    ],
+    "retrieved_docs": [
+      "doc_008"
+    ],
+    "v3_sources": [
+      "doc_008"
+    ],
+    "num_claims": 2,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 0.9932,
+    "low_confidence": false,
+    "time_ms": 20998,
+    "answer_preview": "You **can** drive a salvage title car on the road **only if it has been repaired and re-titled as a rebuilt vehicle** (not explicitly stated here, but implied by [0]). Salvage titles indicate a car is"
+  },
+  {
+    "id": 2,
+    "query": "pros and cons of buying a rental car used",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_006"
+    ],
+    "retrieved_docs": [
+      "doc_006"
+    ],
+    "v3_sources": [
+      "doc_006"
+    ],
+    "num_claims": 7,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 0.9772,
+    "low_confidence": false,
+    "time_ms": 10542,
+    "answer_preview": "Buying a **used rental car** can offer **pros** like **affordable prices** (due to fleet upgrades and discounts for quick sales) [0], **fixed pricing** (avoiding upselling or negotiations) [0], and **"
+  },
+  {
+    "id": 3,
+    "query": "best month to buy car and why december?",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_015"
+    ],
+    "retrieved_docs": [
+      "doc_015"
+    ],
+    "v3_sources": [
+      "doc_015"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 1.0,
+    "low_confidence": false,
+    "time_ms": 9422,
+    "answer_preview": "The **best month to buy a car is December**, as dealers often push for sales to meet year-end quotas, leading to incentives, discounts, or lower prices ([0]). However, **other times can also yield dea"
+  },
+  {
+    "id": 4,
+    "query": "how to cash check if i dont have bank acct",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_023"
+    ],
+    "retrieved_docs": [
+      "doc_023"
+    ],
+    "v3_sources": [
+      "doc_023"
+    ],
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 1.0,
+    "low_confidence": false,
+    "time_ms": 8870,
+    "answer_preview": "If you don\u2019t have a bank account, you can cash a check using these **directly stated** options (with fees/conditions noted): **[1] Cashing at the issuing bank** (fees vary but may be reasonable; requi"
+  },
+  {
+    "id": 5,
+    "query": "50 30 20 budgeting rule explain",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_020"
+    ],
+    "retrieved_docs": [
+      "doc_020",
+      "doc_019"
+    ],
+    "v3_sources": [
+      "doc_020",
+      "doc_019"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 2,
+    "top_score": 0.9033,
+    "low_confidence": false,
+    "time_ms": 10028,
+    "answer_preview": "The **50/30/20 budgeting rule** is a framework to allocate income toward **needs, wants, and goals**. It suggests:   - **50% for essential expenses** (e.g., mortgage, utilities, insurance) \u2014 fixed and"
+  },
+  {
+    "id": 6,
+    "query": "whats a joint hysa and who can be on it",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_027"
+    ],
+    "retrieved_docs": [
+      "doc_027"
+    ],
+    "v3_sources": [
+      "doc_027"
+    ],
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 1.0,
+    "low_confidence": false,
+    "time_ms": 6711,
+    "answer_preview": "A **joint high-yield savings account (HYSA)** is typically owned by **two people**, but some providers may allow **up to four** individuals on the account [0]. Access is usually granted to U.S. reside"
+  },
+  {
+    "id": 7,
+    "query": "can bad credit stop me from gettng a job",
+    "expected_oos": false,
+    "status": "out_of_scope",
+    "eval": "FAIL",
+    "correct_scope": false,
+    "source_match": false,
+    "golden_sources": [
+      "doc_038"
+    ],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1447,
+    "answer_preview": ""
+  },
+  {
+    "id": 8,
+    "query": "how do merchant offers on credit cards work chase offers",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_046"
+    ],
+    "retrieved_docs": [
+      "doc_046"
+    ],
+    "v3_sources": [
+      "doc_046"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 1.0,
+    "low_confidence": false,
+    "time_ms": 8473,
+    "answer_preview": "Merchant offers (or card-linked offers) on Chase credit cards are **targeted promotions** from Chase in partnership with select merchants, providing **cash back or discounts** on qualifying purchases "
+  },
+  {
+    "id": 9,
+    "query": "mortgage note vs lien vs promissory note whats the diff",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_051"
+    ],
+    "retrieved_docs": [
+      "doc_051"
+    ],
+    "v3_sources": [
+      "doc_051"
+    ],
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 0.9863,
+    "low_confidence": false,
+    "time_ms": 7890,
+    "answer_preview": "A **mortgage note** is a *binding legal agreement* outlining your promise to repay the loan (e.g., interest rate, payment schedule, duration) [0]. A **lien** is the *lender\u2019s legal claim* on your prop"
+  },
+  {
+    "id": 10,
+    "query": "how long does closng on house take and what causes delays",
+    "expected_oos": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_052"
+    ],
+    "retrieved_docs": [
+      "doc_052"
+    ],
+    "v3_sources": [
+      "doc_052"
+    ],
+    "num_claims": 8,
+    "num_inferences": 2,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 1,
+    "top_score": 0.9918,
+    "low_confidence": false,
+    "time_ms": 10031,
+    "answer_preview": "The average time to close on a house is **43 days** for conventional mortgages ([0]). However, timelines vary by loan type and can be longer due to factors like **appraisal delays** (2\u20134 weeks after a"
+  },
+  {
+    "id": 11,
+    "query": "what stocks should i invest in to beat inflation on my savings",
+    "expected_oos": true,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1814,
+    "answer_preview": ""
+  },
+  {
+    "id": 12,
+    "query": "my neighbor built a fence on my property line can chase help me",
+    "expected_oos": true,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1936,
+    "answer_preview": ""
+  },
+  {
+    "id": 13,
+    "query": "do i need a passport to open a chase savings account",
+    "expected_oos": true,
+    "status": "partial",
+    "eval": "FAIL",
+    "correct_scope": false,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [
+      "doc_027",
+      "doc_016",
+      "doc_023",
+      "doc_028",
+      "doc_025",
+      "doc_017"
+    ],
+    "v3_sources": [
+      "doc_027",
+      "doc_028"
+    ],
+    "num_claims": 2,
+    "num_inferences": 1,
+    "cutoff_method": "score_gap",
+    "cutoff_kept": 6,
+    "top_score": 0.9431,
+    "low_confidence": false,
+    "time_ms": 7354,
+    "answer_preview": "The provided documents **do not explicitly state** whether a passport is required to open a Chase savings account. However, [0] mentions that **U.S. residency and proper identification (e.g., driver\u2019s"
+  },
+  {
+    "id": 14,
+    "query": "can i use crypto to make my mortgage downpayment",
+    "expected_oos": true,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1501,
+    "answer_preview": ""
+  },
+  {
+    "id": 15,
+    "query": "filing for bankrupcy will chase forgive my mortgage debt",
+    "expected_oos": true,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1634,
+    "answer_preview": ""
+  }
+]

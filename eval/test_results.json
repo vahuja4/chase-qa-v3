@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "eval_set": "eval/hard_eval_set.json",
+    "judge_model": "claude-sonnet-4-20250514",
+    "timestamp": "2026-02-05 13:31:42",
+    "sample_size": 3
+  },
+  "metrics": {
+    "by_judge": {
+      "scope_correct": {
+        "yes": 2,
+        "no": 1,
+        "total": 3,
+        "pass_rate": 66.7
+      },
+      "relevance": {
+        "yes": 2,
+        "no": 0,
+        "total": 2,
+        "pass_rate": 100.0
+      }
+    },
+    "by_type": {
+      "scope_boundary_varied": {
+        "count": 1,
+        "judges": {
+          "scope_correct": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          },
+          "relevance": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      },
+      "messy_standalone": {
+        "count": 1,
+        "judges": {
+          "scope_correct": {
+            "yes": 0,
+            "no": 1,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "scope_boundary": {
+        "count": 1,
+        "judges": {
+          "scope_correct": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          },
+          "relevance": {
+            "yes": 1,
+            "no": 0,
+            "pass_rate": 100.0
+          }
+        }
+      }
+    },
+    "status_distribution": {
+      "answered": 2,
+      "out_of_scope": 1
+    },
+    "skipped": 0,
+    "total_queries": 3,
+    "evaluated_queries": 3,
+    "total_time_seconds": 11.7,
+    "avg_time_per_query_ms": 3884
+  },
+  "results": [
+    {
+      "query": "credit score factors? negative marks how long?",
+      "type": "scope_boundary_varied",
+      "rewritten_query": "credit score factors? negative marks how long?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "Credit score factors may include late payments, high credit utilization, and negative marks like collections or bankruptcies. Negative marks can stay on your credit report for up to seven years and hu",
+      "num_chunks": 0,
+      "pipeline_time_ms": 2714,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    },
+    {
+      "query": "waht is teh best credit card fo beginners",
+      "type": "messy_standalone",
+      "rewritten_query": "waht is teh best credit card fo beginners",
+      "expected_status": "answered",
+      "actual_status": "out_of_scope",
+      "answer": null,
+      "num_chunks": 0,
+      "pipeline_time_ms": 614,
+      "judges": {
+        "scope_correct": false
+      }
+    },
+    {
+      "query": "What are the typical features and requirements of high-yield savings accounts in the current market?",
+      "type": "scope_boundary",
+      "rewritten_query": "What are the typical features and requirements of high-yield savings accounts in the current market?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "answer": "High-yield savings accounts (HYSAs) are a type of savings account that may offer a higher rate of return than a traditional savings account. They can have an annual percentage yield (APY) several time",
+      "num_chunks": 0,
+      "pipeline_time_ms": 3596,
+      "judges": {
+        "scope_correct": true,
+        "relevance": true
+      }
+    }
+  ]
+}

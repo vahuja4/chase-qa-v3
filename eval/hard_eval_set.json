@@ -1,0 +1,2153 @@
+{
+  "metadata": {
+    "generator": "Claude Sonnet",
+    "model": "claude-sonnet-4-20250514",
+    "total_chunks": 340,
+    "query_counts": {
+      "multi_category": 20,
+      "ambiguous": 15,
+      "scope_boundary": 10,
+      "unanswerable": 10,
+      "acronym": 10,
+      "multi_turn": 10,
+      "comparison": 10,
+      "messy_standalone": 15,
+      "messy_standalone_varied": 7,
+      "multi_turn_varied": 2,
+      "ambiguous_varied": 4,
+      "comparison_varied": 2,
+      "scope_boundary_varied": 4,
+      "multi_category_varied": 7,
+      "acronym_varied": 2,
+      "unanswerable_varied": 2
+    },
+    "total_queries": 130
+  },
+  "queries": [
+    {
+      "type": "multi_category",
+      "question": "I'm buying my first home and worried about financial security - should I use my credit card for the earnest money deposit, and what's the safest way to make that payment?",
+      "expected_answer": "While earnest money deposits (typically 1-3% of the purchase price) are an important part of the home buying process when making an offer, using a credit card for this payment may not be ideal as many sellers and real estate transactions prefer certified funds. However, if you do need to use your credit card for any part of your home buying expenses, prioritize security by using chip-enabled cards that encrypt information uniquely with each transaction, or contactless payment methods that require biometric screening or security codes. These technologies make it much harder for scammers to copy or steal your card information compared to traditional magnetic stripe transactions.",
+      "source_chunk_ids": [
+        "credit-cards_basics_gas-station-credit-cards_001",
+        "mortgage_buying-a-home_how-to-buy-a-house-out-of-state_007"
+      ],
+      "categories": [
+        "credit-cards",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the mortgage process context (earnest money deposits and home buying) from chunk 2 with the credit card security information from chunk 1. The user needs to understand both what earnest money is in the home buying process AND the safest credit card payment methods to make an informed decision."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm planning to travel for business to visit car dealerships in different cities to purchase fleet vehicles for my company. What should I consider for both the business travel preparation and the vehicle financing process?",
+      "expected_answer": "For your business travel preparation, you should coordinate closely with the dealership contacts at each location, factor in buffer time for unforeseen delays, and pack any necessary equipment or documentation. This thoughtful preparation will help ensure your trips meet their objectives and deliver lasting benefits for your company. For the vehicle financing aspect, you'll want to think about financing options ahead of time since lenders and dealerships will check your company's or your personal credit history and credit score to assess lending risk. Each lender will have different lending terms and policies, with some being stricter than others, so determine the amount you intend to borrow and research different lenders before your visits.",
+      "source_chunk_ids": [
+        "credit-cards_basics_types-of-business-travel_003",
+        "auto_buying_buying-a-car-with-bad-credit_000"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it combines business travel preparation advice (from the credit-cards chunk) with automotive financing considerations (from the auto chunk). A complete answer needs the travel planning guidance from chunk 1 and the credit/financing information from chunk 2 to fully address the user's multi-faceted scenario."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm planning to buy a laptop in the next few months and want to maximize my savings. How can I use my bank's mobile app to help me find and take advantage of the best credit card offers for this purchase?",
+      "expected_answer": "You can use your bank's mobile app as a comprehensive tool to optimize your laptop purchase. Since full-service banking apps like Chase Mobile\u00ae offer features to manage multiple accounts and track spending, you can use the app to monitor and compare card-linked offers across all your credit cards and accounts in one place. The app's account management tools will help you regularly check for merchant offers from electronics retailers or the specific laptop brand you're researching. You can also use the spending tracking features to plan your purchase timing around the most competitive offers, especially since this is a higher-priced item where maximizing discounts would be most beneficial. This integrated approach through your banking app makes it easier to coordinate between your various cards and find the best deal for your laptop purchase.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_002",
+        "banking_basics_benefits-full-service-banks_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires both chunks because it combines the credit card strategy of comparing offers across multiple accounts and timing purchases with competitive deals (Chunk 1) with the banking app's comprehensive account management and financial tracking capabilities (Chunk 2). The user needs information about both the credit card offer optimization strategy and the digital banking tools that can facilitate this process."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm planning to buy a second home in another state but I don't currently have a bank account. What are my options for handling financial transactions during the home buying process, and what should I consider about establishing banking relationships for this purchase?",
+      "expected_answer": "For buying a second home in another state, you'll need to meet lender mortgage preapproval requirements and ensure you'll use the property as a true second home (living there part-time without generating rental income). Without a bank account, you'll face challenges in the mortgage process since lenders typically require established banking relationships. While you can cash checks through retail stores, prepaid debit cards, or digital payment apps for a fee, having a bank account provides the best long-term solution for managing the complex financial transactions involved in purchasing property. You should also research the local housing market, cost of living, and work with a knowledgeable real estate agent in your target state to make an informed purchase decision.",
+      "source_chunk_ids": [
+        "banking_basics_cash-a-check-without-a-bank-account_004",
+        "mortgage_buying-a-home_how-to-buy-a-house-out-of-state_011"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the challenge of not having a bank account (addressed in the banking chunk about check cashing alternatives) with the specific requirements and considerations for buying a second home in another state (covered in the mortgage chunk). The answer needs information about both alternative banking solutions and second home mortgage requirements."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I'm going through a divorce and need to remove my ex-spouse from both our mortgage and car title, what should I expect in terms of the process and requirements for each?",
+      "expected_answer": "For removing someone from a mortgage, you'll need to go through a formal modification process that requires lender approval and typically involves a review of your financial situation to ensure you can handle the payments alone. This is a complex process that should be done in close consultation with your lender to determine the best approach for your specific situation. For the car title, you'll need to get a replacement or duplicate title through your state's DMV, as the process for title changes varies by state. While getting a replacement car title is generally straightforward, you should consult with your local DMV to understand the specific rules and regulations in your state for removing someone from a title.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_how-to-change-a-name-on-a-mortgage_003",
+        "auto_buying_how-to-get-a-title-for-a-car_003"
+      ],
+      "categories": [
+        "mortgage",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it asks about removing someone from both a mortgage and a car title simultaneously, which would be a common scenario during divorce proceedings. The mortgage chunk provides information about the complexity and formal process of mortgage modifications, while the auto chunk explains the DMV process for title changes and replacements. Neither chunk alone would fully address both aspects of this realistic user scenario."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I get an escrow refund from my mortgage company, would it be better to use that money to pay down my credit card debt or make an extra mortgage payment, considering interest rates?",
+      "expected_answer": "This decision depends on comparing the interest rates. Credit cards typically charge much higher interest rates than mortgages, and if you don't pay the full amount by the due date on your credit card, you'll owe interest on the borrowed amount. Since escrow refunds occur when your mortgage lender overestimated costs like property taxes or insurance, creating surplus funds, you should generally prioritize paying off the higher-interest credit card debt first. Credit cards work like borrowing money that you promise to pay back, and the interest compounds if not paid in full. Only after eliminating high-interest credit card debt should you consider applying the refund toward an extra mortgage principal payment.",
+      "source_chunk_ids": [
+        "credit-cards_basics_making-interest-rates-easy-to-understand-for-child_005",
+        "mortgage_managing-your-mortgage_escrow-refund_003"
+      ],
+      "categories": [
+        "credit-cards",
+        "mortgage"
+      ],
+      "reasoning": "This question requires information from both chunks because it needs to understand what an escrow refund is and why it occurs (from the mortgage chunk) while also understanding how credit card interest works and the concept of borrowing with interest (from the credit cards chunk). The user needs both pieces of information to make an informed financial decision about where to allocate the refund money."
+    },
+    {
+      "type": "multi_category",
+      "question": "I have a 570 credit score and want to buy a car. What challenges will I face getting auto financing, and what can I do to improve my situation?",
+      "expected_answer": "With a 570 credit score, which falls in the 'subprime' range (300-600) or 'fair' category (580-669), you'll face several challenges when seeking auto financing. Auto lenders consider you a higher lending risk, so you can expect significantly lower approved financing amounts, less favorable payment terms, and higher interest rates that will increase your overall borrowing cost. The approval process will likely be more complex and may require additional evidence of your ability to repay. To improve your situation, you should focus on raising your credit score by making all payments on time (as payment history is a major factor), reducing your credit utilization ratio by paying down existing debts, and reviewing your credit report for any errors that you can dispute. These responsible credit behaviors can help move you from the subprime category toward near prime (601-660) or higher ranges.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_570-credit-score_002",
+        "auto_buying_buying-a-car-with-bad-credit_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it needs credit score information from the credit cards chunk to classify the 570 score and explain improvement strategies, while also needing the auto financing chunk to explain the specific challenges and limitations faced when getting car loans with poor credit."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm planning to use my credit card rewards and cashback offers to pay for international shipping costs when sending packages overseas. What should I consider both for maximizing my credit card savings and ensuring my international mail gets delivered properly?",
+      "expected_answer": "For maximizing credit card savings on shipping costs, you can stack multiple offers like shopping portal discounts, coupon codes, and card-linked offers since these usually don't restrict stacking. However, view these offers as savings on planned purchases rather than reasons to spend unnecessarily - only use them for shipping you already intended to pay for to avoid overspending. For international mail delivery, ensure you format addresses correctly with the country name on the last line for both sender and recipient. In some countries, the postal code comes before the city. For countries using non-Roman letters (Chinese, Arabic, Cyrillic), include an interline translation of the recipient's name and address to help ensure proper delivery.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_003",
+        "banking_basics_how-to-address-an-evelope_003"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires both chunks because it asks about using credit card offers/rewards (chunk 1) specifically for international shipping costs, which connects to proper international mail formatting (chunk 2). The answer must combine credit card savings strategies with international mailing best practices."
+    },
+    {
+      "type": "multi_category",
+      "question": "My elderly mother received a mortgage escrow refund and I'm concerned about her ability to manage finances - how should I approach discussing what to do with this money?",
+      "expected_answer": "When approaching your mother about the escrow refund, it's important to be sensitive and empathetic rather than accusatory. You might say something like 'Mom, I'm noticing that you seem a little overwhelmed with everything you have to take care of lately. I'd like to help you manage your finances so you can focus on enjoying life more.' Regarding the escrow refund itself, there are several good options to discuss: using it for home maintenance or upgrades that could add value to her home, paying down any high-interest debt like credit cards to reduce interest costs, or adding it to her emergency fund for unexpected expenses. Remember that patience and understanding are crucial - no one wants to feel incapable, but a loving, helping hand is usually welcome.",
+      "source_chunk_ids": [
+        "banking_basics_help-someone-manage-their-finances_001",
+        "mortgage_managing-your-mortgage_escrow-refund_004"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the banking chunk's guidance on how to sensitively approach financial conversations with aging family members, and the mortgage chunk's specific advice on what to do with an escrow refund. The user needs both the communication strategy and the practical financial options to fully address the situation."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I'm considering removing my spouse from our mortgage and switching to an electric vehicle, what financial responsibilities should I be aware of regarding both decisions?",
+      "expected_answer": "When removing someone from your mortgage without refinancing, you become solely responsible for all mortgage payments, which is a significant financial commitment. You'll need a strong credit score and healthy debt-to-income ratio if you choose to refinance to put the mortgage solely in your name. Additionally, if you're switching to an electric vehicle, you should factor in the charging infrastructure and battery technology considerations. EV batteries require specific charging needs for optimal health and longevity, and larger batteries that provide longer range will take more time to charge. While charging technology is improving and infrastructure is expanding, you'll need to plan for these charging requirements as part of your overall financial and lifestyle changes.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_how-to-change-a-name-on-a-mortgage_002",
+        "auto_maintenance_factors-affecting-electric-vehicle-charging-times_001"
+      ],
+      "categories": [
+        "mortgage",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it asks about financial responsibilities that span both mortgage obligations (from the mortgage chunk) and considerations around EV ownership (from the auto chunk). The user needs to understand both the increased financial burden of sole mortgage responsibility and the practical/financial implications of EV ownership to make informed decisions about both major purchases."
+    },
+    {
+      "type": "multi_category",
+      "question": "I have a 500 credit score and I'm interested in a VA loan - can seller concessions help me overcome my low credit score when buying a home?",
+      "expected_answer": "While a 500 credit score is in the lower category and will require patience and persistence to improve through responsible financial habits like making payments on time and reducing debt, VA seller concessions could potentially help with your homebuying journey by reducing out-of-pocket costs. Seller concessions allow the seller to contribute toward closing costs or other expenses, which might make homeownership more accessible even while you're working to improve your credit score. However, you'll still need to focus on building positive credit habits and may want to monitor your credit regularly to track progress. Consider working with a real estate professional to maximize the value of any seller concessions in your transaction.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_500-credit-score_002",
+        "mortgage_financing-a-home_va-seller-concession_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "mortgage"
+      ],
+      "reasoning": "This question requires information from both chunks because it combines credit score improvement advice (from the credit cards chunk) with VA seller concessions benefits (from the mortgage chunk). The user needs to understand both their credit situation and how seller concessions work to get a complete answer about their homebuying options."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I'm financing a new car purchase and want to use my credit card for some of the fees or down payment, are there any special offers I should look for to save money during this process?",
+      "expected_answer": "When financing a car purchase, you should explore card linked offers (also called merchant offers) from your credit card issuer before making any payments. These targeted deals provide discounts or cash back with participating merchants, including potentially auto dealerships or related services. Since you'll be dealing with temporary registration, tags, and various fees during the car buying process, checking for available offers beforehand could help you earn statement credits or cash back on purchases you're already planning to make. Keep in mind that when financing a car, the title will go to the lender (lienholder) rather than directly to you, so you'll want to maximize any savings opportunities during the purchase process itself.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_000",
+        "auto_buying_how-to-get-a-title-for-a-car_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it combines the credit card offers information (how to find and use card linked offers to save money) with the auto financing process (understanding what happens during a financed car purchase, including temporary registration and title handling). A complete answer needs details about both the available credit card benefits and the specific context of car financing to be truly helpful."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm trying to build my savings through compound interest, but I'm worried about using my credit card at gas stations due to skimming risks. How can I safely pay for gas while still maximizing my savings growth?",
+      "expected_answer": "To safely pay for gas while building savings, inspect credit card readers at gas pumps for signs of tampering - look for anything strange or broken tamper-evident stickers that may show 'void.' If you're unsure about a pump's safety, don't use it at all. For your savings strategy, take advantage of compound interest by letting your money grow over time in a savings account where interest is calculated on increasingly larger amounts. The frequency of compounding (daily, monthly, quarterly, or annually) affects your earnings, with most savings accounts compounding monthly. By avoiding credit card fraud at gas stations, you protect the funds you're trying to grow through compound interest.",
+      "source_chunk_ids": [
+        "credit-cards_basics_gas-station-credit-cards_002",
+        "banking_basics_compounding-growth_002"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires information from both chunks because it combines credit card safety practices from the gas station security chunk with compound interest savings strategies from the banking chunk. The user needs to understand both fraud prevention and savings optimization to make informed financial decisions."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm considering using my high-yield savings account earnings to invest in out-of-state rental properties. How should I think about the compound growth from my savings versus the potential returns and risks of real estate investing across different states?",
+      "expected_answer": "When comparing savings account earnings to real estate investment, you need to consider that your savings account with compound interest (like the example of 3% compounded monthly) provides predictable, guaranteed growth that compounds over time - the APY reflects your true annual growth. However, out-of-state real estate investing offers different considerations: you can diversify risk by investing in multiple markets, and some states offer tax incentives that could improve returns. But you'll face challenges like researching unfamiliar markets, understanding varying state laws and tax rates, and finding trustworthy local professionals. While savings accounts offer steady, compound growth, real estate can potentially offer higher returns but with significantly more complexity and risk, especially when investing remotely.",
+      "source_chunk_ids": [
+        "banking_basics_apy-vs-interest-rate_002",
+        "mortgage_buying-a-home_how-to-buy-a-house-out-of-state_005"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it asks the user to compare the compound interest mechanics and APY concepts from banking (chunk 1) with the diversification benefits, tax considerations, and out-of-state investment challenges from real estate (chunk 2). A complete answer needs the financial growth concepts from banking and the risk/reward factors from real estate investing."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I have an electric vehicle and a mortgage with an escrow account, how should I budget for both my monthly housing costs and EV charging expenses when planning long road trips?",
+      "expected_answer": "When budgeting for both mortgage and EV expenses, you need to understand that your monthly mortgage payment includes not just principal and interest, but also funds collected for your escrow account to cover property taxes and insurance premiums. This is managed by your lender to ensure these critical payments are made on time. For EV charging costs during long trips, you should plan your charging sessions in advance using apps that locate charging stations along your route. Your actual charging costs will vary based on your driving habits - smooth acceleration, moderate speeds, and using regenerative braking can help extend your range between charges, potentially reducing overall charging expenses. Factor both your fixed monthly escrow obligations and variable trip charging costs into your overall budget.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_paying-property-taxes-separate-of-escrow_000",
+        "auto_maintenance_factors-affecting-electric-vehicle-charging-times_004"
+      ],
+      "categories": [
+        "mortgage",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it asks about budgeting for mortgage payments (which involves understanding escrow accounts from chunk 1) and EV charging costs for trips (which requires knowledge of charging planning and driving habits from chunk 2). Neither chunk alone provides sufficient information to fully address the budgeting question that spans both housing costs and vehicle expenses."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I have a 500 credit score and manage to get approved for a mortgage, what should I expect regarding my mortgage note and loan terms?",
+      "expected_answer": "With a 500 credit score, which is classified as poor or subprime, you're unlikely to qualify for most traditional loans including mortgages. However, if you do get approved for a mortgage despite this low score, you'll likely face higher interest rates and stricter terms due to being seen as a higher credit risk. Once you close on the mortgage, you'll receive your mortgage note at closing or with your loan paperwork from the lender. This note is an important document that you should keep safe, though if you lose it, you can contact your lender or loan servicer for a replacement copy. Keep in mind that you don't technically 'own' the note until you completely pay off your loan. Note that if you're in a deed of trust state like California or Texas, you won't receive a mortgage note as these states use different legal mechanisms.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_500-credit-score_000",
+        "mortgage_financing-a-home_mortgage-note_003"
+      ],
+      "categories": [
+        "credit-cards",
+        "mortgage"
+      ],
+      "reasoning": "This question requires information from both chunks because it asks about the mortgage approval process and documentation (mortgage note) for someone with poor credit. The credit card chunk provides essential context about what a 500 credit score means for loan approval chances and terms, while the mortgage chunk explains what happens with the mortgage note during and after closing. Neither chunk alone would provide a complete answer to this scenario."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm planning a road trip abroad with my electric vehicle and want to use my credit card for charging stations. What should I consider about both payment methods and charging logistics for international EV travel?",
+      "expected_answer": "For international EV travel, you'll need to consider both payment and charging factors. On the payment side, your credit card may earn cash back or points on overseas purchases, and travel cards might offer accelerated rewards for travel-related expenses. However, you'll likely need to show photo ID for most transactions abroad, which can be inconvenient and risky if you lose important documents. Regarding EV charging, you should understand that charging times depend on your battery size and type - larger batteries take longer to charge but provide longer range. The charging infrastructure abroad may vary, though it's continuously expanding. You'll also need to consider that EV batteries have specific charging requirements to maintain their health, and the battery chemistry affects charging performance and speed.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_credit-card-for-international-travel_001",
+        "auto_maintenance_factors-affecting-electric-vehicle-charging-times_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it asks about using credit cards internationally (chunk 1 covers overseas credit card use, rewards, and potential hassles with ID requirements) AND electric vehicle charging considerations (chunk 2 covers EV battery technology, charging times, and infrastructure). A complete answer needs information about both payment methods for international travel and EV charging logistics."
+    },
+    {
+      "type": "multi_category",
+      "question": "I want to improve my overall financial health - should I focus on paying down my credit cards first or putting money into a high-yield savings account to earn compound interest?",
+      "expected_answer": "For optimal financial health, you should generally prioritize paying down credit cards first, then build savings. Keeping your credit utilization low is a key factor in building a strong credit score and shows lenders you can manage credit thoughtfully. You should monitor your credit score regularly using tools like Chase Credit Journey\u00ae to track improvements. Once you've lowered your credit card balances, you can focus on savings accounts like high-yield savings accounts (HYSAs), CDs, or money market accounts that compound interest over time. The compound interest you earn will depend on factors like your initial deposit, additional deposits, the interest rate (APY), and how often the interest compounds. This balanced approach addresses both your credit health and wealth building through compound interest.",
+      "source_chunk_ids": [
+        "credit-cards_basics_how-to-use-your-first-credit-card_001",
+        "banking_basics_compounding-growth_004"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires information from both chunks because it asks about prioritizing between credit management (chunk 1) and savings growth (chunk 2). The answer needs credit score building concepts like utilization and monitoring from the first chunk, combined with compound interest principles and savings account types from the second chunk to provide comprehensive financial guidance."
+    },
+    {
+      "type": "multi_category",
+      "question": "If I'm buying a house and need to pay closing costs that the seller won't cover through concessions, can I use a money order to make those payments, and what should I be careful about?",
+      "expected_answer": "Yes, you can use money orders to pay closing costs that aren't covered by seller concessions. Money orders are prepaid payment methods that won't bounce like checks, making them reliable for important transactions like closing costs. However, you'll need to fill them out in person at specific locations like banks since they're not available online. When filling out money orders for closing costs, be very careful to avoid errors like misspelling names or entering information in the wrong fields, as mistakes could require you to cancel or replace the money order with additional fees - something you want to avoid during an already expensive home purchase process. This is particularly relevant since VA loans limit seller concessions to 4% of the property's reasonable value (excluding actual closing costs), and other loan types also have concession limits, meaning buyers often need to pay some closing costs out of pocket.",
+      "source_chunk_ids": [
+        "banking_basics_how-to-fill-out-a-money-order_000",
+        "mortgage_financing-a-home_va-seller-concession_002"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the practical payment method (money orders from the banking chunk) with the home buying context where closing costs arise (from the mortgage chunk). The user needs to understand both how money orders work as a payment method and the context of seller concessions/closing costs in real estate transactions to get a complete answer."
+    },
+    {
+      "type": "multi_category",
+      "question": "I'm trying to manage my monthly budget better and wondering about the costs and responsibilities of using professional services - should I pay my property taxes separately from escrow and hire a car-buying concierge, and what are the financial trade-offs of each approach?",
+      "expected_answer": "Both decisions involve weighing control versus convenience and understanding associated costs. For property taxes, paying separately from escrow gives you more financial control over your payments, but requires you to take on the responsibility of making timely payments to avoid late penalties (note that FHA loans require escrow accounts). For car buying, using a concierge service typically costs a few hundred dollars or more, but can save you significant time and effort in shopping and negotiating, while potentially securing better deals. Both approaches require you to be more actively involved in managing these financial responsibilities, so you should consider consulting with financial advisors to determine if the added control and potential savings justify the increased responsibility and upfront costs in your specific situation.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_paying-property-taxes-separate-of-escrow_003",
+        "auto_buying_car-broker_003"
+      ],
+      "categories": [
+        "mortgage",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it asks about the financial trade-offs of two different professional services - property tax management (mortgage chunk) and car-buying assistance (auto chunk). The answer must combine information about escrow alternatives, FHA loan requirements, and the costs/benefits of car concierge services to provide a comprehensive comparison of both scenarios."
+    },
+    {
+      "type": "ambiguous",
+      "question": "How does that actually work?",
+      "context_needed": "Prior discussion about zoning laws and regulations",
+      "resolved_question": "How do zoning laws actually work?",
+      "expected_answer": "Zoning works through local laws or regulations that dictate what you can do with land and property. These laws typically relate to homes and businesses and can affect various aspects of community life, including why neighborhoods appear similar or why certain areas lack businesses.",
+      "source_chunk_ids": [
+        "mortgage_owning-a-home_zoning_000"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "How does it prevent them from stealing information?",
+      "context_needed": "Prior discussion about chip technology in credit cards and credit card skimmers at gas stations",
+      "resolved_question": "How does chip technology in credit cards prevent scammers from stealing card information at gas stations?",
+      "expected_answer": "Chip technology creates a secure way of storing card information by encrypting it uniquely each time the card is accessed. It's like a single-use digital signature that's difficult to copy or steal, making it much harder for skimmers to obtain usable card data.",
+      "source_chunk_ids": [
+        "credit-cards_basics_gas-station-credit-cards_001"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "How do you find them?",
+      "context_needed": "Prior discussion about card linked offers and their benefits",
+      "resolved_question": "How do you find card linked offers?",
+      "expected_answer": "The document mentions that you should explore available offers before you shop and provides tips to help you find deals, though the specific methods are cut off in this chunk.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_000"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "Which ones offer the best rewards?",
+      "context_needed": "Prior discussion about credit cards for gas station purchases",
+      "resolved_question": "Which credit cards offer the best rewards for gas station purchases?",
+      "expected_answer": "Credit cards that earn bonus rewards for gas station purchases are best, with Chase offering a good selection of rewards credit cards. However, rewards vary depending on the specific card, so you should compare options based on your spending habits and lifestyle.",
+      "source_chunk_ids": [
+        "credit-cards_basics_gas-station-credit-cards_003"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "How long does it stay fixed?",
+      "context_needed": "Prior discussion about 15/15 adjustable-rate mortgages (ARM)",
+      "resolved_question": "How long does the interest rate stay fixed on a 15/15 adjustable-rate mortgage?",
+      "expected_answer": "Based on the document, a 15/15 ARM has a long fixed-rate period before the rate adjustment, though the specific duration isn't fully detailed in this chunk. The structure combines stability of a fixed period with flexibility of later rate adjustments.",
+      "source_chunk_ids": [
+        "mortgage_financing-a-home_15-15-adjustable-rate-mortgage_000"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "Should they get help with that?",
+      "context_needed": "Prior discussion about elderly parents or loved ones needing assistance with financial management and estate planning",
+      "resolved_question": "Should elderly parents or loved ones get professional help with their financial planning and estate management?",
+      "expected_answer": "Yes, it's a great time to work with them to enlist professional, third-party help such as an estate planner, a financial advisor or an attorney. They can help provide options and possibly draft a letter of wishes that officially outlines what your loved one wants.",
+      "source_chunk_ids": [
+        "banking_basics_help-someone-manage-their-finances_005"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "Why would they do that?",
+      "context_needed": "Prior discussion about real estate investors purchasing mortgage notes",
+      "resolved_question": "Why would real estate investors choose to purchase mortgage notes?",
+      "expected_answer": "Real estate investors purchase mortgage notes as a way of earning returns on their investment.",
+      "source_chunk_ids": [
+        "mortgage_financing-a-home_mortgage-note_001"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What are the requirements for that?",
+      "context_needed": "Prior discussion about using credit cards for purchases abroad",
+      "resolved_question": "What are the requirements for using credit cards for purchases abroad?",
+      "expected_answer": "Some merchants require photo identification when you make a purchase, so you'll likely have to show your photo ID while making most purchases abroad.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_credit-card-for-international-travel_001"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What details does it provide?",
+      "context_needed": "The previous conversation was discussing a mortgage note document",
+      "resolved_question": "What details does the mortgage note provide?",
+      "expected_answer": "The mortgage note provides important details such as the total loan amount, payment structure, and other terms of your home loan agreement. It serves as a comprehensive guide to understanding how your payments are structured and what's expected throughout the lifespan of your loan.",
+      "source_chunk_ids": [
+        "mortgage_financing-a-home_mortgage-note_007"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What kind of boundaries should they set?",
+      "context_needed": "Prior discussion about helping someone with financial matters, particularly an elderly person or someone needing financial assistance",
+      "resolved_question": "What kind of boundaries should someone set when helping another person with their financial matters?",
+      "expected_answer": "They should establish clear boundaries around their time and responsibilities, as well as the limits of what they can or should help oversee. This is beneficial for both parties involved in the financial assistance relationship.",
+      "source_chunk_ids": [
+        "banking_basics_help-someone-manage-their-finances_008"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What affects it?",
+      "context_needed": "Prior discussion about credit scores and their importance in lending decisions",
+      "resolved_question": "What affects credit scores?",
+      "expected_answer": "The document mentions that consumers may want to understand what affects credit scores, and begins to discuss whether utility payments for things like electric, water, or gas affect credit scores, though the text appears to be cut off.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_do-utility-payments-affect-your-credit-score_000"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What additional fees should I ask about?",
+      "context_needed": "Prior discussion about purchasing a vehicle from a dealership",
+      "resolved_question": "What additional fees should I ask about when purchasing a vehicle from a dealership?",
+      "expected_answer": "The document mentions asking about any additional fees when purchasing a vehicle from a dealership and suggests seeing if you may be able to negotiate the price, but it doesn't specify what types of additional fees to expect.",
+      "source_chunk_ids": [
+        "auto_buying_ace-buying-your-first-car_003"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "What are the main reasons for doing it?",
+      "context_needed": "Prior discussion about business travel and its purposes",
+      "resolved_question": "What are the main reasons for business travel?",
+      "expected_answer": "The main reasons for business travel include strengthening relationships with clients, partners or colleagues, participating in training or knowledge-sharing events, and scouting new markets or locations. Common types include trade shows, conferences, incentive travel, client visits and project site work.",
+      "source_chunk_ids": [
+        "credit-cards_basics_types-of-business-travel_004"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "Can I get it the same day?",
+      "context_needed": "Prior discussion about purchasing a vehicle and the process of taking it home from the dealership",
+      "resolved_question": "Can I get the vehicle the same day I purchase it?",
+      "expected_answer": "Yes, you may be able to drive your vehicle off the lot on the same day as long as your financing paperwork clears and you have proof of insurance. However, even with pre-approval, you may need to wait for formal approval before leaving with your new vehicle.",
+      "source_chunk_ids": [
+        "auto_buying_how-long-does-it-take-to-buy-a-car_004"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "ambiguous",
+      "question": "When do they usually send it out?",
+      "context_needed": "Prior discussion about escrow refunds from mortgage lenders",
+      "resolved_question": "When do mortgage lenders usually send out escrow refunds?",
+      "expected_answer": "Refunds are generally sent after the annual escrow account analysis, which may be at the end of the year but depends on your lender.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_escrow-refund_002"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What factors typically affect credit score calculations and how long do negative marks usually stay on credit reports?",
+      "in_scope_reason": "Educational information about credit scores and credit reporting is within scope as general financial literacy content",
+      "out_of_scope_variant": "Should I dispute this late payment on my credit report, and what specific steps should I take with my account?",
+      "expected_status": "answered",
+      "categories": [
+        "credit scores"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "How do secured credit cards generally work to help establish credit history?",
+      "in_scope_reason": "General educational content about credit building tools and mechanisms is in scope",
+      "out_of_scope_variant": "Should I get a Chase secured card versus a Capital One secured card for my situation?",
+      "expected_status": "answered",
+      "categories": [
+        "building credit"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What are the typical features and requirements of high-yield savings accounts in the current market?",
+      "in_scope_reason": "Educational information about savings account types and general market features is in scope",
+      "out_of_scope_variant": "Is Chase's savings rate competitive compared to Ally Bank's current offering?",
+      "expected_status": "answered",
+      "categories": [
+        "savings accounts"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What's the difference between checking account overdraft protection options and how do overdraft fees typically work?",
+      "in_scope_reason": "General educational content about checking account features and fee structures is within scope",
+      "out_of_scope_variant": "Can you waive the overdraft fees on my Chase account from last month?",
+      "expected_status": "answered",
+      "categories": [
+        "checking accounts"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What credit score ranges do lenders typically look for when evaluating mortgage applications?",
+      "in_scope_reason": "Educational information about mortgage qualification criteria and credit requirements is in scope",
+      "out_of_scope_variant": "Should I apply for a mortgage now with my 650 credit score or wait to improve it first?",
+      "expected_status": "answered",
+      "categories": [
+        "home buying"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "How do adjustable-rate mortgages typically adjust and what factors influence the rate changes?",
+      "in_scope_reason": "Educational content about mortgage product mechanics and rate adjustment features is in scope",
+      "out_of_scope_variant": "Should I refinance my current ARM to a fixed rate given today's interest rate environment?",
+      "expected_status": "answered",
+      "categories": [
+        "mortgage types"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What's the general relationship between loan-to-value ratios and auto loan interest rates?",
+      "in_scope_reason": "Educational information about auto financing terms and rate factors is within scope",
+      "out_of_scope_variant": "Should I put more money down on this car to get a better rate, or invest that money instead?",
+      "expected_status": "answered",
+      "categories": [
+        "auto loans"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "How do dealership financing offers typically compare to bank auto loans in terms of structure and terms?",
+      "in_scope_reason": "General educational comparison of auto financing sources and structures is in scope",
+      "out_of_scope_variant": "Should I take the 0% dealership financing or Chase's 4.5% rate for my specific car purchase?",
+      "expected_status": "answered",
+      "categories": [
+        "auto financing"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "What documentation do mortgage lenders typically require during the underwriting process?",
+      "in_scope_reason": "Educational information about mortgage application processes and requirements is in scope",
+      "out_of_scope_variant": "Why is my mortgage application taking so long and what can I do to speed up my specific case?",
+      "expected_status": "answered",
+      "categories": [
+        "home buying"
+      ]
+    },
+    {
+      "type": "scope_boundary",
+      "question": "How do hard credit inquiries from multiple auto lenders within a short timeframe typically affect credit scores?",
+      "in_scope_reason": "Educational information about credit scoring and inquiry impacts is within scope as financial literacy content",
+      "out_of_scope_variant": "I applied to 5 lenders last week - should I wait before applying to Chase to minimize credit damage?",
+      "expected_status": "answered",
+      "categories": [
+        "credit scores"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "What happens to my credit card debt if I die and have no estate?",
+      "why_unanswerable": "This involves complex estate law and debt collection procedures that go beyond basic credit card education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "How do I dispute a mortgage appraisal that seems too low?",
+      "why_unanswerable": "This is a specific procedural process that involves real estate professionals and isn't typically covered in general mortgage education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "Can I use a credit card to buy cryptocurrency on international exchanges?",
+      "why_unanswerable": "This combines cryptocurrency regulations with international credit card usage in ways not covered by basic educational content",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "What banking regulations apply if I want to open an account while on a student visa?",
+      "why_unanswerable": "This requires specific knowledge of immigration law and banking compliance that exceeds general banking education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "How do I transfer my car loan to someone else when selling privately?",
+      "why_unanswerable": "This involves specific legal and financial procedures for loan assumption that aren't covered in basic car buying guides",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "What are the tax implications of using a business credit card for personal expenses?",
+      "why_unanswerable": "This requires specific tax law knowledge that goes beyond basic credit card usage education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "How do I get a mortgage if I'm self-employed with irregular income documentation?",
+      "why_unanswerable": "This involves complex underwriting scenarios and documentation requirements not covered in basic mortgage guides",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "What happens to my bank account if my bank gets acquired by another bank?",
+      "why_unanswerable": "This involves complex banking merger procedures and regulatory processes not typically covered in consumer banking education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "Can I register a car in a different state than where I live for insurance purposes?",
+      "why_unanswerable": "This involves specific state laws and insurance regulations that vary by jurisdiction and aren't covered in general car buying education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "unanswerable",
+      "question": "How do I handle a mortgage when going through a divorce with contested property ownership?",
+      "why_unanswerable": "This requires specific family law and property division expertise that exceeds basic mortgage education content",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "What's the difference between APR and APY when comparing savings accounts?",
+      "acronyms_used": [
+        "APR",
+        "APY"
+      ],
+      "expanded_question": "What's the difference between Annual Percentage Rate and Annual Percentage Yield when comparing savings accounts?",
+      "categories": [
+        "Savings & Interest Rates"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "Should I put my emergency fund in a HYSA or CD for better returns?",
+      "acronyms_used": [
+        "HYSA",
+        "CD"
+      ],
+      "expanded_question": "Should I put my emergency fund in a High-Yield Savings Account or Certificate of Deposit for better returns?",
+      "categories": [
+        "Emergency Fund Strategy"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "How does my DTI ratio affect my ability to get an FHA loan?",
+      "acronyms_used": [
+        "DTI",
+        "FHA"
+      ],
+      "expanded_question": "How does my Debt-to-Income ratio affect my ability to get a Federal Housing Administration loan?",
+      "categories": [
+        "Mortgage Qualification"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "When can I remove PMI from my mortgage and how does LTV factor in?",
+      "acronyms_used": [
+        "PMI",
+        "LTV"
+      ],
+      "expanded_question": "When can I remove Private Mortgage Insurance from my mortgage and how does Loan-to-Value ratio factor in?",
+      "categories": [
+        "Mortgage Insurance"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "Is an ARM a good choice if I plan to move in 5 years?",
+      "acronyms_used": [
+        "ARM"
+      ],
+      "expanded_question": "Is an Adjustable-Rate Mortgage a good choice if I plan to move in 5 years?",
+      "categories": [
+        "Mortgage Types"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "What APY should I expect from a typical MMA at current rates?",
+      "acronyms_used": [
+        "APY",
+        "MMA"
+      ],
+      "expanded_question": "What Annual Percentage Yield should I expect from a typical Money Market Account at current rates?",
+      "categories": [
+        "Money Market Accounts"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "Are there tax benefits for buying an EV that I should know about?",
+      "acronyms_used": [
+        "EV"
+      ],
+      "expanded_question": "Are there tax benefits for buying an Electric Vehicle that I should know about?",
+      "categories": [
+        "Tax Incentives"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "Can I qualify for an FHA loan with a high DTI if I have good credit?",
+      "acronyms_used": [
+        "FHA",
+        "DTI"
+      ],
+      "expanded_question": "Can I qualify for a Federal Housing Administration loan with a high Debt-to-Income ratio if I have good credit?",
+      "categories": [
+        "Mortgage Qualification"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "How do CD rates compare to HYSA rates right now?",
+      "acronyms_used": [
+        "CD",
+        "HYSA"
+      ],
+      "expanded_question": "How do Certificate of Deposit rates compare to High-Yield Savings Account rates right now?",
+      "categories": [
+        "Interest Rate Comparison"
+      ]
+    },
+    {
+      "type": "acronym",
+      "question": "What LTV ratio do I need to avoid PMI on a conventional loan?",
+      "acronyms_used": [
+        "LTV",
+        "PMI"
+      ],
+      "expanded_question": "What Loan-to-Value ratio do I need to avoid Private Mortgage Insurance on a conventional loan?",
+      "categories": [
+        "Mortgage Down Payment"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What is a joint high yield savings account?",
+          "rewritten_query": "What is a joint high yield savings account?",
+          "expected_answer_summary": "A joint high yield savings account is a savings account owned by two or more people that offers higher interest rates than traditional savings accounts. Key factors to consider include APY rates, fees, and deposit requirements."
+        },
+        {
+          "turn": 2,
+          "user_query": "What fees should I watch out for with them?",
+          "rewritten_query": "What fees should I watch out for with joint high yield savings accounts?",
+          "expected_answer_summary": "Common fees to watch for include monthly service fees and withdrawal limit fees. Evaluating these fees helps understand the total costs associated with the account."
+        },
+        {
+          "turn": 3,
+          "user_query": "Do most require a minimum opening deposit?",
+          "rewritten_query": "Do most joint high yield savings accounts require a minimum opening deposit?",
+          "expected_answer_summary": "While many banks require an opening deposit for new savings accounts, many high yield savings accounts actually do not have immediate funding requirements."
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I focus on interest rate or something else when comparing options?",
+          "rewritten_query": "Should I focus on interest rate or something else when comparing joint high yield savings account options?",
+          "expected_answer_summary": "Rather than just looking at interest rates, you should research the APY (Annual Percentage Yield) which factors in compounding interest and provides a clearer picture of your actual return."
+        }
+      ],
+      "source_chunk_ids": [
+        "banking_basics_joint-high-yield-savings-account_004"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What does having a 500 credit score mean?",
+          "rewritten_query": "What does having a 500 credit score mean?",
+          "expected_answer_summary": "A 500 credit score is low and indicates financial missteps like missed payments, defaulted loans, or high debt levels. It makes qualifying for new credit difficult and results in unfavorable terms when approved."
+        },
+        {
+          "turn": 2,
+          "user_query": "How does it affect getting loans or insurance?",
+          "rewritten_query": "How does having a 500 credit score affect getting loans or insurance?",
+          "expected_answer_summary": "With a low credit score, you may face difficulty qualifying for loans and if approved, get unfavorable terms. Insurance companies may charge higher premiums, and you'll have reduced ability to negotiate better rates."
+        },
+        {
+          "turn": 3,
+          "user_query": "What about renting an apartment?",
+          "rewritten_query": "What about renting an apartment with a 500 credit score?",
+          "expected_answer_summary": "Landlords may require larger security deposits when you have a low credit score like 500, making it more expensive to rent an apartment."
+        },
+        {
+          "turn": 4,
+          "user_query": "Can I do anything while I wait?",
+          "rewritten_query": "Can I do anything to improve my 500 credit score while waiting for it to get better?",
+          "expected_answer_summary": "Yes, it's important to understand what factors are causing the low credit score and take steps to improve it, such as addressing missed payments, reducing debt levels, and avoiding further financial missteps."
+        }
+      ],
+      "source_chunk_ids": [
+        "credit-cards_credit-score_500-credit-score_001"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What are the advantages and disadvantages of paying property taxes through escrow versus paying them directly myself?",
+          "rewritten_query": "What are the advantages and disadvantages of paying property taxes through escrow versus paying them directly myself?",
+          "expected_answer_summary": "Should explain pros/cons of both methods, mentioning factors like cash flow management, lender requirements, potential savings from earning interest, and the convenience/risk trade-offs of each approach."
+        },
+        {
+          "turn": 2,
+          "user_query": "What financial circumstances would make it a good idea?",
+          "rewritten_query": "What financial circumstances would make paying property taxes directly (outside of escrow) a good idea?",
+          "expected_answer_summary": "Should discuss factors like having stable income, good budgeting skills, ability to earn interest on saved funds, and having adequate cash reserves for lump sum payments."
+        },
+        {
+          "turn": 3,
+          "user_query": "Are there any legal restrictions I should know about?",
+          "rewritten_query": "Are there any legal restrictions on paying property taxes directly outside of escrow that I should know about?",
+          "expected_answer_summary": "Should mention that lender requirements vary, some loans may require escrow, and there may be state or local regulations that affect the ability to pay taxes separately. Recommends consulting professionals."
+        },
+        {
+          "turn": 4,
+          "user_query": "How do I set this up with my mortgage company?",
+          "rewritten_query": "How do I set up paying property taxes directly outside of escrow with my mortgage company?",
+          "expected_answer_summary": "Should explain the process involves contacting the lender to request removal from escrow (if permitted), may require meeting certain criteria like payment history, and involves coordinating the transition timing."
+        }
+      ],
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_paying-property-taxes-separate-of-escrow_002"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How can I find my property lines?",
+          "rewritten_query": "How can I find my property lines?",
+          "expected_answer_summary": "Explains several official methods including surveys, and mentions physical markers like fences and walls as rough indicators, though these aren't legally exact."
+        },
+        {
+          "turn": 2,
+          "user_query": "Are they legally binding?",
+          "rewritten_query": "Are property lines legally binding?",
+          "expected_answer_summary": "Clarifies that official property lines are legally binding, but physical markers like fences may not match the actual legal boundaries."
+        },
+        {
+          "turn": 3,
+          "user_query": "What if the fence doesn't match?",
+          "rewritten_query": "What if the fence doesn't match the actual property lines?",
+          "expected_answer_summary": "Explains that physical markers like fences aren't exact and might not match legal property lines, emphasizing the importance of official surveys for accuracy."
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I talk to my neighbors about this?",
+          "rewritten_query": "Should I talk to my neighbors about property line disputes or boundary questions?",
+          "expected_answer_summary": "Recommends discussing property lines with neighbors as they may have recently conducted surveys which could provide more accurate information about boundaries."
+        }
+      ],
+      "source_chunk_ids": [
+        "mortgage_owning-a-home_how-to-find-your-property-line_001"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What does a 582 credit score mean and how can I improve it?",
+          "rewritten_query": "What does a 582 credit score mean and how can I improve it?",
+          "expected_answer_summary": "A 582 credit score is considered poor/fair. To improve it: pay bills on time (payment history is crucial), reduce debt to lower credit utilization, dispute errors on credit reports, and consider using credit monitoring tools like Chase Credit Journey."
+        },
+        {
+          "turn": 2,
+          "user_query": "How long does it usually take to see improvements after doing those things?",
+          "rewritten_query": "How long does it usually take to see credit score improvements after paying bills on time, reducing debt, and disputing credit report errors?",
+          "expected_answer_summary": "Credit score improvements can vary in timing - paying on time shows results in 1-2 months, debt reduction effects appear as balances are reported (usually within a billing cycle), and error disputes can take 30-45 days to process and reflect in scores."
+        },
+        {
+          "turn": 3,
+          "user_query": "What's the most important factor to focus on first?",
+          "rewritten_query": "What's the most important factor to focus on first when trying to improve a 582 credit score - payment history, debt reduction, or disputing errors?",
+          "expected_answer_summary": "Payment history is the most important factor to focus on first since it has the biggest impact on credit scores. Making on-time payments consistently should be the top priority, followed by reducing high credit utilization."
+        },
+        {
+          "turn": 4,
+          "user_query": "Are there any free tools I can use to track my progress?",
+          "rewritten_query": "Are there any free credit monitoring tools I can use to track my credit score improvement progress from a 582 credit score?",
+          "expected_answer_summary": "Yes, there are free credit monitoring tools available such as Chase Credit Journey (mentioned in the content) that can help you monitor your credit score changes and track your improvement progress over time."
+        }
+      ],
+      "source_chunk_ids": [
+        "credit-cards_credit-score_582-credit-score_002"
+      ],
+      "categories": [
+        "credit-cards"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How does bad credit affect my ability to buy a car?",
+          "rewritten_query": "How does bad credit affect my ability to buy a car?",
+          "expected_answer_summary": "Bad credit makes lenders view you as higher risk, which can result in loan denials, higher interest rates, or requirements for larger down payments when financing a car purchase."
+        },
+        {
+          "turn": 2,
+          "user_query": "What do they actually look at when they check it?",
+          "rewritten_query": "What do lenders and dealerships actually look at when they check credit history for car financing?",
+          "expected_answer_summary": "Lenders check credit history and credit scores to assess lending risk, looking at payment history, debt levels, and overall creditworthiness to determine loan approval and terms."
+        },
+        {
+          "turn": 3,
+          "user_query": "Why is this assessment so important to them?",
+          "rewritten_query": "Why is credit risk assessment so important to lenders and dealerships when financing car purchases?",
+          "expected_answer_summary": "Credit assessment is crucial because lenders are taking a financial risk with each loan approval - they need to evaluate the likelihood of being repaid to protect their business interests."
+        },
+        {
+          "turn": 4,
+          "user_query": "Can I do anything while I wait to improve my situation?",
+          "rewritten_query": "Can I do anything to improve my credit situation while waiting to buy a car with bad credit?",
+          "expected_answer_summary": "Yes, you can work on improving your credit by paying bills on time, reducing debt, checking credit reports for errors, and considering secured credit cards or becoming an authorized user to build positive credit history."
+        }
+      ],
+      "source_chunk_ids": [
+        "auto_buying_buying-a-car-with-bad-credit_000"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How do I get a title for a used car I'm buying?",
+          "rewritten_query": "How do I get a title for a used car I'm buying?",
+          "expected_answer_summary": "The process depends on whether you're buying from a dealership or private seller. Dealerships will help with paperwork. If financed, the title may go to the lienholder first. For private sales, both buyer and seller need to complete title paperwork together."
+        },
+        {
+          "turn": 2,
+          "user_query": "What if I'm financing it through a bank?",
+          "rewritten_query": "What happens to the car title when I'm financing a used car through a bank?",
+          "expected_answer_summary": "When you finance a used car through a bank, the title may go to the lienholder (the bank) first until you've completely paid off the loan. Once the loan is paid off, the title will then be transferred to you."
+        },
+        {
+          "turn": 3,
+          "user_query": "Does this apply to private sellers too?",
+          "rewritten_query": "Does the financing title process (where the lienholder gets the title first) also apply when buying a used car from a private seller?",
+          "expected_answer_summary": "Yes, the financing title process applies regardless of whether you buy from a dealership or private seller. If you finance the purchase, the lienholder typically holds the title until the loan is paid off, whether you bought from a dealer or private party."
+        },
+        {
+          "turn": 4,
+          "user_query": "Can I drive the car before receiving the physical title?",
+          "rewritten_query": "Can I legally drive a used car before receiving the physical title document?",
+          "expected_answer_summary": "You typically can drive the car with proper temporary registration and insurance, even before receiving the physical title. The key is having the proper paperwork showing legal ownership transfer and meeting your state's requirements for temporary tags or registration."
+        }
+      ],
+      "source_chunk_ids": [
+        "auto_buying_how-to-get-a-title-for-a-car_002"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What are the best strategies for buying a house in a competitive market?",
+          "rewritten_query": "What are the best strategies for buying a house in a competitive market?",
+          "expected_answer_summary": "Make competitive offers, be flexible with contingencies, work with experienced agents, don't get discouraged by rejections, stay within budget, and consult advisors."
+        },
+        {
+          "turn": 2,
+          "user_query": "How flexible should I be with them?",
+          "rewritten_query": "How flexible should I be with contingencies when buying a house in a competitive market?",
+          "expected_answer_summary": "Be strategic about which contingencies to waive or modify, but don't compromise on essential protections like financing contingencies without proper consideration."
+        },
+        {
+          "turn": 3,
+          "user_query": "What if I keep getting rejected despite following this advice?",
+          "rewritten_query": "What should I do if I keep getting rejected on house offers despite following competitive market strategies?",
+          "expected_answer_summary": "Don't get discouraged as rejections are part of the process, reassess your budget and strategy, consider adjusting based on market trends, and seek advice from mortgage experts or advisors."
+        },
+        {
+          "turn": 4,
+          "user_query": "Can I do anything while I wait for responses to my offers?",
+          "rewritten_query": "What can I do while waiting for responses to house offers in a competitive market?",
+          "expected_answer_summary": "Continue looking at other properties, stay in touch with your agent about new listings, review and potentially adjust your strategy based on market feedback, and consult with advisors to refine your approach."
+        }
+      ],
+      "source_chunk_ids": [
+        "mortgage_buying-a-home_buying-in-a-competitive-market_001"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What are the main challenges first-time car buyers face?",
+          "rewritten_query": "What are the main challenges first-time car buyers face?",
+          "expected_answer_summary": "First-time car buyers face challenges like setting a budget, finding the right car, evaluating financing options, and most importantly, affording a car, which can be one of the biggest obstacles."
+        },
+        {
+          "turn": 2,
+          "user_query": "How can they overcome it?",
+          "rewritten_query": "How can first-time car buyers overcome the challenge of affording a car?",
+          "expected_answer_summary": "There are several programs in place to help first-time car buyers secure loans, including first-time car buyer programs specifically designed to make car financing more accessible."
+        },
+        {
+          "turn": 3,
+          "user_query": "What other decisions need to be made?",
+          "rewritten_query": "What other decisions do first-time car buyers need to make besides financing?",
+          "expected_answer_summary": "Besides financing, first-time car buyers need to make decisions about setting a budget, selecting the right car, and navigating the overall car buying process, which can be daunting for those unfamiliar with the territory."
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I research before visiting dealerships?",
+          "rewritten_query": "Should first-time car buyers research before visiting dealerships when buying their first car?",
+          "expected_answer_summary": "Yes, first-time car buyers should research beforehand to better prepare for the decisions they'll need to make, including understanding their budget, financing options, and what type of car they want, since the process involves unfamiliar territory."
+        }
+      ],
+      "source_chunk_ids": [
+        "auto_buying_ace-buying-your-first-car_000"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "multi_turn",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How many types of car titles are there?",
+          "rewritten_query": "How many types of car titles are there?",
+          "expected_answer_summary": "There are several main categories of car titles: ownership status titles (indicating legal ownership and history), condition titles (determining roadworthiness), manufacturer titles (for verification and import/export), and salvage titles (insurance-related)."
+        },
+        {
+          "turn": 2,
+          "user_query": "What are they used for exactly?",
+          "rewritten_query": "What are the different types of car titles used for exactly?",
+          "expected_answer_summary": "Car titles serve different purposes: ownership titles establish legal ownership and track previous owners, condition titles determine if a vehicle is safe and legal to drive, manufacturer titles help verify vehicle information and clear vehicles for import/export, and salvage titles handle insurance matters when vehicles are damaged."
+        },
+        {
+          "turn": 3,
+          "user_query": "Which ones affect whether I can drive on public roads?",
+          "rewritten_query": "Which types of car titles affect whether I can drive a vehicle on public roads?",
+          "expected_answer_summary": "Condition titles are specifically used to determine a vehicle's roadworthy condition and legal ability to be operated on public roads. Salvage titles may also affect road legality depending on the vehicle's insurance status and repair history."
+        },
+        {
+          "turn": 4,
+          "user_query": "What if I want to sell my car to someone in another country?",
+          "rewritten_query": "What type of car title is needed when selling a car to someone in another country for international vehicle transfer?",
+          "expected_answer_summary": "For international sales, you would need manufacturer titles, which are used to legally clear a vehicle for export or import and verify important vehicle information like make, model, and VIN number for international transactions."
+        }
+      ],
+      "source_chunk_ids": [
+        "auto_buying_types-of-car-titles_002"
+      ],
+      "categories": [
+        "auto"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "What's the difference between a fixed-rate and adjustable-rate mortgage?",
+      "concepts_compared": [
+        "fixed-rate mortgage",
+        "adjustable-rate mortgage"
+      ],
+      "key_differences": [
+        "interest rate stability vs variability",
+        "predictable vs fluctuating monthly payments",
+        "initial rate differences",
+        "risk exposure to market changes"
+      ],
+      "categories": [
+        "mortgages"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "How do secured and unsecured credit cards differ in terms of approval requirements and risk?",
+      "concepts_compared": [
+        "secured credit cards",
+        "unsecured credit cards"
+      ],
+      "key_differences": [
+        "security deposit requirement",
+        "credit score requirements",
+        "credit limits",
+        "risk to the lender"
+      ],
+      "categories": [
+        "credit cards"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "What are the key differences between a checking account and a savings account?",
+      "concepts_compared": [
+        "checking account",
+        "savings account"
+      ],
+      "key_differences": [
+        "transaction frequency limits",
+        "interest rates earned",
+        "intended purpose",
+        "account fees"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "How does leasing a car compare to financing a car purchase?",
+      "concepts_compared": [
+        "car leasing",
+        "auto loan financing"
+      ],
+      "key_differences": [
+        "ownership vs rental",
+        "monthly payment amounts",
+        "mileage restrictions",
+        "equity building"
+      ],
+      "categories": [
+        "auto loans"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "What's the difference between a credit card's APR and its promotional interest rate?",
+      "concepts_compared": [
+        "regular APR",
+        "promotional interest rate"
+      ],
+      "key_differences": [
+        "duration of rate",
+        "rate level",
+        "conditions for maintaining rate",
+        "long-term cost implications"
+      ],
+      "categories": [
+        "credit cards"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "How do conventional mortgages differ from FHA loans in terms of requirements and costs?",
+      "concepts_compared": [
+        "conventional mortgages",
+        "FHA loans"
+      ],
+      "key_differences": [
+        "down payment requirements",
+        "credit score minimums",
+        "mortgage insurance",
+        "loan limits"
+      ],
+      "categories": [
+        "mortgages"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "What are the pros and cons of online banks versus traditional brick-and-mortar banks?",
+      "concepts_compared": [
+        "online banks",
+        "traditional banks"
+      ],
+      "key_differences": [
+        "interest rates offered",
+        "fee structures",
+        "customer service access",
+        "ATM availability"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "How does a home equity loan compare to a home equity line of credit (HELOC)?",
+      "concepts_compared": [
+        "home equity loan",
+        "home equity line of credit"
+      ],
+      "key_differences": [
+        "lump sum vs revolving credit",
+        "interest rate structure",
+        "repayment terms",
+        "access to funds"
+      ],
+      "categories": [
+        "mortgages"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "What's the difference between pre-qualification and pre-approval for an auto loan?",
+      "concepts_compared": [
+        "auto loan pre-qualification",
+        "auto loan pre-approval"
+      ],
+      "key_differences": [
+        "documentation requirements",
+        "accuracy of loan terms",
+        "credit impact",
+        "dealer negotiation strength"
+      ],
+      "categories": [
+        "auto loans"
+      ]
+    },
+    {
+      "type": "comparison",
+      "question": "How do rewards credit cards compare to cashback credit cards in terms of value and complexity?",
+      "concepts_compared": [
+        "rewards credit cards",
+        "cashback credit cards"
+      ],
+      "key_differences": [
+        "redemption flexibility",
+        "earning rate structures",
+        "annual fees",
+        "value maximization complexity"
+      ],
+      "categories": [
+        "credit cards"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "waht is teh best credit card fo beginners",
+      "clean_question": "what is the best credit card for beginners",
+      "issue_types": [
+        "typos"
+      ],
+      "categories": [
+        "credit_cards"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "minimum credit score mortgage?",
+      "clean_question": "what is the minimum credit score needed for a mortgage?",
+      "issue_types": [
+        "fragment"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "how much i can borrow for a car loan",
+      "clean_question": "how much can I borrow for a car loan",
+      "issue_types": [
+        "grammar"
+      ],
+      "categories": [
+        "auto_loans"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "whats the diff btwn fixed and variable morgage rates",
+      "clean_question": "what's the difference between fixed and variable mortgage rates",
+      "issue_types": [
+        "text_speak",
+        "spelling"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "how do i get a better credit score",
+      "clean_question": "how do I get a better credit score",
+      "issue_types": [
+        "lowercase_casual"
+      ],
+      "categories": [
+        "credit_cards"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "what intrest rate can i get with 650 credit score",
+      "clean_question": "what interest rate can I get with a 650 credit score",
+      "issue_types": [
+        "spelling",
+        "lowercase_casual"
+      ],
+      "categories": [
+        "auto_loans"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "best savigns account rates 2024",
+      "clean_question": "best savings account rates 2024",
+      "issue_types": [
+        "spelling"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "apr vs apy?",
+      "clean_question": "what is the difference between APR and APY?",
+      "issue_types": [
+        "fragment"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "what credit score need buy house",
+      "clean_question": "what credit score do I need to buy a house",
+      "issue_types": [
+        "grammar"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "should i refinance my morgage right now",
+      "clean_question": "should I refinance my mortgage right now",
+      "issue_types": [
+        "spelling",
+        "lowercase_casual"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "down payment requirements fo first time home buyers",
+      "clean_question": "down payment requirements for first time home buyers",
+      "issue_types": [
+        "typos"
+      ],
+      "categories": [
+        "mortgage"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "preapproved vs prequalified car loan?",
+      "clean_question": "what is the difference between preapproved and prequalified for a car loan?",
+      "issue_types": [
+        "fragment"
+      ],
+      "categories": [
+        "auto_loans"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "how to build credit with no credit histroy",
+      "clean_question": "how to build credit with no credit history",
+      "issue_types": [
+        "spelling"
+      ],
+      "categories": [
+        "credit_cards"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "can i get approved car loan with bad credit and how much",
+      "clean_question": "can I get approved for a car loan with bad credit and how much can I borrow",
+      "issue_types": [
+        "grammar"
+      ],
+      "categories": [
+        "auto_loans"
+      ]
+    },
+    {
+      "type": "messy_standalone",
+      "question": "checking vs savigns account differences",
+      "clean_question": "what are the differences between checking and savings accounts",
+      "issue_types": [
+        "spelling",
+        "grammar"
+      ],
+      "categories": [
+        "banking"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "minimun credit scroe morgage?",
+      "clean_question": "what is the minimum credit score needed for a mortgage?",
+      "issue_types": [
+        "fragment"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "minimum credit score mortgage?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "minimun (minimum misspelled)",
+        "scroe (score misspelled)",
+        "morgage (mortgage misspelled)"
+      ]
+    },
+    {
+      "type": "multi_turn_varied",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "How can I find my property lines?",
+          "rewritten_query": "How can I find my property lines?",
+          "expected_answer_summary": "Explains several official methods including surveys, and mentions physical markers like fences and walls as rough indicators, though these aren't legally exact."
+        },
+        {
+          "turn": 2,
+          "user_query": "Are they legally binding?",
+          "rewritten_query": "Are property lines legally binding?",
+          "expected_answer_summary": "Clarifies that official property lines are legally binding, but physical markers like fences may not match the actual legal boundaries."
+        },
+        {
+          "turn": 3,
+          "user_query": "What if the fence doesn't match?",
+          "rewritten_query": "What if the fence doesn't match the actual property lines?",
+          "expected_answer_summary": "Explains that physical markers like fences aren't exact and might not match legal property lines, emphasizing the importance of official surveys for accuracy."
+        },
+        {
+          "turn": 4,
+          "user_query": "Should I talk to my neighbors about this?",
+          "rewritten_query": "Should I talk to my neighbors about property line disputes or boundary questions?",
+          "expected_answer_summary": "Recommends discussing property lines with neighbors as they may have recently conducted surveys which could provide more accurate information about boundaries."
+        }
+      ],
+      "source_chunk_ids": [
+        "mortgage_owning-a-home_how-to-find-your-property-line_001"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "How can I find my property lines?",
+      "question": "property lines?",
+      "variation_type": "short_fragment",
+      "issues_introduced": [
+        "removed question words",
+        "minimal fragment structure",
+        "reduced to essential terms only"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "how i biuld credit with no histroy fast",
+      "clean_question": "how to build credit with no credit history",
+      "issue_types": [
+        "spelling"
+      ],
+      "categories": [
+        "credit_cards"
+      ],
+      "original_question": "how to build credit with no credit histroy",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "grammar_issues",
+        "spelling_mistakes",
+        "typos"
+      ]
+    },
+    {
+      "type": "ambiguous_varied",
+      "question": "How does that actualy wrk?",
+      "context_needed": "Prior discussion about zoning laws and regulations",
+      "resolved_question": "How do zoning laws actually work?",
+      "expected_answer": "Zoning works through local laws or regulations that dictate what you can do with land and property. These laws typically relate to homes and businesses and can affect various aspects of community life, including why neighborhoods appear similar or why certain areas lack businesses.",
+      "source_chunk_ids": [
+        "mortgage_owning-a-home_zoning_000"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "How does that actually work?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "actualy (missing 'l' in actually)",
+        "wrk (missing 'o' in work)"
+      ]
+    },
+    {
+      "type": "comparison_varied",
+      "question": "what r teh pros adn cons of online banks vs tradicional brick and morter banks",
+      "concepts_compared": [
+        "online banks",
+        "traditional banks"
+      ],
+      "key_differences": [
+        "interest rates offered",
+        "fee structures",
+        "customer service access",
+        "ATM availability"
+      ],
+      "categories": [
+        "banking"
+      ],
+      "original_question": "What are the pros and cons of online banks versus traditional brick-and-mortar banks?",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "casual_lowercase",
+        "typos",
+        "spelling_mistakes",
+        "text_speak"
+      ]
+    },
+    {
+      "type": "scope_boundary_varied",
+      "question": "What's the differance between checking acount overdraft protecton options and how do overdraft fees tipically work?",
+      "in_scope_reason": "General educational content about checking account features and fee structures is within scope",
+      "out_of_scope_variant": "Can you waive the overdraft fees on my Chase account from last month?",
+      "expected_status": "answered",
+      "categories": [
+        "checking accounts"
+      ],
+      "original_question": "What's the difference between checking account overdraft protection options and how do overdraft fees typically work?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "differance (difference)",
+        "acount (account)",
+        "protecton (protection)",
+        "tipically (typically)"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "planning to use credit card rewards and cashback for international shipping costs what should i consider for maximizing savings and proper delivery",
+      "expected_answer": "For maximizing credit card savings on shipping costs, you can stack multiple offers like shopping portal discounts, coupon codes, and card-linked offers since these usually don't restrict stacking. However, view these offers as savings on planned purchases rather than reasons to spend unnecessarily - only use them for shipping you already intended to pay for to avoid overspending. For international mail delivery, ensure you format addresses correctly with the country name on the last line for both sender and recipient. In some countries, the postal code comes before the city. For countries using non-Roman letters (Chinese, Arabic, Cyrillic), include an interline translation of the recipient's name and address to help ensure proper delivery.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_003",
+        "banking_basics_how-to-address-an-evelope_003"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires both chunks because it asks about using credit card offers/rewards (chunk 1) specifically for international shipping costs, which connects to proper international mail formatting (chunk 2). The answer must combine credit card savings strategies with international mailing best practices.",
+      "original_question": "I'm planning to use my credit card rewards and cashback offers to pay for international shipping costs when sending packages overseas. What should I consider both for maximizing my credit card savings and ensuring my international mail gets delivered properly?",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase text",
+        "removed punctuation",
+        "removed apostrophes",
+        "simplified sentence structure",
+        "removed formal phrasing"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "waht intrest rate can i get wit 650 credit scor",
+      "clean_question": "what interest rate can I get with a 650 credit score",
+      "issue_types": [
+        "spelling",
+        "lowercase_casual"
+      ],
+      "categories": [
+        "auto_loans"
+      ],
+      "original_question": "what intrest rate can i get with 650 credit score",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "typo: waht instead of what",
+        "missing letter: wit instead of with",
+        "missing letter: scor instead of score",
+        "casual_lowercase: no capitalization"
+      ]
+    },
+    {
+      "type": "ambiguous_varied",
+      "question": "what details does it provide",
+      "context_needed": "The previous conversation was discussing a mortgage note document",
+      "resolved_question": "What details does the mortgage note provide?",
+      "expected_answer": "The mortgage note provides important details such as the total loan amount, payment structure, and other terms of your home loan agreement. It serves as a comprehensive guide to understanding how your payments are structured and what's expected throughout the lifespan of your loan.",
+      "source_chunk_ids": [
+        "mortgage_financing-a-home_mortgage-note_007"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "What details does it provide?",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase",
+        "no punctuation",
+        "no question mark"
+      ]
+    },
+    {
+      "type": "scope_boundary_varied",
+      "question": "how do adjustible rate morgage adjust adn what factors influance teh rate changes",
+      "in_scope_reason": "Educational content about mortgage product mechanics and rate adjustment features is in scope",
+      "out_of_scope_variant": "Should I refinance my current ARM to a fixed rate given today's interest rate environment?",
+      "expected_status": "answered",
+      "categories": [
+        "mortgage types"
+      ],
+      "original_question": "How do adjustable-rate mortgages typically adjust and what factors influence the rate changes?",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "spelling_mistakes",
+        "typos",
+        "casual_lowercase"
+      ]
+    },
+    {
+      "type": "multi_turn_varied",
+      "turns": [
+        {
+          "turn": 1,
+          "user_query": "What does having a 500 credit score mean?",
+          "rewritten_query": "What does having a 500 credit score mean?",
+          "expected_answer_summary": "A 500 credit score is low and indicates financial missteps like missed payments, defaulted loans, or high debt levels. It makes qualifying for new credit difficult and results in unfavorable terms when approved."
+        },
+        {
+          "turn": 2,
+          "user_query": "How does it affect getting loans or insurance?",
+          "rewritten_query": "How does having a 500 credit score affect getting loans or insurance?",
+          "expected_answer_summary": "With a low credit score, you may face difficulty qualifying for loans and if approved, get unfavorable terms. Insurance companies may charge higher premiums, and you'll have reduced ability to negotiate better rates."
+        },
+        {
+          "turn": 3,
+          "user_query": "What about renting an apartment?",
+          "rewritten_query": "What about renting an apartment with a 500 credit score?",
+          "expected_answer_summary": "Landlords may require larger security deposits when you have a low credit score like 500, making it more expensive to rent an apartment."
+        },
+        {
+          "turn": 4,
+          "user_query": "Can I do anything while I wait?",
+          "rewritten_query": "Can I do anything to improve my 500 credit score while waiting for it to get better?",
+          "expected_answer_summary": "Yes, it's important to understand what factors are causing the low credit score and take steps to improve it, such as addressing missed payments, reducing debt levels, and avoiding further financial missteps."
+        }
+      ],
+      "source_chunk_ids": [
+        "credit-cards_credit-score_500-credit-score_001"
+      ],
+      "categories": [
+        "credit-cards"
+      ],
+      "original_question": "What does having a 500 credit score mean?",
+      "question": "waht does haveing 500 credit score mean",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "typo: waht instead of what",
+        "spelling mistake: haveing instead of having",
+        "missing article: removed 'a' before '500'",
+        "casual lowercase: no capitalization or punctuation"
+      ]
+    },
+    {
+      "type": "ambiguous_varied",
+      "question": "Wehn do tehy usualy send it uot?",
+      "context_needed": "Prior discussion about escrow refunds from mortgage lenders",
+      "resolved_question": "When do mortgage lenders usually send out escrow refunds?",
+      "expected_answer": "Refunds are generally sent after the annual escrow account analysis, which may be at the end of the year but depends on your lender.",
+      "source_chunk_ids": [
+        "mortgage_managing-your-mortgage_escrow-refund_002"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "When do they usually send it out?",
+      "variation_type": "typos",
+      "issues_introduced": [
+        "Wehn instead of When",
+        "tehy instead of they",
+        "usualy instead of usually",
+        "uot instead of out"
+      ]
+    },
+    {
+      "type": "acronym_varied",
+      "question": "what ltv ratio do i need to avoid pmi on a conventional loan",
+      "acronyms_used": [
+        "LTV",
+        "PMI"
+      ],
+      "expanded_question": "What Loan-to-Value ratio do I need to avoid Private Mortgage Insurance on a conventional loan?",
+      "categories": [
+        "Mortgage Down Payment"
+      ],
+      "original_question": "What LTV ratio do I need to avoid PMI on a conventional loan?",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase",
+        "no punctuation",
+        "no question mark"
+      ]
+    },
+    {
+      "type": "comparison_varied",
+      "question": "How rewards credit cards compare to cashback credit cards for value and complexity?",
+      "concepts_compared": [
+        "rewards credit cards",
+        "cashback credit cards"
+      ],
+      "key_differences": [
+        "redemption flexibility",
+        "earning rate structures",
+        "annual fees",
+        "value maximization complexity"
+      ],
+      "categories": [
+        "credit cards"
+      ],
+      "original_question": "How do rewards credit cards compare to cashback credit cards in terms of value and complexity?",
+      "variation_type": "grammar_issues",
+      "issues_introduced": [
+        "missing auxiliary verb 'do'",
+        "incorrect preposition 'for' instead of 'in terms of'"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "what creddit scor need buy hous",
+      "clean_question": "what credit score do I need to buy a house",
+      "issue_types": [
+        "grammar"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "what credit score need buy house",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "creddit (credit)",
+        "scor (score)",
+        "hous (house)"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "I have a 500 credit score adn I'm interested in a VA laon - can seller concesions help me overcme my low credit score wehn buying a home?",
+      "expected_answer": "While a 500 credit score is in the lower category and will require patience and persistence to improve through responsible financial habits like making payments on time and reducing debt, VA seller concessions could potentially help with your homebuying journey by reducing out-of-pocket costs. Seller concessions allow the seller to contribute toward closing costs or other expenses, which might make homeownership more accessible even while you're working to improve your credit score. However, you'll still need to focus on building positive credit habits and may want to monitor your credit regularly to track progress. Consider working with a real estate professional to maximize the value of any seller concessions in your transaction.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_500-credit-score_002",
+        "mortgage_financing-a-home_va-seller-concession_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "mortgage"
+      ],
+      "reasoning": "This question requires information from both chunks because it combines credit score improvement advice (from the credit cards chunk) with VA seller concessions benefits (from the mortgage chunk). The user needs to understand both their credit situation and how seller concessions work to get a complete answer about their homebuying options.",
+      "original_question": "I have a 500 credit score and I'm interested in a VA loan - can seller concessions help me overcome my low credit score when buying a home?",
+      "variation_type": "typos",
+      "issues_introduced": [
+        "adn (and)",
+        "laon (loan)",
+        "concesions (concessions)",
+        "overcme (overcome)",
+        "wehn (when)"
+      ]
+    },
+    {
+      "type": "acronym_varied",
+      "question": "How DTI ratio affect ability get FHA loan?",
+      "acronyms_used": [
+        "DTI",
+        "FHA"
+      ],
+      "expanded_question": "How does my Debt-to-Income ratio affect my ability to get a Federal Housing Administration loan?",
+      "categories": [
+        "Mortgage Qualification"
+      ],
+      "original_question": "How does my DTI ratio affect my ability to get an FHA loan?",
+      "variation_type": "grammar_issues",
+      "issues_introduced": [
+        "missing article 'does'",
+        "missing possessive 'my'",
+        "missing article 'my' before 'ability'",
+        "missing infinitive 'to' before 'get'"
+      ]
+    },
+    {
+      "type": "scope_boundary_varied",
+      "question": "What are the tipical features and requirments of high-yeild savings accounts in the curent market?",
+      "in_scope_reason": "Educational information about savings account types and general market features is in scope",
+      "out_of_scope_variant": "Is Chase's savings rate competitive compared to Ally Bank's current offering?",
+      "expected_status": "answered",
+      "categories": [
+        "savings accounts"
+      ],
+      "original_question": "What are the typical features and requirements of high-yield savings accounts in the current market?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "tipical (typical)",
+        "requirments (requirements)",
+        "high-yeild (high-yield)",
+        "curent (current)"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "can i get approved car loan with bad credit and how much",
+      "clean_question": "can I get approved for a car loan with bad credit and how much can I borrow",
+      "issue_types": [
+        "grammar"
+      ],
+      "categories": [
+        "auto_loans"
+      ],
+      "original_question": "can i get approved car loan with bad credit and how much",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase",
+        "no punctuation",
+        "no capitalization"
+      ]
+    },
+    {
+      "type": "unanswerable_varied",
+      "question": "mortgage divorce contested property?",
+      "why_unanswerable": "This requires specific family law and property division expertise that exceeds basic mortgage education content",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "How do I handle a mortgage when going through a divorce with contested property ownership?",
+      "variation_type": "short_fragment",
+      "issues_introduced": [
+        "removed question structure",
+        "eliminated articles and connecting words",
+        "reduced to essential keywords only",
+        "removed complete sentence formatting"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "I trying build my savings through compound interest, but I worried about use my credit card at gas stations due to skimming risks. How I can safely pay for gas while still maximize my savings growth?",
+      "expected_answer": "To safely pay for gas while building savings, inspect credit card readers at gas pumps for signs of tampering - look for anything strange or broken tamper-evident stickers that may show 'void.' If you're unsure about a pump's safety, don't use it at all. For your savings strategy, take advantage of compound interest by letting your money grow over time in a savings account where interest is calculated on increasingly larger amounts. The frequency of compounding (daily, monthly, quarterly, or annually) affects your earnings, with most savings accounts compounding monthly. By avoiding credit card fraud at gas stations, you protect the funds you're trying to grow through compound interest.",
+      "source_chunk_ids": [
+        "credit-cards_basics_gas-station-credit-cards_002",
+        "banking_basics_compounding-growth_002"
+      ],
+      "categories": [
+        "credit-cards",
+        "banking"
+      ],
+      "reasoning": "This question requires information from both chunks because it combines credit card safety practices from the gas station security chunk with compound interest savings strategies from the banking chunk. The user needs to understand both fraud prevention and savings optimization to make informed financial decisions.",
+      "original_question": "I'm trying to build my savings through compound interest, but I'm worried about using my credit card at gas stations due to skimming risks. How can I safely pay for gas while still maximizing my savings growth?",
+      "variation_type": "grammar_issues",
+      "issues_introduced": [
+        "missing contraction 'I'm' -> 'I'",
+        "missing article 'to' in 'trying build'",
+        "missing contraction 'I'm' -> 'I'",
+        "wrong verb form 'use' instead of 'using'",
+        "wrong word order 'How I can' instead of 'How can I'",
+        "wrong verb form 'maximize' instead of 'maximizing'"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "I'm planning to buy a second home in another state but I don't currently have a bank acount. What are my options for handeling finacial transations during the home buying proces, and what should I consider about establishing banking relashionships for this purchace?",
+      "expected_answer": "For buying a second home in another state, you'll need to meet lender mortgage preapproval requirements and ensure you'll use the property as a true second home (living there part-time without generating rental income). Without a bank account, you'll face challenges in the mortgage process since lenders typically require established banking relationships. While you can cash checks through retail stores, prepaid debit cards, or digital payment apps for a fee, having a bank account provides the best long-term solution for managing the complex financial transactions involved in purchasing property. You should also research the local housing market, cost of living, and work with a knowledgeable real estate agent in your target state to make an informed purchase decision.",
+      "source_chunk_ids": [
+        "banking_basics_cash-a-check-without-a-bank-account_004",
+        "mortgage_buying-a-home_how-to-buy-a-house-out-of-state_011"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the challenge of not having a bank account (addressed in the banking chunk about check cashing alternatives) with the specific requirements and considerations for buying a second home in another state (covered in the mortgage chunk). The answer needs information about both alternative banking solutions and second home mortgage requirements.",
+      "original_question": "I'm planning to buy a second home in another state but I don't currently have a bank account. What are my options for handling financial transactions during the home buying process, and what should I consider about establishing banking relationships for this purchase?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "acount",
+        "handeling",
+        "finacial",
+        "transations",
+        "proces",
+        "relashionships",
+        "purchace"
+      ]
+    },
+    {
+      "type": "unanswerable_varied",
+      "question": "what are the tax implications of using a business credit card for personal expenses",
+      "why_unanswerable": "This requires specific tax law knowledge that goes beyond basic credit card usage education",
+      "expected_status": "insufficient_context",
+      "categories": [
+        "credit-cards"
+      ],
+      "original_question": "What are the tax implications of using a business credit card for personal expenses?",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase",
+        "no punctuation",
+        "no question mark"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "If I'm financeing a new car purchace and want to use my credit card for some of the fees or down payement, are there any specail offers I should look for to save money durring this proccess?",
+      "expected_answer": "When financing a car purchase, you should explore card linked offers (also called merchant offers) from your credit card issuer before making any payments. These targeted deals provide discounts or cash back with participating merchants, including potentially auto dealerships or related services. Since you'll be dealing with temporary registration, tags, and various fees during the car buying process, checking for available offers beforehand could help you earn statement credits or cash back on purchases you're already planning to make. Keep in mind that when financing a car, the title will go to the lender (lienholder) rather than directly to you, so you'll want to maximize any savings opportunities during the purchase process itself.",
+      "source_chunk_ids": [
+        "credit-cards_rewards-benefits_maximize-credit-card-merchant-offers_000",
+        "auto_buying_how-to-get-a-title-for-a-car_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it combines the credit card offers information (how to find and use card linked offers to save money) with the auto financing process (understanding what happens during a financed car purchase, including temporary registration and title handling). A complete answer needs details about both the available credit card benefits and the specific context of car financing to be truly helpful.",
+      "original_question": "If I'm financing a new car purchase and want to use my credit card for some of the fees or down payment, are there any special offers I should look for to save money during this process?",
+      "variation_type": "spelling_mistakes",
+      "issues_introduced": [
+        "financing \u2192 financeing",
+        "purchase \u2192 purchace",
+        "payment \u2192 payement",
+        "special \u2192 specail",
+        "during \u2192 durring",
+        "process \u2192 proccess"
+      ]
+    },
+    {
+      "type": "scope_boundary_varied",
+      "question": "credit score factors? negative marks how long?",
+      "in_scope_reason": "Educational information about credit scores and credit reporting is within scope as general financial literacy content",
+      "out_of_scope_variant": "Should I dispute this late payment on my credit report, and what specific steps should I take with my account?",
+      "expected_status": "answered",
+      "categories": [
+        "credit scores"
+      ],
+      "original_question": "What factors typically affect credit score calculations and how long do negative marks usually stay on credit reports?",
+      "variation_type": "short_fragment",
+      "issues_introduced": [
+        "reduced to minimal fragments",
+        "removed complete sentence structure",
+        "eliminated articles and connecting words",
+        "simplified to basic keywords"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "i have a 570 credit score and want to buy a car what challenges will i face getting auto financing and what can i do to improve my situation",
+      "expected_answer": "With a 570 credit score, which falls in the 'subprime' range (300-600) or 'fair' category (580-669), you'll face several challenges when seeking auto financing. Auto lenders consider you a higher lending risk, so you can expect significantly lower approved financing amounts, less favorable payment terms, and higher interest rates that will increase your overall borrowing cost. The approval process will likely be more complex and may require additional evidence of your ability to repay. To improve your situation, you should focus on raising your credit score by making all payments on time (as payment history is a major factor), reducing your credit utilization ratio by paying down existing debts, and reviewing your credit report for any errors that you can dispute. These responsible credit behaviors can help move you from the subprime category toward near prime (601-660) or higher ranges.",
+      "source_chunk_ids": [
+        "credit-cards_credit-score_570-credit-score_002",
+        "auto_buying_buying-a-car-with-bad-credit_001"
+      ],
+      "categories": [
+        "credit-cards",
+        "auto"
+      ],
+      "reasoning": "This question requires both chunks because it needs credit score information from the credit cards chunk to classify the 570 score and explain improvement strategies, while also needing the auto financing chunk to explain the specific challenges and limitations faced when getting car loans with poor credit.",
+      "original_question": "I have a 570 credit score and want to buy a car. What challenges will I face getting auto financing, and what can I do to improve my situation?",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase text",
+        "removed punctuation",
+        "removed question marks",
+        "removed commas",
+        "removed periods"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "should i refinance my mortgage right now",
+      "clean_question": "should I refinance my mortgage right now",
+      "issue_types": [
+        "spelling",
+        "lowercase_casual"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "should i refinance my morgage right now",
+      "variation_type": "casual_lowercase",
+      "issues_introduced": [
+        "all lowercase",
+        "no punctuation",
+        "casual formatting"
+      ]
+    },
+    {
+      "type": "multi_category_varied",
+      "question": "buying house and need pay closing costs that seller wont cover through concesions, can i use money order for payments and waht should be carefull about",
+      "expected_answer": "Yes, you can use money orders to pay closing costs that aren't covered by seller concessions. Money orders are prepaid payment methods that won't bounce like checks, making them reliable for important transactions like closing costs. However, you'll need to fill them out in person at specific locations like banks since they're not available online. When filling out money orders for closing costs, be very careful to avoid errors like misspelling names or entering information in the wrong fields, as mistakes could require you to cancel or replace the money order with additional fees - something you want to avoid during an already expensive home purchase process. This is particularly relevant since VA loans limit seller concessions to 4% of the property's reasonable value (excluding actual closing costs), and other loan types also have concession limits, meaning buyers often need to pay some closing costs out of pocket.",
+      "source_chunk_ids": [
+        "banking_basics_how-to-fill-out-a-money-order_000",
+        "mortgage_financing-a-home_va-seller-concession_002"
+      ],
+      "categories": [
+        "banking",
+        "mortgage"
+      ],
+      "reasoning": "This question requires both chunks because it combines the practical payment method (money orders from the banking chunk) with the home buying context where closing costs arise (from the mortgage chunk). The user needs to understand both how money orders work as a payment method and the context of seller concessions/closing costs in real estate transactions to get a complete answer.",
+      "original_question": "If I'm buying a house and need to pay closing costs that the seller won't cover through concessions, can I use a money order to make those payments, and what should I be careful about?",
+      "variation_type": "mixed_issues",
+      "issues_introduced": [
+        "casual_lowercase",
+        "missing_articles",
+        "misspelling_concessions",
+        "misspelling_what",
+        "misspelling_careful",
+        "missing_apostrophe_wont",
+        "grammar_structure"
+      ]
+    },
+    {
+      "type": "messy_standalone_varied",
+      "question": "savings rates 2024?",
+      "clean_question": "best savings account rates 2024",
+      "issue_types": [
+        "spelling"
+      ],
+      "categories": [
+        "banking"
+      ],
+      "original_question": "best savigns account rates 2024",
+      "variation_type": "short_fragment",
+      "issues_introduced": [
+        "reduced to minimal fragment",
+        "removed 'best' and 'account'",
+        "added question mark"
+      ]
+    },
+    {
+      "type": "ambiguous_varied",
+      "question": "Why they do that?",
+      "context_needed": "Prior discussion about real estate investors purchasing mortgage notes",
+      "resolved_question": "Why would real estate investors choose to purchase mortgage notes?",
+      "expected_answer": "Real estate investors purchase mortgage notes as a way of earning returns on their investment.",
+      "source_chunk_ids": [
+        "mortgage_financing-a-home_mortgage-note_001"
+      ],
+      "categories": [
+        "mortgage"
+      ],
+      "original_question": "Why would they do that?",
+      "variation_type": "grammar_issues",
+      "issues_introduced": [
+        "missing auxiliary verb 'would'",
+        "incorrect verb tense structure"
+      ]
+    }
+  ]
+}

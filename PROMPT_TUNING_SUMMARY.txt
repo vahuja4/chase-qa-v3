@@ -1,0 +1,115 @@
+================================================================================
+PROMPT TUNING SESSION SUMMARY
+================================================================================
+
+Date: February 2025
+Model: Ministral 14B (Together API)
+
+--------------------------------------------------------------------------------
+STARTING POINT
+--------------------------------------------------------------------------------
+
+- RAG pipeline for Chase Bank Q&A
+- Using Ministral 14B via Together API (mistralai/Ministral-3-14B-Instruct-2512)
+- Eval pass rate: 7%
+
+--------------------------------------------------------------------------------
+PROBLEM IDENTIFIED: MINISTRAL JSON OUTPUT ISSUES
+--------------------------------------------------------------------------------
+
+Ministral 14B has two JSON output quirks that caused silent failures:
+
+1. MARKDOWN CODE FENCES
+   - Ministral wraps JSON in ```json ... ```
+   - Our code expected raw JSON
+   - json.loads() failed, triggering fallback values silently
+
+   Example:
+   Expected: {"categories": ["mortgage"]}
+   Actual:   ```json
+             {"categories": ["mortgage"]}
+             ```
+
+2. EMBEDDED NEWLINES IN STRINGS
+   - Ministral outputs literal newlines inside JSON string values
+   - This is invalid JSON (should be escaped as \n)
+
+   Example:
+   {"answer": "Line 1
+   Line 2"}   <-- Invalid JSON
+
+--------------------------------------------------------------------------------
+FIXES APPLIED
+--------------------------------------------------------------------------------
+
+1. src/llm_utils.py
+   - Added markdown fence stripping in detect_categories()
+   - Added import for 're' module
+
+2. src/query_rewriter.py
+   - Added markdown fence stripping in rewrite_query()
+
+3. src/generator.py
+   - Added fallback JSON parser that escapes newlines in strings
+   - Updated GENERATOR_SYSTEM_PROMPT:
+     * "PREFER ANSWERING over refusing"
+     * "For comparison questions: answer what you CAN from the documents"
+     * "Only respond with insufficient if documents have NOTHING relevant"
+   - Updated FAITHFULNESS_SYSTEM_PROMPT:
+     * Changed from "Be STRICT" to "Be REASONABLE"
+     * Accept paraphrases that preserve meaning
+     * Only reject claims that contradict or invent numbers
+
+4. src/llm_client.py
+   - Added get_anthropic_client() for Claude API
+   - Added claude_completion() function
+   - Faithfulness verification now uses Claude Sonnet
+
+5. src/generator.py
+   - Changed verify_faithfulness() to use claude_completion()
+
+--------------------------------------------------------------------------------
+CURRENT ARCHITECTURE
+--------------------------------------------------------------------------------
+
+Component                  | Model
+---------------------------|---------------------------
+Scope Check                | Ministral 14B
+Category Detection         | Ministral 14B
+Query Rewriting            | Ministral 14B
+Reranking                  | Ministral 14B
+Answer Generation          | Ministral 14B
+Faithfulness Verification  | Claude Sonnet
+
+--------------------------------------------------------------------------------
+RESULTS
+--------------------------------------------------------------------------------
+
+Pass Rate: 7% --> 75%
+
+Remaining failures are mostly corpus gaps:
+- FHA loan information not in corpus
+- Some comparison content incomplete (APR vs APY, leasing vs financing)
+- Multi-category queries needing info that doesn't exist
+
+--------------------------------------------------------------------------------
+NEXT STEPS DISCUSSED
+--------------------------------------------------------------------------------
+
+Agentic RAG as fallback when confidence is low:
+- Trigger: insufficient_context, low rerank scores, unfaithful claims
+- First action: Query reformulation (rephrase and re-retrieve)
+- Budget: 2-3 max retry attempts
+- Goal: Improve pass rate on queries that fail due to retrieval issues
+
+--------------------------------------------------------------------------------
+KEY LEARNINGS
+--------------------------------------------------------------------------------
+
+1. Different models have different output formats - always handle edge cases
+2. Silent failures in except blocks can mask serious issues
+3. Faithfulness checking benefits from a more capable model (Sonnet > Ministral)
+4. Prompt tuning requires balancing strictness vs helpfulness
+5. Many "failures" are actually corpus gaps, not model issues
+
+================================================================================
