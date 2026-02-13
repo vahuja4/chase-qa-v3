@@ -330,6 +330,94 @@ def check_scope_and_categories(query: str, model: str = None) -> dict:
     return result
 
 
+VAGUE_DETECTION_PROMPT = """You are a query clarity checker for a Chase Bank financial education Q&A system.
+
+Your job: decide if the user's query is specific enough to answer, or too vague.
+
+Our knowledge base covers these topics (article titles listed):
+
+AUTO (16 articles):
+- EV charging times, EV winter performance, investing in EVs
+- Car payments, buying car before house, buying car with bad credit
+- First-time car buying, buying a rental car, same-day car purchase
+- Car titles, pre-purchase inspection, car brokers, dealerships
+- Best time to buy a car
+
+BANKING (14 articles):
+- APY vs interest rate, compound interest
+- Budgeting (short/long term, household, bill management)
+- Cash management, helping others manage finances
+- Cashing checks without bank account, money orders, envelopes
+- Bank scams, safe deposit boxes, joint high-yield savings, full-service banks
+
+CREDIT CARDS (18 articles):
+- Credit score guides (300-600, 500, 520, 570, 580, 582, 585, 590)
+- Bad credit and employment, utility payments and credit scores
+- First credit card tips, international travel with cards, gas pump safety
+- Credit monitoring vs identity monitoring, Chase Credit Journey
+- Interest rates for kids, business travel, merchant offers/deals
+
+MORTGAGE (15 articles):
+- Mortgage basics, 20-year fixed, 15/15 ARM
+- Escrow refunds, mortgage notes, closing timeline
+- Adding/changing/removing names on mortgage, PMI removal
+- Buying out of state, property lines, competitive market tips
+- Property tax escrow vs direct payment, VA seller concessions
+- Amortized loans, zoning in real estate
+
+RULES:
+
+VAGUE — needs clarification:
+- Just a topic with no question or intent: "credit score", "mortgage", "interest rates", "help"
+- Impossible to pick relevant articles without guessing what they want
+
+NOT VAGUE — answerable:
+- Has a clear intent even if short: "increase credit" (wants to improve score), "ev range winter" (wants EV winter performance info)
+- Asks a specific question: "whats PMI", "how does escrow work"
+- Describes a scenario: "score 520 what can i do", "buying car bad credit"
+- Uses an action verb: "explain compound interest", "compare 20 vs 30 year"
+- Informal but clear: "first credit card tips pls", "amortization how"
+
+When in doubt, lean toward NOT VAGUE — it's better to attempt an answer than to annoy the user with unnecessary clarification.
+
+Respond with JSON only:
+{"is_vague": true/false, "reason": "Brief explanation"}"""
+
+
+def check_vague(query: str, model: str = None) -> dict:
+    """Check if a query is too vague to answer directly."""
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": VAGUE_DETECTION_PROMPT},
+            {"role": "user", "content": query}
+        ],
+        max_tokens=150,
+        temperature=0,
+        model=model
+    )
+
+    try:
+        text = result.strip()
+        # Strip markdown fences
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        parsed = json.loads(text)
+        return {
+            "is_vague": bool(parsed.get("is_vague", False)),
+            "reason": parsed.get("reason", "")
+        }
+    except:
+        # Default to not vague
+        return {"is_vague": False, "reason": "Parse error - defaulting to not vague"}
+
+
 if __name__ == "__main__":
     # Quick test
     test_queries = [

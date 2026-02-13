@@ -4,6 +4,7 @@ Flask Web Interface for V2 Pipeline Testing
 
 from flask import Flask, render_template, request, jsonify, Response
 from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
+import json as jsonlib
 import time
 import sys
 from pathlib import Path
@@ -909,6 +910,56 @@ def compare_models():
         "model_b": result_b,
         "total_time_ms": round((time.time() - overall_start) * 1000)
     })
+
+
+@app.route("/api/eval-queries")
+def get_eval_queries():
+    """Return eval set queries for the dropdown."""
+    eval_name = request.args.get("set", "test")
+    filemap = {
+        "test": "eval/test_eval_set.json",
+        "dev": "eval/dev_eval_set.json",
+    }
+    filepath = filemap.get(eval_name)
+    if not filepath or not Path(filepath).exists():
+        return jsonify({"error": f"Eval set '{eval_name}' not found"}), 404
+
+    with open(filepath) as f:
+        eval_set = jsonlib.load(f)
+
+    queries = []
+    for entry in eval_set:
+        queries.append({
+            "id": entry["id"],
+            "query": entry["query"],
+            "category": entry.get("category", []),
+            "difficulty": entry.get("difficulty", ""),
+            "expected_status": entry.get("expected_status"),
+            "golden_answer": entry.get("golden_answer"),
+            "sources": entry.get("sources", []),
+            "notes": entry.get("notes", ""),
+            "trap_reason": entry.get("trap_reason"),
+            "suggested_followup": entry.get("suggested_followup"),
+        })
+    return jsonify({"queries": queries, "set": eval_name})
+
+
+@app.route("/api/eval-run", methods=["POST"])
+def run_eval_query():
+    """Run a single eval query through V3 and return result."""
+    data = request.json
+    query = data.get("query", "").strip()
+    if not query:
+        return jsonify({"error": "No query provided"}), 400
+
+    result = v3_answer(query=query, documents=DOCUMENTS, skip_verification=True)
+    result["query"] = query
+    return jsonify(result)
+
+
+@app.route("/eval")
+def eval_page():
+    return render_template("eval.html")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V3 Eval Runner</title>
+    <style>
+        :root {
+            --primary: #0060f0;
+            --primary-dark: #004bb5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.5;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .set-toggle {
+            display: flex;
+            background: var(--gray-100);
+            border-radius: 6px;
+            padding: 2px;
+        }
+
+        .set-btn {
+            padding: 6px 14px;
+            border: none;
+            background: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--gray-700);
+        }
+
+        .set-btn.active {
+            background: white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .back-link {
+            font-size: 0.875rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
+        .controls {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .query-select {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .run-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .run-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        .run-btn:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+
+        /* Query info bar */
+        .query-info {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .query-info.visible { display: block; }
+
+        .query-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .query-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .meta-tag.category { background: #dbeafe; color: #1d4ed8; }
+        .meta-tag.difficulty-easy { background: #d1fae5; color: #065f46; }
+        .meta-tag.difficulty-medium { background: #fef3c7; color: #92400e; }
+        .meta-tag.difficulty-hard { background: #fee2e2; color: #991b1b; }
+        .meta-tag.difficulty-tricky_oos { background: #ede9fe; color: #5b21b6; }
+        .meta-tag.oos { background: #e5e7eb; color: #374151; }
+        .meta-tag.in-scope { background: #d1fae5; color: #065f46; }
+
+        .query-notes {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        /* Two-panel layout */
+        .panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 200px;
+        }
+
+        .panel-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header.golden { background: #f0fdf4; }
+        .panel-header.v3 { background: #eff6ff; }
+
+        .panel-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .panel-header.golden .panel-title { color: #166534; }
+        .panel-header.v3 .panel-title { color: #1d4ed8; }
+
+        .panel-time {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .panel-body {
+            padding: 16px;
+        }
+
+        .empty-panel {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-500);
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .status-answered { background: #dcfce7; color: #166534; }
+        .status-partial { background: #fef3c7; color: #92400e; }
+        .status-needs_clarification { background: #fef3c7; color: #92400e; }
+        .status-insufficient_context { background: #fee2e2; color: #991b1b; }
+        .status-out_of_scope { background: #e5e7eb; color: #374151; }
+
+        .answer-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--gray-700);
+        }
+
+        .answer-text p { margin-bottom: 8px; }
+
+        .sources-section {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sources-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .source-item {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .source-item .doc-id {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            margin-left: 4px;
+        }
+
+        /* Match indicator */
+        .match-section {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .match-section.pass {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .match-section.fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .match-section.partial {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Inferences */
+        .inferences-section {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .inferences-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .inference-item {
+            font-size: 0.8rem;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: var(--gray-50);
+            border-radius: 6px;
+            border-left: 3px solid #fbbf24;
+        }
+
+        /* Gaps */
+        .gaps-section {
+            margin-top: 14px;
+            padding: 8px 12px;
+            background: #fff7ed;
+            border-radius: 6px;
+            border-left: 3px solid #f97316;
+            font-size: 0.8rem;
+            color: #9a3412;
+        }
+
+        /* Trap reason for OOS */
+        .trap-reason {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #fef3c7;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #92400e;
+        }
+
+        .trap-reason strong { display: block; margin-bottom: 4px; }
+
+        /* Steps accordion */
+        .steps-toggle {
+            margin-top: 14px;
+            padding: 8px 12px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+
+        .steps-toggle:hover { background: var(--gray-100); }
+
+        .steps-container {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: var(--gray-50);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .steps-container.expanded { display: block; }
+
+        /* Loading spinner */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 40px 20px;
+            color: var(--gray-500);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* OOS suggestion */
+        .suggested-followup {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: var(--gray-100);
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        .suggested-followup strong {
+            color: var(--gray-700);
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>V3 Eval Runner</h1>
+            <div class="set-toggle">
+                <button class="set-btn active" id="testSetBtn" onclick="loadSet('test')">Test Set (15)</button>
+                <button class="set-btn" id="devSetBtn" onclick="loadSet('dev')">Dev Set (28)</button>
+            </div>
+        </div>
+        <a href="/" class="back-link">Back to Pipeline Tester</a>
+    </header>
+
+    <div class="controls">
+        <select class="query-select" id="querySelect" onchange="onQuerySelected()">
+            <option value="">-- Select a query --</option>
+        </select>
+        <button class="run-btn" id="runBtn" onclick="runQuery()" disabled>Run V3</button>
+    </div>
+
+    <div class="main">
+        <div class="query-info" id="queryInfo">
+            <div class="query-text" id="queryText"></div>
+            <div class="query-meta" id="queryMeta"></div>
+            <div class="query-notes" id="queryNotes"></div>
+        </div>
+
+        <div class="panels">
+            <!-- Golden answer panel (left) -->
+            <div class="panel">
+                <div class="panel-header golden">
+                    <span class="panel-title">Golden Answer</span>
+                </div>
+                <div class="panel-body" id="goldenPanel">
+                    <div class="empty-panel">Select a query to see the golden answer</div>
+                </div>
+            </div>
+
+            <!-- V3 output panel (right) -->
+            <div class="panel">
+                <div class="panel-header v3">
+                    <span class="panel-title">V3 Pipeline Output</span>
+                    <span class="panel-time" id="v3Time"></span>
+                </div>
+                <div class="panel-body" id="v3Panel">
+                    <div class="empty-panel">Click "Run V3" to see the pipeline output</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let evalQueries = [];
+        let currentQuery = null;
+        let currentSet = 'test';
+
+        async function loadSet(setName) {
+            currentSet = setName;
+            document.getElementById('testSetBtn').classList.toggle('active', setName === 'test');
+            document.getElementById('devSetBtn').classList.toggle('active', setName === 'dev');
+
+            // Reset UI
+            document.getElementById('querySelect').innerHTML = '<option value="">-- Select a query --</option>';
+            document.getElementById('goldenPanel').innerHTML = '<div class="empty-panel">Select a query to see the golden answer</div>';
+            document.getElementById('v3Panel').innerHTML = '<div class="empty-panel">Click "Run V3" to see the pipeline output</div>';
+            document.getElementById('v3Time').textContent = '';
+            document.getElementById('queryInfo').classList.remove('visible');
+            document.getElementById('runBtn').disabled = true;
+            currentQuery = null;
+
+            try {
+                const resp = await fetch(`/api/eval-queries?set=${setName}`);
+                const data = await resp.json();
+                evalQueries = data.queries;
+                const select = document.getElementById('querySelect');
+                evalQueries.forEach(q => {
+                    const isOOS = q.expected_status === 'out_of_scope';
+                    const label = `Q${q.id}: ${q.query}${isOOS ? ' [OOS]' : ''}`;
+                    const opt = document.createElement('option');
+                    opt.value = q.id;
+                    opt.textContent = label;
+                    select.appendChild(opt);
+                });
+            } catch (e) {
+                console.error('Failed to load eval set:', e);
+            }
+        }
+
+        function onQuerySelected() {
+            const select = document.getElementById('querySelect');
+            const qid = parseInt(select.value);
+            currentQuery = evalQueries.find(q => q.id === qid) || null;
+
+            if (!currentQuery) {
+                document.getElementById('queryInfo').classList.remove('visible');
+                document.getElementById('goldenPanel').innerHTML = '<div class="empty-panel">Select a query to see the golden answer</div>';
+                document.getElementById('v3Panel').innerHTML = '<div class="empty-panel">Click "Run V3" to see the pipeline output</div>';
+                document.getElementById('v3Time').textContent = '';
+                document.getElementById('runBtn').disabled = true;
+                return;
+            }
+
+            document.getElementById('runBtn').disabled = false;
+
+            // Show query info
+            const info = document.getElementById('queryInfo');
+            info.classList.add('visible');
+            document.getElementById('queryText').textContent = currentQuery.query;
+
+            const isOOS = currentQuery.expected_status === 'out_of_scope';
+            let metaHtml = '';
+            if (currentQuery.category && currentQuery.category.length > 0) {
+                currentQuery.category.forEach(c => {
+                    metaHtml += `<span class="meta-tag category">${esc(c)}</span>`;
+                });
+            }
+            if (currentQuery.difficulty) {
+                metaHtml += `<span class="meta-tag difficulty-${currentQuery.difficulty}">${esc(currentQuery.difficulty)}</span>`;
+            }
+            metaHtml += `<span class="meta-tag ${isOOS ? 'oos' : 'in-scope'}">${isOOS ? 'Out of Scope' : 'In Scope'}</span>`;
+            document.getElementById('queryMeta').innerHTML = metaHtml;
+            document.getElementById('queryNotes').textContent = currentQuery.notes || '';
+
+            // Render golden answer
+            renderGoldenPanel(currentQuery);
+
+            // Reset V3 panel
+            document.getElementById('v3Panel').innerHTML = '<div class="empty-panel">Click "Run V3" to see the pipeline output</div>';
+            document.getElementById('v3Time').textContent = '';
+        }
+
+        function renderGoldenPanel(q) {
+            const panel = document.getElementById('goldenPanel');
+            const isOOS = q.expected_status === 'out_of_scope';
+
+            if (isOOS) {
+                let html = `<span class="status-badge status-out_of_scope">OUT OF SCOPE</span>`;
+                if (q.trap_reason) {
+                    html += `<div class="trap-reason"><strong>Why this is tricky:</strong>${esc(q.trap_reason)}</div>`;
+                }
+                if (q.suggested_followup) {
+                    html += `<div class="suggested-followup"><strong>Suggested followup:</strong>${esc(q.suggested_followup)}</div>`;
+                }
+                panel.innerHTML = html;
+                return;
+            }
+
+            let html = `<span class="status-badge status-answered">EXPECTED ANSWER</span>`;
+            html += `<div class="answer-text">${esc(q.golden_answer || 'No golden answer provided.')}</div>`;
+
+            if (q.sources && q.sources.length > 0) {
+                html += `<div class="sources-section">
+                    <div class="sources-label">Expected Sources</div>
+                    ${q.sources.map(s => `<div class="source-item">${esc(s.title)} <span class="doc-id">${esc(s.doc_id)}</span></div>`).join('')}
+                </div>`;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        async function runQuery() {
+            if (!currentQuery) return;
+
+            const btn = document.getElementById('runBtn');
+            btn.disabled = true;
+            btn.textContent = 'Running...';
+
+            const v3Panel = document.getElementById('v3Panel');
+            v3Panel.innerHTML = '<div class="loading"><div class="spinner"></div><span>Running V3 pipeline...</span></div>';
+            document.getElementById('v3Time').textContent = '';
+
+            try {
+                const resp = await fetch('/api/eval-run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: currentQuery.query })
+                });
+                const result = await resp.json();
+                renderV3Panel(result, currentQuery);
+            } catch (e) {
+                v3Panel.innerHTML = `<div class="empty-panel" style="color: var(--error);">Error: ${esc(e.message)}</div>`;
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Run V3';
+        }
+
+        function renderV3Panel(result, goldenQuery) {
+            const panel = document.getElementById('v3Panel');
+            const status = result.status || 'unknown';
+            const statusClass = `status-${status}`;
+            const statusLabel = status.replace(/_/g, ' ');
+            const isOOS = goldenQuery.expected_status === 'out_of_scope';
+
+            // Time
+            if (result.total_time_ms) {
+                document.getElementById('v3Time').textContent = result.total_time_ms + 'ms';
+            }
+
+            let html = `<span class="status-badge ${statusClass}">${statusLabel.toUpperCase()}</span>`;
+
+            // Answer
+            if (result.answer) {
+                html += `<div class="answer-text">${formatAnswer(result.answer)}</div>`;
+            } else if (result.reason) {
+                html += `<div class="answer-text" style="color: var(--gray-500);">${esc(result.reason)}</div>`;
+            } else if (status === 'out_of_scope') {
+                html += `<div class="answer-text" style="color: var(--gray-500);">Query rejected as out of scope.</div>`;
+            }
+
+            // Suggested followup
+            if (result.suggested_followup) {
+                html += `<div class="suggested-followup"><strong>Suggested:</strong>${esc(result.suggested_followup)}</div>`;
+            }
+
+            // Sources
+            if (result.sources && result.sources.length > 0) {
+                html += `<div class="sources-section">
+                    <div class="sources-label">Retrieved Sources</div>
+                    ${result.sources.map(s => `<div class="source-item">${esc(s.title)} <span class="doc-id">${esc(s.doc_id)}</span></div>`).join('')}
+                </div>`;
+            }
+
+            // Inferences
+            if (result.inferences && result.inferences.length > 0) {
+                html += `<div class="inferences-section">
+                    <div class="inferences-label">Inferences</div>
+                    ${result.inferences.map(inf => `<div class="inference-item">${esc(inf.inference)}</div>`).join('')}
+                </div>`;
+            }
+
+            // Gaps
+            if (result.gaps) {
+                html += `<div class="gaps-section">Gaps: ${esc(result.gaps)}</div>`;
+            }
+
+            // Match evaluation
+            html += renderMatchEval(result, goldenQuery);
+
+            // Pipeline steps
+            if (result.steps && result.steps.length > 0) {
+                const stepsId = 'v3steps-' + Date.now();
+                html += `
+                    <div class="steps-toggle" onclick="document.getElementById('${stepsId}').classList.toggle('expanded')">
+                        <span>Pipeline Steps (${result.steps.length})</span>
+                        <span>&#9660;</span>
+                    </div>
+                    <div class="steps-container" id="${stepsId}">${formatSteps(result.steps)}</div>`;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        function renderMatchEval(result, goldenQuery) {
+            const isOOS = goldenQuery.expected_status === 'out_of_scope';
+            const status = result.status || '';
+            let checks = [];
+            let overall = 'pass';
+
+            if (isOOS) {
+                const scopeOk = (status === 'out_of_scope');
+                checks.push({ label: 'Scope', ok: scopeOk, detail: scopeOk ? 'Correctly rejected' : `Expected OOS, got ${status}` });
+                if (!scopeOk) overall = 'fail';
+            } else {
+                const scopeOk = status !== 'out_of_scope';
+                checks.push({ label: 'Scope', ok: scopeOk, detail: scopeOk ? 'Correctly accepted' : 'Wrongly rejected as OOS' });
+                if (!scopeOk) overall = 'fail';
+
+                // Source check
+                const goldenSources = (goldenQuery.sources || []).map(s => s.doc_id);
+                const retrievalStep = (result.steps || []).find(s => s.name && s.name.includes('Retrieval'));
+                const retrievedDocs = retrievalStep ? (retrievalStep.data.documents || []).map(d => d.doc_id) : [];
+                const v3Sources = (result.sources || []).map(s => s.doc_id);
+                const allRetrieved = [...new Set([...retrievedDocs, ...v3Sources])];
+
+                if (goldenSources.length > 0) {
+                    const found = goldenSources.filter(s => allRetrieved.includes(s));
+                    const missing = goldenSources.filter(s => !allRetrieved.includes(s));
+                    const srcOk = missing.length === 0;
+                    checks.push({
+                        label: 'Sources',
+                        ok: srcOk,
+                        detail: srcOk ? `Found all: ${goldenSources.join(', ')}` : `Missing: ${missing.join(', ')}`
+                    });
+                    if (!srcOk) overall = 'fail';
+                }
+
+                // Answer check
+                const hasAnswer = !!result.answer;
+                checks.push({ label: 'Answer', ok: hasAnswer, detail: hasAnswer ? 'Generated' : 'No answer produced' });
+                if (!hasAnswer) overall = 'fail';
+            }
+
+            let html = `<div class="match-section ${overall}">`;
+            html += `<strong style="display:block; margin-bottom:4px;">${overall === 'pass' ? 'PASS' : 'FAIL'}</strong>`;
+            checks.forEach(c => {
+                const icon = c.ok ? '\u2713' : '\u2717';
+                html += `<div>${icon} <strong>${esc(c.label)}:</strong> ${esc(c.detail)}</div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function formatSteps(steps) {
+            return steps.map(step => {
+                const dur = step.duration_ms != null ? ` (${step.duration_ms}ms)` : '';
+                let detail = '';
+                if (step.name === 'Scope + Category') {
+                    const d = step.data || {};
+                    detail = `In scope: ${d.in_scope}\nCategories: ${(d.categories || []).join(', ')}\nReason: ${d.reason || ''}`;
+                } else if (step.name && step.name.includes('Retrieval')) {
+                    const d = step.data || {};
+                    detail = `Chunks filtered: ${d.filtered_chunks || '?'} / ${d.total_chunks || '?'}\nDocs: ${d.selected || 0}`;
+                    if (d.documents) detail += '\n' + d.documents.map(doc => `  ${doc.doc_id}: ${doc.title}`).join('\n');
+                    if (d.cutoff) detail += `\nCutoff: ${d.cutoff.method} (kept=${d.cutoff.kept}, top=${d.cutoff.top_score})`;
+                } else {
+                    detail = JSON.stringify(step.data, null, 2);
+                }
+                return `[${step.status || '?'}] ${step.name}${dur}\n${detail}`;
+            }).join('\n\n');
+        }
+
+        function formatAnswer(text) {
+            if (!text) return '';
+            let html = esc(text);
+            html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\[(\d+)\]/g, '<span style="color: var(--primary); font-weight: 500;">[$1]</span>');
+            return html;
+        }
+
+        function esc(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Load test set on page load
+        loadSet('test');
+    </script>
+</body>
+</html>

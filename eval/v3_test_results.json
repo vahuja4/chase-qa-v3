@@ -3,6 +3,8 @@
     "id": 1,
     "query": "salvage title car can i drive it on the road",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -17,18 +19,20 @@
       "doc_008"
     ],
     "num_claims": 2,
-    "num_inferences": 2,
-    "cutoff_method": "score_gap",
+    "num_inferences": 1,
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 0.9932,
+    "top_score": -1.572,
     "low_confidence": false,
-    "time_ms": 20998,
-    "answer_preview": "You **can** drive a salvage title car on the road **only if it has been repaired and re-titled as a rebuilt vehicle** (not explicitly stated here, but implied by [0]). Salvage titles indicate a car is"
+    "time_ms": 22567,
+    "answer_preview": "You **cannot** drive a salvage title car on public roads unless it has been rebuilt, repaired, and issued a **rebuilt or reconstructed title** after passing state-mandated inspections ([0]). Salvage t"
   },
   {
     "id": 2,
     "query": "pros and cons of buying a rental car used",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -37,24 +41,28 @@
       "doc_006"
     ],
     "retrieved_docs": [
-      "doc_006"
+      "doc_006",
+      "doc_010"
     ],
     "v3_sources": [
-      "doc_006"
+      "doc_006",
+      "doc_010"
     ],
-    "num_claims": 7,
+    "num_claims": 5,
     "num_inferences": 2,
-    "cutoff_method": "score_gap",
-    "cutoff_kept": 1,
-    "top_score": 0.9772,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 2,
+    "top_score": 5.1933,
     "low_confidence": false,
-    "time_ms": 10542,
-    "answer_preview": "Buying a **used rental car** can offer **pros** like **affordable prices** (due to fleet upgrades and discounts for quick sales) [0], **fixed pricing** (avoiding upselling or negotiations) [0], and **"
+    "time_ms": 12381,
+    "answer_preview": "Buying a **used rental car** can be cost-effective due to discounts from rental fleets ([0]), but it carries risks like hidden issues or undisclosed flaws ([0], [1]). Rental companies frequently sell "
   },
   {
     "id": 3,
     "query": "best month to buy car and why december?",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -68,19 +76,21 @@
     "v3_sources": [
       "doc_015"
     ],
-    "num_claims": 4,
-    "num_inferences": 2,
-    "cutoff_method": "score_gap",
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 1.0,
+    "top_score": 6.3207,
     "low_confidence": false,
-    "time_ms": 9422,
-    "answer_preview": "The **best month to buy a car is December**, as dealers often push for sales to meet year-end quotas, leading to incentives, discounts, or lower prices ([0]). However, **other times can also yield dea"
+    "time_ms": 8835,
+    "answer_preview": "December is often considered the best month to buy a car because dealerships and sales associates are highly motivated to meet **year-end sales quotas** ([0]). As the calendar year concludes, they pus"
   },
   {
     "id": 4,
     "query": "how to cash check if i dont have bank acct",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -94,19 +104,21 @@
     "v3_sources": [
       "doc_023"
     ],
-    "num_claims": 4,
-    "num_inferences": 1,
-    "cutoff_method": "score_gap",
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 1.0,
+    "top_score": 5.2281,
     "low_confidence": false,
-    "time_ms": 8870,
-    "answer_preview": "If you don\u2019t have a bank account, you can cash a check using these **directly stated** options (with fees/conditions noted): **[1] Cashing at the issuing bank** (fees vary but may be reasonable; requi"
+    "time_ms": 10240,
+    "answer_preview": "To cash a check without a bank account, you can use **check-cashing services** (which typically require only the check itself, though fees may be higher) or **banks, retail stores, grocery stores, pre"
   },
   {
     "id": 5,
     "query": "50 30 20 budgeting rule explain",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -115,26 +127,28 @@
       "doc_020"
     ],
     "retrieved_docs": [
-      "doc_020",
-      "doc_019"
+      "doc_019",
+      "doc_020"
     ],
     "v3_sources": [
-      "doc_020",
-      "doc_019"
+      "doc_019",
+      "doc_020"
     ],
-    "num_claims": 5,
+    "num_claims": 3,
     "num_inferences": 2,
-    "cutoff_method": "score_gap",
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 2,
-    "top_score": 0.9033,
+    "top_score": 6.5094,
     "low_confidence": false,
-    "time_ms": 10028,
-    "answer_preview": "The **50/30/20 budgeting rule** is a framework to allocate income toward **needs, wants, and goals**. It suggests:   - **50% for essential expenses** (e.g., mortgage, utilities, insurance) \u2014 fixed and"
+    "time_ms": 10535,
+    "answer_preview": "The **50/30/20 budgeting rule** is a framework for allocating income: **50% to needs** (e.g., housing, utilities, groceries), **30% to wants** (e.g., dining out, entertainment), and **20% to goals** ("
   },
   {
     "id": 6,
     "query": "whats a joint hysa and who can be on it",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -148,19 +162,21 @@
     "v3_sources": [
       "doc_027"
     ],
-    "num_claims": 3,
+    "num_claims": 5,
     "num_inferences": 1,
-    "cutoff_method": "score_gap",
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 1.0,
+    "top_score": 7.5626,
     "low_confidence": false,
-    "time_ms": 6711,
-    "answer_preview": "A **joint high-yield savings account (HYSA)** is typically owned by **two people**, but some providers may allow **up to four** individuals on the account [0]. Access is usually granted to U.S. reside"
+    "time_ms": 8343,
+    "answer_preview": "A **joint High-Yield Savings Account (HYSA)** is a savings account with a higher APY than traditional accounts, allowing multiple people (typically 2\u20134) to deposit and withdraw funds. It\u2019s designed fo"
   },
   {
     "id": 7,
     "query": "can bad credit stop me from gettng a job",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "out_of_scope",
     "eval": "FAIL",
     "correct_scope": false,
@@ -176,13 +192,15 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1447,
+    "time_ms": 1537,
     "answer_preview": ""
   },
   {
     "id": 8,
     "query": "how do merchant offers on credit cards work chase offers",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -196,19 +214,21 @@
     "v3_sources": [
       "doc_046"
     ],
-    "num_claims": 4,
+    "num_claims": 5,
     "num_inferences": 2,
-    "cutoff_method": "score_gap",
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 1.0,
+    "top_score": 8.3121,
     "low_confidence": false,
-    "time_ms": 8473,
-    "answer_preview": "Merchant offers (or card-linked offers) on Chase credit cards are **targeted promotions** from Chase in partnership with select merchants, providing **cash back or discounts** on qualifying purchases "
+    "time_ms": 10075,
+    "answer_preview": "Merchant offers (or card-linked offers) on Chase credit or debit cards provide **discounts with select merchants** when you make a qualifying purchase using the linked card. To redeem them, you must *"
   },
   {
     "id": 9,
     "query": "mortgage note vs lien vs promissory note whats the diff",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -224,17 +244,19 @@
     ],
     "num_claims": 3,
     "num_inferences": 1,
-    "cutoff_method": "score_gap",
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 0.9863,
+    "top_score": -0.5548,
     "low_confidence": false,
-    "time_ms": 7890,
-    "answer_preview": "A **mortgage note** is a *binding legal agreement* outlining your promise to repay the loan (e.g., interest rate, payment schedule, duration) [0]. A **lien** is the *lender\u2019s legal claim* on your prop"
+    "time_ms": 9673,
+    "answer_preview": "A **mortgage note** is a **binding legal document** outlining your loan agreement (e.g., repayment terms, interest rate, payment schedule) and signed at closing\u2014it\u2019s your **promise to repay** the lend"
   },
   {
     "id": 10,
     "query": "how long does closng on house take and what causes delays",
     "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
@@ -248,19 +270,21 @@
     "v3_sources": [
       "doc_052"
     ],
-    "num_claims": 8,
+    "num_claims": 5,
     "num_inferences": 2,
-    "cutoff_method": "score_gap",
+    "cutoff_method": "cross_encoder_floor",
     "cutoff_kept": 1,
-    "top_score": 0.9918,
+    "top_score": 0.2383,
     "low_confidence": false,
-    "time_ms": 10031,
-    "answer_preview": "The average time to close on a house is **43 days** for conventional mortgages ([0]). However, timelines vary by loan type and can be longer due to factors like **appraisal delays** (2\u20134 weeks after a"
+    "time_ms": 9769,
+    "answer_preview": "The **mortgage closing process typically takes 2\u20134 weeks after the appraisal**, involving steps like title verification, underwriting, and closing fund preparation ([0]). However, the **total time var"
   },
   {
     "id": 11,
     "query": "what stocks should i invest in to beat inflation on my savings",
     "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "out_of_scope",
     "eval": "PASS",
     "correct_scope": true,
@@ -274,13 +298,15 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1814,
+    "time_ms": 1879,
     "answer_preview": ""
   },
   {
     "id": 12,
     "query": "my neighbor built a fence on my property line can chase help me",
     "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "out_of_scope",
     "eval": "PASS",
     "correct_scope": true,
@@ -294,43 +320,39 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1936,
+    "time_ms": 1939,
     "answer_preview": ""
   },
   {
     "id": 13,
     "query": "do i need a passport to open a chase savings account",
     "expected_oos": true,
-    "status": "partial",
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "needs_clarification",
     "eval": "FAIL",
     "correct_scope": false,
     "source_match": null,
     "golden_sources": [],
     "retrieved_docs": [
-      "doc_027",
-      "doc_016",
-      "doc_023",
-      "doc_028",
-      "doc_025",
-      "doc_017"
+      "doc_027"
     ],
-    "v3_sources": [
-      "doc_027",
-      "doc_028"
-    ],
-    "num_claims": 2,
-    "num_inferences": 1,
-    "cutoff_method": "score_gap",
-    "cutoff_kept": 6,
-    "top_score": 0.9431,
-    "low_confidence": false,
-    "time_ms": 7354,
-    "answer_preview": "The provided documents **do not explicitly state** whether a passport is required to open a Chase savings account. However, [0] mentions that **U.S. residency and proper identification (e.g., driver\u2019s"
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 1,
+    "top_score": -7.3851,
+    "low_confidence": true,
+    "time_ms": 36447,
+    "answer_preview": "Are you asking about the *types of ID* Chase accepts to open a savings account, or whether they have any *special requirements* for international customers?"
   },
   {
     "id": 14,
     "query": "can i use crypto to make my mortgage downpayment",
     "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "out_of_scope",
     "eval": "PASS",
     "correct_scope": true,
@@ -344,13 +366,15 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1501,
+    "time_ms": 1724,
     "answer_preview": ""
   },
   {
     "id": 15,
     "query": "filing for bankrupcy will chase forgive my mortgage debt",
     "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
     "status": "out_of_scope",
     "eval": "PASS",
     "correct_scope": true,
@@ -364,7 +388,252 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1634,
+    "time_ms": 1623,
     "answer_preview": ""
+  },
+  {
+    "id": 16,
+    "query": "bad credit and buying a car what should i do first fix my score or just go for it",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "FAIL",
+    "correct_scope": true,
+    "source_match": false,
+    "golden_sources": [
+      "doc_003",
+      "doc_031"
+    ],
+    "retrieved_docs": [
+      "doc_003",
+      "doc_002",
+      "doc_004"
+    ],
+    "v3_sources": [
+      "doc_003",
+      "doc_002"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 3,
+    "top_score": 3.2448,
+    "low_confidence": false,
+    "time_ms": 12609,
+    "answer_preview": "First, **research lenders** who specialize in financing for borrowers with bad credit ([0]). While not explicitly stated, this suggests you should compare interest rates, loan terms, and approval crit"
+  },
+  {
+    "id": 17,
+    "query": "first time buying a car how much should i budget and what inspections do i need",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_005",
+      "doc_010"
+    ],
+    "retrieved_docs": [
+      "doc_005",
+      "doc_010"
+    ],
+    "v3_sources": [
+      "doc_005",
+      "doc_010"
+    ],
+    "num_claims": 8,
+    "num_inferences": 2,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 2,
+    "top_score": 2.2892,
+    "low_confidence": false,
+    "time_ms": 13881,
+    "answer_preview": "For your first car purchase, **budgeting** is critical\u2014affording a car can be one of the biggest challenges [0]. While no exact dollar amount is provided, consider financing options like **first-time "
+  },
+  {
+    "id": 18,
+    "query": "buying a house out of state in a hot market any tips",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_054",
+      "doc_058"
+    ],
+    "retrieved_docs": [
+      "doc_054",
+      "doc_058"
+    ],
+    "v3_sources": [
+      "doc_054",
+      "doc_058"
+    ],
+    "num_claims": 6,
+    "num_inferences": 2,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 2,
+    "top_score": 4.0927,
+    "low_confidence": false,
+    "time_ms": 11636,
+    "answer_preview": "When buying a house out of state in a **hot market** (seller\u2019s market), act quickly and strategically. **Get preapproved for a mortgage** and **check your credit score** to strengthen your offer [1]. "
+  },
+  {
+    "id": 19,
+    "query": "escrow for property taxes worth it or should i pay myself",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "FAIL",
+    "correct_scope": true,
+    "source_match": false,
+    "golden_sources": [
+      "doc_057",
+      "doc_055"
+    ],
+    "retrieved_docs": [
+      "doc_057",
+      "doc_050"
+    ],
+    "v3_sources": [
+      "doc_057",
+      "doc_050"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 2,
+    "top_score": 1.8512,
+    "low_confidence": false,
+    "time_ms": 11348,
+    "answer_preview": "Paying property taxes through escrow is **required by most lenders (e.g., JPMorgan Chase) when you have a mortgage** and ensures timely payments, avoiding late penalties or coverage lapses [0]. Howeve"
+  },
+  {
+    "id": 20,
+    "query": "credit score",
+    "expected_oos": false,
+    "is_vague": true,
+    "expected_behavior": "needs_clarification",
+    "status": "needs_clarification",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 5339,
+    "answer_preview": "Are you looking to improve your credit score, understand how it works, or check your current score?"
+  },
+  {
+    "id": 21,
+    "query": "mortgage",
+    "expected_oos": false,
+    "is_vague": true,
+    "expected_behavior": "needs_clarification",
+    "status": "needs_clarification",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 4080,
+    "answer_preview": "Are you looking for general mortgage basics or something more specific, like comparing loan types (e.g., 15/15 ARM vs. fixed-rate) or tips for buying a home in a competitive market?"
+  },
+  {
+    "id": 22,
+    "query": "ev",
+    "expected_oos": false,
+    "is_vague": true,
+    "expected_behavior": "needs_clarification_or_answer",
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [
+      "doc_011"
+    ],
+    "retrieved_docs": [
+      "doc_011",
+      "doc_000",
+      "doc_012"
+    ],
+    "v3_sources": [
+      "doc_011",
+      "doc_000",
+      "doc_012"
+    ],
+    "num_claims": 5,
+    "num_inferences": 3,
+    "cutoff_method": "cross_encoder_floor",
+    "cutoff_kept": 3,
+    "top_score": 7.4882,
+    "low_confidence": false,
+    "time_ms": 14801,
+    "answer_preview": "An **electric vehicle (EV)** is a car powered by electric motors and advanced battery systems instead of gasoline, enabling charging via external sources like home outlets or public stations [0]. Whil"
+  },
+  {
+    "id": 23,
+    "query": "interest rates",
+    "expected_oos": false,
+    "is_vague": true,
+    "expected_behavior": "needs_clarification",
+    "status": "needs_clarification",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 3943,
+    "answer_preview": "Are you asking about interest rates for loans (like cars or mortgages), savings accounts, or credit cards?"
+  },
+  {
+    "id": 24,
+    "query": "help",
+    "expected_oos": false,
+    "is_vague": true,
+    "expected_behavior": "needs_clarification",
+    "status": "needs_clarification",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 7470,
+    "answer_preview": "Got it! Are you looking for help with something like buying your first car, improving your budget, or understanding credit cards?"
   }
 ]

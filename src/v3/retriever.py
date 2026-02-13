@@ -35,9 +35,23 @@ _bm25_index = None
 _chunks_data = None
 
 
+_STOPWORDS = frozenset({
+    'i', 'me', 'my', 'we', 'our', 'you', 'your', 'he', 'she', 'it', 'they',
+    'them', 'a', 'an', 'the', 'and', 'or', 'but', 'if', 'in', 'on', 'at',
+    'to', 'for', 'of', 'with', 'by', 'from', 'is', 'are', 'was', 'were',
+    'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will',
+    'would', 'could', 'should', 'can', 'may', 'might', 'shall', 'not', 'no',
+    'so', 'what', 'how', 'when', 'where', 'who', 'which', 'that', 'this',
+    'these', 'those', 'am', 'than', 'just', 'also', 'very', 'too', 'much',
+    'some', 'any', 'all', 'each', 'about', 'up', 'out', 'into', 'over',
+    'after', 'before', 'between', 'under', 'again', 'then', 'here', 'there',
+    'its', 'his', 'her', 'their', 'our', 'as', 'an', 'such',
+})
+
+
 def _tokenize(text: str) -> list:
-    """Simple whitespace tokenizer for BM25."""
-    return text.lower().split()
+    """Whitespace tokenizer with stopword removal for BM25."""
+    return [w for w in text.lower().split() if w not in _STOPWORDS]
 
 
 def _load_chunks(chunks_path: str = "data/v3_chunks.json") -> list:
@@ -191,7 +205,8 @@ def retrieve(
     documents: list,
     categories: list = None,
     top_k: int = 6,
-    embedding_weight: float = 0.6,
+    embedding_weight: float = 0.8,
+    skip_cutoff: bool = False,
     chunks_path: str = "data/v3_chunks.json",
     embeddings_path: str = "data/v3_embeddings.npz"
 ) -> tuple:
@@ -280,17 +295,20 @@ def retrieve(
                 "score": score,
                 "emb_score": float(emb_scores[idx]),
                 "bm25_score": float(bm25_scores[idx]),
-                "contextual_header": chunks[idx].get("contextual_header", "")
+                "contextual_header": chunks[idx].get("contextual_header", ""),
+                "text": chunks[idx]["text"]
             }
 
     # Sort docs by score, take top_k as the initial candidate pool
     sorted_docs = sorted(doc_scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
 
     # Dynamic cutoff: prune the candidate pool based on score distribution.
-    # Instead of always passing top_k docs to the generator (which adds noise
-    # when only 1-2 docs are truly relevant), this adaptively selects only the
-    # docs that meaningfully stand out from the rest.
-    sorted_docs, cutoff_info = _dynamic_cutoff(sorted_docs)
+    # When skip_cutoff=True (e.g., because a reranker will rescore candidates),
+    # return the full top_k pool and let the caller apply cutoff after reranking.
+    if skip_cutoff:
+        cutoff_info = {"method": "skipped", "kept": len(sorted_docs)}
+    else:
+        sorted_docs, cutoff_info = _dynamic_cutoff(sorted_docs)
     selected_doc_ids = [doc_id for doc_id, _ in sorted_docs]
 
     # Map back to full document objects

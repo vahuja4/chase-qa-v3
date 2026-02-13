@@ -17,21 +17,39 @@ from llm_client import chat_completion
 
 CLARIFICATION_PROMPT = """You are a helpful financial education assistant for Chase Bank.
 
-The user asked a vague question and our document search couldn't find a strong match.
-Your job is to ask a SHORT clarifying question (1-2 sentences) that helps narrow down
-what the user needs.
+The user's query is too broad to answer directly. Your job is to ask a SHORT clarifying
+question (1-2 sentences) that helps narrow down what they need.
+
+Here are the topics we can help with, organized by category:
+
+AUTO: EV charging times, EV winter performance, investing in EVs, average car payments,
+buying car before house, buying car with bad credit, first-time car buying, buying rental cars,
+same-day car purchase, car titles, pre-purchase inspections, car brokers, dealerships, best time to buy
+
+BANKING: APY vs interest rate, compound interest, budgeting (short/long term, household, bills),
+cash management, helping others manage finances, cashing checks without bank account, money orders,
+bank scams, safe deposit boxes, joint high-yield savings, full-service banks
+
+CREDIT CARDS: Credit score guides (300-600 range), bad credit and employment, utility payments
+and credit scores, first credit card tips, international travel with cards, gas pump safety/skimmers,
+credit monitoring vs identity monitoring, Chase Credit Journey, merchant offers/deals
+
+MORTGAGE: Mortgage basics, 20-year fixed, 15/15 ARM, escrow refunds, mortgage notes, closing timeline,
+adding/removing names on mortgage, PMI removal, buying out of state, property lines, competitive market tips,
+property tax escrow vs direct payment, VA seller concessions, amortized loans, zoning
 
 RULES:
 1. Acknowledge what the user said — don't ignore their words
-2. Suggest 2-3 specific topics you CAN help with based on the candidate documents
+2. Suggest 2-3 specific topics from the list above that are most relevant to their query
 3. Keep it conversational and friendly — not robotic
 4. Do NOT answer the question — just ask for clarification
 5. Do NOT mention "documents", "search", "database", or any internal system details
+6. Frame suggestions as things you can help with, e.g. "I can help with X, Y, or Z — which interests you?"
 
 Respond with JSON:
 {
   "clarifying_question": "Your question here",
-  "suggested_topics": ["topic1", "topic2"]
+  "suggested_topics": ["topic1", "topic2", "topic3"]
 }"""
 
 
@@ -74,7 +92,7 @@ IMPORTANT:
 - If the query asks something documents don't directly address, use inferences with acknowledgment rather than stating it as fact"""
 
 MAX_DOCS = 6
-MAX_DOC_CHARS = 3000  # Limit per doc to keep prompt manageable
+MAX_DOC_CHARS = 4000  # Safety cap per doc — chunks are ~2000 chars so this rarely triggers
 
 
 def generate_answer(query: str, documents: list, model: str = None) -> dict:
@@ -251,18 +269,17 @@ Generate an answer using only these documents. Cite documents by index [0], [1],
         }
 
 
-def generate_clarification(query: str, candidate_docs: list, model: str = None) -> dict:
+def generate_clarification(query: str, categories: list = None, model: str = None) -> dict:
     """
-    Generate a clarifying question when retrieval confidence is low.
+    Generate a clarifying question when the query is too vague.
 
-    Called instead of generate_answer() when no document strongly matches
-    the user's query. Uses the top candidate doc titles to suggest specific
-    topics the user might be asking about, so the clarification feels
-    grounded rather than generic.
+    Called instead of generate_answer() when the vague detector flags the query
+    or when reranker confidence is low. The prompt contains the full corpus topic
+    list so it can suggest relevant, specific topics.
 
     Args:
         query: User's original question
-        candidate_docs: Top docs from retrieval (weak matches, used for topic hints)
+        categories: Detected categories from scope check (used to focus suggestions)
         model: Optional model key
 
     Returns:
@@ -272,15 +289,11 @@ def generate_clarification(query: str, candidate_docs: list, model: str = None) 
             "status": "needs_clarification"
         }
     """
-    # Give the LLM the candidate doc titles so it can suggest relevant topics.
-    # We only send titles (not full text) to keep the prompt small and fast.
-    doc_titles = [doc["title"] for doc in candidate_docs[:4]]
-    titles_text = "\n".join(f"- {t}" for t in doc_titles)
+    category_hint = ""
+    if categories:
+        category_hint = f"\nThe user's query seems related to: {', '.join(categories)}. Focus your suggestions on those categories."
 
-    user_content = f"""User's question: "{query}"
-
-Topics we have content about (based on closest matches):
-{titles_text}
+    user_content = f"""User's question: "{query}"{category_hint}
 
 Ask a short clarifying question to understand what the user needs."""
 
@@ -310,13 +323,13 @@ Ask a short clarifying question to understand what the user needs."""
         parsed = json.loads(text)
         return {
             "clarifying_question": parsed.get("clarifying_question", "Could you tell me more about what you're looking for?"),
-            "suggested_topics": parsed.get("suggested_topics", doc_titles[:3]),
+            "suggested_topics": parsed.get("suggested_topics", categories or []),
             "status": "needs_clarification"
         }
     except Exception:
-        # Fallback: use a generic clarification with doc-title-based suggestions
+        # Fallback: use a generic clarification
         return {
             "clarifying_question": "I'd like to help! Could you tell me a bit more about what you're looking for?",
-            "suggested_topics": doc_titles[:3],
+            "suggested_topics": categories or [],
             "status": "needs_clarification"
         }

@@ -32,7 +32,9 @@ def run_eval(eval_name="dev"):
         qid = entry["id"]
         query = entry["query"]
         expected_status = entry.get("expected_status")
+        expected_behavior = entry.get("expected_behavior")
         is_oos = expected_status == "out_of_scope"
+        is_vague = expected_behavior is not None  # vague queries have expected_behavior field
         golden_sources = [s["doc_id"] for s in entry.get("sources", [])]
 
         print(f"\n[{i+1}/{total}] Q{qid}: {query}")
@@ -47,13 +49,28 @@ def run_eval(eval_name="dev"):
         claims = r.get("claims", [])
         inferences = r.get("inferences", [])
 
-        # Retrieval info
+        # Retrieval info — cutoff and final doc selection are now in the Reranking step
+        rerank_step = next((s for s in r.get("steps", []) if "Rerank" in s.get("name", "")), {})
         retrieval_step = next((s for s in r.get("steps", []) if "Retrieval" in s.get("name", "")), {})
-        cutoff = retrieval_step.get("data", {}).get("cutoff", {})
-        retrieved_docs = [d["doc_id"] for d in retrieval_step.get("data", {}).get("documents", [])]
+        cutoff = rerank_step.get("data", {}).get("cutoff", {})
+        # Final selected docs come from the reranking step; fall back to retrieval step
+        retrieved_docs = [d["doc_id"] for d in rerank_step.get("data", {}).get("documents", [])]
+        if not retrieved_docs:
+            retrieved_docs = [d["doc_id"] for d in retrieval_step.get("data", {}).get("documents", [])]
 
         # Evaluate
-        if is_oos:
+        if is_vague:
+            # Vague queries: pass if they get clarification or a reasonable answer
+            # "needs_clarification" is ideal; "needs_clarification_or_answer" accepts both
+            if expected_behavior == "needs_clarification":
+                eval_result = "PASS" if status == "needs_clarification" else "FAIL"
+            elif expected_behavior == "needs_clarification_or_answer":
+                eval_result = "PASS" if status in ["needs_clarification", "partial", "answered"] else "FAIL"
+            else:
+                eval_result = "PASS" if status != "out_of_scope" else "FAIL"
+            correct_scope = status != "out_of_scope"
+            source_match = None
+        elif is_oos:
             correct_scope = status == "out_of_scope"
             source_match = None
             eval_result = "PASS" if correct_scope else "FAIL"
@@ -68,6 +85,8 @@ def run_eval(eval_name="dev"):
             "id": qid,
             "query": query,
             "expected_oos": is_oos,
+            "is_vague": is_vague,
+            "expected_behavior": expected_behavior,
             "status": status,
             "eval": eval_result,
             "correct_scope": correct_scope,
@@ -80,14 +99,16 @@ def run_eval(eval_name="dev"):
             "cutoff_method": cutoff.get("method", "n/a"),
             "cutoff_kept": cutoff.get("kept", "n/a"),
             "top_score": cutoff.get("top_score", "n/a"),
-            "low_confidence": cutoff.get("low_confidence", False),
+            "low_confidence": bool(cutoff.get("low_confidence", False)),
             "time_ms": r.get("total_time_ms", round(elapsed * 1000)),
             "answer_preview": (answer or "")[:200],
         }
         results.append(result)
 
         mark = "PASS" if eval_result == "PASS" else "FAIL"
-        if is_oos:
+        if is_vague:
+            print(f"  [{mark}] VAGUE → status={status} (expected {expected_behavior}) | {r.get('total_time_ms',0)}ms")
+        elif is_oos:
             print(f"  [{mark}] OOS → status={status} (expected out_of_scope)")
         else:
             src_mark = "Y" if source_match else "N"
@@ -100,8 +121,9 @@ def run_eval(eval_name="dev"):
     print(f"SUMMARY ({eval_name} set)")
     print("="*70)
 
-    in_scope = [r for r in results if not r["expected_oos"]]
+    in_scope = [r for r in results if not r["expected_oos"] and not r.get("is_vague")]
     oos = [r for r in results if r["expected_oos"]]
+    vague = [r for r in results if r.get("is_vague")]
 
     is_pass = lambda r: r["eval"] == "PASS"
 
@@ -111,6 +133,12 @@ def run_eval(eval_name="dev"):
     print(f"  Has answer:       {sum(1 for r in in_scope if r['answer_preview'])}/{len(in_scope)}")
 
     print(f"\nOut-of-scope queries: {sum(1 for r in oos if is_pass(r))}/{len(oos)} passed")
+
+    if vague:
+        print(f"\nVague queries: {sum(1 for r in vague if is_pass(r))}/{len(vague)} passed")
+        for r in vague:
+            mark = "PASS" if r["eval"] == "PASS" else "FAIL"
+            print(f"  [{mark}] Q{r['id']}: \"{r['query']}\" → {r['status']} (expected {r['expected_behavior']})")
 
     # Timing
     times = [r["time_ms"] for r in results]
