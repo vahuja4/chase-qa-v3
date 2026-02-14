@@ -229,6 +229,7 @@
         .status-partial { background: #fef3c7; color: #92400e; }
         .status-insufficient_context { background: #fee2e2; color: #991b1b; }
         .status-out_of_scope { background: #e5e7eb; color: #374151; }
+        .status-needs_clarification { background: #dbeafe; color: #1e40af; }
 
         .response-time {
             font-size: 0.75rem;
@@ -498,6 +499,29 @@
 
         .suggested-followup strong {
             color: var(--gray-700);
+        }
+
+        .suggested-topics {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .suggested-topic {
+            padding: 4px 10px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .suggested-topic:hover {
+            background: #bfdbfe;
+            transform: translateY(-1px);
         }
 
         .conversation {
@@ -809,6 +833,13 @@
             document.getElementById('quotesToggleWrapper').style.display = mode === 'pipeline' ? 'none' : 'flex';
         }
 
+        function submitFollowup(topic) {
+            if (isLoading) return;
+            const input = document.getElementById('queryInput');
+            input.value = topic;
+            submitQuery();
+        }
+
         function handleKeyPress(event) {
             if (event.key === 'Enter' && !isLoading) {
                 submitQuery();
@@ -1090,6 +1121,23 @@
                 `;
             }
 
+            if (data.status === 'needs_clarification') {
+                return `
+                    <div class="response-header" style="border-radius: 0;">
+                        <span class="status-badge ${statusClass}">${statusLabel}</span>
+                    </div>
+                    <div class="answer-section">
+                        <div class="answer-text">${escapeHtml(data.answer || '')}</div>
+                        ${data.suggested_topics && data.suggested_topics.length > 0 ? `
+                            <div class="suggested-topics">
+                                ${data.suggested_topics.map(t => `<span class="suggested-topic" onclick="submitFollowup('${escapeHtml(t).replace(/'/g, "\\'")}')">${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${renderSteps(data.steps, stepsId)}
+                `;
+            }
+
             return `
                 <div class="response-header" style="border-radius: 0;">
                     <span class="status-badge ${statusClass}">${statusLabel}</span>
@@ -1131,8 +1179,26 @@
                     <div class="out-of-scope-msg">
                         <p>${escapeHtml(data.reason)}</p>
                         ${data.suggested_followup ? `
-                            <div class="suggested-followup">
+                            <div class="suggested-followup" onclick="submitFollowup('${escapeHtml(data.suggested_followup).replace(/'/g, "\\'")}')" style="cursor: pointer;">
                                 <strong>Try asking:</strong> ${escapeHtml(data.suggested_followup)}
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${renderSteps(data.steps, turnId)}
+                `;
+            }
+
+            if (data.status === 'needs_clarification') {
+                return `
+                    <div class="response-header">
+                        <span class="status-badge ${statusClass}">${statusLabel}</span>
+                        <span class="response-time">${data.total_time_ms}ms</span>
+                    </div>
+                    <div class="answer-section">
+                        <div class="answer-text">${escapeHtml(data.answer)}</div>
+                        ${data.suggested_topics && data.suggested_topics.length > 0 ? `
+                            <div class="suggested-topics">
+                                ${data.suggested_topics.map(t => `<span class="suggested-topic" onclick="submitFollowup('${escapeHtml(t).replace(/'/g, "\\'")}')">${escapeHtml(t)}</span>`).join('')}
                             </div>
                         ` : ''}
                     </div>

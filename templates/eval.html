@@ -232,7 +232,7 @@
 
         .status-answered { background: #dcfce7; color: #166534; }
         .status-partial { background: #fef3c7; color: #92400e; }
-        .status-needs_clarification { background: #fef3c7; color: #92400e; }
+        .status-needs_clarification { background: #dbeafe; color: #1e40af; }
         .status-insufficient_context { background: #fee2e2; color: #991b1b; }
         .status-out_of_scope { background: #e5e7eb; color: #374151; }
 
@@ -411,6 +411,22 @@
             color: var(--gray-700);
             display: block;
             margin-bottom: 2px;
+        }
+
+        .suggested-topics {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .suggested-topic {
+            padding: 4px 10px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
         }
     </style>
 </head>
@@ -625,7 +641,12 @@
 
             // Suggested followup
             if (result.suggested_followup) {
-                html += `<div class="suggested-followup"><strong>Suggested:</strong>${esc(result.suggested_followup)}</div>`;
+                html += `<div class="suggested-followup"><strong>Suggested:</strong> ${esc(result.suggested_followup)}</div>`;
+            }
+
+            // Suggested topics (from clarification)
+            if (result.suggested_topics && result.suggested_topics.length > 0) {
+                html += `<div class="suggested-topics">${result.suggested_topics.map(t => `<span class="suggested-topic">${esc(t)}</span>`).join('')}</div>`;
             }
 
             // Sources
