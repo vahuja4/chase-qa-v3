@@ -152,10 +152,9 @@ def check_scope(query: str) -> dict:
             if start != -1 and end != -1 and end > start:
                 text = text[start:end + 1]
 
-        # Clean newlines inside JSON string values
+        # Strip control characters inside JSON string values
         def clean_json_string(match):
-            s = match.group(0)
-            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+            return re.sub(r'[\x00-\x1f]', ' ', match.group(0))
         text = re.sub(r'"[^"]*"', clean_json_string, text)
 
         parsed = json.loads(text)
@@ -193,10 +192,9 @@ def detect_categories(query: str) -> list:
             if start != -1 and end != -1 and end > start:
                 text = text[start:end + 1]
 
-        # Clean newlines inside JSON string values
+        # Strip control characters inside JSON string values
         def clean_json_string(match):
-            s = match.group(0)
-            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+            return re.sub(r'[\x00-\x1f]', ' ', match.group(0))
         text = re.sub(r'"[^"]*"', clean_json_string, text)
 
         parsed = json.loads(text)
@@ -235,10 +233,9 @@ def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
             if start != -1 and end != -1 and end > start:
                 text = text[start:end + 1]
 
-        # Clean newlines inside JSON string values
+        # Strip control characters inside JSON string values
         def clean_json_string(match):
-            s = match.group(0)
-            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+            return re.sub(r'[\x00-\x1f]', ' ', match.group(0))
         text = re.sub(r'"[^"]*"', clean_json_string, text)
 
         # Ministral sometimes injects stray markdown (bold **) into JSON values.

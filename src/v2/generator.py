@@ -119,10 +119,9 @@ Generate an answer using only these facts. Cite facts by index [0], [1], etc."""
             if start != -1 and end != -1 and end > start:
                 text = text[start:end + 1]
 
-        # Clean newlines inside JSON string values
+        # Strip control characters inside JSON string values
         def clean_json_string(match):
-            s = match.group(0)
-            return s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+            return re.sub(r'[\x00-\x1f]', ' ', match.group(0))
         text = re.sub(r'"[^"]*"', clean_json_string, text)
 
         parsed = json.loads(text)
