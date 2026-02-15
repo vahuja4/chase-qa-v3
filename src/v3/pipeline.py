@@ -3,17 +3,18 @@ V3 Pipeline — Embedding-Based RAG with Hybrid Retrieval
 
 Fast pipeline targeting <10s latency:
 1. Query Rewriting (reuse V2)
-2. Scope + Category (reuse V2)
-3. Embedding + BM25 Retrieval (new)
-4. ARQ Generation (claims + inferences)
-5. Optional Verification (reuse V2)
+2. Scope + Category (reuse V2) ── parallel ── Query Decomposition
+3. Embedding + BM25 Retrieval (per sub-query, merged)
+4. Reranking (Granite cross-encoder or Haiku LLM listwise, see RERANKER)
+5. ARQ Generation (claims + inferences)
+6. Optional Verification (reuse V2)
 
-Uses Ministral 14B for all LLM calls.
+Uses Ministral 14B for all LLM calls (except Haiku reranker).
 """
 
-import math
 import time
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
 
@@ -22,13 +23,18 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from v2.scope import check_scope_and_categories, check_vague
 from v2.selector import load_documents, get_documents_by_category
 from v2.verifier import verify_all_claims, determine_final_status
-from v3.retriever import retrieve, _dynamic_cutoff
-from v3.reranker import rerank
+from v3.retriever import retrieve_multi
+from v3.reranker import rerank, rerank_multi
+from v3.llm_reranker import rerank_llm, rerank_llm_multi
 from v3.generator import generate_answer, generate_clarification
+from v3.decomposer import decompose_query
 from query_rewriter import rewrite_query_if_needed
 
 # Hardcode Ministral 14B for V3 pipeline
 V3_MODEL = "ministral-14b"
+
+# Reranker: "granite" (cross-encoder) or "haiku" (LLM listwise)
+RERANKER = "haiku"
 
 
 def answer(
@@ -94,19 +100,39 @@ def answer(
                 "status": "pass"
             })
 
-    # Step 1: Scope + Category
+    # Step 1: Scope + Category + Query Decomposition (parallel)
+    # Run scope check and decomposition in parallel to hide decomposition latency.
     t0 = time.time()
-    scope_result = check_scope_and_categories(effective_query, model=llm_model)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        scope_future = executor.submit(check_scope_and_categories, effective_query, model=llm_model)
+        decomp_future = executor.submit(decompose_query, effective_query, model=llm_model)
+
+        scope_result = scope_future.result()
+        decomp_result = decomp_future.result()
+
     categories = scope_result["categories"]
+    sub_queries = decomp_result["sub_queries"]
+    parallel_ms = round((time.time() - t0) * 1000)
+
     steps.append({
         "name": "Scope + Category",
-        "duration_ms": round((time.time() - t0) * 1000),
+        "duration_ms": parallel_ms,
         "data": {
             "in_scope": scope_result["in_scope"],
             "reason": scope_result["reason"],
             "categories": categories
         },
         "status": "pass" if scope_result["in_scope"] else "fail"
+    })
+
+    steps.append({
+        "name": "Query Decomposition",
+        "duration_ms": parallel_ms,
+        "data": {
+            "needs_decomposition": decomp_result["needs_decomposition"],
+            "sub_queries": sub_queries
+        },
+        "status": "decomposed" if decomp_result["needs_decomposition"] else "single"
     })
 
     if not scope_result["in_scope"]:
@@ -163,10 +189,10 @@ def answer(
             "total_time_ms": round((time.time() - start_time) * 1000)
         }
 
-    # Step 2: Embedding + BM25 Retrieval (wider pool for reranking)
+    # Step 2: Embedding + BM25 Retrieval (per sub-query, merged)
     t0 = time.time()
-    candidate_docs, retrieval_debug = retrieve(
-        effective_query, documents, categories=categories, top_k=10, skip_cutoff=True
+    candidate_docs, retrieval_debug = retrieve_multi(
+        sub_queries, documents, categories=None, top_k=10
     )
     retrieval_ms = round((time.time() - t0) * 1000)
     steps.append({
@@ -176,6 +202,8 @@ def answer(
             "total_chunks": retrieval_debug["total_chunks"],
             "filtered_chunks": retrieval_debug["filtered_chunks"],
             "candidates": len(candidate_docs),
+            "sub_queries_used": sub_queries,
+            "decomposed_results": retrieval_debug.get("decomposed_queries", []),
             "documents": [{"title": d["title"], "doc_id": d["doc_id"]} for d in candidate_docs],
             "top_chunks": retrieval_debug["top_chunks"][:10]
         },
@@ -217,61 +245,96 @@ def answer(
         chunk_docs = candidate_docs
         chunk_map = {d["doc_id"]: d for d in candidate_docs}
 
-    # Step 3: Cross-encoder reranking
+    # Step 3: Reranking
+    # Two modes controlled by RERANKER config:
+    #   "granite" — IBM Granite cross-encoder (fast, ~1.5s, score-floor cutoff)
+    #   "haiku"   — Claude Haiku LLM listwise reranker (slower, ~3s, rubric-based)
     t0 = time.time()
-    reranked = rerank(effective_query, chunk_docs, top_k=6)
-    rerank_ms = round((time.time() - t0) * 1000)
+    doc_subquery_map = retrieval_debug.get("doc_best_subquery", {})
+    is_decomposed = decomp_result["needs_decomposition"] and doc_subquery_map
 
-    # Normalize cross-encoder logits to [0,1] via sigmoid for dynamic cutoff.
-    # Cross-encoder outputs raw logits (roughly -10 to +10), while the cutoff
-    # thresholds are calibrated for 0-1 scores.
-    def _sigmoid(x):
-        return 1.0 / (1.0 + math.exp(-x))
+    if RERANKER == "granite":
+        # --- Granite cross-encoder ---
+        if is_decomposed:
+            reranked = rerank_multi(sub_queries, chunk_docs, doc_subquery_map, top_k=6)
+        else:
+            reranked = rerank(effective_query, chunk_docs, top_k=6)
+        rerank_ms = round((time.time() - t0) * 1000)
 
-    # Apply a simple score-floor cutoff for cross-encoder scores.
-    # Cross-encoder logits are decisive: relevant docs score positive (>0),
-    # irrelevant docs score negative. Using sigmoid, the natural boundary
-    # is 0.5 (logit=0). We keep all docs above a floor and flag low confidence
-    # when even the best doc scores below the floor.
-    CE_SCORE_FLOOR = -2.0    # raw logit: keep docs above this floor (generous — cross-encoder
-                              # trained on MS MARCO short passages, scores our longer chunks lower)
-    CE_CONFIDENCE = -3.0     # raw logit: if even the best doc is below this, flag low confidence
+        # Score-floor cutoff (Granite outputs [0, 1] sigmoid scores)
+        CE_SCORE_FLOOR = 0.05 if is_decomposed else 0.1
+        CE_CONFIDENCE = 0.3
 
-    kept_docs = [(doc["doc_id"], float(score)) for doc, score in reranked if score >= CE_SCORE_FLOOR]
-    if not kept_docs:
-        # Keep at least the top doc
-        kept_docs = [(reranked[0][0]["doc_id"], float(reranked[0][1]))]
+        kept_docs = [(doc["doc_id"], float(score)) for doc, score in reranked if score >= CE_SCORE_FLOOR]
+        if not kept_docs:
+            kept_docs = [(reranked[0][0]["doc_id"], float(reranked[0][1]))]
 
-    top_score = float(reranked[0][1]) if reranked else 0.0
-    low_confidence = top_score < CE_CONFIDENCE
-    cutoff_info = {
-        "method": "cross_encoder_floor",
-        "kept": len(kept_docs),
-        "total_candidates": len(reranked),
-        "low_confidence": low_confidence,
-        "floor": CE_SCORE_FLOOR,
-        "top_score": round(top_score, 4),
-    }
-    final_docs = kept_docs
-    low_confidence = cutoff_info.get("low_confidence", False)
+        top_score = float(reranked[0][1]) if reranked else 0.0
+        low_confidence = top_score < CE_CONFIDENCE
+        relevant_doc_ids = [doc_id for doc_id, _ in kept_docs]
+        relevant_chunk_docs = [chunk_map[did] for did in relevant_doc_ids if did in chunk_map]
 
-    # Map back to chunk docs in reranked order
-    relevant_doc_ids = [doc_id for doc_id, _ in final_docs]
-    relevant_chunk_docs = [chunk_map[did] for did in relevant_doc_ids if did in chunk_map]
-
-    steps.append({
-        "name": "Cross-Encoder Reranking",
-        "duration_ms": rerank_ms,
-        "data": {
-            "candidates_in": len(chunk_docs),
-            "reranked": [{"doc_id": d["doc_id"], "score": round(float(s), 4)} for d, s in reranked],
-            "cutoff": cutoff_info,
-            "selected": len(relevant_chunk_docs),
+        cutoff_info = {
+            "method": "cross_encoder_floor",
+            "kept": len(kept_docs),
+            "total_candidates": len(reranked),
             "low_confidence": low_confidence,
-            "documents": [{"title": chunk_map[did]["title"], "doc_id": did} for did in relevant_doc_ids if did in chunk_map],
-        },
-        "status": "pass" if relevant_chunk_docs and not low_confidence else "low_confidence" if low_confidence else "fail"
-    })
+            "floor": CE_SCORE_FLOOR,
+            "top_score": round(top_score, 4),
+        }
+
+        steps.append({
+            "name": "Cross-Encoder Reranking",
+            "duration_ms": rerank_ms,
+            "data": {
+                "candidates_in": len(chunk_docs),
+                "reranked": [{"doc_id": d["doc_id"], "score": round(float(s), 4)} for d, s in reranked],
+                "cutoff": cutoff_info,
+                "selected": len(relevant_chunk_docs),
+                "low_confidence": low_confidence,
+                "documents": [{"title": chunk_map[did]["title"], "doc_id": did} for did in relevant_doc_ids if did in chunk_map],
+            },
+            "status": "pass" if relevant_chunk_docs and not low_confidence else "low_confidence" if low_confidence else "fail"
+        })
+
+    else:
+        # --- Haiku LLM listwise reranker ---
+        retrieval_scores = {tc["doc_id"]: tc["score"] for tc in retrieval_debug["top_chunks"][:len(candidate_docs)]}
+        RERANK_MODEL = "claude-haiku"
+
+        if is_decomposed:
+            reranked = rerank_llm_multi(effective_query, sub_queries, chunk_docs,
+                                        doc_subquery_map, retrieval_scores,
+                                        top_k=6, model=RERANK_MODEL)
+        else:
+            reranked = rerank_llm(effective_query, chunk_docs, retrieval_scores,
+                                  top_k=6, model=RERANK_MODEL)
+        rerank_ms = round((time.time() - t0) * 1000)
+
+        low_confidence = False
+        relevant_doc_ids = [doc["doc_id"] for doc, _ in reranked]
+        relevant_chunk_docs = [chunk_map[did] for did in relevant_doc_ids if did in chunk_map]
+
+        cutoff_info = {
+            "method": "llm_reranker",
+            "kept": len(relevant_chunk_docs),
+            "total_candidates": len(chunk_docs),
+            "low_confidence": False,
+        }
+
+        steps.append({
+            "name": "LLM Reranking",
+            "duration_ms": rerank_ms,
+            "data": {
+                "candidates_in": len(chunk_docs),
+                "reranked": [{"doc_id": doc["doc_id"], "rank": rank} for doc, rank in reranked],
+                "cutoff": cutoff_info,
+                "selected": len(relevant_chunk_docs),
+                "low_confidence": low_confidence,
+                "documents": [{"title": chunk_map[did]["title"], "doc_id": did} for did in relevant_doc_ids if did in chunk_map],
+            },
+            "status": "pass" if relevant_chunk_docs else "fail"
+        })
 
     if not relevant_chunk_docs:
         return {
@@ -283,7 +346,7 @@ def answer(
             "total_time_ms": round((time.time() - start_time) * 1000)
         }
 
-    # Step 3b: If reranker confidence is low, ask a clarifying question
+    # Step 3b: If reranker confidence is low (Granite only), ask clarifying question
     if low_confidence:
         t0 = time.time()
         clarification = generate_clarification(effective_query, categories=categories, model=llm_model)
@@ -383,7 +446,7 @@ def answer(
 
     return {
         "query": query,
-        "effective_query": None,
+        "effective_query": effective_query if effective_query != query else None,
         "status": final_status,
         "answer": generation["answer"],
         "sources": generation["sources"],

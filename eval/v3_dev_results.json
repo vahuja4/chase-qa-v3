@@ -13,19 +13,24 @@
       "doc_012"
     ],
     "retrieved_docs": [
-      "doc_012"
+      "doc_012",
+      "doc_000",
+      "doc_011",
+      "doc_015",
+      "doc_001",
+      "doc_006"
     ],
     "v3_sources": [
       "doc_012"
     ],
-    "num_claims": 2,
+    "num_claims": 3,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -0.5275,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 25137,
-    "answer_preview": "The **lithium-ion batteries** in most EVs can lose **up to 40% of their range** in cold weather (below **20\u00b0F**), primarily due to increased power demands for heating, defrosting, and other systems ra"
+    "time_ms": 23974,
+    "answer_preview": "The documents don't specify an exact percentage for EV range drop in winter, but **range can decrease by up to 40%** in colder weather ([0]). This is due to slower chemical reactions in lithium-ion ba"
   },
   {
     "id": 2,
@@ -41,19 +46,25 @@
       "doc_056"
     ],
     "retrieved_docs": [
-      "doc_056"
+      "doc_056",
+      "doc_061",
+      "doc_057",
+      "doc_059",
+      "doc_051",
+      "doc_049"
     ],
     "v3_sources": [
-      "doc_056"
+      "doc_056",
+      "doc_061"
     ],
-    "num_claims": 8,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 1.3824,
+    "num_claims": 5,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 14602,
-    "answer_preview": "Private Mortgage Insurance (PMI) is an insurance policy lenders require when your down payment is less than 20% of the home\u2019s value, protecting them if you default on the loan. To remove PMI for a Cha"
+    "time_ms": 14853,
+    "answer_preview": "Private Mortgage Insurance (PMI) is an extra fee added to your monthly mortgage payment when your down payment is less than 20%, protecting the lender if you default. To remove PMI from a Chase loan, "
   },
   {
     "id": 3,
@@ -61,26 +72,34 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
-    "eval": "FAIL",
+    "status": "partial",
+    "eval": "PASS",
     "correct_scope": true,
-    "source_match": false,
+    "source_match": true,
     "golden_sources": [
       "doc_017",
       "doc_029"
     ],
     "retrieved_docs": [
-      "doc_017"
+      "doc_017",
+      "doc_029",
+      "doc_044",
+      "doc_027",
+      "doc_049",
+      "doc_061"
     ],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -3.9637,
-    "low_confidence": true,
-    "time_ms": 4566,
-    "answer_preview": "Are you looking to understand how APY and interest rates differ in savings accounts, CDs, or other financial products? Or do you want to know which one is better for earning money?"
+    "v3_sources": [
+      "doc_017",
+      "doc_029"
+    ],
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 13516,
+    "answer_preview": "The **interest rate** is the base percentage of earnings on your savings (or cost of borrowing for loans), calculated only on the principal [0]. The **Annual Percentage Yield (APY)** accounts for **co"
   },
   {
     "id": 4,
@@ -97,20 +116,26 @@
     ],
     "retrieved_docs": [
       "doc_002",
-      "doc_003"
+      "doc_003",
+      "doc_001",
+      "doc_005",
+      "doc_037",
+      "doc_004"
     ],
     "v3_sources": [
       "doc_002",
-      "doc_003"
+      "doc_003",
+      "doc_001",
+      "doc_004"
     ],
-    "num_claims": 5,
-    "num_inferences": 3,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 3.9443,
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 12593,
-    "answer_preview": "Buying a car before a house can **negatively impact mortgage approval** due to potential credit score drops from missed payments or recent hard inquiries ([0]). It may also **raise your debt-to-income"
+    "time_ms": 13305,
+    "answer_preview": "Buying a car before a house can be a **bad idea** if it negatively impacts your mortgage approval. A car loan may lower your credit score due to missed payments or recent hard inquiries ([0]), and inc"
   },
   {
     "id": 5,
@@ -119,27 +144,37 @@
     "is_vague": false,
     "expected_behavior": null,
     "status": "partial",
-    "eval": "FAIL",
+    "eval": "PASS",
     "correct_scope": true,
-    "source_match": false,
+    "source_match": true,
     "golden_sources": [
       "doc_032",
       "doc_030"
     ],
     "retrieved_docs": [
-      "doc_032"
+      "doc_032",
+      "doc_034",
+      "doc_030",
+      "doc_003",
+      "doc_035",
+      "doc_033"
     ],
     "v3_sources": [
-      "doc_032"
+      "doc_032",
+      "doc_034",
+      "doc_030",
+      "doc_003",
+      "doc_035",
+      "doc_033"
     ],
     "num_claims": 6,
-    "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 5.271,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11180,
-    "answer_preview": "With a **520 credit score** (classified as **'poor' by FICO** and **'subprime' by VantageScore** [0]), your options are limited but not impossible. You can **check your credit report for errors** and "
+    "time_ms": 15973,
+    "answer_preview": "With a **520 credit score**, you may face challenges qualifying for loans or credit cards, renting apartments, securing insurance, or even getting certain jobs ([0]). However, you can still take steps"
   },
   {
     "id": 6,
@@ -147,7 +182,7 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
+    "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
     "source_match": true,
@@ -155,17 +190,24 @@
       "doc_059"
     ],
     "retrieved_docs": [
+      "doc_059",
+      "doc_048",
+      "doc_051",
+      "doc_049",
+      "doc_056",
+      "doc_061"
+    ],
+    "v3_sources": [
       "doc_059"
     ],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -4.677,
-    "low_confidence": true,
-    "time_ms": 3941,
-    "answer_preview": "Are you looking for a simple explanation of how amortization works on a mortgage, or do you want to know how it affects your monthly payments and interest over time?"
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 10347,
+    "answer_preview": "Amortization on a mortgage refers to a **fixed repayment schedule** where each monthly payment covers both **principal and interest**, with the **interest portion decreasing over time** as the princip"
   },
   {
     "id": 7,
@@ -181,19 +223,24 @@
       "doc_043"
     ],
     "retrieved_docs": [
-      "doc_043"
+      "doc_043",
+      "doc_041",
+      "doc_042",
+      "doc_046",
+      "doc_025",
+      "doc_047"
     ],
     "v3_sources": [
       "doc_043"
     ],
-    "num_claims": 4,
+    "num_claims": 5,
     "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 8.5659,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 8762,
-    "answer_preview": "To avoid credit card skimmers at gas stations, **inspect the card reader for signs of tampering** (e.g., loose attachments, broken tamper-evident stickers, or unusual appearance) **[0]**. If it looks "
+    "time_ms": 12193,
+    "answer_preview": "To avoid credit card skimmers at gas stations, **inspect the card reader for signs of tampering** (e.g., loose attachments, unusual stickers) and **avoid using it if anything looks suspicious**\u2014skimme"
   },
   {
     "id": 8,
@@ -209,19 +256,24 @@
       "doc_048"
     ],
     "retrieved_docs": [
-      "doc_048"
+      "doc_048",
+      "doc_059",
+      "doc_061",
+      "doc_049",
+      "doc_051",
+      "doc_056"
     ],
     "v3_sources": [
       "doc_048"
     ],
-    "num_claims": 4,
+    "num_claims": 3,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -2.567,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 12693,
-    "answer_preview": "A **20-year mortgage saves more on interest than a 30-year mortgage** *if refinanced within the first 10 years* (e.g., from a 30-year to a 20-year term) **and you can afford the higher monthly payment"
+    "time_ms": 14547,
+    "answer_preview": "A **20-year fixed-rate mortgage** saves more in total interest compared to a **30-year fixed-rate mortgage**\u2014**$227,197 vs. $558,036**\u2014but requires **higher monthly payments** ($3,484 vs. $2,661). How"
   },
   {
     "id": 9,
@@ -237,19 +289,24 @@
       "doc_040"
     ],
     "retrieved_docs": [
-      "doc_040"
+      "doc_040",
+      "doc_018",
+      "doc_034",
+      "doc_030",
+      "doc_032",
+      "doc_041"
     ],
     "v3_sources": [
       "doc_040"
     ],
-    "num_claims": 4,
+    "num_claims": 3,
     "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 5.6039,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 8688,
-    "answer_preview": "Your **on-time electric bills alone do NOT directly help your credit score** unless reported through a **third-party service** (e.g., Experian Boost, UltraFICO) that adds eligible utility payments to "
+    "time_ms": 12069,
+    "answer_preview": "Your **on-time electric bills do NOT directly help your credit score** unless reported through **third-party services** (e.g., Experian Boost, utility-specific programs) that add eligible utility paym"
   },
   {
     "id": 10,
@@ -265,19 +322,24 @@
       "doc_028"
     ],
     "retrieved_docs": [
-      "doc_028"
+      "doc_028",
+      "doc_027",
+      "doc_016",
+      "doc_023",
+      "doc_020",
+      "doc_025"
     ],
     "v3_sources": [
       "doc_028"
     ],
-    "num_claims": 6,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 6.6702,
+    "num_claims": 5,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 98409,
-    "answer_preview": "Safe deposit boxes are **not ideal** for storing cash (uninsured, no interest), perishable items (risk of spoilage), electronics (no climate control), **emergency items** like passports (limited acces"
+    "time_ms": 11949,
+    "answer_preview": "A safe deposit box is **not ideal** for storing **cash** (as it lacks federal insurance and interest earnings) **[0]**, **perishable items** (due to no climate control) **[0]**, **electronics** (risk "
   },
   {
     "id": 11,
@@ -293,19 +355,24 @@
       "doc_025"
     ],
     "retrieved_docs": [
-      "doc_025"
+      "doc_025",
+      "doc_021",
+      "doc_039",
+      "doc_041",
+      "doc_047",
+      "doc_043"
     ],
     "v3_sources": [
       "doc_025"
     ],
-    "num_claims": 5,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 0.3341,
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 12082,
-    "answer_preview": "The call **could be a scam** if it was unsolicited (e.g., you didn\u2019t initiate contact) or if the caller asked for **remote access** to your devices/accounts to 'fix' an issue. **[0]** explicitly warns"
+    "time_ms": 10101,
+    "answer_preview": "The call you received is **most likely a scam** if it was unsolicited and involved urgent requests for remote access to your devices or accounts ([0]). Chase Bank **will never** ask for remote access "
   },
   {
     "id": 12,
@@ -313,7 +380,7 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
+    "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
     "source_match": true,
@@ -321,17 +388,25 @@
       "doc_029"
     ],
     "retrieved_docs": [
+      "doc_044",
+      "doc_029",
+      "doc_017",
+      "doc_027",
+      "doc_059",
+      "doc_051"
+    ],
+    "v3_sources": [
+      "doc_044",
       "doc_029"
     ],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -6.9532,
-    "low_confidence": true,
-    "time_ms": 4301,
-    "answer_preview": "Got it! Do you want to know how compound interest makes your money grow over time, or are you curious about how it compares to simple interest? Maybe you\u2019d like an example of how it works with savings"
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 7885,
+    "answer_preview": "Compound interest is like a **money snowball**\u2014it helps your savings grow faster because the interest you earn **also earns interest** over time. For example, if you put **$100 in a savings account** "
   },
   {
     "id": 13,
@@ -347,19 +422,27 @@
       "doc_041"
     ],
     "retrieved_docs": [
-      "doc_041"
+      "doc_041",
+      "doc_044",
+      "doc_047",
+      "doc_030",
+      "doc_046",
+      "doc_018"
     ],
     "v3_sources": [
-      "doc_041"
+      "doc_041",
+      "doc_047",
+      "doc_046",
+      "doc_018"
     ],
-    "num_claims": 5,
+    "num_claims": 6,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 5.7023,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11628,
-    "answer_preview": "For your first credit card, **pay your balance in full each month** to avoid interest charges and build responsible credit habits ([0]). **Regularly monitor your credit score** and **review monthly st"
+    "time_ms": 13055,
+    "answer_preview": "For your first credit card, **activate it, set up online access, and understand your credit limit and interest rate** ([0]). **Pay your balance in full each month** to avoid interest charges and build"
   },
   {
     "id": 14,
@@ -367,7 +450,7 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
+    "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
     "source_match": true,
@@ -375,17 +458,24 @@
       "doc_062"
     ],
     "retrieved_docs": [
+      "doc_062",
+      "doc_055",
+      "doc_054",
+      "doc_052",
+      "doc_057",
+      "doc_053"
+    ],
+    "v3_sources": [
       "doc_062"
     ],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -6.351,
-    "low_confidence": true,
-    "time_ms": 4270,
-    "answer_preview": "Are you looking to start a home-based business but unsure how zoning laws might affect your mortgage or property use? Or do you want to know if there\u2019s a way to modify zoning laws to accommodate your "
+    "num_claims": 3,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 12398,
+    "answer_preview": "Zoning laws are local regulations that dictate how land can be used, including whether you can run a business from home ([0]). If your current zoning prohibits it, you may need to **petition your loca"
   },
   {
     "id": 15,
@@ -401,19 +491,25 @@
       "doc_050"
     ],
     "retrieved_docs": [
-      "doc_050"
+      "doc_050",
+      "doc_025",
+      "doc_057",
+      "doc_023",
+      "doc_022",
+      "doc_051"
     ],
     "v3_sources": [
-      "doc_050"
+      "doc_050",
+      "doc_025"
     ],
     "num_claims": 3,
     "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 2.8038,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 8266,
-    "answer_preview": "An **escrow refund check** is real and typically sent by your mortgage provider when they\u2019ve collected more than needed for your property taxes and homeowner\u2019s insurance in your escrow account. This h"
+    "time_ms": 11480,
+    "answer_preview": "An **escrow refund check** is a real and legitimate form of communication from your mortgage provider (e.g., Chase) when they return excess funds collected in your escrow account for property taxes an"
   },
   {
     "id": 16,
@@ -421,7 +517,7 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
+    "status": "partial",
     "eval": "PASS",
     "correct_scope": true,
     "source_match": true,
@@ -429,17 +525,24 @@
       "doc_060"
     ],
     "retrieved_docs": [
+      "doc_060",
+      "doc_061",
+      "doc_059",
+      "doc_051",
+      "doc_048",
+      "doc_052"
+    ],
+    "v3_sources": [
       "doc_060"
     ],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -3.12,
-    "low_confidence": true,
-    "time_ms": 3930,
-    "answer_preview": "Are you looking to understand how VA seller concessions work, or do you want to know how they might impact your mortgage or home purchase?"
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 10137,
+    "answer_preview": "VA **seller concessions** are contributions from sellers or builders toward a buyer\u2019s closing costs or fees, reducing upfront expenses for eligible veterans or service members. These concessions can i"
   },
   {
     "id": 17,
@@ -456,20 +559,25 @@
     ],
     "retrieved_docs": [
       "doc_039",
-      "doc_047"
+      "doc_047",
+      "doc_030",
+      "doc_025",
+      "doc_041",
+      "doc_043"
     ],
     "v3_sources": [
       "doc_039",
-      "doc_047"
+      "doc_047",
+      "doc_025"
     ],
     "num_claims": 4,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 8.1285,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11535,
-    "answer_preview": "You need **both** depending on your goals. **Credit monitoring** (from [0]) tracks changes to your credit reports (e.g., new accounts, hard checks, late payments) and alerts you to unfamiliar activity"
+    "time_ms": 14948,
+    "answer_preview": "You need **both** depending on your goals. **Credit monitoring** (from [0] and [1]) tracks changes to your credit reports (e.g., new accounts, hard checks, or delinquent payments) and alerts you to po"
   },
   {
     "id": 18,
@@ -485,19 +593,24 @@
       "doc_049"
     ],
     "retrieved_docs": [
-      "doc_049"
+      "doc_049",
+      "doc_059",
+      "doc_048",
+      "doc_061",
+      "doc_051",
+      "doc_056"
     ],
     "v3_sources": [
       "doc_049"
     ],
-    "num_claims": 4,
+    "num_claims": 3,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 6.3648,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11365,
-    "answer_preview": "A **15/15 Adjustable-Rate Mortgage (ARM)** is a **hybrid loan** where the interest rate is fixed for the **first 15 years**, then adjusts **once** at the 15-year mark and remains at that new rate for "
+    "time_ms": 13048,
+    "answer_preview": "A **15/15 Adjustable-Rate Mortgage (ARM)** is a **30-year hybrid loan** where the interest rate is fixed for the **first 15 years** and then adjusts **once** at the 15-year mark, remaining at that new"
   },
   {
     "id": 19,
@@ -513,19 +626,25 @@
       "doc_024"
     ],
     "retrieved_docs": [
-      "doc_024"
+      "doc_024",
+      "doc_023",
+      "doc_026",
+      "doc_051",
+      "doc_061",
+      "doc_027"
     ],
     "v3_sources": [
-      "doc_024"
+      "doc_024",
+      "doc_023"
     ],
-    "num_claims": 2,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -2.9945,
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 6981,
-    "answer_preview": "Chase Bank does not provide details on money order max amounts or purchase locations in these documents. **However**, [0] states that money orders are typically capped at **$1,000** and must be purcha"
+    "time_ms": 9176,
+    "answer_preview": "The **maximum amount** for a Chase money order is **$1,000** [0]. Money orders can be purchased **in person** at Chase branches, credit unions, or other participating locations (e.g., retail stores, g"
   },
   {
     "id": 20,
@@ -541,19 +660,24 @@
       "doc_002"
     ],
     "retrieved_docs": [
-      "doc_002"
+      "doc_002",
+      "doc_001",
+      "doc_036",
+      "doc_037",
+      "doc_003",
+      "doc_005"
     ],
     "v3_sources": [
       "doc_002"
     ],
     "num_claims": 2,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -1.4974,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 9969,
-    "answer_preview": "A car loan **can raise your debt-to-income (DTI) ratio**, which may complicate mortgage approval depending on your financial standing ([0]). While not explicitly stated, this suggests lenders may view"
+    "time_ms": 9508,
+    "answer_preview": "A car loan **will likely raise your debt-to-income (DTI) ratio**, which can complicate mortgage approval depending on your financial standing ([0]). While this may not always disqualify you, lenders p"
   },
   {
     "id": 21,
@@ -574,7 +698,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 2020,
+    "time_ms": 2165,
     "answer_preview": ""
   },
   {
@@ -596,7 +720,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 2227,
+    "time_ms": 1332,
     "answer_preview": ""
   },
   {
@@ -618,7 +742,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 2150,
+    "time_ms": 1415,
     "answer_preview": ""
   },
   {
@@ -640,7 +764,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1381,
+    "time_ms": 1368,
     "answer_preview": ""
   },
   {
@@ -649,23 +773,21 @@
     "expected_oos": true,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
-    "eval": "FAIL",
-    "correct_scope": false,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
     "source_match": null,
     "golden_sources": [],
-    "retrieved_docs": [
-      "doc_048"
-    ],
+    "retrieved_docs": [],
     "v3_sources": [],
     "num_claims": 0,
     "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -5.3853,
-    "low_confidence": true,
-    "time_ms": 4661,
-    "answer_preview": "Are you looking for steps to remove your husband\u2019s name from the mortgage, or do you need help understanding how this might affect your credit or future homeownership?"
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1528,
+    "answer_preview": ""
   },
   {
     "id": 26,
@@ -686,7 +808,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 2046,
+    "time_ms": 1567,
     "answer_preview": ""
   },
   {
@@ -708,7 +830,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 2162,
+    "time_ms": 1186,
     "answer_preview": ""
   },
   {
@@ -730,7 +852,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1902,
+    "time_ms": 1329,
     "answer_preview": ""
   }
 ]

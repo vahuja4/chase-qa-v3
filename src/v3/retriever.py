@@ -20,14 +20,13 @@ applies two independent filters and takes the stricter result:
 The stricter of the two is used, with a floor of `min_docs` (default 1)
 to guarantee the generator always receives at least one document.
 
-See eval/retrieval_cutoff.md for the full design rationale.
 """
 
 import json
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from v3.embeddings import load_embeddings, encode_query, cosine_similarity
+from v3.embeddings import load_embeddings, encode_query, cosine_similarity, embeddings_path_for
 
 
 # Cached BM25 index and chunk data
@@ -208,7 +207,7 @@ def retrieve(
     embedding_weight: float = 0.8,
     skip_cutoff: bool = False,
     chunks_path: str = "data/v3_chunks.json",
-    embeddings_path: str = "data/v3_embeddings.npz"
+    embeddings_path: str = None
 ) -> tuple:
     """
     Hybrid retrieval: embedding + BM25 on chunks, then map to parent docs.
@@ -227,7 +226,7 @@ def retrieve(
     """
     # Load data
     chunks = _load_chunks(chunks_path)
-    emb_data = load_embeddings(embeddings_path)
+    emb_data = load_embeddings(embeddings_path or embeddings_path_for())
     embeddings_matrix = emb_data["embeddings"]
     chunk_doc_ids = emb_data["doc_ids"]
 
@@ -325,6 +324,161 @@ def retrieve(
                 "doc_id": doc_id,
                 "score": round(score, 4),
                 "best_chunk": doc_best_chunks.get(doc_id, {})
+            }
+            for doc_id, score in sorted_docs
+        ]
+    }
+
+    return result_docs, debug_info
+
+
+def retrieve_multi(
+    queries: list,
+    documents: list,
+    categories: list = None,
+    top_k: int = 10,
+    embedding_weight: float = 0.8,
+    chunks_path: str = "data/v3_chunks.json",
+    embeddings_path: str = None
+) -> tuple:
+    """
+    Retrieve for multiple sub-queries and merge results.
+
+    Runs embedding+BM25 retrieval for each sub-query independently, then
+    merges candidates by taking the max score per doc across all sub-queries.
+    This expands the candidate pool so the cross-encoder can find relevant
+    docs that no single query would surface alone.
+
+    Args:
+        queries: List of sub-queries (from decomposer)
+        documents: Full document corpus
+        categories: Category filter
+        top_k: Total docs to return from merged pool
+        embedding_weight: Weight for embedding vs BM25
+        chunks_path: Path to chunks JSON
+        embeddings_path: Path to embeddings NPZ
+
+    Returns:
+        (list of doc dicts, debug_info dict)
+    """
+    if len(queries) <= 1:
+        # Single query — use normal retrieval
+        return retrieve(
+            queries[0], documents, categories=categories,
+            top_k=top_k, embedding_weight=embedding_weight,
+            skip_cutoff=True,
+            chunks_path=chunks_path, embeddings_path=embeddings_path
+        )
+
+    # Load shared data once
+    chunks = _load_chunks(chunks_path)
+    emb_data = load_embeddings(embeddings_path or embeddings_path_for())
+    embeddings_matrix = emb_data["embeddings"]
+    chunk_doc_ids = emb_data["doc_ids"]
+    bm25 = _get_bm25(chunks)
+
+    # Build category mask once
+    if categories:
+        category_set = set(categories)
+        mask = np.array([chunk["category"] in category_set for chunk in chunks])
+    else:
+        mask = np.ones(len(chunks), dtype=bool)
+
+    # Merged doc scores: doc_id → max score across all sub-queries
+    merged_doc_scores = {}
+    merged_best_chunks = {}
+    doc_best_subquery = {}  # doc_id → sub-query that gave it the highest score
+    per_query_debug = []
+
+    for sq in queries:
+        # Embedding scores for this sub-query
+        query_vec = encode_query(sq)
+        emb_scores = cosine_similarity(query_vec, embeddings_matrix)
+
+        # BM25 scores for this sub-query
+        bm25_scores = bm25.get_scores(_tokenize(sq))
+
+        # Normalize within filtered set
+        filtered_emb = emb_scores.copy()
+        filtered_bm25 = bm25_scores.copy()
+        filtered_emb[~mask] = -1
+        filtered_bm25[~mask] = 0
+
+        emb_valid = filtered_emb[mask]
+        if len(emb_valid) > 0:
+            emb_min, emb_max = emb_valid.min(), emb_valid.max()
+            if emb_max > emb_min:
+                norm_emb = (filtered_emb - emb_min) / (emb_max - emb_min)
+            else:
+                norm_emb = np.zeros_like(filtered_emb)
+            norm_emb[~mask] = 0
+        else:
+            norm_emb = np.zeros_like(filtered_emb)
+
+        bm25_valid = filtered_bm25[mask]
+        bm25_max = bm25_valid.max() if len(bm25_valid) > 0 else 0
+        if bm25_max > 0:
+            norm_bm25 = filtered_bm25 / bm25_max
+        else:
+            norm_bm25 = np.zeros_like(filtered_bm25)
+        norm_bm25[~mask] = 0
+
+        bm25_weight = 1.0 - embedding_weight
+        combined = embedding_weight * norm_emb + bm25_weight * norm_bm25
+
+        # Chunk→Doc aggregation for this sub-query
+        sq_doc_scores = {}
+        sq_best_chunks = {}
+        for idx in range(len(chunks)):
+            if not mask[idx]:
+                continue
+            doc_id = chunk_doc_ids[idx]
+            score = float(combined[idx])
+            if doc_id not in sq_doc_scores or score > sq_doc_scores[doc_id]:
+                sq_doc_scores[doc_id] = score
+                sq_best_chunks[doc_id] = {
+                    "chunk_id": f"{doc_id}_{chunks[idx]['chunk_index']}",
+                    "chunk_index": chunks[idx]["chunk_index"],
+                    "score": score,
+                    "emb_score": float(emb_scores[idx]),
+                    "bm25_score": float(bm25_scores[idx]),
+                    "contextual_header": chunks[idx].get("contextual_header", ""),
+                    "text": chunks[idx]["text"]
+                }
+
+        # Track top docs per sub-query for debug
+        sq_top = sorted(sq_doc_scores.items(), key=lambda x: x[1], reverse=True)[:6]
+        per_query_debug.append({
+            "sub_query": sq,
+            "top_docs": [{"doc_id": did, "score": round(s, 4)} for did, s in sq_top]
+        })
+
+        # Merge into global pool: keep max score per doc
+        for doc_id, score in sq_doc_scores.items():
+            if doc_id not in merged_doc_scores or score > merged_doc_scores[doc_id]:
+                merged_doc_scores[doc_id] = score
+                merged_best_chunks[doc_id] = sq_best_chunks[doc_id]
+                doc_best_subquery[doc_id] = sq
+
+    # Sort merged pool and take top_k
+    sorted_docs = sorted(merged_doc_scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
+    selected_doc_ids = [doc_id for doc_id, _ in sorted_docs]
+
+    # Map to full docs
+    doc_map = {d["doc_id"]: d for d in documents}
+    result_docs = [doc_map[did] for did in selected_doc_ids if did in doc_map]
+
+    debug_info = {
+        "total_chunks": len(chunks),
+        "filtered_chunks": int(mask.sum()),
+        "cutoff": {"method": "skipped", "kept": len(sorted_docs)},
+        "decomposed_queries": per_query_debug,
+        "doc_best_subquery": doc_best_subquery,
+        "top_chunks": [
+            {
+                "doc_id": doc_id,
+                "score": round(score, 4),
+                "best_chunk": merged_best_chunks.get(doc_id, {})
             }
             for doc_id, score in sorted_docs
         ]

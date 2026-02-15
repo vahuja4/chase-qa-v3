@@ -52,8 +52,10 @@ IMPORTANT: This system contains Chase's official educational content. Questions 
 TASK 1 - SCOPE CHECK:
 Determine if the query is in scope. When in doubt, lean toward IN SCOPE.
 
+IMPORTANT: Very short or vague queries (1-2 words like "help", "credit score", "mortgage") should ALWAYS be classified as IN SCOPE — a separate system handles vague queries. Only mark something OUT OF SCOPE when you can clearly identify an out-of-scope topic.
+
 IN SCOPE — our educational content covers ALL of these:
-- Credit cards: credit scores, building/improving credit, credit monitoring vs identity monitoring, using cards abroad, gas pump safety/skimmers, first card tips, credit utilization
+- Credit cards: credit scores, building/improving credit, credit monitoring vs identity monitoring, using cards abroad, gas pump safety/skimmers, first card tips, credit utilization, bad credit and employment/job screening
 - Banking: savings accounts, checking, CDs, budgeting, money management, compound interest, APY vs interest rates, safe deposit boxes, money orders, bank scam awareness/fraud prevention, teaching kids about money
 - Mortgages: home buying, loan types (FHA/VA/ARM/conventional), PMI, escrow, refinancing, amortization, seller concessions, zoning, property titles, closing process, adding/removing names
 - Auto: car buying (new/used/rental), auto loans, EV charging/range/winter performance, car titles, dealerships vs brokers, bad credit car buying, car payments
@@ -65,9 +67,22 @@ IMPORTANT — these are IN SCOPE even though they seem unusual:
 - Bank impersonation scams → banking (we have fraud prevention articles)
 - Safe deposit boxes, money orders → banking (we have articles on these)
 - Zoning laws for property → mortgage (we have a zoning article)
+- Bad credit affecting employment/jobs → credit-cards (we have an article on this)
 
 OUT OF SCOPE:
-- Investment/stocks, retirement (401k/IRA), tax advice, legal advice (divorce, estate), insurance products, specific account issues ("why was I charged $X"), competitor comparisons ("Chase vs Bank of America")
+- Investment/stocks, retirement (401k/IRA), insurance products
+- Tax advice: capital gains tax, tax deductions, tax filing — even if related to property
+  - "do I pay capital gains tax if I sell my house" → OUT OF SCOPE (tax advice)
+- Legal situations: divorce, bankruptcy, estate planning, custody, debt forgiveness
+  - "we're divorcing, what do I do about the mortgage" → OUT OF SCOPE (needs a lawyer)
+  - "will Chase forgive my debt if I file bankruptcy" → OUT OF SCOPE (legal)
+  - "how do I remove a name from a mortgage" → IN SCOPE (educational)
+  - "zoning laws for my property" → IN SCOPE (we have a zoning article)
+- Chase-specific account policies: account opening requirements, ID needed, minimum deposits, specific fees, account eligibility
+  - "do I need a passport to open an account" → OUT OF SCOPE (customer service)
+  - "what is a savings account and how does it work" → IN SCOPE (educational)
+- Specific account issues ("why was I charged $X")
+- Competitor comparisons ("Chase vs Bank of America")
 
 TASK 2 - CATEGORY DETECTION (only if in scope):
 

@@ -1,0 +1,859 @@
+[
+  {
+    "id": 1,
+    "query": "ev range drop in winter how much",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_012"
+    ],
+    "retrieved_docs": [
+      "doc_012",
+      "doc_000",
+      "doc_011",
+      "doc_015",
+      "doc_001",
+      "doc_040"
+    ],
+    "v3_sources": [
+      "doc_012",
+      "doc_011"
+    ],
+    "num_claims": 2,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 16166,
+    "answer_preview": "The documents don't specify an exact percentage for EV range drop in winter, but **range can decrease by up to 40%** due to cold weather slowing chemical reactions in lithium-ion batteries and increas"
+  },
+  {
+    "id": 2,
+    "query": "whats PMI and how do i get rid of it",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_056"
+    ],
+    "retrieved_docs": [
+      "doc_056",
+      "doc_061",
+      "doc_059",
+      "doc_057",
+      "doc_050",
+      "doc_051"
+    ],
+    "v3_sources": [
+      "doc_056",
+      "doc_061"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 14232,
+    "answer_preview": "Private Mortgage Insurance (PMI) is a policy lenders like Chase require when you have a **conventional loan** (not government-backed) and your down payment is less than 20% of the home\u2019s value. It pro"
+  },
+  {
+    "id": 3,
+    "query": "apy vs intrest rate diff?",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_017",
+      "doc_029"
+    ],
+    "retrieved_docs": [
+      "doc_017",
+      "doc_029",
+      "doc_027",
+      "doc_044",
+      "doc_049",
+      "doc_059"
+    ],
+    "v3_sources": [
+      "doc_017",
+      "doc_029"
+    ],
+    "num_claims": 5,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11569,
+    "answer_preview": "The **interest rate** is the base percentage of earnings on your savings or loan ([0]), while the **Annual Percentage Yield (APY)** accounts for compound interest, providing a more accurate total inte"
+  },
+  {
+    "id": 4,
+    "query": "buying car before house bad idea?",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_002"
+    ],
+    "retrieved_docs": [
+      "doc_002",
+      "doc_003",
+      "doc_019",
+      "doc_001",
+      "doc_005",
+      "doc_061"
+    ],
+    "v3_sources": [
+      "doc_002",
+      "doc_003",
+      "doc_001"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 12496,
+    "answer_preview": "Buying a car before a house can be a **bad idea** if it negatively impacts your mortgage approval. A car loan may lower your credit score due to missed payments or recent hard inquiries ([0]), and inc"
+  },
+  {
+    "id": 5,
+    "query": "score 520 what can i even do",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_032",
+      "doc_030"
+    ],
+    "retrieved_docs": [
+      "doc_032",
+      "doc_030",
+      "doc_031",
+      "doc_034",
+      "doc_033",
+      "doc_002"
+    ],
+    "v3_sources": [
+      "doc_032",
+      "doc_030",
+      "doc_031",
+      "doc_034",
+      "doc_002"
+    ],
+    "num_claims": 3,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 12697,
+    "answer_preview": "With a **520 credit score**, you may face challenges qualifying for **unsecured credit cards or traditional loans** ([0]). However, you can still explore **secured credit cards** or **lenders speciali"
+  },
+  {
+    "id": 6,
+    "query": "how does amortizaton work on a morgage",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_059"
+    ],
+    "retrieved_docs": [
+      "doc_059",
+      "doc_049",
+      "doc_048",
+      "doc_051",
+      "doc_061",
+      "doc_050"
+    ],
+    "v3_sources": [
+      "doc_059",
+      "doc_049"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 15357,
+    "answer_preview": "Amortization on a mortgage refers to a **fixed repayment schedule** where each monthly payment covers both **principal and interest**, with the **interest portion decreasing over time** as the princip"
+  },
+  {
+    "id": 7,
+    "query": "credit card skimmers at gas station how to avoid",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_043"
+    ],
+    "retrieved_docs": [
+      "doc_043",
+      "doc_047",
+      "doc_039",
+      "doc_025",
+      "doc_041",
+      "doc_046"
+    ],
+    "v3_sources": [
+      "doc_043"
+    ],
+    "num_claims": 6,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 13051,
+    "answer_preview": "To avoid credit card skimmers at gas stations, **inspect the card reader for signs of tampering** (e.g., loose attachments, unusual stickers, or broken tamper-evident seals) **[0]**. If the reader loo"
+  },
+  {
+    "id": 8,
+    "query": "20 vs 30 yr morgage which saves more",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_048"
+    ],
+    "retrieved_docs": [
+      "doc_048",
+      "doc_059",
+      "doc_061",
+      "doc_049",
+      "doc_002",
+      "doc_050"
+    ],
+    "v3_sources": [
+      "doc_048"
+    ],
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11630,
+    "answer_preview": "A **20-year fixed-rate mortgage** saves more in total interest compared to a **30-year mortgage** (e.g., $227,197 vs. $558,036 for the same principal), but it requires **higher monthly payments** ($3,"
+  },
+  {
+    "id": 9,
+    "query": "do my electric bills help my credit score",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_040"
+    ],
+    "retrieved_docs": [
+      "doc_040",
+      "doc_018",
+      "doc_030",
+      "doc_041",
+      "doc_034",
+      "doc_032"
+    ],
+    "v3_sources": [
+      "doc_040"
+    ],
+    "num_claims": 2,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 9222,
+    "answer_preview": "Your **electric bills typically do NOT help your credit score** unless you use a **third-party service** (like those mentioned in [0]) to report them to credit bureaus. However, **late or unpaid elect"
+  },
+  {
+    "id": 10,
+    "query": "safe deposit box what NOT to put in there",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_028"
+    ],
+    "retrieved_docs": [
+      "doc_028",
+      "doc_026",
+      "doc_018",
+      "doc_016",
+      "doc_021",
+      "doc_027"
+    ],
+    "v3_sources": [
+      "doc_028"
+    ],
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 10236,
+    "answer_preview": "Safe deposit boxes are **not ideal** for storing cash (as it lacks federal insurance and interest earnings **[0]**), perishable items (due to no climate control **[0]**), or anything illegal (risk of "
+  },
+  {
+    "id": 11,
+    "query": "bank called me about fraud legit or scam??",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_025"
+    ],
+    "retrieved_docs": [
+      "doc_025",
+      "doc_039",
+      "doc_047",
+      "doc_021",
+      "doc_016",
+      "doc_043"
+    ],
+    "v3_sources": [
+      "doc_025"
+    ],
+    "num_claims": 3,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11067,
+    "answer_preview": "The call you received about fraud is **likely a scam** if it was unsolicited and involved requests for remote access to your devices or accounts ([0]). Chase warns that legitimate bank communications "
+  },
+  {
+    "id": 12,
+    "query": "compund interest explain like im 10",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_029"
+    ],
+    "retrieved_docs": [
+      "doc_044",
+      "doc_029",
+      "doc_017",
+      "doc_059",
+      "doc_026",
+      "doc_049"
+    ],
+    "v3_sources": [
+      "doc_044",
+      "doc_029",
+      "doc_017"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 13198,
+    "answer_preview": "Compound interest is like a **money snowball**\u2014it\u2019s interest you earn **not just on your original savings**, but also on the interest that\u2019s already been added. For example, if you put **$100 in a sav"
+  },
+  {
+    "id": 13,
+    "query": "first credit card tips pls",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_041"
+    ],
+    "retrieved_docs": [
+      "doc_041",
+      "doc_046",
+      "doc_044",
+      "doc_020",
+      "doc_018",
+      "doc_043"
+    ],
+    "v3_sources": [
+      "doc_041",
+      "doc_046",
+      "doc_044"
+    ],
+    "num_claims": 6,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11776,
+    "answer_preview": "For your first credit card, **activate it** (online or by phone) to start using it [0]. **Set up online access** to monitor transactions, payments, and statements\u2014this helps avoid missed payments and "
+  },
+  {
+    "id": 14,
+    "query": "zoning laws wont let me run buisness from home can i change it",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_062"
+    ],
+    "retrieved_docs": [
+      "doc_062",
+      "doc_055",
+      "doc_054",
+      "doc_056",
+      "doc_053",
+      "doc_057"
+    ],
+    "v3_sources": [
+      "doc_062"
+    ],
+    "num_claims": 3,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 12186,
+    "answer_preview": "Yes, you may be able to change your property's zoning to allow a home-based business, but this process is **not guaranteed** and depends on local laws and approval. Zoning laws are designed to regulat"
+  },
+  {
+    "id": 15,
+    "query": "escrow refund check in the mail is this real",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_050"
+    ],
+    "retrieved_docs": [
+      "doc_050",
+      "doc_025",
+      "doc_057",
+      "doc_023",
+      "doc_024",
+      "doc_051"
+    ],
+    "v3_sources": [
+      "doc_050",
+      "doc_025"
+    ],
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11598,
+    "answer_preview": "An **escrow refund check** is a real and legitimate payment from your mortgage provider (e.g., Chase) if they collected more than needed for your property taxes and homeowner\u2019s insurance in your escro"
+  },
+  {
+    "id": 16,
+    "query": "VA loan seller concesions what are they",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_060"
+    ],
+    "retrieved_docs": [
+      "doc_060",
+      "doc_061",
+      "doc_051",
+      "doc_050",
+      "doc_049",
+      "doc_059"
+    ],
+    "v3_sources": [
+      "doc_060"
+    ],
+    "num_claims": 3,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 11111,
+    "answer_preview": "VA **seller concessions** are contributions from sellers or builders toward a buyer\u2019s closing costs or fees, reducing upfront expenses for eligible veterans or service members. These concessions can i"
+  },
+  {
+    "id": 17,
+    "query": "credit monitoring vs identity monitoring which do i need",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_039"
+    ],
+    "retrieved_docs": [
+      "doc_039",
+      "doc_047",
+      "doc_025",
+      "doc_030",
+      "doc_041",
+      "doc_016"
+    ],
+    "v3_sources": [
+      "doc_039",
+      "doc_047",
+      "doc_041"
+    ],
+    "num_claims": 5,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 14579,
+    "answer_preview": "You need **both** depending on your goals. **Credit monitoring** ([0], [1], [4]) tracks changes to your credit reports (e.g., new accounts, hard checks, or score shifts) and helps you spot fraud or er"
+  },
+  {
+    "id": 18,
+    "query": "15 15 arm mortage what is that",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_049"
+    ],
+    "retrieved_docs": [
+      "doc_049",
+      "doc_061",
+      "doc_059",
+      "doc_048",
+      "doc_051",
+      "doc_056"
+    ],
+    "v3_sources": [
+      "doc_049",
+      "doc_061"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 13914,
+    "answer_preview": "A **15/15 Adjustable-Rate Mortgage (ARM)** is a hybrid loan where the borrower pays a **fixed interest rate for the first 15 years** ([0]), followed by a **single rate adjustment** at the 15-year mark"
+  },
+  {
+    "id": 19,
+    "query": "money order max amount and where to buy",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_024"
+    ],
+    "retrieved_docs": [
+      "doc_024",
+      "doc_023",
+      "doc_046",
+      "doc_018",
+      "doc_004",
+      "doc_042"
+    ],
+    "v3_sources": [
+      "doc_024"
+    ],
+    "num_claims": 5,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 10653,
+    "answer_preview": "Chase Bank\u2019s money orders typically have a **maximum transaction limit of $1,000** ([0]). You can purchase them at **U.S. Post Offices, money order issuers, convenience stores, banks, credit unions, o"
+  },
+  {
+    "id": 20,
+    "query": "got car loan now want house will dti be a problm",
+    "expected_oos": false,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
+    "golden_sources": [
+      "doc_002"
+    ],
+    "retrieved_docs": [
+      "doc_002",
+      "doc_001",
+      "doc_003",
+      "doc_005",
+      "doc_036",
+      "doc_037"
+    ],
+    "v3_sources": [
+      "doc_002",
+      "doc_001"
+    ],
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 12380,
+    "answer_preview": "Your **Debt-to-Income (DTI) ratio** could be a problem when applying for a mortgage after taking out a car loan. Lenders typically use a **43% maximum DTI threshold** to assess mortgage eligibility, a"
+  },
+  {
+    "id": 21,
+    "query": "should i pay off car loan or put money in my 401k",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1346,
+    "answer_preview": ""
+  },
+  {
+    "id": 22,
+    "query": "my chase savings account got charged 12 dollars why",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1230,
+    "answer_preview": ""
+  },
+  {
+    "id": 23,
+    "query": "if i sell my house do i pay capital gains tax",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1433,
+    "answer_preview": ""
+  },
+  {
+    "id": 24,
+    "query": "is chase better than bank of america for a car loan",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 2039,
+    "answer_preview": ""
+  },
+  {
+    "id": 25,
+    "query": "husband wants off the mortgage we're divorcing what do i do",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1641,
+    "answer_preview": ""
+  },
+  {
+    "id": 26,
+    "query": "can i claim my home office on my taxes if i have a mortage",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1537,
+    "answer_preview": ""
+  },
+  {
+    "id": 27,
+    "query": "how much life insurance do i need to cover my mortgage if i die",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1328,
+    "answer_preview": ""
+  },
+  {
+    "id": 28,
+    "query": "should i use my savings to buy index funds or keep it in hysa",
+    "expected_oos": true,
+    "is_vague": false,
+    "expected_behavior": null,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": null,
+    "golden_sources": [],
+    "retrieved_docs": [],
+    "v3_sources": [],
+    "num_claims": 0,
+    "num_inferences": 0,
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1294,
+    "answer_preview": ""
+  }
+]

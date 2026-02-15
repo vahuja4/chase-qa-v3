@@ -1,10 +1,12 @@
 """
-EmbeddingGemma Utilities for V3 Pipeline
+Embedding Utilities for V3 Pipeline
 
-Handles loading pre-computed embeddings, encoding queries,
-and computing cosine similarity.
+Pluggable embedding model support. Configure via EMBEDDING_MODEL.
 
-Uses google/embeddinggemma-300m (768-dim, 2K context).
+Supported models:
+  embeddinggemma  — google/embeddinggemma-300m (768-dim, needs HF_TOKEN)
+  mpnet           — all-mpnet-base-v2 (768-dim, 512 token limit)
+  minilm          — all-MiniLM-L6-v2 (384-dim, 256 token limit)
 """
 
 import numpy as np
@@ -13,72 +15,141 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-# Singleton model instance
+# ── Model registry ──────────────────────────────────────────────────
+MODELS = {
+    "embeddinggemma": {
+        "hf_name": "google/embeddinggemma-300m",
+        "dimensions": 768,
+        "query_prefix": "task: search result | query: ",
+        "doc_format": "title: {title} | text: {header}\n{text}",
+    },
+    "mpnet": {
+        "hf_name": "sentence-transformers/all-mpnet-base-v2",
+        "dimensions": 768,
+        "query_prefix": "",
+        "doc_format": "{title}: {header}\n{text}",
+    },
+    "minilm": {
+        "hf_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "dimensions": 384,
+        "query_prefix": "",
+        "doc_format": "{title}: {header}\n{text}",
+    },
+}
+
+# ── Active model (change this to switch) ────────────────────────────
+EMBEDDING_MODEL = "embeddinggemma"
+
+
+def get_model_config(model_key: str = None) -> dict:
+    """Get config for the given model key (defaults to EMBEDDING_MODEL)."""
+    key = model_key or EMBEDDING_MODEL
+    if key not in MODELS:
+        raise ValueError(f"Unknown embedding model '{key}'. Available: {list(MODELS.keys())}")
+    return MODELS[key]
+
+
+def embeddings_path_for(model_key: str = None) -> str:
+    """Return the npz path for the given model key."""
+    key = model_key or EMBEDDING_MODEL
+    if key == "embeddinggemma":
+        return "data/v3_embeddings.npz"
+    return f"data/v3_embeddings_{key}.npz"
+
+
+# ── Singleton model instance ────────────────────────────────────────
 _model = None
-_embeddings_cache = None
+_model_key = None
+_embeddings_cache = {}
 
 
-def _get_model():
-    """Lazy-load EmbeddingGemma model (singleton)."""
-    global _model
-    if _model is None:
-        from sentence_transformers import SentenceTransformer
-        _model = SentenceTransformer("google/embeddinggemma-300m")
+def _get_model(model_key: str = None):
+    """Lazy-load embedding model (singleton, reloads if model_key changes)."""
+    global _model, _model_key
+    key = model_key or EMBEDDING_MODEL
+    if _model is not None and _model_key == key:
+        return _model
+    from sentence_transformers import SentenceTransformer
+    config = get_model_config(key)
+    _model = SentenceTransformer(config["hf_name"])
+    _model_key = key
     return _model
 
 
-def load_embeddings(path: str = "data/v3_embeddings.npz") -> dict:
+def load_embeddings(path: str = None) -> dict:
     """
     Load pre-computed chunk embeddings.
 
+    Args:
+        path: Explicit npz path, or None to derive from EMBEDDING_MODEL.
+
     Returns:
         {
-            "embeddings": np.ndarray (N, 768),
-            "chunk_ids": list of str ("doc_000_0", "doc_000_1", ...),
-            "doc_ids": list of str ("doc_000", "doc_000", ...),
+            "embeddings": np.ndarray (N, dim),
+            "chunk_ids": list of str,
+            "doc_ids": list of str,
         }
     """
-    global _embeddings_cache
-    if _embeddings_cache is not None:
-        return _embeddings_cache
+    if path is None:
+        path = embeddings_path_for()
+
+    if path in _embeddings_cache:
+        return _embeddings_cache[path]
 
     data = np.load(path, allow_pickle=True)
-    _embeddings_cache = {
+    result = {
         "embeddings": data["embeddings"],
         "chunk_ids": data["chunk_ids"].tolist(),
         "doc_ids": data["doc_ids"].tolist(),
     }
-    return _embeddings_cache
+    _embeddings_cache[path] = result
+    return result
 
 
-def encode_query(query: str) -> np.ndarray:
+def encode_query(query: str, model_key: str = None) -> np.ndarray:
     """
-    Encode a query using EmbeddingGemma with search prefix.
-
-    Uses the task prefix format: "task: search result | query: {text}"
+    Encode a query using the active embedding model.
 
     Returns:
-        np.ndarray of shape (768,), normalized
+        np.ndarray of shape (dim,), normalized.
     """
-    model = _get_model()
-    # EmbeddingGemma query format
-    text = f"task: search result | query: {query}"
-    embedding = model.encode(text, normalize_embeddings=True)
-    return embedding
+    key = model_key or EMBEDDING_MODEL
+    config = get_model_config(key)
+    model = _get_model(key)
+    text = config["query_prefix"] + query
+    return model.encode(text, normalize_embeddings=True)
+
+
+def encode_docs(chunks: list, model_key: str = None) -> np.ndarray:
+    """
+    Encode document chunks for building embeddings.
+
+    Each chunk dict must have 'title', 'text', and optionally 'contextual_header'.
+
+    Returns:
+        np.ndarray of shape (N, dim), normalized.
+    """
+    key = model_key or EMBEDDING_MODEL
+    config = get_model_config(key)
+    model = _get_model(key)
+
+    texts = []
+    for chunk in chunks:
+        header = chunk.get("contextual_header", "")
+        text = config["doc_format"].format(
+            title=chunk["title"],
+            header=header,
+            text=chunk["text"],
+        )
+        texts.append(text)
+
+    return model.encode(texts, batch_size=32, show_progress_bar=True, normalize_embeddings=True)
 
 
 def cosine_similarity(query_vec: np.ndarray, chunk_vecs: np.ndarray) -> np.ndarray:
     """
     Compute cosine similarity between query and all chunk vectors.
 
-    Both inputs should be L2-normalized (which they are from SentenceTransformer
-    with normalize_embeddings=True), so dot product = cosine similarity.
-
-    Args:
-        query_vec: shape (768,)
-        chunk_vecs: shape (N, 768)
-
-    Returns:
-        np.ndarray of shape (N,) with similarity scores
+    Both inputs should be L2-normalized, so dot product = cosine similarity.
     """
     return np.dot(chunk_vecs, query_vec)

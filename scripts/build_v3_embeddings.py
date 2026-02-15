@@ -1,17 +1,22 @@
 """
 Build V3 Embeddings — One-time preprocessing script
 
-Embeds all chunks using google/embeddinggemma-300m and saves to npz.
+Embeds all chunks using the specified embedding model and saves to npz.
 
 Usage:
-    python scripts/build_v3_embeddings.py
+    python scripts/build_v3_embeddings.py                  # uses active model (EMBEDDING_MODEL)
+    python scripts/build_v3_embeddings.py --model mpnet     # use all-mpnet-base-v2
+    python scripts/build_v3_embeddings.py --model minilm    # use all-MiniLM-L6-v2
+    python scripts/build_v3_embeddings.py --model embeddinggemma  # use EmbeddingGemma (default)
 
 Output:
-    data/v3_embeddings.npz
+    data/v3_embeddings.npz          (embeddinggemma)
+    data/v3_embeddings_mpnet.npz    (mpnet)
+    data/v3_embeddings_minilm.npz   (minilm)
 """
 
+import argparse
 import json
-import os
 import sys
 import time
 import numpy as np
@@ -22,66 +27,66 @@ load_dotenv()
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from v3.embeddings import (
+    MODELS, EMBEDDING_MODEL, get_model_config,
+    embeddings_path_for, encode_docs,
+)
+
 
 def build_embeddings(
+    model_key: str = None,
     chunks_path: str = "data/v3_chunks.json",
-    output_path: str = "data/v3_embeddings.npz",
-    batch_size: int = 32
+    output_path: str = None,
 ):
-    """Embed all chunks with EmbeddingGemma and save to npz."""
-    from sentence_transformers import SentenceTransformer
+    """Embed all chunks with the specified model and save to npz."""
+    key = model_key or EMBEDDING_MODEL
+    config = get_model_config(key)
+    out = output_path or embeddings_path_for(key)
 
-    print(f"Loading chunks from {chunks_path}...")
+    print(f"Model:  {key} ({config['hf_name']}, {config['dimensions']}-dim)")
+    print(f"Output: {out}")
+
+    print(f"\nLoading chunks from {chunks_path}...")
     with open(chunks_path) as f:
         chunks = json.load(f)
     print(f"Loaded {len(chunks)} chunks")
 
-    # Build embedding inputs with document-style prefix
-    print("\nPreparing embedding inputs...")
-    texts = []
-    chunk_ids = []
-    doc_ids = []
+    # Build chunk_ids and doc_ids
+    chunk_ids = [f"{c['doc_id']}_{c['chunk_index']}" for c in chunks]
+    doc_ids = [c["doc_id"] for c in chunks]
 
-    for chunk in chunks:
-        # Use document embedding format for EmbeddingGemma
-        header = chunk.get("contextual_header", "")
-        text_input = f"title: {chunk['title']} | text: {header}\n{chunk['text']}"
-        texts.append(text_input)
-        chunk_ids.append(f"{chunk['doc_id']}_{chunk['chunk_index']}")
-        doc_ids.append(chunk["doc_id"])
-
-    # Load model
-    print("\nLoading google/embeddinggemma-300m...")
+    # Encode
+    print(f"\nLoading {config['hf_name']}...")
     start = time.time()
-    model = SentenceTransformer("google/embeddinggemma-300m")
-    print(f"Model loaded in {time.time() - start:.1f}s")
-
-    # Encode in batches
-    print(f"\nEncoding {len(texts)} chunks (batch_size={batch_size})...")
-    start = time.time()
-    embeddings = model.encode(
-        texts,
-        batch_size=batch_size,
-        show_progress_bar=True,
-        normalize_embeddings=True
-    )
-    encode_time = time.time() - start
-    print(f"Encoded in {encode_time:.1f}s ({len(texts) / encode_time:.1f} chunks/sec)")
+    embeddings = encode_docs(chunks, model_key=key)
+    total = time.time() - start
+    print(f"Encoded {len(chunks)} chunks in {total:.1f}s ({len(chunks) / total:.1f} chunks/sec)")
 
     # Save
-    print(f"\nSaving to {output_path}...")
+    print(f"\nSaving to {out}...")
     np.savez(
-        output_path,
+        out,
         embeddings=embeddings,
         chunk_ids=np.array(chunk_ids),
-        doc_ids=np.array(doc_ids)
+        doc_ids=np.array(doc_ids),
     )
 
     print(f"Saved embeddings: shape={embeddings.shape}, dtype={embeddings.dtype}")
-    print(f"File size: {Path(output_path).stat().st_size / 1024:.1f} KB")
+    print(f"File size: {Path(out).stat().st_size / 1024:.1f} KB")
 
     return embeddings
 
 
 if __name__ == "__main__":
-    build_embeddings()
+    parser = argparse.ArgumentParser(description="Build V3 chunk embeddings")
+    parser.add_argument(
+        "--model", "-m",
+        choices=list(MODELS.keys()),
+        default=None,
+        help=f"Embedding model to use (default: {EMBEDDING_MODEL})",
+    )
+    parser.add_argument("--chunks", default="data/v3_chunks.json", help="Path to chunks JSON")
+    parser.add_argument("--output", "-o", default=None, help="Override output path")
+    args = parser.parse_args()
+
+    build_embeddings(model_key=args.model, chunks_path=args.chunks, output_path=args.output)

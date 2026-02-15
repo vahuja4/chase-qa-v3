@@ -1,0 +1,228 @@
+[
+  {
+    "id": 1,
+    "query": "i got a car loan last month now want to buy house will that hurt me",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["auto", "mortgage"],
+    "hop_chain": "car loan → hard inquiry → credit score → mortgage approval + car payment → DTI → mortgage eligibility",
+    "golden_answer": "A recent car loan can affect your mortgage application in several ways. First, the hard inquiry from your car loan application can temporarily lower your credit score, and depending on timing, this may affect your mortgage approval [doc_002]. Second, your car payment raises your debt-to-income (DTI) ratio — many lenders use a maximum DTI threshold of 43% to assess mortgage eligibility, and some may deny your request outright if you exceed it [doc_002]. Most conventional loans require at least a 620 credit score, with the best mortgage rates going to those with scores of 740 and higher [doc_061]. However, it's not all negative — a clean, established payment history on your car loan can actually boost your credit score and raise your chances of qualifying for a mortgage [doc_002].",
+    "sources": [
+      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"}
+    ],
+    "notes": "Two-hop chain: car loan → (hard inquiry + DTI impact) → mortgage eligibility. Requires doc_002 for car-before-house impact AND doc_061 for mortgage credit score thresholds. Natural worried-user tone."
+  },
+  {
+    "id": 2,
+    "query": "which of my bills actually affect my credit score and which ones dont matter",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["banking", "credit-cards"],
+    "hop_chain": "bill types → credit reporting → credit score impact",
+    "golden_answer": "Not all bills affect your credit score equally. Credit card and loan payments directly affect your credit score since they are reported to the major credit bureaus — you should prioritize these bills, especially if you're struggling to pay everything [doc_018]. Utility bills (electric, water, gas) do NOT routinely help your credit — utility companies don't typically report monthly payments to the credit bureaus since utility bills are considered non-credit accounts [doc_040]. However, utility bills can hurt your credit if you miss payments and get sent to collections, which can remain on your credit report for up to seven years [doc_040]. There are third-party services that let you voluntarily add utility payments to your credit file, but be aware that missed payments would also be reported [doc_040]. Setting up automatic payments can help ensure bills are paid on time and reduce the risk of missing a payment [doc_018].",
+    "sources": [
+      {"doc_id": "doc_018", "title": "Bill management 101"},
+      {"doc_id": "doc_040", "title": "Do utility payments affect credit scores?"}
+    ],
+    "notes": "Multi-hop: bill prioritization (doc_018) + which bills affect credit (doc_040). Requires both docs to distinguish credit-affecting vs non-credit-affecting bills. Cross-category banking+credit."
+  },
+  {
+    "id": 3,
+    "query": "how do i build credit from scratch to eventually buy a house",
+    "query_type": "multi_hop_sequence",
+    "difficulty": "hard",
+    "category": ["credit-cards", "mortgage"],
+    "hop_chain": "first credit card → credit habits → credit score → mortgage qualification",
+    "golden_answer": "Building credit for a future home purchase starts with establishing a credit history. Consider getting a first credit card and using it regularly for small purchases to establish a payment history [doc_041]. Pay your balance in full each month to avoid interest charges and demonstrate financial responsibility [doc_041]. Keep your credit utilization low — this shows lenders you can manage credit thoughtfully [doc_041]. Monitor your credit score regularly using free tools like Chase Credit Journey [doc_041]. These habits build toward the credit scores needed for a mortgage: most conventional loans require at least a 620 credit score, and the best mortgage rates go to those with scores of 740 and higher [doc_061]. A higher score can lower your interest rate, significantly reducing total repayment over time [doc_061]. If your score is lower, a down payment of less than 20% may require private mortgage insurance (PMI), which adds to your monthly payment [doc_061].",
+    "sources": [
+      {"doc_id": "doc_041", "title": "Getting started with your first credit card"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"}
+    ],
+    "notes": "Sequential multi-hop: credit card habits → credit score → mortgage requirements. Requires doc_041 for building credit + doc_061 for how credit scores translate to mortgage terms."
+  },
+  {
+    "id": 4,
+    "query": "should i save up emergency fund or pay down my credit cards first",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["banking", "credit-cards"],
+    "hop_chain": "emergency fund target → budgeting framework → credit utilization → credit score",
+    "golden_answer": "Both are important, and a budgeting framework can help you tackle both. The 50/30/20 rule suggests allocating 50% of income for needs, 30% for wants, and 20% toward financial goals including savings and debt repayment [doc_020]. For the emergency fund, aim for 3 to 6 months of living expenses [doc_026]. For credit card debt, reducing your balances and keeping credit utilization below 30% of your total available credit is important because credit utilization is a key factor in your credit score [doc_031]. If you have significant debt, consider a debt payoff strategy like the debt snowball or debt avalanche method, which help you pay down debt while still budgeting and saving [doc_020]. Payment history is the biggest factor in credit score calculation [doc_030], so at minimum, keep making on-time payments on your credit cards while building your emergency fund.",
+    "sources": [
+      {"doc_id": "doc_020", "title": "Creating a household budget"},
+      {"doc_id": "doc_026", "title": "The importance of cash management"},
+      {"doc_id": "doc_031", "title": "500 credit score: A guide to credit scores"},
+      {"doc_id": "doc_030", "title": "300 to 600: Poor credit score and what it means"}
+    ],
+    "notes": "Three-way multi-hop: budgeting framework (doc_020) + emergency fund target (doc_026) + credit utilization impact (doc_031/doc_030). Tests synthesis of savings vs debt prioritization."
+  },
+  {
+    "id": 5,
+    "query": "i have bad credit and need a car but also want to buy house someday what do i do first",
+    "query_type": "multi_hop_triple_category",
+    "difficulty": "hard",
+    "category": ["auto", "credit-cards", "mortgage"],
+    "hop_chain": "bad credit → car buying strategies → payment history → credit improvement → mortgage qualification",
+    "golden_answer": "With bad credit, sequencing matters. For the car, you can improve your chances by making a bigger down payment (which signals lower risk to the lender) or by using a co-signer with good credit [doc_003]. With a poor credit score, you're unlikely to qualify for most traditional loans, and if approved you'll face higher interest rates and stricter terms [doc_031]. However, the car loan can actually help you build toward homeownership: a clean, established payment history on your car loan can boost your credit score and raise your chances of qualifying for a mortgage [doc_002]. Just be aware that the car loan raises your debt-to-income ratio — many lenders use a 43% DTI threshold for mortgage eligibility [doc_002]. For the mortgage, most conventional loans require at least a 620 credit score, with the best rates going to those at 740+ [doc_061]. Government-backed loans like FHA mortgages may have lower credit requirements, but approval isn't guaranteed [doc_031].",
+    "sources": [
+      {"doc_id": "doc_003", "title": "Buying a car with bad credit"},
+      {"doc_id": "doc_031", "title": "500 credit score: A guide to credit scores"},
+      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"}
+    ],
+    "notes": "Complex three-category multi-hop: bad credit car strategies (doc_003) → credit improvement via car loan (doc_002) → mortgage requirements (doc_061). Requires 3-4 docs."
+  },
+  {
+    "id": 6,
+    "query": "missed utility payments will that stop me from removing PMI on my mortgage",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["credit-cards", "mortgage"],
+    "hop_chain": "utility payment → collections → credit report → PMI removal payment history requirement",
+    "golden_answer": "It depends on the severity. Utility companies don't routinely report monthly payments to the credit bureaus, so a single late utility payment may not show up [doc_040]. However, if your utility bill goes to collections, this can remain on your credit report for up to seven years [doc_040]. This matters for PMI removal because Chase requires that your account have no 30-day late payments in the last year and no 60-day late payments in the last two years to qualify for PMI cancellation [doc_056]. PMI removal also requires your loan-to-value ratio to reach 80% based on original value, and a Broker Price Opinion or appraisal to verify your property value hasn't declined [doc_056]. So while a late utility payment itself may not affect your mortgage payment record, if it damages your credit profile through collections, it could complicate the process.",
+    "sources": [
+      {"doc_id": "doc_040", "title": "Do utility payments affect credit scores?"},
+      {"doc_id": "doc_056", "title": "How to request PMI removal with Chase"}
+    ],
+    "notes": "Two-hop chain: utility payment → credit reporting rules (doc_040) → PMI removal requirements (doc_056). Tests understanding that utility late payments have indirect paths to PMI."
+  },
+  {
+    "id": 7,
+    "query": "first time buyer no credit history how do i get approved for car loan",
+    "query_type": "multi_hop_within_category",
+    "difficulty": "hard",
+    "category": ["auto", "credit-cards"],
+    "hop_chain": "no credit → first credit card → build history → first car loan strategies",
+    "golden_answer": "Getting an auto loan with limited or no credit history is challenging but possible. Start by building some credit history: get a first credit card and use it regularly for small purchases, paying your balance in full each month to demonstrate financial responsibility [doc_041]. Keep your credit utilization low to show lenders you can manage credit thoughtfully [doc_041]. When you're ready to apply for the car loan, consider a co-signer or co-borrower with good credit history, which may improve your chances of approval [doc_005]. A bigger down payment can also help — it lowers your borrowing requirement and signals lower risk to the lender, increasing your chance of approval and reducing overall borrowing costs [doc_003]. You should also research lenders who work with first-time buyers, as each lender has different terms and policies [doc_003].",
+    "sources": [
+      {"doc_id": "doc_041", "title": "Getting started with your first credit card"},
+      {"doc_id": "doc_005", "title": "First-time car buying: Some things to know"},
+      {"doc_id": "doc_003", "title": "Buying a car with bad credit"}
+    ],
+    "notes": "Multi-hop: build credit first (doc_041) → first-time car buyer strategies (doc_005) → bad credit strategies applicable to no-credit (doc_003). Requires linking credit building to car financing."
+  },
+  {
+    "id": 8,
+    "query": "difference between APY and interest rate and why does it matter for my savings vs mortgage",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["banking", "mortgage"],
+    "hop_chain": "APY definition → compound interest → savings vs mortgage interest calculation",
+    "golden_answer": "An interest rate is the base percentage showing how much interest you earn on a deposit or pay on a loan, usually expressed annually, but it typically doesn't account for compounding [doc_017]. APY (Annual Percentage Yield) represents the total interest earned over one year factoring in compound interest [doc_017]. For example, a $1,000 savings balance with a 3% interest rate earns $30 in simple interest, but with monthly compounding the APY is slightly higher — after one year you'd have about $1,030.42 instead of $1,030 [doc_017]. For savings, compound interest means you earn interest on your interest — so a $500 deposit at 5% earns $25 the first year, but the second year you earn $26.25 because interest is calculated on $525 [doc_029]. Mortgages work differently: with a fixed-rate amortized loan, you pay a consistent monthly amount where early payments go mostly to interest and later payments go mostly to principal [doc_059]. For example, on a $200,000 mortgage at 5% over 30 years, the monthly payment is about $1,073.64, with roughly $833.33 going to interest in the first month [doc_059].",
+    "sources": [
+      {"doc_id": "doc_017", "title": "APY vs. interest rate: What's the difference?"},
+      {"doc_id": "doc_029", "title": "What is compound interest?"},
+      {"doc_id": "doc_059", "title": "Understanding amortized loans and how to calculate mortgage payments"}
+    ],
+    "notes": "Three-doc multi-hop: APY vs rate distinction (doc_017) + compound interest mechanics (doc_029) + mortgage interest calculation (doc_059). Cross-category banking+mortgage."
+  },
+  {
+    "id": 9,
+    "query": "saving for down payment with my partner should we use hysa and how much do we need",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["banking", "mortgage"],
+    "hop_chain": "joint HYSA features → compound interest growth → mortgage down payment requirements",
+    "golden_answer": "A joint high-yield savings account (HYSA) can be a good option for saving for a down payment with your partner. A HYSA can be shared by two to four people and offers an APY several times higher than a typical savings account [doc_027]. They're often offered by online banks with lower overhead, which allows for higher APYs and sometimes no minimum deposit requirements [doc_027]. Your money grows through compound interest — you earn interest on both your principal and previously earned interest, so your savings accelerate over time [doc_029]. For how much you need: traditionally a 20% down payment is standard for a mortgage, but some programs require as low as 3.5% [doc_061]. However, putting down less than 20% may require private mortgage insurance (PMI), which adds to your monthly payment [doc_061]. One limitation of HYSAs to be aware of: transfer times can take multiple days when moving money to and from accounts with different providers, so it may not be ideal for funds you need immediate access to [doc_027].",
+    "sources": [
+      {"doc_id": "doc_027", "title": "What is a joint high yield savings account?"},
+      {"doc_id": "doc_029", "title": "What is compound interest?"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"}
+    ],
+    "notes": "Three-doc multi-hop: HYSA features (doc_027) + how savings grow (doc_029) + down payment requirements (doc_061). Natural couple-saving-for-house scenario."
+  },
+  {
+    "id": 10,
+    "query": "want to pay property taxes myself instead of escrow where should i keep the money",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["mortgage", "banking"],
+    "hop_chain": "escrow vs direct payment → HYSA for earning interest → transfer time considerations",
+    "golden_answer": "Paying property taxes directly instead of through escrow has pros and cons. You may earn interest on the funds you set aside if you keep them in a high-yield savings account [doc_057], and you have more control over your property tax payments [doc_057]. A HYSA offers an APY several times higher than a typical savings account [doc_027], making it a good place to park property tax funds. However, you'll be responsible for making timely payments — if you miss a payment, you could face fees and potentially a tax lien on your property [doc_057]. With a HYSA, be aware that transfer times can take multiple days when moving money to a different provider [doc_027], so plan ahead for payment deadlines. For example, if your annual property taxes are $3,000, your escrow would collect about $250 per month — with direct payment, you'd save that same amount yourself and potentially earn interest on it [doc_057].",
+    "sources": [
+      {"doc_id": "doc_057", "title": "The pros and cons of paying property taxes through escrow vs. direct payment"},
+      {"doc_id": "doc_027", "title": "What is a joint high yield savings account?"}
+    ],
+    "notes": "Two-doc multi-hop: escrow vs direct trade-offs (doc_057) + HYSA as the vehicle for holding funds (doc_027). Practical cross-category question."
+  },
+  {
+    "id": 11,
+    "query": "my credit score is 500 can i get an FHA loan and what would i need to do",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["credit-cards", "mortgage"],
+    "hop_chain": "500 score context → FHA availability → mortgage requirements → credit improvement steps",
+    "golden_answer": "With a 500 credit score, your options are limited. You're classified as poor or subprime by most scoring models, and you're unlikely to qualify for most traditional loans [doc_031]. Government-backed loans like FHA mortgages may have lower credit requirements, but approval is not guaranteed — and even if approved, expect higher interest rates, larger down payments, and stricter repayment terms [doc_031]. Most conventional loans require at least a 620 credit score [doc_061], so FHA may be your best path. To improve your chances: pay all bills on time since payment history is the biggest factor in your credit score [doc_030]. Reduce your credit card balances and keep credit utilization below 30% of your total available credit [doc_031]. Note that closing credit accounts can actually lower your score by increasing your utilization ratio [doc_030]. A down payment of less than 20% will require PMI, adding to your monthly payment [doc_061].",
+    "sources": [
+      {"doc_id": "doc_031", "title": "500 credit score: A guide to credit scores"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"},
+      {"doc_id": "doc_030", "title": "300 to 600: Poor credit score and what it means"}
+    ],
+    "notes": "Multi-hop: 500 score context and FHA mention (doc_031) + mortgage requirements (doc_061) + credit improvement steps (doc_030). Cross-category credit+mortgage."
+  },
+  {
+    "id": 12,
+    "query": "how to budget for buying my first car and first house in the next few years",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["auto", "banking", "mortgage"],
+    "hop_chain": "budgeting framework → short vs long term goals → car costs → house costs → DTI impact",
+    "golden_answer": "You'll want a budgeting framework that accounts for both goals. The 50/30/20 rule is a good starting point: allocate 50% of income for needs, 30% for wants, and 20% toward financial goals like savings and debt repayment [doc_019]. Buying a car is a shorter-term goal, while buying a house is typically a long-term goal that may take several years [doc_019]. For the car, budget for the monthly payment — which depends on the loan principal, interest rate, and loan term — plus insurance, fuel, and maintenance [doc_001]. A larger down payment lowers your monthly payment since you borrow less [doc_001]. Keep an emergency fund of 3 to 6 months of living expenses as a financial safety net [doc_026]. For the house, plan for a down payment (traditionally 20%, though some programs allow as low as 3.5%) [doc_061]. Be aware that your car payment will count toward your debt-to-income ratio — many lenders use a 43% DTI threshold for mortgage eligibility [doc_002].",
+    "sources": [
+      {"doc_id": "doc_019", "title": "Budgeting for your short- and long-term plans"},
+      {"doc_id": "doc_001", "title": "Average monthly car payments in 2024"},
+      {"doc_id": "doc_026", "title": "The importance of cash management"},
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"},
+      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"}
+    ],
+    "notes": "Complex multi-doc: budgeting framework (doc_019/020) + car costs (doc_001) + emergency fund (doc_026) + house down payment (doc_061) + DTI impact (doc_002). Tests wide synthesis across 3 categories."
+  },
+  {
+    "id": 13,
+    "query": "do automatic bill payments help my credit score",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "medium",
+    "category": ["banking", "credit-cards"],
+    "hop_chain": "automatic payments → on-time payments → payment history → credit score",
+    "golden_answer": "Automatic payments can indirectly help your credit score by ensuring you don't miss payments. Setting up automatic payments helps ensure your bills are paid on time and reduces the risk of missing a payment [doc_018]. This matters because payment history is the biggest factor in your credit score calculation [doc_030]. However, not all automatic payments affect your credit equally — you should prioritize bills that directly affect your credit score, such as credit card and loan payments [doc_018]. Utility payments, even when automatic, don't routinely get reported to credit bureaus since they're considered non-credit accounts [doc_040]. But if you miss any bill and it goes to collections, that can hurt your credit score and stay on your report for up to seven years [doc_040].",
+    "sources": [
+      {"doc_id": "doc_018", "title": "Bill management 101"},
+      {"doc_id": "doc_030", "title": "300 to 600: Poor credit score and what it means"},
+      {"doc_id": "doc_040", "title": "Do utility payments affect credit scores?"}
+    ],
+    "notes": "Multi-hop: auto payments (doc_018) → payment history importance (doc_030) → which bills matter (doc_040). Common user question that bridges banking operations and credit impact."
+  },
+  {
+    "id": 14,
+    "query": "want to put less than 20 percent down on a house what are the extra costs",
+    "query_type": "multi_hop_within_category",
+    "difficulty": "hard",
+    "category": ["mortgage"],
+    "hop_chain": "low down payment → PMI requirement → PMI removal process → LTV calculation",
+    "golden_answer": "Putting less than 20% down on a house triggers several additional costs. The main one is private mortgage insurance (PMI), which adds to your monthly mortgage payment [doc_061]. PMI is a type of mortgage insurance typically needed when the homeowner pays less than a 20% down payment — it protects the lender if the borrower defaults [doc_056]. To eventually remove PMI, your loan-to-value (LTV) ratio must reach 80% based on the original value, and a Broker Price Opinion or appraisal is required to verify your property value hasn't declined [doc_056]. You'll also need a clean payment record: no 30-day late payments in the last year and no 60-day late payments in the last two years [doc_056]. Some programs allow down payments as low as 3.5% [doc_061], but a lower down payment means a larger loan, higher monthly payments, and more total interest paid over the life of the loan through amortization [doc_059].",
+    "sources": [
+      {"doc_id": "doc_061", "title": "What is a mortgage: A guide for new homebuyers"},
+      {"doc_id": "doc_056", "title": "How to request PMI removal with Chase"},
+      {"doc_id": "doc_059", "title": "Understanding amortized loans and how to calculate mortgage payments"}
+    ],
+    "notes": "Multi-hop within mortgage: low down payment triggers (doc_061) → PMI details and removal (doc_056) → amortization impact (doc_059). Tests connecting down payment decision to ongoing costs."
+  },
+  {
+    "id": 15,
+    "query": "whats the best way to manage money if im buying an EV and trying to save for a house at same time",
+    "query_type": "multi_hop_cross_category",
+    "difficulty": "hard",
+    "category": ["auto", "banking", "mortgage"],
+    "hop_chain": "EV charging costs → bill management → budgeting → saving for down payment",
+    "golden_answer": "Managing both goals requires careful budgeting and bill management. For the EV, be aware that charging costs will add to your electric bill — charging during off-peak hours can be more cost-effective since electricity rates are often lower during these times [doc_000]. Type 2 home chargers (240 volts) are faster and can be installed at your home [doc_000]. Set up automatic payments for your bills to ensure everything is paid on time [doc_018], and prioritize bills that affect your credit score (like your auto loan payment) since this impacts future mortgage qualification [doc_018]. Use a budgeting framework like the 50/30/20 rule — 50% for needs, 30% for wants, and 20% toward financial goals like your house down payment [doc_019]. Buying a house is a long-term financial goal that may take several years [doc_019]. Build an emergency fund of 3 to 6 months of living expenses as a safety net [doc_026], and remember that your car loan payment will count toward the 43% DTI threshold that many mortgage lenders use [doc_002].",
+    "sources": [
+      {"doc_id": "doc_000", "title": "5 factors that affect EV charging times"},
+      {"doc_id": "doc_018", "title": "Bill management 101"},
+      {"doc_id": "doc_019", "title": "Budgeting for your short- and long-term plans"},
+      {"doc_id": "doc_026", "title": "The importance of cash management"},
+      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"}
+    ],
+    "notes": "Wide multi-hop across 3 categories: EV costs (doc_000) + bill management (doc_018) + budgeting (doc_019) + emergency fund (doc_026) + DTI impact (doc_002). Tests comprehensive financial planning synthesis."
+  }
+]

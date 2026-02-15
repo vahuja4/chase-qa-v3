@@ -95,6 +95,38 @@ MAX_DOCS = 6
 MAX_DOC_CHARS = 4000  # Safety cap per doc — chunks are ~2000 chars so this rarely triggers
 
 
+def _parse_json_robust(text: str) -> dict:
+    """Parse JSON with repair for common Ministral formatting issues.
+
+    Handles: control chars in strings, unterminated strings, trailing commas.
+    """
+    # First try: strict=False handles control chars in strings
+    try:
+        return json.loads(text, strict=False)
+    except json.JSONDecodeError:
+        pass
+
+    # Repair: fix unterminated strings by closing them before } or ]
+    # Pattern: opening " followed by content, then } or ] without closing "
+    repaired = re.sub(r'"([^"]*)\s*$', r'"\1"', text)  # close string at end of text
+    # Ensure the JSON object is closed
+    if repaired.rstrip()[-1] not in ('}', ']'):
+        repaired = repaired.rstrip() + '}'
+    # Remove trailing commas before } or ]
+    repaired = re.sub(r',\s*([}\]])', r'\1', repaired)
+    try:
+        return json.loads(repaired, strict=False)
+    except json.JSONDecodeError:
+        pass
+
+    # Last resort: extract just the answer field with regex
+    answer_match = re.search(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', text, re.DOTALL)
+    if answer_match:
+        return {"answer": answer_match.group(1), "claims": [], "inferences": [], "gaps": None}
+
+    raise json.JSONDecodeError("Could not repair JSON", text, 0)
+
+
 def generate_answer(query: str, documents: list, model: str = None) -> dict:
     """
     Generate answer from documents using ARQ structured output.
@@ -165,12 +197,12 @@ Generate an answer using only these documents. Cite documents by index [0], [1],
             if start != -1 and end != -1 and end > start:
                 text = text[start:end + 1]
 
-        # Strip control characters inside JSON string values
-        def clean_json_string(match):
-            return re.sub(r'[\x00-\x1f]', ' ', match.group(0))
-        text = re.sub(r'"[^"]*"', clean_json_string, text)
+        # Fix Ministral quirks with null values:
+        # "null" (string) or "null (unterminated) → null (JSON null)
+        text = re.sub(r':\s*"null"\s*([,}\]])', r': null\1', text)
+        text = re.sub(r':\s*"null\s*([}\]])', r': null\1', text)
 
-        parsed = json.loads(text)
+        parsed = _parse_json_robust(text)
 
         answer = parsed.get("answer", "")
         claims = parsed.get("claims", [])
@@ -322,7 +354,7 @@ Ask a short clarifying question to understand what the user needs."""
         # Strip control characters inside JSON string values
         text = re.sub(r'"[^"]*"', lambda m: re.sub(r'[\x00-\x1f]', ' ', m.group(0)), text)
 
-        parsed = json.loads(text)
+        parsed = json.loads(text, strict=False)
         return {
             "clarifying_question": parsed.get("clarifying_question", "Could you tell me more about what you're looking for?"),
             "suggested_topics": parsed.get("suggested_topics", categories or []),

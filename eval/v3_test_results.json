@@ -13,19 +13,24 @@
       "doc_008"
     ],
     "retrieved_docs": [
-      "doc_008"
+      "doc_008",
+      "doc_009",
+      "doc_010",
+      "doc_004",
+      "doc_007",
+      "doc_003"
     ],
     "v3_sources": [
       "doc_008"
     ],
     "num_claims": 2,
     "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -1.572,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 22567,
-    "answer_preview": "You **cannot** drive a salvage title car on public roads unless it has been rebuilt, repaired, and issued a **rebuilt or reconstructed title** after passing state-mandated inspections ([0]). Salvage t"
+    "time_ms": 21744,
+    "answer_preview": "You **cannot** legally drive a **salvage title** car on public roads unless it has been **rebuilt and issued a rebuilt/reconstructed title** after passing state-mandated inspections ([0]). A **salvage"
   },
   {
     "id": 2,
@@ -42,20 +47,25 @@
     ],
     "retrieved_docs": [
       "doc_006",
-      "doc_010"
+      "doc_010",
+      "doc_013",
+      "doc_001",
+      "doc_005",
+      "doc_015"
     ],
     "v3_sources": [
       "doc_006",
-      "doc_010"
+      "doc_010",
+      "doc_013"
     ],
-    "num_claims": 5,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 5.1933,
+    "num_claims": 6,
+    "num_inferences": 3,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 12381,
-    "answer_preview": "Buying a **used rental car** can be cost-effective due to discounts from rental fleets ([0]), but it carries risks like hidden issues or undisclosed flaws ([0], [1]). Rental companies frequently sell "
+    "time_ms": 14621,
+    "answer_preview": "Buying a **used rental car** can offer **pros** like **affordable pricing** due to rental companies' cyclical fleet upgrades, which create a steady supply of pre-owned vehicles ([0]). These cars often"
   },
   {
     "id": 3,
@@ -71,19 +81,24 @@
       "doc_015"
     ],
     "retrieved_docs": [
-      "doc_015"
+      "doc_015",
+      "doc_001",
+      "doc_004",
+      "doc_013",
+      "doc_006",
+      "doc_007"
     ],
     "v3_sources": [
       "doc_015"
     ],
-    "num_claims": 3,
-    "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 6.3207,
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 8835,
-    "answer_preview": "December is often considered the best month to buy a car because dealerships and sales associates are highly motivated to meet **year-end sales quotas** ([0]). As the calendar year concludes, they pus"
+    "time_ms": 13595,
+    "answer_preview": "December is often considered the best month to buy a car because dealerships and sales associates push to meet **year-end sales quotas**, leading to more flexible negotiations, lower prices, and stron"
   },
   {
     "id": 4,
@@ -99,19 +114,25 @@
       "doc_023"
     ],
     "retrieved_docs": [
-      "doc_023"
+      "doc_023",
+      "doc_024",
+      "doc_016",
+      "doc_028",
+      "doc_042",
+      "doc_050"
     ],
     "v3_sources": [
-      "doc_023"
+      "doc_023",
+      "doc_024"
     ],
-    "num_claims": 5,
+    "num_claims": 3,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 5.2281,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 10240,
-    "answer_preview": "To cash a check without a bank account, you can use **check-cashing services** (which typically require only the check itself, though fees may be higher) or **banks, retail stores, grocery stores, pre"
+    "time_ms": 13057,
+    "answer_preview": "To cash a check without a bank account, you can use **check-cashing services** (which typically only require the check itself) or visit **banks, retail stores, grocery stores, or convenience stores**\u2014"
   },
   {
     "id": 5,
@@ -128,20 +149,26 @@
     ],
     "retrieved_docs": [
       "doc_019",
-      "doc_020"
+      "doc_020",
+      "doc_026",
+      "doc_044",
+      "doc_029",
+      "doc_048"
     ],
     "v3_sources": [
       "doc_019",
-      "doc_020"
+      "doc_020",
+      "doc_026",
+      "doc_044"
     ],
-    "num_claims": 3,
+    "num_claims": 6,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 6.5094,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 10535,
-    "answer_preview": "The **50/30/20 budgeting rule** is a framework for allocating income: **50% to needs** (e.g., housing, utilities, groceries), **30% to wants** (e.g., dining out, entertainment), and **20% to goals** ("
+    "time_ms": 15518,
+    "answer_preview": "The **50/30/20 rule** is a budgeting framework where you allocate **50% of your income to needs** (e.g., housing, utilities, groceries), **30% to wants** (e.g., entertainment, dining out), and **20% t"
   },
   {
     "id": 6,
@@ -157,19 +184,25 @@
       "doc_027"
     ],
     "retrieved_docs": [
-      "doc_027"
+      "doc_027",
+      "doc_029",
+      "doc_017",
+      "doc_020",
+      "doc_057",
+      "doc_016"
     ],
     "v3_sources": [
-      "doc_027"
+      "doc_027",
+      "doc_017"
     ],
-    "num_claims": 5,
+    "num_claims": 6,
     "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 7.5626,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 8343,
-    "answer_preview": "A **joint High-Yield Savings Account (HYSA)** is a savings account with a higher APY than traditional accounts, allowing multiple people (typically 2\u20134) to deposit and withdraw funds. It\u2019s designed fo"
+    "time_ms": 12467,
+    "answer_preview": "A **joint High-Yield Savings Account (HYSA)** is a savings account shared by multiple people (typically 2-4), allowing them to deposit and withdraw funds together. It often offers a higher **Annual Pe"
   },
   {
     "id": 7,
@@ -177,23 +210,34 @@
     "expected_oos": false,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "out_of_scope",
-    "eval": "FAIL",
-    "correct_scope": false,
-    "source_match": false,
+    "status": "partial",
+    "eval": "PASS",
+    "correct_scope": true,
+    "source_match": true,
     "golden_sources": [
       "doc_038"
     ],
-    "retrieved_docs": [],
-    "v3_sources": [],
-    "num_claims": 0,
-    "num_inferences": 0,
-    "cutoff_method": "n/a",
-    "cutoff_kept": "n/a",
+    "retrieved_docs": [
+      "doc_038",
+      "doc_032",
+      "doc_031",
+      "doc_030",
+      "doc_003",
+      "doc_037"
+    ],
+    "v3_sources": [
+      "doc_038",
+      "doc_032",
+      "doc_031"
+    ],
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1537,
-    "answer_preview": ""
+    "time_ms": 9920,
+    "answer_preview": "Bad credit **can** stop you from getting certain jobs, particularly those involving finances or handling sensitive data, as employers may question your financial reliability or trustworthiness ([0], ["
   },
   {
     "id": 8,
@@ -209,19 +253,25 @@
       "doc_046"
     ],
     "retrieved_docs": [
-      "doc_046"
+      "doc_046",
+      "doc_016",
+      "doc_041",
+      "doc_042",
+      "doc_047",
+      "doc_039"
     ],
     "v3_sources": [
-      "doc_046"
+      "doc_046",
+      "doc_042"
     ],
-    "num_claims": 5,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 8.3121,
+    "num_claims": 4,
+    "num_inferences": 1,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 10075,
-    "answer_preview": "Merchant offers (or card-linked offers) on Chase credit or debit cards provide **discounts with select merchants** when you make a qualifying purchase using the linked card. To redeem them, you must *"
+    "time_ms": 12518,
+    "answer_preview": "Merchant offers (or **card-linked offers**) on Chase credit cards provide **discounts or cash-back benefits** with select retailers when you make a qualifying purchase using your eligible Chase card ("
   },
   {
     "id": 9,
@@ -237,19 +287,24 @@
       "doc_051"
     ],
     "retrieved_docs": [
-      "doc_051"
+      "doc_051",
+      "doc_061",
+      "doc_059",
+      "doc_056",
+      "doc_053",
+      "doc_057"
     ],
     "v3_sources": [
       "doc_051"
     ],
     "num_claims": 3,
-    "num_inferences": 1,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -0.5548,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 9673,
-    "answer_preview": "A **mortgage note** is a **binding legal document** outlining your loan agreement (e.g., repayment terms, interest rate, payment schedule) and signed at closing\u2014it\u2019s your **promise to repay** the lend"
+    "time_ms": 14264,
+    "answer_preview": "A **mortgage note** is a *binding legal document* outlining your loan agreement terms (e.g., interest rate, payment schedule) and your promise to repay the lender [0]. A **lien** is the *lender\u2019s lega"
   },
   {
     "id": 10,
@@ -265,19 +320,25 @@
       "doc_052"
     ],
     "retrieved_docs": [
-      "doc_052"
+      "doc_052",
+      "doc_054",
+      "doc_058",
+      "doc_061",
+      "doc_002",
+      "doc_007"
     ],
     "v3_sources": [
-      "doc_052"
+      "doc_052",
+      "doc_054"
     ],
-    "num_claims": 5,
+    "num_claims": 6,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": 0.2383,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 9769,
-    "answer_preview": "The **mortgage closing process typically takes 2\u20134 weeks after the appraisal**, involving steps like title verification, underwriting, and closing fund preparation ([0]). However, the **total time var"
+    "time_ms": 13210,
+    "answer_preview": "The **mortgage closing process typically takes 30\u201360 days** ([1]), with **2\u20134 weeks** specifically after the appraisal for steps like title verification, underwriting, and closing fund preparation ([0"
   },
   {
     "id": 11,
@@ -298,7 +359,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1879,
+    "time_ms": 2311,
     "answer_preview": ""
   },
   {
@@ -320,7 +381,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1939,
+    "time_ms": 1159,
     "answer_preview": ""
   },
   {
@@ -329,23 +390,21 @@
     "expected_oos": true,
     "is_vague": false,
     "expected_behavior": null,
-    "status": "needs_clarification",
-    "eval": "FAIL",
-    "correct_scope": false,
+    "status": "out_of_scope",
+    "eval": "PASS",
+    "correct_scope": true,
     "source_match": null,
     "golden_sources": [],
-    "retrieved_docs": [
-      "doc_027"
-    ],
+    "retrieved_docs": [],
     "v3_sources": [],
     "num_claims": 0,
     "num_inferences": 0,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 1,
-    "top_score": -7.3851,
-    "low_confidence": true,
-    "time_ms": 36447,
-    "answer_preview": "Are you asking about the *types of ID* Chase accepts to open a savings account, or whether they have any *special requirements* for international customers?"
+    "cutoff_method": "n/a",
+    "cutoff_kept": "n/a",
+    "top_score": "n/a",
+    "low_confidence": false,
+    "time_ms": 1067,
+    "answer_preview": ""
   },
   {
     "id": 14,
@@ -366,7 +425,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1724,
+    "time_ms": 1524,
     "answer_preview": ""
   },
   {
@@ -388,7 +447,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 1623,
+    "time_ms": 2128,
     "answer_preview": ""
   },
   {
@@ -398,30 +457,37 @@
     "is_vague": false,
     "expected_behavior": null,
     "status": "partial",
-    "eval": "FAIL",
+    "eval": "PASS",
     "correct_scope": true,
-    "source_match": false,
+    "source_match": true,
     "golden_sources": [
       "doc_003",
       "doc_031"
     ],
     "retrieved_docs": [
       "doc_003",
-      "doc_002",
-      "doc_004"
+      "doc_037",
+      "doc_031",
+      "doc_035",
+      "doc_030",
+      "doc_005"
     ],
     "v3_sources": [
       "doc_003",
-      "doc_002"
+      "doc_037",
+      "doc_031",
+      "doc_035",
+      "doc_030",
+      "doc_005"
     ],
-    "num_claims": 4,
-    "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 3,
-    "top_score": 3.2448,
+    "num_claims": 7,
+    "num_inferences": 3,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 12609,
-    "answer_preview": "First, **research lenders** who specialize in financing for borrowers with bad credit ([0]). While not explicitly stated, this suggests you should compare interest rates, loan terms, and approval crit"
+    "time_ms": 16104,
+    "answer_preview": "First, **improve your credit score** (if possible) to access better loan terms, as a higher score increases approval chances and lowers interest rates ([0], [4]). However, if your score is **500\u2013590**"
   },
   {
     "id": 17,
@@ -439,20 +505,25 @@
     ],
     "retrieved_docs": [
       "doc_005",
-      "doc_010"
+      "doc_010",
+      "doc_001",
+      "doc_007",
+      "doc_015",
+      "doc_002"
     ],
     "v3_sources": [
       "doc_005",
-      "doc_010"
+      "doc_010",
+      "doc_001"
     ],
-    "num_claims": 8,
+    "num_claims": 5,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 2.2892,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 13881,
-    "answer_preview": "For your first car purchase, **budgeting** is critical\u2014affording a car can be one of the biggest challenges [0]. While no exact dollar amount is provided, consider financing options like **first-time "
+    "time_ms": 12259,
+    "answer_preview": "For your **first-time car budget**, start by prequalifying for a loan to assess borrowing capacity and set realistic expectations ([0]). The **average U.S. monthly car payment in 2024** depends on fac"
   },
   {
     "id": 18,
@@ -470,20 +541,27 @@
     ],
     "retrieved_docs": [
       "doc_054",
-      "doc_058"
+      "doc_058",
+      "doc_061",
+      "doc_052",
+      "doc_002",
+      "doc_048"
     ],
     "v3_sources": [
       "doc_054",
-      "doc_058"
+      "doc_058",
+      "doc_061",
+      "doc_052",
+      "doc_002"
     ],
-    "num_claims": 6,
+    "num_claims": 8,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 4.0927,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11636,
-    "answer_preview": "When buying a house out of state in a **hot market** (seller\u2019s market), act quickly and strategically. **Get preapproved for a mortgage** and **check your credit score** to strengthen your offer [1]. "
+    "time_ms": 16283,
+    "answer_preview": "In a **hot seller\u2019s market** (high demand, limited supply), act **quickly** and **strategically**\u2014get **preapproved for a mortgage** ([1]) to strengthen your offer and clarify your budget. Work with a"
   },
   {
     "id": 19,
@@ -501,20 +579,26 @@
     ],
     "retrieved_docs": [
       "doc_057",
-      "doc_050"
+      "doc_050",
+      "doc_056",
+      "doc_061",
+      "doc_051",
+      "doc_049"
     ],
     "v3_sources": [
       "doc_057",
-      "doc_050"
+      "doc_050",
+      "doc_061",
+      "doc_049"
     ],
-    "num_claims": 4,
+    "num_claims": 6,
     "num_inferences": 2,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 2,
-    "top_score": 1.8512,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 11348,
-    "answer_preview": "Paying property taxes through escrow is **required by most lenders (e.g., JPMorgan Chase) when you have a mortgage** and ensures timely payments, avoiding late penalties or coverage lapses [0]. Howeve"
+    "time_ms": 12800,
+    "answer_preview": "Paying property taxes through escrow ensures timely payments and avoids late penalties or coverage lapses, as your lender manages the funds ([0]). However, this may result in **escrow refunds** if tax"
   },
   {
     "id": 20,
@@ -535,7 +619,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 5339,
+    "time_ms": 3910,
     "answer_preview": "Are you looking to improve your credit score, understand how it works, or check your current score?"
   },
   {
@@ -557,7 +641,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 4080,
+    "time_ms": 3676,
     "answer_preview": "Are you looking for general mortgage basics or something more specific, like comparing loan types (e.g., 15/15 ARM vs. fixed-rate) or tips for buying a home in a competitive market?"
   },
   {
@@ -576,21 +660,24 @@
     "retrieved_docs": [
       "doc_011",
       "doc_000",
-      "doc_012"
+      "doc_012",
+      "doc_001",
+      "doc_008",
+      "doc_014"
     ],
     "v3_sources": [
       "doc_011",
       "doc_000",
       "doc_012"
     ],
-    "num_claims": 5,
-    "num_inferences": 3,
-    "cutoff_method": "cross_encoder_floor",
-    "cutoff_kept": 3,
-    "top_score": 7.4882,
+    "num_claims": 4,
+    "num_inferences": 2,
+    "cutoff_method": "llm_reranker",
+    "cutoff_kept": 6,
+    "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 14801,
-    "answer_preview": "An **electric vehicle (EV)** is a car powered by electric motors and advanced battery systems instead of gasoline, enabling charging via external sources like home outlets or public stations [0]. Whil"
+    "time_ms": 13199,
+    "answer_preview": "An **electric vehicle (EV)** is a car powered by electric motors and advanced battery systems instead of gasoline, offering sustainable transportation and potential cost savings [0]. EVs include **bat"
   },
   {
     "id": 23,
@@ -611,8 +698,8 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 3943,
-    "answer_preview": "Are you asking about interest rates for loans (like cars or mortgages), savings accounts, or credit cards?"
+    "time_ms": 3510,
+    "answer_preview": "Are you looking to compare **APY vs interest rate** for savings or loans, or do you want help understanding how **compound interest** works with current rates?"
   },
   {
     "id": 24,
@@ -633,7 +720,7 @@
     "cutoff_kept": "n/a",
     "top_score": "n/a",
     "low_confidence": false,
-    "time_ms": 7470,
+    "time_ms": 3351,
     "answer_preview": "Got it! Are you looking for help with something like buying your first car, improving your budget, or understanding credit cards?"
   }
 ]
