@@ -804,6 +804,21 @@ def run_v3_pipeline(query, effective_query, was_rewritten, skip_verification=Tru
     return result
 
 
+def run_v3_light_pipeline(query, effective_query, was_rewritten, skip_verification=True):
+    """Run the V3 Light pipeline (simple generation, no ARQ)."""
+    result = v3_answer(
+        query=effective_query,
+        documents=DOCUMENTS,
+        skip_verification=skip_verification,
+        light_mode=True
+    )
+
+    result["query"] = query
+    result["effective_query"] = effective_query if was_rewritten else None
+
+    return result
+
+
 @app.route("/api/compare-pipelines", methods=["POST"])
 def compare_pipelines():
     """Run the same query through V2, Graph-RAG, and V3 pipelines in parallel."""
@@ -826,7 +841,7 @@ def compare_pipelines():
 
     # Run selected pipelines in parallel
     results = {}
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    with ThreadPoolExecutor(max_workers=4) as executor:
         futures = {}
         if "v2" in pipelines:
             futures["v2"] = executor.submit(
@@ -843,6 +858,11 @@ def compare_pipelines():
                 run_v3_pipeline, query, effective_query, was_rewritten,
                 skip_verification
             )
+        if "v3_light" in pipelines:
+            futures["v3_light"] = executor.submit(
+                run_v3_light_pipeline, query, effective_query, was_rewritten,
+                skip_verification
+            )
 
         for key, future in futures.items():
             results[key] = future.result()
@@ -853,6 +873,8 @@ def compare_pipelines():
         results["graph_rag"]["pipeline"] = "Graph-RAG"
     if "v3" in results:
         results["v3"]["pipeline"] = "V3 (Embeddings)"
+    if "v3_light" in results:
+        results["v3_light"]["pipeline"] = "V3 Light (Embeddings)"
 
     response = {
         "query": query,

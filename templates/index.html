@@ -131,6 +131,10 @@
             grid-template-columns: 1fr 1fr 1fr;
         }
 
+        .comparison-container.active.four-col {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+
         .model-panel {
             background: white;
             border-radius: 8px;
@@ -735,6 +739,26 @@
                     </div>
                 </div>
             </div>
+            <div class="model-panel" id="pipelinePanelV3Light">
+                <div class="model-header">
+                    <span style="font-weight: 600; font-size: 0.875rem;">V3 Light — Embeddings</span>
+                    <span class="model-time" id="pipelineTimeV3Light"></span>
+                </div>
+                <div style="padding: 12px 16px 0; border-bottom: 1px solid var(--gray-200);">
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 12px; font-size: 0.7rem;">
+                        <span style="background: #ede9fe; color: #5b21b6; padding: 3px 8px; border-radius: 4px; font-weight: 500;">Scope</span>
+                        <span style="color: #9ca3af;">&rarr;</span>
+                        <span style="background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 4px; font-weight: 600;">Embed+BM25<span style="font-weight: 400; opacity: 0.7;"> (0 LLM)</span></span>
+                        <span style="color: #9ca3af;">&rarr;</span>
+                        <span style="background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 4px; font-weight: 600;">Generate<span style="font-weight: 400; opacity: 0.7;"> (light)</span></span>
+                    </div>
+                </div>
+                <div class="model-content" id="pipelineContentV3Light">
+                    <div class="empty-state">
+                        <p>Results will appear here</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Comparison Mode -->
@@ -820,7 +844,7 @@
             document.getElementById('comparisonContainer').classList.toggle('active', mode === 'compare');
             const pipelineEl = document.getElementById('pipelineContainer');
             pipelineEl.classList.toggle('active', mode === 'pipeline');
-            pipelineEl.classList.toggle('three-col', mode === 'pipeline');
+            pipelineEl.classList.toggle('four-col', mode === 'pipeline');
 
             // Update widths
             const isSingle = mode === 'single';
@@ -1060,9 +1084,11 @@
             document.getElementById('pipelineContentV2').innerHTML = '<div class="loading"><div class="spinner"></div><span>Running V2 pipeline...</span></div>';
             document.getElementById('pipelineContentGraph').innerHTML = '<div class="loading"><div class="spinner"></div><span>Running Graph-RAG pipeline...</span></div>';
             document.getElementById('pipelineContentV3').innerHTML = '<div class="loading"><div class="spinner"></div><span>Running V3 pipeline...</span></div>';
+            document.getElementById('pipelineContentV3Light').innerHTML = '<div class="loading"><div class="spinner"></div><span>Running V3 Light pipeline...</span></div>';
             document.getElementById('pipelineTimeV2').textContent = '';
             document.getElementById('pipelineTimeGraph').textContent = '';
             document.getElementById('pipelineTimeV3').textContent = '';
+            document.getElementById('pipelineTimeV3Light').textContent = '';
 
             input.value = '';
 
@@ -1070,7 +1096,7 @@
                 const response = await fetch('/api/compare-pipelines', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ query, conversation: pipelineConversation, skip_verification: skipVerify, pipelines: ['v2', 'graph_rag', 'v3'] })
+                    body: JSON.stringify({ query, conversation: pipelineConversation, skip_verification: skipVerify, pipelines: ['v2', 'graph_rag', 'v3', 'v3_light'] })
                 });
 
                 const data = await response.json();
@@ -1096,11 +1122,16 @@
                     document.getElementById('pipelineContentV3').innerHTML = renderCompareResult(data.v3, 'pV3');
                     document.getElementById('pipelineTimeV3').textContent = data.v3.total_time_ms + 'ms';
                 }
+                if (data.v3_light) {
+                    document.getElementById('pipelineContentV3Light').innerHTML = renderCompareResult(data.v3_light, 'pV3Light');
+                    document.getElementById('pipelineTimeV3Light').textContent = data.v3_light.total_time_ms + 'ms';
+                }
 
             } catch (error) {
                 document.getElementById('pipelineContentV2').innerHTML = `<div class="out-of-scope-msg"><p>Error: ${error.message}</p></div>`;
                 document.getElementById('pipelineContentGraph').innerHTML = `<div class="out-of-scope-msg"><p>Error: ${error.message}</p></div>`;
                 document.getElementById('pipelineContentV3').innerHTML = `<div class="out-of-scope-msg"><p>Error: ${error.message}</p></div>`;
+                document.getElementById('pipelineContentV3Light').innerHTML = `<div class="out-of-scope-msg"><p>Error: ${error.message}</p></div>`;
             }
         }
 

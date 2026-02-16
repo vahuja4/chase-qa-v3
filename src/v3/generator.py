@@ -91,6 +91,29 @@ IMPORTANT:
 - "fact_index" in claims refers to the document index [0], [1], etc.
 - If the query asks something documents don't directly address, use inferences with acknowledgment rather than stating it as fact"""
 
+GENERATION_PROMPT_LIGHT = """You are a helpful financial education assistant for Chase Bank.
+
+Answer the user's question concisely using ONLY the provided documents.
+
+RULES:
+1. Use ONLY information from the provided documents — NO outside knowledge
+2. Cite documents by index [0], [1], etc.
+3. Be concise — 2-4 sentences for the answer
+4. Use a helpful, educational tone
+5. If documents list exceptions or qualifications, include them
+
+First identify 2-3 key facts from the documents that support your answer,
+then write the answer grounded in those facts.
+
+Respond with JSON:
+{
+  "key_facts": [
+    {"fact": "Statement from document", "doc": 0},
+    {"fact": "Another key statement", "doc": 2}
+  ],
+  "answer": "Your concise answer with [0], [2] citations."
+}"""
+
 MAX_DOCS = 6
 MAX_DOC_CHARS = 4000  # Safety cap per doc — chunks are ~2000 chars so this rarely triggers
 
@@ -297,6 +320,142 @@ Generate an answer using only these documents. Cite documents by index [0], [1],
             "sources": [],
             "status": "insufficient_context",
             "gaps": f"Error generating response: {str(e)}"
+        }
+
+
+def generate_answer_light(query: str, documents: list, model: str = None) -> dict:
+    """
+    Generate a concise answer with lightweight reasoning (key_facts + answer).
+
+    Same retrieval + reranking as full V3, but uses a simpler generation prompt
+    that asks for 2-3 key facts and a grounded answer — no inferences or gaps.
+    Faster than full ARQ (~3-4s vs ~8-9s).
+
+    Returns the same dict shape as generate_answer for compatibility.
+    """
+    if not documents:
+        return {
+            "answer": None,
+            "claims": [],
+            "inferences": [],
+            "sources": [],
+            "status": "insufficient_context",
+            "gaps": "No relevant documents found."
+        }
+
+    docs = documents[:MAX_DOCS]
+
+    # Format documents (same as generate_answer)
+    docs_text = ""
+    for i, doc in enumerate(docs):
+        text = doc["text"]
+        if len(text) > MAX_DOC_CHARS:
+            text = text[:MAX_DOC_CHARS] + "..."
+        docs_text += f"\n[{i}] Title: {doc['title']}\n{text}\n"
+
+    user_content = f"""Question: {query}
+
+Available Documents:
+{docs_text}
+
+Identify 2-3 key facts, then answer concisely using only these documents. Cite by index [0], [1], etc."""
+
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": GENERATION_PROMPT_LIGHT},
+            {"role": "user", "content": user_content}
+        ],
+        max_tokens=800,
+        temperature=0,
+        model=model
+    )
+
+    try:
+        text = result.strip()
+
+        # Extract JSON from response — handle markdown fences
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        # Fix Ministral null quirks
+        text = re.sub(r':\s*"null"\s*([,}\]])', r': null\1', text)
+        text = re.sub(r':\s*"null\s*([}\]])', r': null\1', text)
+
+        parsed = _parse_json_robust(text)
+
+        answer = parsed.get("answer", "")
+        key_facts = parsed.get("key_facts", [])
+
+        # Convert key_facts to claims format for compatibility
+        claims = []
+        for kf in key_facts:
+            fact_text = kf.get("fact", "") if isinstance(kf, dict) else str(kf)
+            doc_idx = kf.get("doc", 0) if isinstance(kf, dict) else 0
+            claims.append({"claim": fact_text, "fact_index": doc_idx})
+
+        # Parse [N] citations from answer text + key_facts doc indices
+        source_indices = set()
+        if answer:
+            for match_str in re.findall(r'\[(\d+)\]', answer):
+                idx = int(match_str)
+                if idx < len(docs):
+                    source_indices.add(idx)
+        for kf in key_facts:
+            if isinstance(kf, dict):
+                idx = kf.get("doc")
+                if idx is not None and idx < len(docs):
+                    source_indices.add(idx)
+
+        sources = []
+        seen_docs = set()
+        for idx in sorted(source_indices):
+            doc = docs[idx]
+            doc_id = doc["doc_id"]
+            if doc_id not in seen_docs:
+                seen_docs.add(doc_id)
+                sources.append({"title": doc["title"], "doc_id": doc_id})
+
+        status = "answered" if answer else "insufficient_context"
+
+        return {
+            "answer": answer,
+            "claims": claims,
+            "inferences": [],
+            "sources": sources,
+            "gaps": None,
+            "status": status
+        }
+    except Exception as e:
+        # Fallback: treat entire response as plain text answer
+        answer = result.strip()
+        source_indices = set()
+        for match_str in re.findall(r'\[(\d+)\]', answer):
+            idx = int(match_str)
+            if idx < len(docs):
+                source_indices.add(idx)
+
+        sources = []
+        seen_docs = set()
+        for idx in sorted(source_indices):
+            doc = docs[idx]
+            doc_id = doc["doc_id"]
+            if doc_id not in seen_docs:
+                seen_docs.add(doc_id)
+                sources.append({"title": doc["title"], "doc_id": doc_id})
+
+        return {
+            "answer": answer,
+            "claims": [],
+            "inferences": [],
+            "sources": sources,
+            "gaps": None,
+            "status": "answered" if answer else "insufficient_context"
         }
 
 
