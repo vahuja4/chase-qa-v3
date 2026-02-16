@@ -45,7 +45,7 @@ def answer(
     skip_verification: bool = True,
     model: str = None,
     light_mode: bool = False,
-    compress: str | bool = "dgcc"
+    compress: str | bool = True
 ) -> dict:
     """
     Run the V3 embedding pipeline.
@@ -57,7 +57,8 @@ def answer(
         skip_verification: Skip claim verification (default True for speed)
         model: Optional model key for LLM calls (defaults to Ministral 14B)
         light_mode: Use simplified generation without ARQ (default False)
-        compress: Context compression mode — "dgcc" (default), "exit", True (=dgcc), or False (skip)
+        compress: Context compression mode — True (adaptive: EXIT for single-hop, DGCC for multi-hop),
+                  "dgcc" (force DGCC), "exit" (force EXIT), or False (skip)
 
     Returns:
         Same response structure as V2 pipeline:
@@ -380,9 +381,13 @@ def answer(
         }
 
     # Step 3c: Context Compression
-    # Normalize compress flag: True/"dgcc" → DGCC, "exit" → EXIT, False → skip
+    # Normalize compress flag:
+    #   True → adaptive (EXIT for single-hop, DGCC for multi-hop)
+    #   "dgcc" → force DGCC, "exit" → force EXIT, False → skip
     compress_mode = None
-    if compress is True or compress == "dgcc":
+    if compress is True:
+        compress_mode = "dgcc" if len(sub_queries) > 1 else "exit"
+    elif compress == "dgcc":
         compress_mode = "dgcc"
     elif compress == "exit":
         compress_mode = "exit"
