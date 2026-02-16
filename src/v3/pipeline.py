@@ -26,8 +26,9 @@ from v2.verifier import verify_all_claims, determine_final_status
 from v3.retriever import retrieve_multi
 from v3.reranker import rerank, rerank_multi
 from v3.llm_reranker import rerank_llm, rerank_llm_multi
-from v3.generator import generate_answer, generate_clarification
+from v3.generator import generate_answer, generate_answer_light, generate_clarification
 from v3.decomposer import decompose_query
+from v3.compressor import compress_contexts, compress_contexts_dgcc
 from query_rewriter import rewrite_query_if_needed
 
 # Hardcode Ministral 14B for V3 pipeline
@@ -42,7 +43,9 @@ def answer(
     documents: list,
     conversation_history: Optional[list] = None,
     skip_verification: bool = True,
-    model: str = None
+    model: str = None,
+    light_mode: bool = False,
+    compress: str | bool = "dgcc"
 ) -> dict:
     """
     Run the V3 embedding pipeline.
@@ -53,6 +56,8 @@ def answer(
         conversation_history: Optional previous turns
         skip_verification: Skip claim verification (default True for speed)
         model: Optional model key for LLM calls (defaults to Ministral 14B)
+        light_mode: Use simplified generation without ARQ (default False)
+        compress: Context compression mode — "dgcc" (default), "exit", True (=dgcc), or False (skip)
 
     Returns:
         Same response structure as V2 pipeline:
@@ -374,11 +379,57 @@ def answer(
             "total_time_ms": round((time.time() - start_time) * 1000)
         }
 
-    # Step 4: ARQ Answer Generation (claims + inferences)
+    # Step 3c: Context Compression
+    # Normalize compress flag: True/"dgcc" → DGCC, "exit" → EXIT, False → skip
+    compress_mode = None
+    if compress is True or compress == "dgcc":
+        compress_mode = "dgcc"
+    elif compress == "exit":
+        compress_mode = "exit"
+
+    if compress_mode == "dgcc":
+        t0 = time.time()
+        compressed_docs, comp_stats = compress_contexts_dgcc(
+            effective_query, sub_queries, relevant_chunk_docs
+        )
+        steps.append({
+            "name": "Context Compression (DGCC)",
+            "duration_ms": round((time.time() - t0) * 1000),
+            "data": comp_stats,
+            "status": "pass" if compressed_docs else "fail"
+        })
+        if compressed_docs:
+            relevant_chunk_docs = compressed_docs
+    elif compress_mode == "exit":
+        t0 = time.time()
+        compressed_docs, comp_stats = compress_contexts(effective_query, relevant_chunk_docs)
+        comp_stats["method"] = "exit"
+        steps.append({
+            "name": "Context Compression (EXIT)",
+            "duration_ms": round((time.time() - t0) * 1000),
+            "data": comp_stats,
+            "status": "pass" if compressed_docs else "fail"
+        })
+        if compressed_docs:
+            relevant_chunk_docs = compressed_docs
+    else:
+        steps.append({
+            "name": "Context Compression",
+            "duration_ms": 0,
+            "data": {"skipped": True},
+            "status": "skipped"
+        })
+
+    # Step 4: Answer Generation
     t0 = time.time()
-    generation = generate_answer(effective_query, relevant_chunk_docs, model=llm_model)
+    if light_mode:
+        generation = generate_answer_light(effective_query, relevant_chunk_docs, model=llm_model)
+        gen_step_name = "Answer Generation (Light)"
+    else:
+        generation = generate_answer(effective_query, relevant_chunk_docs, model=llm_model)
+        gen_step_name = "Answer Generation"
     steps.append({
-        "name": "Answer Generation",
+        "name": gen_step_name,
         "duration_ms": round((time.time() - t0) * 1000),
         "data": {
             "answer": generation["answer"],
@@ -401,11 +452,11 @@ def answer(
             "total_time_ms": round((time.time() - start_time) * 1000)
         }
 
-    # Step 5: Optional Verification
+    # Step 5: Optional Verification (always skipped in light mode)
     warnings = []
     final_status = generation["status"]
 
-    if skip_verification:
+    if light_mode or skip_verification:
         steps.append({
             "name": "Claim Verification",
             "duration_ms": 0,
