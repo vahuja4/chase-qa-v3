@@ -9,6 +9,7 @@ Supported models:
   minilm          — all-MiniLM-L6-v2 (384-dim, 256 token limit)
 """
 
+import os
 import numpy as np
 from dotenv import load_dotenv
 
@@ -37,8 +38,9 @@ MODELS = {
     },
 }
 
-# ── Active model (change this to switch) ────────────────────────────
-EMBEDDING_MODEL = "embeddinggemma"
+# ── Active model (set EMBEDDING_MODEL env var to switch) ────────────
+# Options: embeddinggemma (best quality, needs HF_TOKEN), minilm (fastest, no auth), mpnet (balanced)
+EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "embeddinggemma")
 
 
 def get_model_config(model_key: str = None) -> dict:
@@ -95,6 +97,13 @@ def load_embeddings(path: str = None) -> dict:
 
     if path in _embeddings_cache:
         return _embeddings_cache[path]
+
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"Embeddings file not found: {path}\n"
+            f"Active model: {EMBEDDING_MODEL}\n"
+            f"Run: EMBEDDING_MODEL={EMBEDDING_MODEL} python scripts/build_v3_embeddings.py --model {EMBEDDING_MODEL}"
+        )
 
     data = np.load(path, allow_pickle=True)
     result = {
