@@ -5,7 +5,7 @@ Fast pipeline targeting <10s latency:
 1. Query Rewriting (reuse V2)
 2. Scope + Category (reuse V2) ── parallel ── Query Decomposition
 3. Embedding + BM25 Retrieval (per sub-query, merged)
-4. Reranking (Granite cross-encoder or Haiku LLM listwise, see RERANKER)
+4. Reranking (Haiku LLM listwise)
 5. ARQ Generation (claims + inferences)
 6. Optional Verification (reuse V2)
 
@@ -24,7 +24,6 @@ from v2.scope import check_scope_and_categories, check_vague
 from v2.selector import load_documents, get_documents_by_category
 from v2.verifier import verify_all_claims, determine_final_status
 from v3.retriever import retrieve_multi, retrieve
-from v3.reranker import rerank, rerank_multi
 from v3.llm_reranker import rerank_llm, rerank_llm_multi
 from v3.generator import generate_answer, generate_answer_light, generate_clarification, synthesize_answers
 from v3.decomposer import decompose_query
@@ -36,9 +35,6 @@ V3_MODEL = "ministral-14b"
 
 # Generator model — None means use V3_MODEL (Ministral 14B)
 GENERATOR_MODEL = None
-
-# Reranker: "granite" (cross-encoder) or "haiku" (LLM parallel pointwise)
-RERANKER = "haiku"
 
 # Candidate strategy: "doc" (all chunks from top-10 docs) or "chunk" (top-25 chunks directly)
 CANDIDATE_STRATEGY = "doc"
@@ -325,7 +321,6 @@ def answer(
 
         sorted_merged = sorted(merged_chunks.values(), key=lambda x: x[1], reverse=True)[:6]
         relevant_chunk_docs = [doc for doc, _ in sorted_merged]
-        low_confidence = False
 
         rerank_ms = round((time.time() - t0) * 1000)
         steps.append({
@@ -448,83 +443,36 @@ def answer(
         chunk_subquery_map = retrieval_debug.get("chunk_best_subquery", {})
         merged_is_decomposed = decomp_result["needs_decomposition"] and (doc_subquery_map or chunk_subquery_map)
 
-        if RERANKER == "granite":
-            # --- Granite cross-encoder ---
-            if merged_is_decomposed:
-                reranked = rerank_multi(sub_queries, chunk_docs, doc_subquery_map, top_k=6)
-            else:
-                reranked = rerank(effective_query, chunk_docs, top_k=6)
-            rerank_ms = round((time.time() - t0) * 1000)
+        # --- Haiku LLM listwise reranker ---
+        RERANK_MODEL = "claude-haiku"
 
-            # Score-floor cutoff (Granite outputs [0, 1] sigmoid scores)
-            CE_SCORE_FLOOR = 0.05 if merged_is_decomposed else 0.1
-            CE_CONFIDENCE = 0.3
+        # Use chunk-level subquery map for multi-hop, falling back to doc-level
+        effective_subquery_map = chunk_subquery_map if chunk_subquery_map else doc_subquery_map
 
-            kept = [(doc, float(score)) for doc, score in reranked if float(score) >= CE_SCORE_FLOOR]
-            if not kept:
-                kept = [(reranked[0][0], float(reranked[0][1]))]
-
-            top_score = float(reranked[0][1]) if reranked else 0.0
-            low_confidence = top_score < CE_CONFIDENCE
-            relevant_chunk_docs = [doc for doc, _ in kept]
-            relevant_doc_ids = list(dict.fromkeys(d["doc_id"] for d in relevant_chunk_docs))
-
-            cutoff_info = {
-                "method": "cross_encoder_floor",
-                "kept": len(relevant_chunk_docs),
-                "total_candidates": len(reranked),
-                "low_confidence": low_confidence,
-                "floor": CE_SCORE_FLOOR,
-                "top_score": round(top_score, 4),
-            }
-
-            steps.append({
-                "name": "Cross-Encoder Reranking",
-                "duration_ms": rerank_ms,
-                "data": {
-                    "candidates_in": len(chunk_docs),
-                    "reranked": [{"doc_id": d["doc_id"], "chunk_id": d.get("chunk_id"), "score": round(float(s), 4)} for d, s in reranked],
-                    "cutoff": cutoff_info,
-                    "selected": len(relevant_chunk_docs),
-                    "low_confidence": low_confidence,
-                    "documents": [{"title": d["title"], "doc_id": d["doc_id"], "chunk_id": d.get("chunk_id")} for d in relevant_chunk_docs],
-                },
-                "status": "pass" if relevant_chunk_docs and not low_confidence else "low_confidence" if low_confidence else "fail"
-            })
-
+        if merged_is_decomposed:
+            reranked, rerank_details = rerank_llm_multi(effective_query, sub_queries, chunk_docs,
+                                        effective_subquery_map, retrieval_scores,
+                                        top_k=6, model=RERANK_MODEL)
         else:
-            # --- Haiku parallel pointwise reranker ---
-            RERANK_MODEL = "claude-haiku"
+            reranked, rerank_details = rerank_llm(effective_query, chunk_docs, retrieval_scores,
+                                  top_k=6, model=RERANK_MODEL)
+        rerank_ms = round((time.time() - t0) * 1000)
 
-            # Use chunk-level subquery map for multi-hop, falling back to doc-level
-            effective_subquery_map = chunk_subquery_map if chunk_subquery_map else doc_subquery_map
+        # reranked is already filtered by relevance_floor in the reranker
+        relevant_chunk_docs = [doc for doc, _ in reranked]
+        relevant_doc_ids = list(dict.fromkeys(d["doc_id"] for d in relevant_chunk_docs))
 
-            if merged_is_decomposed:
-                reranked, rerank_details = rerank_llm_multi(effective_query, sub_queries, chunk_docs,
-                                            effective_subquery_map, retrieval_scores,
-                                            top_k=6, model=RERANK_MODEL)
-            else:
-                reranked, rerank_details = rerank_llm(effective_query, chunk_docs, retrieval_scores,
-                                      top_k=6, model=RERANK_MODEL)
-            rerank_ms = round((time.time() - t0) * 1000)
-
-            low_confidence = False
-            # reranked is already filtered by relevance_floor in the reranker
-            relevant_chunk_docs = [doc for doc, _ in reranked]
-            relevant_doc_ids = list(dict.fromkeys(d["doc_id"] for d in relevant_chunk_docs))
-
-            steps.append({
-                "name": "LLM Reranking",
-                "duration_ms": rerank_ms,
-                "data": {
-                    "candidates_in": len(chunk_docs),
-                    "rerank_details": rerank_details,
-                    "selected": len(relevant_chunk_docs),
-                    "low_confidence": low_confidence,
-                    "documents": [{"title": d["title"], "doc_id": d["doc_id"], "chunk_id": d.get("chunk_id")} for d in relevant_chunk_docs],
-                },
-                "status": "pass" if relevant_chunk_docs else "fail"
-            })
+        steps.append({
+            "name": "LLM Reranking",
+            "duration_ms": rerank_ms,
+            "data": {
+                "candidates_in": len(chunk_docs),
+                "rerank_details": rerank_details,
+                "selected": len(relevant_chunk_docs),
+                "documents": [{"title": d["title"], "doc_id": d["doc_id"], "chunk_id": d.get("chunk_id")} for d in relevant_chunk_docs],
+            },
+            "status": "pass" if relevant_chunk_docs else "fail"
+        })
 
     if not relevant_chunk_docs:
         return {
@@ -536,35 +484,7 @@ def answer(
             "total_time_ms": round((time.time() - start_time) * 1000)
         }
 
-    # Step 3b: If reranker confidence is low (Granite only), ask clarifying question
-    if low_confidence:
-        t0 = time.time()
-        clarification = generate_clarification(effective_query, categories=categories, model=llm_model)
-        steps.append({
-            "name": "Clarification Generation",
-            "duration_ms": round((time.time() - t0) * 1000),
-            "data": {
-                "clarifying_question": clarification["clarifying_question"],
-                "suggested_topics": clarification["suggested_topics"]
-            },
-            "status": "pass"
-        })
-        return {
-            "query": query,
-            "effective_query": effective_query if effective_query != query else None,
-            "status": "needs_clarification",
-            "answer": clarification["clarifying_question"],
-            "suggested_topics": clarification["suggested_topics"],
-            "sources": [],
-            "claims": [],
-            "inferences": [],
-            "gaps": None,
-            "warnings": [],
-            "steps": steps,
-            "total_time_ms": round((time.time() - start_time) * 1000)
-        }
-
-    # Step 3c: Context Compression
+    # Step 3b: Context Compression
     # Normalize compress flag:
     #   True → adaptive (EXIT for single-hop, DGCC for multi-hop)
     #   "dgcc" → force DGCC, "exit" → force EXIT, False → skip

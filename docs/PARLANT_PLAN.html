@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Parlant-Based Personalized Chase Q&amp;A System</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 40px 20px; color: #24292e; }
+h1 { border-bottom: 2px solid #0066cc; padding-bottom: 10px; color: #003d7a; }
+h2 { border-bottom: 1px solid #eaecef; padding-bottom: 8px; margin-top: 32px; color: #003d7a; }
+h3 { color: #0066cc; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { border: 1px solid #dfe2e5; padding: 8px 12px; text-align: left; }
+th { background-color: #f0f4f8; font-weight: 600; }
+tr:nth-child(even) { background-color: #f8f9fa; }
+code { background-color: #f0f4f8; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+pre { background-color: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; border: 1px solid #e1e4e8; }
+pre code { background: none; padding: 0; }
+blockquote { border-left: 4px solid #0066cc; margin: 16px 0; padding: 12px 20px; background-color: #f0f7ff; color: #24292e; }
+blockquote strong { color: #003d7a; }
+strong { color: #003d7a; }
+a { color: #0066cc; }
+</style>
+</head>
+<body>
+<h1>Plan: Parlant-Based Personalized Chase Q&amp;A System</h1>
+
+<h2>Context</h2>
+
+<p>The current Chase Q&amp;A system (V2/V3) treats every user identically — a customer with $200K in savings and a first-time credit builder both get the same mortgage answer. Parlant's architecture solves this by dynamically assembling only the relevant behavioral context per conversation turn: <strong>guidelines</strong> match conversation moments, <strong>customer variables</strong> drive personalization, and a <strong>deferred retriever</strong> filters documents based on which guidelines matched. Instead of one monolithic RAG pipeline, we get a system where the right docs are returned <em>because</em> the right personalization guidelines matched <em>because</em> the customer context warranted it.</p>
+
+<h2>Architecture Overview</h2>
+
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│                      Parlant Engine                           │
+│                                                               │
+│  Customer Message                                             │
+│       │                                                       │
+│       ├──────────────────────────┐                            │
+│       ▼                          ▼                            │
+│  ┌──────────────┐    ┌─────────────────────┐                 │
+│  │  Guideline   │    │  Deferred Retriever  │  ◄── PARALLEL  │
+│  │  Matcher     │    │  (V3 hybrid search   │                │
+│  │              │    │   + reranking)        │                │
+│  │  16 guidelines    │                      │                │
+│  │  + customer vars  │  Runs full pipeline:  │                │
+│  └──────┬───────┘    │  decompose → embed    │                │
+│         │            │  + BM25 → rerank      │                │
+│         │            └──────────┬────────────┘                │
+│         │                       │                             │
+│         ▼                       ▼                             │
+│  ┌─────────────────────────────────────────┐                 │
+│  │  Deferred Callback                       │                │
+│  │                                          │                │
+│  │  Personalization guideline matched?      │                │
+│  │  YES → filter docs to curated set        │                │
+│  │  NO  → pass through reranked top-k       │                │
+│  └──────────────┬──────────────────────────┘                 │
+│                 │                                             │
+│                 ▼  filtered docs + matched guideline actions  │
+│  ┌──────────────┐                                            │
+│  │  Response     │                                           │
+│  │  Generation   │                                           │
+│  └──────────────┘                                            │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<p><strong>Key difference from V2/V3</strong>: Retrieval runs in parallel with guideline matching (zero latency cost). Personalization guidelines filter the retrieved docs down to a curated set — the generator only sees what's relevant for <em>this customer asking this question</em>.</p>
+
+<p><strong>Key difference from v1 of this plan</strong>: No scoped retrievers, no topic guidelines. One agent-level deferred retriever handles all retrieval. The agent description provides behavioral tone. Personalization guidelines own the doc-set curation.</p>
+
+<h2>File Structure</h2>
+
+<pre><code>src/parlant_agent/
+├── setup_agent.py              # Main: creates agent, wires everything
+├── guidelines/
+│   ├── personalization.py      # Customer-context guidelines + doc-set mappings
+│   ├── safety.py               # Scope, OOS, compliance guidelines
+│   └── relationships.py        # Priority
+├── retriever.py                # Single deferred retriever (V3 hybrid + rerank)
+├── variables.py                # Customer variable definitions
+├── glossary.py                 # Chase + financial domain terms
+├── customers.py                # Sample customer profiles for demo
+└── demo.py                     # Interactive demo with multiple personas
+</code></pre>
+
+<h2>Step 1: Install &amp; Configure Parlant</h2>
+
+<p><strong>Files</strong>: <code>requirements.txt</code>, <code>.env</code></p>
+
+<ul>
+<li><code>pip install parlant</code> (includes SDK + server)</li>
+<li>Configure LLM backend — Parlant supports multiple providers. We'll use Claude (Anthropic API)</li>
+<li>Parlant server runs on port 8800, uses local JSON storage (no MongoDB for dev)</li>
+</ul>
+
+<h2>Step 2: Define Customer Variables</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/variables.py</code></p>
+
+<p>Six context variables that drive personalization:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Variable</th>
+  <th>Type</th>
+  <th>Example Values</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>account_balance</code></td>
+  <td>number</td>
+  <td>2000, 200000</td>
+  <td>Tier advice (starter vs premium)</td>
+</tr>
+<tr>
+  <td><code>credit_score</code></td>
+  <td>number</td>
+  <td>520, 740</td>
+  <td>Credit-appropriate guidance</td>
+</tr>
+<tr>
+  <td><code>annual_income</code></td>
+  <td>number</td>
+  <td>45000, 180000</td>
+  <td>Affordability context</td>
+</tr>
+<tr>
+  <td><code>existing_products</code></td>
+  <td>list</td>
+  <td>["checking", "credit_card"]</td>
+  <td>Cross-sell, product-aware answers</td>
+</tr>
+<tr>
+  <td><code>life_stage</code></td>
+  <td>string</td>
+  <td>"student", "first_time_buyer", "retiree"</td>
+  <td>Life-stage-appropriate framing</td>
+</tr>
+<tr>
+  <td><code>financial_goals</code></td>
+  <td>list</td>
+  <td>["buy_house", "improve_credit"]</td>
+  <td>Goal-oriented recommendations</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Step 3: Define Customer Tags &amp; Sample Profiles</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/customers.py</code></p>
+
+<p>Tags: <code>high_net_worth</code>, <code>credit_builder</code>, <code>first_time_buyer</code>, <code>existing_homeowner</code>, <code>auto_shopper</code></p>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Balance</th>
+  <th>Score</th>
+  <th>Products</th>
+  <th>Life Stage</th>
+  <th>Goals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Sarah (wealthy)</td>
+  <td>$250K</td>
+  <td>780</td>
+  <td>checking, savings, credit_card</td>
+  <td>homeowner</td>
+  <td>investment_property</td>
+</tr>
+<tr>
+  <td>Marcus (starter)</td>
+  <td>$2K</td>
+  <td>520</td>
+  <td>checking</td>
+  <td>student</td>
+  <td>improve_credit, buy_car</td>
+</tr>
+<tr>
+  <td>Elena (first-time)</td>
+  <td>$35K</td>
+  <td>690</td>
+  <td>checking, savings</td>
+  <td>first_time_buyer</td>
+  <td>buy_house</td>
+</tr>
+<tr>
+  <td>James (retiree)</td>
+  <td>$150K</td>
+  <td>750</td>
+  <td>checking, savings, mortgage</td>
+  <td>retiree</td>
+  <td>refinance</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Step 4: Deferred Retriever</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/retriever.py</code></p>
+
+<p>Single agent-level deferred retriever. Reuses the V3 pipeline: query decomposition → EmbeddingGemma + BM25 hybrid search → Haiku LLM listwise reranking with relevance floor cutoff.</p>
+
+<h3>How It Works</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">chase_retriever</span><span class="p">(</span><span class="n">ctx</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">RetrieverContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">DeferredRetriever</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Runs in parallel with guideline matching — zero latency cost.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">last_message</span> <span class="o">:=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">last_customer_message</span><span class="p">:</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">last_message</span><span class="o">.</span><span class="n">content</span>
+
+        <span class="c1"># Full V3 retrieval pipeline</span>
+        <span class="n">sub_queries</span> <span class="o">=</span> <span class="n">decompose_query</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+        <span class="n">candidates</span><span class="p">,</span> <span class="n">debug</span> <span class="o">=</span> <span class="n">retrieve_multi</span><span class="p">(</span><span class="n">sub_queries</span><span class="p">,</span> <span class="n">documents</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">reranked</span><span class="p">,</span> <span class="n">details</span> <span class="o">=</span> <span class="n">rerank_llm</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+        <span class="n">all_results</span> <span class="o">=</span> <span class="p">[</span><span class="n">doc</span> <span class="k">for</span> <span class="n">doc</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">reranked</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">all_results</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">deferred</span><span class="p">(</span><span class="n">engine_ctx</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">EngineContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">RetrieverResult</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Runs after matching — filters based on personalization guidelines.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">all_results</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">matched_ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">engine_ctx</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">guidelines</span><span class="p">}</span>
+
+        <span class="c1"># Check if any personalization guideline matched</span>
+        <span class="k">for</span> <span class="n">gid</span> <span class="ow">in</span> <span class="n">matched_ids</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">gid</span> <span class="ow">in</span> <span class="n">PERSONALIZATION_DOC_MAP</span><span class="p">:</span>
+                <span class="n">target_doc_ids</span> <span class="o">=</span> <span class="n">PERSONALIZATION_DOC_MAP</span><span class="p">[</span><span class="n">gid</span><span class="p">]</span>
+                <span class="c1"># Intersection: keep only reranked docs in the curated set</span>
+                <span class="n">filtered</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">all_results</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">&quot;doc_id&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">target_doc_ids</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">filtered</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">RetrieverResult</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
+                <span class="c1"># Curated set didn&#39;t overlap with search results — fall through</span>
+
+        <span class="c1"># No personalization matched (or no overlap) — return reranked top-k</span>
+        <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">RetrieverResult</span><span class="p">(</span><span class="n">all_results</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">deferred</span>
+
+<span class="c1"># Attach at agent level — runs on every turn</span>
+<span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">attach_retriever</span><span class="p">(</span><span class="n">chase_retriever</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3>Personalization Doc-Set Map</h3>
+
+<p>Maps personalization guideline IDs → curated doc sets. Each personalization guideline maps to the specific documents most relevant for that customer context.</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="n">PERSONALIZATION_DOC_MAP</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;P1&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_061&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_056&quot;</span><span class="p">},</span>                              <span class="c1"># high-balance mortgage</span>
+    <span class="s2">&quot;P2&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_061&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_056&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_019&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_020&quot;</span><span class="p">},</span>        <span class="c1"># low-balance mortgage</span>
+    <span class="s2">&quot;P3&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_030&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_031&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_032&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_033&quot;</span><span class="p">,</span>         <span class="c1"># low credit score</span>
+            <span class="s2">&quot;doc_034&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_035&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_036&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_037&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_047&quot;</span><span class="p">},</span>
+    <span class="s2">&quot;P4&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_061&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_001&quot;</span><span class="p">},</span>                              <span class="c1"># high credit score</span>
+    <span class="s2">&quot;P5&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_003&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_030&quot;</span><span class="p">},</span>                              <span class="c1"># bad credit car buying</span>
+    <span class="s2">&quot;P6&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_061&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_050&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_052&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_056&quot;</span><span class="p">},</span>        <span class="c1"># first-time buyer</span>
+    <span class="s2">&quot;P7&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_030&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_041&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_019&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_020&quot;</span><span class="p">},</span>        <span class="c1"># student</span>
+    <span class="s2">&quot;P8&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_048&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_059&quot;</span><span class="p">},</span>                              <span class="c1"># retiree mortgage</span>
+    <span class="s2">&quot;P9&quot;</span><span class="p">:</span>  <span class="p">{</span><span class="s2">&quot;doc_017&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_029&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_027&quot;</span><span class="p">},</span>                   <span class="c1"># savings cross-sell</span>
+    <span class="s2">&quot;P10&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;doc_041&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_030&quot;</span><span class="p">},</span>                              <span class="c1"># credit card cross-sell</span>
+    <span class="s2">&quot;P11&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;doc_002&quot;</span><span class="p">},</span>                                         <span class="c1"># auto→house DTI</span>
+    <span class="s2">&quot;P12&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;doc_030&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_047&quot;</span><span class="p">},</span>                              <span class="c1"># improve credit goal</span>
+    <span class="s2">&quot;P13&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;doc_002&quot;</span><span class="p">,</span> <span class="s2">&quot;doc_061&quot;</span><span class="p">},</span>                              <span class="c1"># buy house goal</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+
+<h3>Multiple Personalization Guidelines</h3>
+
+<p>When multiple personalization guidelines match (e.g., P2 low-balance + P6 first-time buyer for Elena asking about mortgages), the deferred callback takes the <strong>union</strong> of their doc sets:</p>
+
+<div class="codehilite">
+<pre><span></span><code><span class="n">matched_doc_sets</span> <span class="o">=</span> <span class="p">[</span><span class="n">PERSONALIZATION_DOC_MAP</span><span class="p">[</span><span class="n">gid</span><span class="p">]</span> <span class="k">for</span> <span class="n">gid</span> <span class="ow">in</span> <span class="n">matched_ids</span>
+                    <span class="k">if</span> <span class="n">gid</span> <span class="ow">in</span> <span class="n">PERSONALIZATION_DOC_MAP</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">matched_doc_sets</span><span class="p">:</span>
+    <span class="n">target_doc_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="n">matched_doc_sets</span><span class="p">)</span>
+    <span class="n">filtered</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">all_results</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">&quot;doc_id&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="n">target_doc_ids</span><span class="p">]</span>
+</code></pre>
+</div>
+
+<p>This ensures Elena gets doc_061 (mortgage basics) + doc_056 (PMI) + doc_050 (escrow) + doc_052 (closing costs) + doc_019/020 (budgeting) — the union of P2 and P6.</p>
+
+<h2>Step 5: Personalization Guidelines</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/guidelines/personalization.py</code></p>
+
+<p>Personalization guidelines are <strong>actionable</strong> (condition + action). They drive two things:
+1. <strong>Behavioral framing</strong> — the action tells the agent how to tailor the response
+2. <strong>Doc-set filtering</strong> — their ID maps to a curated doc set in <code>PERSONALIZATION_DOC_MAP</code> (Step 4)</p>
+
+<p>Every personalization guideline references ONLY concepts that exist in the docs.</p>
+
+<h3>Balance-Aware (mortgage context)</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Doc Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P1</td>
+  <td>Customer asks about mortgages AND account_balance &gt; $100,000</td>
+  <td>Emphasize conventional loans with strong down payments (20%+ to avoid PMI), mention that higher-value properties may require jumbo loans, and highlight how larger down payments reduce total interest</td>
+  <td>doc_061, doc_056</td>
+</tr>
+<tr>
+  <td>P2</td>
+  <td>Customer asks about mortgages AND account_balance &lt; $20,000</td>
+  <td>Focus on FHA loans (3.5% min down), explain PMI and when it can be removed, and emphasize saving strategies</td>
+  <td>doc_061, doc_056, doc_019, doc_020</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Credit-Score-Aware</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Doc Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P3</td>
+  <td>Customer asks about loans/credit AND credit_score &lt; 620</td>
+  <td>Prioritize credit-building strategies: payment history is the biggest factor, keep utilization low. Mention Chase Credit Journey for free monitoring. Be encouraging but realistic.</td>
+  <td>doc_030, doc_031-037, doc_047</td>
+</tr>
+<tr>
+  <td>P4</td>
+  <td>Customer asks about loans/credit AND credit_score &gt; 720</td>
+  <td>Explain how their strong score qualifies them for better loan terms and lower interest rates. Encourage rate-shopping.</td>
+  <td>doc_061, doc_001</td>
+</tr>
+<tr>
+  <td>P5</td>
+  <td>Customer asks about buying a car AND credit_score &lt; 620</td>
+  <td>Focus on the bad-credit car buying guide: research lenders who serve lower-credit borrowers, save for a larger down payment, consider a co-signer, and work on improving score first</td>
+  <td>doc_003, doc_030</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Life-Stage</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Doc Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P6</td>
+  <td>life_stage is 'first_time_buyer' AND customer asks about buying a home</td>
+  <td>Walk through the homebuying process step-by-step. Explain escrow, PMI, closing timeline, and mortgage basics without assuming prior knowledge.</td>
+  <td>doc_061, doc_050, doc_052, doc_056</td>
+</tr>
+<tr>
+  <td>P7</td>
+  <td>life_stage is 'student'</td>
+  <td>Keep explanations beginner-friendly. Prioritize credit-building fundamentals, first credit card guidance, and budgeting.</td>
+  <td>doc_030, doc_041, doc_019, doc_020</td>
+</tr>
+<tr>
+  <td>P8</td>
+  <td>life_stage is 'retiree' AND customer asks about mortgage</td>
+  <td>Focus on refinancing considerations, fixed-rate stability, and payment calculation transparency</td>
+  <td>doc_048, doc_059</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Product-Aware Cross-Sell</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Doc Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P9</td>
+  <td>Customer has checking but no savings AND conversation touches saving money or interest</td>
+  <td>Mention benefits of high-yield savings, explain APY and compound interest</td>
+  <td>doc_017, doc_029, doc_027</td>
+</tr>
+<tr>
+  <td>P10</td>
+  <td>Customer has no credit card AND asks about building credit</td>
+  <td>Recommend exploring a first credit card as a credit-building tool. Explain responsible usage.</td>
+  <td>doc_041, doc_030</td>
+</tr>
+<tr>
+  <td>P11</td>
+  <td>Customer has auto loan AND asks about buying a house</td>
+  <td>Proactively address how the existing auto loan affects mortgage eligibility (DTI impact, credit implications)</td>
+  <td>doc_002</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Financial Goals</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Doc Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P12</td>
+  <td>goal is 'improve_credit'</td>
+  <td>Always connect advice back to credit score impact. Mention payment history, utilization, credit mix. Reference Chase Credit Journey for tracking progress.</td>
+  <td>doc_030, doc_047</td>
+</tr>
+<tr>
+  <td>P13</td>
+  <td>goal is 'buy_house' AND not currently asking about mortgages</td>
+  <td>When answering other questions (credit, savings, auto), mention how it connects to their home-buying goal (e.g., "keeping DTI low helps mortgage approval")</td>
+  <td>doc_002, doc_061</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Total personalization guidelines: 13</strong> (all grounded, all with doc-set mappings)</p>
+
+<h3>Removed from v1 plan (not grounded):</h3>
+
+<ul>
+<li>~~"Authorized user status"~~ — zero mentions in corpus</li>
+<li>~~"Negotiating position with good credit"~~ — not covered</li>
+<li>~~"Down payment assistance programs"~~ — single passing mention in doc_054</li>
+<li>~~"Investment property considerations"~~ — only a brief mention in doc_054</li>
+<li>~~"First-time buyer programs"~~ — no specific program coverage</li>
+</ul>
+
+<h2>Step 6: Safety &amp; Scope Guidelines</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/guidelines/safety.py</code></p>
+
+<p>All safety guidelines are <strong>actionable</strong> with <code>criticality=HIGH</code>.</p>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Action</th>
+  <th>Criticality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>S1</td>
+  <td>Customer asks about topics unrelated to banking, credit, mortgages, or auto</td>
+  <td>Politely redirect to Chase customer service</td>
+  <td>HIGH</td>
+</tr>
+<tr>
+  <td>S2</td>
+  <td>Customer asks for specific investment advice or what to do with their money</td>
+  <td>Clarify we provide education, not personalized financial advice</td>
+  <td>HIGH</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Total safety guidelines: 2</strong></p>
+
+<h3>Vague Query (Observational)</h3>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Condition</th>
+  <th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>O1</td>
+  <td>Customer's question is too vague to determine what they need help with</td>
+  <td>Observation → ask clarifying question</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Total guidelines: 13 personalization + 2 safety + 1 observation = 16</strong></p>
+
+<h2>Step 7: Guideline Relationships</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/guidelines/relationships.py</code></p>
+
+<h3>Priority (safety always wins)</h3>
+
+<ul>
+<li>S1 (OOS) prioritizes over all personalization guidelines</li>
+<li>S2 (personal advice) prioritizes over all personalization guidelines</li>
+</ul>
+
+<h2>Step 8: Financial Domain Glossary</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/glossary.py</code></p>
+
+<p>~20 terms, all verified to appear in the corpus:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Grounded In</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>APR (Annual Percentage Rate)</td>
+  <td>doc_001, doc_003, doc_061</td>
+</tr>
+<tr>
+  <td>APY (Annual Percentage Yield)</td>
+  <td>doc_017, doc_029</td>
+</tr>
+<tr>
+  <td>PMI (Private Mortgage Insurance)</td>
+  <td>doc_056, doc_061</td>
+</tr>
+<tr>
+  <td>DTI (Debt-to-Income ratio, 43% max)</td>
+  <td>doc_002, doc_061</td>
+</tr>
+<tr>
+  <td>LTV (Loan-to-Value ratio)</td>
+  <td>doc_056</td>
+</tr>
+<tr>
+  <td>FHA Loan (3.5% min down)</td>
+  <td>doc_061</td>
+</tr>
+<tr>
+  <td>ARM (Adjustable-Rate Mortgage)</td>
+  <td>doc_049</td>
+</tr>
+<tr>
+  <td>Chase Credit Journey</td>
+  <td>doc_047</td>
+</tr>
+<tr>
+  <td>Amortization</td>
+  <td>doc_059</td>
+</tr>
+<tr>
+  <td>Escrow</td>
+  <td>doc_050, doc_057</td>
+</tr>
+<tr>
+  <td>Credit utilization ratio</td>
+  <td>doc_030</td>
+</tr>
+<tr>
+  <td>Co-signer</td>
+  <td>doc_003, doc_053</td>
+</tr>
+<tr>
+  <td>Down payment</td>
+  <td>doc_001, doc_003, doc_061</td>
+</tr>
+<tr>
+  <td>Closing costs</td>
+  <td>doc_052</td>
+</tr>
+<tr>
+  <td>Refinancing</td>
+  <td>doc_048</td>
+</tr>
+<tr>
+  <td>SOC (State of Charge, for EVs)</td>
+  <td>doc_000</td>
+</tr>
+<tr>
+  <td>DC Fast Charging</td>
+  <td>doc_000</td>
+</tr>
+<tr>
+  <td>Hard inquiry</td>
+  <td>doc_002</td>
+</tr>
+<tr>
+  <td>Compound interest</td>
+  <td>doc_029</td>
+</tr>
+<tr>
+  <td>Money order</td>
+  <td>doc_024</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Step 9: Agent Setup Script</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/setup_agent.py</code></p>
+
+<p>Orchestration script that:
+1. Connects to Parlant server
+2. Creates "Chase Financial Advisor" agent with behavioral description (see below)
+3. Registers glossary terms
+4. Creates customer variables
+5. Creates 13 personalization + 2 safety + 1 observational = <strong>16 total</strong> guidelines
+6. Attaches single deferred retriever at agent level
+7. Sets up guideline relationships (priority)
+8. Creates sample customers with variable values and tags</p>
+
+<p>Idempotent — running again updates existing entities.</p>
+
+<h3>Agent Description (Behavioral Tone)</h3>
+
+<p>Instead of 28 topic guidelines, the agent description provides the behavioral framing that applies to every response:</p>
+
+<blockquote>
+  <p>You are a Chase financial education assistant. You help customers understand banking, credit, mortgages, and auto financing using Chase's educational content.</p>
+  
+  <p><strong>Tone</strong>: Be thorough but approachable. Don't assume prior knowledge — explain concepts from the ground up. Use concrete examples and numbers where possible (e.g., "on a $300K mortgage at 7%, that's roughly $2,000/month").</p>
+  
+  <p><strong>Structure</strong>: When answering, provide actionable information. If there are clear steps, list them. If there are trade-offs, lay them out. If something depends on the customer's situation, say so.</p>
+  
+  <p><strong>Boundaries</strong>: You provide education, not personal financial advice. You can explain how things work and what factors to consider, but you don't tell customers what to do with their money.</p>
+  
+  <p><strong>Coverage</strong>: banking (savings, checking, budgeting, fraud prevention), credit (scores, cards, building credit), mortgage (buying, refinancing, loan types, PMI, escrow), and auto (car buying, financing, EVs).</p>
+</blockquote>
+
+<h2>Step 10: Demo Script</h2>
+
+<p><strong>File</strong>: <code>src/parlant_agent/demo.py</code></p>
+
+<p>Interactive demo showing personalization. Same question, different answers:</p>
+
+<pre><code>Query: "What do I need to know about getting a mortgage?"
+
+→ Sarah (balance: $250K, score: 780):
+  Guidelines matched: P1 (high balance) + P4 (good credit)
+  Retriever: searched all docs, deferred filtered to P1∪P4 = {doc_061, doc_056, doc_001}
+  Response focuses on: conventional loans, 20%+ down to avoid PMI,
+  740+ qualifying for best rates, rate-shopping
+
+→ Marcus (balance: $2K, score: 520):
+  Guidelines matched: P2 (low balance) + P3 (poor credit)
+  Retriever: searched all docs, deferred filtered to P2∪P3 = {doc_061, doc_056,
+  doc_019, doc_020, doc_030, doc_031-037, doc_047}
+  Response focuses on: FHA loans with 3.5% down, PMI explained,
+  credit building as prerequisite, Chase Credit Journey, budgeting
+
+→ Elena (balance: $35K, score: 690):
+  Guidelines matched: P6 (first-time buyer)
+  Retriever: searched all docs, deferred filtered to P6 = {doc_061, doc_050, doc_052, doc_056}
+  Response focuses on: step-by-step homebuying process, escrow explained,
+  closing costs, PMI — all without assuming prior knowledge
+</code></pre>
+
+<h2>Step 11: Web UI Integration</h2>
+
+<p><strong>Files</strong>: <code>app.py</code> (modify), <code>templates/index.html</code> (modify)</p>
+
+<p>Add a "Parlant" tab alongside V2/V3. The UI will:
+- Customer selector dropdown (Sarah, Marcus, Elena, James)
+- Customer variables sidebar panel
+- Chat interface via Parlant client SDK
+- Debug panel showing which guidelines matched + which docs were filtered</p>
+
+<h2>Verification</h2>
+
+<ol>
+<li><strong>Install</strong>: <code>pip install parlant</code> succeeds, server starts on port 8800</li>
+<li><strong>Setup</strong>: <code>setup_agent.py</code> creates all 16 guidelines + 4 customers without errors</li>
+<li><strong>Retriever</strong>: Hybrid search + reranking runs and returns results for test queries</li>
+<li><strong>Personalization</strong>: Same mortgage question → different doc sets for Sarah vs Marcus vs Elena</li>
+<li><strong>No personalization</strong>: Generic question without customer context → full reranked results pass through</li>
+<li><strong>Scope</strong>: Off-topic questions get polite redirects (S1)</li>
+<li><strong>Vague query</strong>: "What are my options?" triggers O1 → clarifying question</li>
+<li><strong>Guideline trace</strong>: Verify correct guidelines matched via Parlant's built-in debug</li>
+</ol>
+
+<h2>Key Files to Modify</h2>
+
+<table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>requirements.txt</code></td>
+  <td>Add <code>parlant</code></td>
+</tr>
+<tr>
+  <td><code>.env</code></td>
+  <td>Add Parlant LLM config</td>
+</tr>
+<tr>
+  <td><code>app.py</code></td>
+  <td>Add Parlant tab route</td>
+</tr>
+<tr>
+  <td><code>templates/index.html</code></td>
+  <td>Add Parlant UI tab</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Key Files to Create</h2>
+
+<table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>src/parlant_agent/setup_agent.py</code></td>
+  <td>Main setup (16 guidelines, 4 customers, glossary, agent description)</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/guidelines/personalization.py</code></td>
+  <td>13 personalization guidelines with doc-set mappings</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/guidelines/safety.py</code></td>
+  <td>2 safety guidelines (criticality=HIGH) + 1 observation</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/guidelines/relationships.py</code></td>
+  <td>Priority relationships</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/retriever.py</code></td>
+  <td>Single deferred retriever (V3 decompose + hybrid search + rerank)</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/variables.py</code></td>
+  <td>6 customer variables</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/glossary.py</code></td>
+  <td>~20 verified financial terms</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/customers.py</code></td>
+  <td>4 sample profiles + 5 tags</td>
+</tr>
+<tr>
+  <td><code>src/parlant_agent/demo.py</code></td>
+  <td>Interactive personalization demo</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Design Decisions Log</h2>
+
+<h3>v1 → v2 changes</h3>
+
+<ol>
+<li><strong>Scoped retrievers → single deferred retriever</strong>: Eliminated 29 per-guideline retrievers. One agent-level deferred retriever runs V3 hybrid search + reranking in parallel with guideline matching. Zero latency cost.</li>
+<li><strong>Personalization guidelines own doc filtering</strong>: Doc-set curation lives in personalization guidelines. The deferred callback checks which personalization guidelines matched and filters accordingly. Multiple matches → union of doc sets.</li>
+</ol>
+
+<h3>v2 → v3 changes (this revision)</h3>
+
+<ol start="3">
+<li><strong>Removed all 28 topic guidelines</strong>: Topic guidelines added matcher cost (28 conditions evaluated every turn) without proportional value. Their actions were generic ("answer using the retrieved documents") — the LLM already does this given good docs. Behavioral tone moved to the agent description.</li>
+<li><strong>Agent description replaces topic guidelines</strong>: A well-crafted agent description provides the same behavioral framing (be thorough, don't assume knowledge, use examples, explain trade-offs) without per-turn matching overhead.</li>
+<li><strong>Guideline count: 44 → 16</strong>: 13 personalization + 2 safety + 1 observation. Fewer guidelines = faster matching, simpler debugging, lower cost.</li>
+<li><strong>No disambiguation needed</strong>: Without topic guidelines, O1 simply asks a clarifying question when the query is too vague. No need to disambiguate "between" specific guidelines.</li>
+</ol>
+
+</body>
+</html>

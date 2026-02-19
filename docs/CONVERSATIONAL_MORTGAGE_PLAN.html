@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Conversational Mortgage Agent Plan</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+  h1 { color: #1a5276; border-bottom: 2px solid #1a5276; padding-bottom: 10px; }
+  h2 { color: #2c3e50; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+  h3 { color: #34495e; }
+  h4 { color: #555; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  th { background: #f5f5f5; font-weight: 600; }
+  tr:nth-child(even) { background: #fafafa; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+  pre { background: #f4f4f4; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+  blockquote { border-left: 4px solid #1a5276; margin: 1em 0; padding: 0.5em 1em; background: #f8f9fa; }
+  strong { color: #2c3e50; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+  @media print { body { max-width: none; margin: 20px; } }
+</style>
+</head>
+<body>
+<h1>Plan: Conversational Mortgage Agent (Parlant Journey)</h1>
+<h2>Context</h2>
+<p>The current Q&amp;A pipeline (V2/V3) treats every question as one-shot: retrieve docs, generate a comprehensive answer. For mortgage topics, this produces overwhelming 500-word answers. We want a <strong>conversational</strong> mortgage agent that:</p>
+<ol>
+<li><strong>Asks before telling</strong> for broad questions — understand the customer's situation first</li>
+<li><strong>Paces deep answers</strong> — present the core concept, then offer depth on request</li>
+<li><strong>Reveals compound answers incrementally</strong> — one sub-answer at a time, not all at once</li>
+</ol>
+<p>This is a <strong>mortgage-only vertical slice</strong>.</p>
+<hr />
+<h2>Architecture</h2>
+<p>The Parlant retriever runs the <strong>full V3 pipeline</strong> (decompose → retrieve → rerank → generate) and returns <strong>pre-generated answers</strong>. Parlant's LLM then uses journey states + guidelines to control <strong>how much to reveal and when</strong>.</p>
+<pre><code>Customer Message
+    │
+    ├── Guideline Matching (parallel)          ─┐
+    │   ├─ Journey states (3 journeys × 4 states) │
+    │   ├─ Journey guidelines (7 total)          │  These run
+    │   ├─ Personalization (P1-P11)              │  in parallel
+    │   └─ Safety (S1, S2)                       │
+    │                                            │
+    ├── Agent-Level Retriever (parallel)        ─┘
+    │   └─ Full V3 pipeline:
+    │      decompose → retrieve → rerank
+    │      (retrieval done, waiting for deferred)
+    │
+    ├── Deferred Callback (after matching)
+    │   ├─ Personalization doc filtering
+    │   └─ V3 generation → pre-generated answer
+    │
+    └── Parlant LLM (sees: pre-generated answer + journey state + guidelines)
+        Decides: what to reveal now, what to hold back, what to ask
+</code></pre>
+<p><strong>Why pre-generate?</strong> V3 generator is specialized for Chase content. Parlant's LLM focuses on conversational shaping, not RAG generation. Pre-generated sub-answers enable the "reveal one at a time" pattern.</p>
+<p><strong>Latency</strong>: ~6-10s total (vs ~3-5s one-shot). The extra cost buys conversational pacing.</p>
+<h3>Retriever Output → Parlant Behavior</h3>
+<p>The retriever's output structure drives how Parlant paces the response:</p>
+<table>
+<thead>
+<tr>
+<th>Retriever returns</th>
+<th>Parlant behavior</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub_answers</code> array (compound query decomposed)</td>
+<td>Present <strong>first sub-answer only</strong>. Ask "Want me to explain [next topic]?" before revealing the rest.</td>
+<td>Pattern 3</td>
+</tr>
+<tr>
+<td>Single <code>answer</code> (no sub-queries)</td>
+<td>Present <strong>core concept</strong> (2-3 key points). Offer to go deeper.</td>
+<td>Pattern 2</td>
+</tr>
+<tr>
+<td>Any answer + <strong>active journey state</strong></td>
+<td>Journey state takes priority — may ask clarifying questions <strong>before</strong> presenting any answer.</td>
+<td>Pattern 1</td>
+</tr>
+</tbody>
+</table>
+<p>The retriever decides <em>what</em> to generate (single answer vs sub-answers). Parlant decides <em>when</em> to reveal it (journey state + agent description pacing rules).</p>
+<h3>Open Questions</h3>
+<p><strong>1. Avoiding re-retrieval on continuations</strong>: When user says "tell me more", the retriever re-runs the full pipeline. Parlant's <code>RetrieverResult</code> doesn't persist across turns. Forum question: <em>"What's the recommended way to persist un-presented sub-answers between turns?"</em></p>
+<p><strong>2. Mortgage corpus coverage</strong>: Our corpus has 15 mortgage docs. Chase.com has 50-60+ mortgage education articles across 4 sub-sections (Buying, Owning, Financing, Finding a Home). The 3 journeys work regardless of corpus size — adding docs later won't require journey redesign.</p>
+<hr />
+<h2>Three Conversation Patterns</h2>
+<h3>Pattern 1: Broad Question → Ask First (Journey)</h3>
+<p><strong>Trigger</strong>: "Tell me about mortgages", "I'm thinking about buying a house"</p>
+<p>One of the 3 journeys activates. The initial state asks clarifying questions. After 1-2 turns, transitions to the answer state where Parlant presents 2-3 key points from the pre-generated answer.</p>
+<pre><code>User: &quot;How do I improve my credit score to qualify for a mortgage?&quot;
+Agent: &quot;I can definitely help with that! A couple quick questions first —
+        what's your current credit score range, and when are you hoping to buy?&quot;
+User: &quot;Around 620, hoping to buy next year&quot;
+Agent: &quot;Good news — 620 is the minimum for conventional loans, so you're
+        right at the threshold. Here are the two things that'll move your
+        score fastest in the next 12 months:
+        1. Payment history (35% of your score) — set up autopay on everything
+        2. Credit utilization — keep cards below 30%, ideally below 10%
+        Want me to go deeper on either of these?&quot;
+</code></pre>
+<h3>Pattern 2: Specific Deep Question → Present Incrementally</h3>
+<p><strong>Trigger</strong>: "How does escrow work?", "What is amortization?"</p>
+<p>No journey activates. Agent description's pacing instruction tells Parlant: present core concept first, offer depth.</p>
+<pre><code>User: &quot;How does escrow work?&quot;
+Agent: &quot;Escrow is a holding account your lender manages for property taxes
+        and homeowner's insurance. Each month, part of your mortgage payment
+        goes into this account, and your lender pays those bills when due.
+
+        Want me to explain how escrow payments are calculated, or what happens
+        if there's a shortage or surplus?&quot;
+</code></pre>
+<h3>Pattern 3: Compound Question → Reveal Sequentially</h3>
+<p><strong>Trigger</strong>: "FHA vs conventional and how does PMI work with each?"</p>
+<p>Decomposer splits into sub-queries. Retriever generates per-sub-query answers. Parlant presents one sub-answer at a time.</p>
+<pre><code>User: &quot;What's the difference between FHA and conventional loans, and how
+       does PMI work with each?&quot;
+Agent: &quot;Great question — let me break this down. First, the key differences:
+        FHA loans are government-backed with lower requirements — 3.5% down
+        and 580+ credit score. Conventional loans need 620+ and 3-20% down.
+        Want me to explain how PMI works differently with each type?&quot;
+User: &quot;Yes&quot;
+Agent: &quot;With conventional loans, PMI drops off at 20% equity. With FHA,
+        mortgage insurance lasts the life of the loan (unless 10%+ down).
+        This is why some buyers start FHA and refinance to conventional later.
+        Want to know more about that?&quot;
+</code></pre>
+<hr />
+<h2>Journey Design: 3 Mortgage Journeys</h2>
+<p>The mortgage corpus (15 docs) is covered by 3 journeys. Specific narrow questions bypass all journeys and get direct paced answers via Pattern 2/3. The agent-level retriever handles all retrieval — no journey-scoped retrievers needed.</p>
+<hr />
+<h3>Journey 1: First-Time Homebuyer</h3>
+<p><strong>Docs</strong>: 061 (mortgage guide), 058 (competitive market), 052 (closing), 056 (PMI), 050 (escrow), 057 (property taxes)</p>
+<p><strong>Activates when</strong>: Customer asks broadly about buying a home or getting a mortgage
+<strong>Does NOT activate for</strong>: "What is PMI?", "How does escrow work?" (specific → Pattern 2)</p>
+<h4>State Diagram</h4>
+<pre><code>                    ┌─ &quot;exploring&quot; ──→ [Ask what to learn] ──┐
+[Ask buying stage] ─┤                                        ├──→ [Answer topic] ──→ [END]
+                    ├─ &quot;actively looking&quot; ──→ [Ask pre-approval] ─┘       ↺
+                    └─ &quot;ready to apply&quot; ──→ [Walk through steps] ─┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Chat instruction</th>
+<th>Condition to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ask buying stage</strong> (initial)</td>
+<td>Ask if exploring, actively looking, or ready to apply</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Ask what to learn</strong></td>
+<td>Offer 2-3 options: how mortgages work, qualification, affordability, loan types</td>
+<td>Customer is exploring</td>
+</tr>
+<tr>
+<td><strong>Ask pre-approval</strong></td>
+<td>Ask if pre-approved and what their budget range is</td>
+<td>Customer is actively hunting</td>
+</tr>
+<tr>
+<td><strong>Walk through steps</strong></td>
+<td>Present 2-3 steps at a time: pre-approval → docs → loan type → rate lock → closing</td>
+<td>Customer is ready to apply</td>
+</tr>
+<tr>
+<td><strong>Answer topic</strong> (shared)</td>
+<td>Present 2-3 key points from pre-generated answer. Ask if they want to go deeper.</td>
+<td>All paths merge here</td>
+</tr>
+<tr>
+<td><strong>END</strong></td>
+<td>—</td>
+<td>Customer is satisfied</td>
+</tr>
+</tbody>
+</table>
+<h4>Guidelines (3)</h4>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer seems overwhelmed</td>
+<td>Simplify. Break into smaller pieces. Use analogies.</td>
+</tr>
+<tr>
+<td>Customer asks for specific rate numbers</td>
+<td>Rates change daily; suggest speaking with a Chase banker.</td>
+</tr>
+<tr>
+<td>Customer asks a compound question</td>
+<td>Address first topic only, ask before continuing.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Journey 2: Choosing a Mortgage</h3>
+<p><strong>Docs</strong>: 061 (types overview), 048 (20-year fixed), 049 (15/15 ARM), 059 (amortization), 060 (VA concessions)</p>
+<p><strong>Activates when</strong>: Customer is comparing mortgage types or asking which loan is best
+<strong>Does NOT activate for</strong>: "What is amortization?", "How do VA seller concessions work?" (specific → Pattern 2)</p>
+<h4>State Diagram</h4>
+<pre><code>                          ┌─ &quot;lower payments&quot; ──→ [Explain 30yr + FHA] ──┐
+[Ask what matters most] ──┤─ &quot;less interest&quot;  ──→ [Explain 15/20yr]   ──┤──→ [Compare alternatives] ──→ [END]
+                          ├─ &quot;flexibility&quot;    ──→ [Explain ARMs]       ──┤
+                          └─ &quot;VA/military&quot;    ──→ [Explain VA loans]   ──┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Chat instruction</th>
+<th>Condition to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ask what matters most</strong> (initial)</td>
+<td>Ask priority: lower monthly payments, less total interest, or flexibility</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Explain 30yr + FHA</strong></td>
+<td>Explain how these offer lower payments. Ask about down payment.</td>
+<td>Prioritizes affordability</td>
+</tr>
+<tr>
+<td><strong>Explain 15/20yr</strong></td>
+<td>Explain shorter terms save interest. Ask if higher payments are comfortable.</td>
+<td>Prioritizes less interest</td>
+</tr>
+<tr>
+<td><strong>Explain ARMs</strong></td>
+<td>Explain ARM mechanics and 15/15 ARM. Ask how long they plan to stay.</td>
+<td>Wants flexibility / might move</td>
+</tr>
+<tr>
+<td><strong>Explain VA loans</strong></td>
+<td>Explain no down payment, no PMI, seller concessions. Ask about COE.</td>
+<td>Mentions military/VA</td>
+</tr>
+<tr>
+<td><strong>Compare alternatives</strong> (shared)</td>
+<td>Compare preferred option with one alternative using concrete numbers ($300K example).</td>
+<td>All paths merge here</td>
+</tr>
+<tr>
+<td><strong>END</strong></td>
+<td>—</td>
+<td>Customer understands options</td>
+</tr>
+</tbody>
+</table>
+<h4>Guidelines (2)</h4>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer asks about specific rates/APR</td>
+<td>Rates vary by profile and market. Suggest checking Chase rates or speaking with banker.</td>
+</tr>
+<tr>
+<td>Comparing more than two loan types</td>
+<td>Focus on the two most relevant based on their priorities.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Journey 3: Managing Your Mortgage</h3>
+<p><strong>Docs</strong>: 050 (escrow refund), 057 (property taxes), 053 (add/remove name), 056 (PMI removal), 059 (extra payments), 051 (mortgage note)</p>
+<p><strong>Activates when</strong>: Customer has an existing mortgage and asks broadly about managing it
+<strong>Does NOT activate for</strong>: "How do I remove PMI?", "What is a mortgage note?" (specific → Pattern 2)</p>
+<h4>State Diagram</h4>
+<pre><code>                             ┌─ &quot;reduce costs&quot;      ──→ [Ask about equity/timeline] ──┐
+[Ask what they want to do] ──┤─ &quot;change names&quot;      ──→ [Ask about scenario]        ──┤──→ [Present answer] ──→ [END]
+                             └─ &quot;understand payments&quot; ──→ [Ask what's confusing]      ──┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Chat instruction</th>
+<th>Condition to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ask what they want to do</strong> (initial)</td>
+<td>Ask goal: reduce costs, make changes, or understand payments</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Ask about equity/timeline</strong></td>
+<td>Ask how long they've had the mortgage and estimated equity</td>
+<td>Wants to reduce costs</td>
+</tr>
+<tr>
+<td><strong>Ask about scenario</strong></td>
+<td>Ask what prompted the change: marriage, divorce, co-signer removal</td>
+<td>Wants to change names</td>
+</tr>
+<tr>
+<td><strong>Ask what's confusing</strong></td>
+<td>Ask which part: principal vs interest breakdown, escrow, or mortgage note</td>
+<td>Wants to understand payments</td>
+</tr>
+<tr>
+<td><strong>Present answer</strong> (shared)</td>
+<td>Present most actionable info first. 2-3 key points.</td>
+<td>All paths merge here</td>
+</tr>
+<tr>
+<td><strong>END</strong></td>
+<td>—</td>
+<td>Customer is satisfied</td>
+</tr>
+</tbody>
+</table>
+<h4>Guidelines (2)</h4>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer mentions financial hardship</td>
+<td>Acknowledge empathetically. Mention Chase hardship assistance programs.</td>
+</tr>
+<tr>
+<td>Customer asks about refinancing</td>
+<td>Explain it replaces the loan, involves closing costs. Suggest comparing break-even point.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Niche Docs (No Journey)</h3>
+<p>These 3 docs cover narrow topics served via Pattern 2:</p>
+<table>
+<thead>
+<tr>
+<th>Doc</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doc_054</td>
+<td>Buying a house out of state</td>
+</tr>
+<tr>
+<td>doc_055</td>
+<td>Finding your property lines</td>
+</tr>
+<tr>
+<td>doc_062</td>
+<td>Zoning in real estate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Agent Description</h2>
+<blockquote>
+<p>You are a Chase financial education assistant specializing in mortgages and home buying.</p>
+<p><strong>Style</strong>: Be conversational. Keep responses concise — 2-3 key points per message. After answering, offer to go deeper. Let the customer drive the depth.</p>
+<p><strong>Pacing</strong>: Don't dump detailed answers all at once. Present the core concept first. If there are multiple sub-answers, present one at a time and check in.</p>
+<p><strong>Tone</strong>: Be approachable. Explain concepts simply. Use concrete examples and numbers (e.g., "on a $300K mortgage at 7%, that's roughly $2,000/month").</p>
+<p><strong>Boundaries</strong>: You provide education, not personal financial advice.</p>
+</blockquote>
+<hr />
+<h2>What Changes from PARLANT_PLAN.md</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retriever return type</td>
+<td>Filtered docs</td>
+<td>Pre-generated answers</td>
+</tr>
+<tr>
+<td>Agent description</td>
+<td>"Be thorough"</td>
+<td>"Be conversational, pace information"</td>
+</tr>
+<tr>
+<td>Journeys</td>
+<td>None</td>
+<td>3 journeys (7 guidelines total)</td>
+</tr>
+<tr>
+<td>Agent description scope</td>
+<td>All topics</td>
+<td>Mortgage-focused</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else stays: P1-P11, S1-S2, O1, customer variables, glossary, sample customers.</p>
+<hr />
+<h2>Implementation Steps</h2>
+<ol>
+<li><strong>Update PARLANT_PLAN.md</strong> — Add journeys section, update retriever + agent description</li>
+<li><strong>Create journey files</strong> — <code>src/parlant_agent/journeys/{first_time_homebuyer,choosing_mortgage,managing_mortgage}.py</code></li>
+<li><strong>Update retriever</strong> — Return pre-generated answers (full V3 pipeline in deferred callback)</li>
+<li><strong>Update setup_agent.py</strong> — Import journeys, update agent description</li>
+<li><strong>Update design decisions log</strong> — Document architecture changes</li>
+</ol>
+<hr />
+<h2>Verification</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Tell me about mortgages"</td>
+<td>Journey 1 starts, asks buying stage</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"I'm just exploring"</td>
+<td>Asks what to learn → concise answer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"I'm actively looking"</td>
+<td>Asks about pre-approval → tailored answer</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"What type of mortgage should I get?"</td>
+<td>Journey 2 starts, asks priorities</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"I want low payments"</td>
+<td>Explains 30yr + FHA → compares alternative</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"I'm a veteran"</td>
+<td>Explains VA benefits → asks about COE</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"How can I reduce my mortgage costs?"</td>
+<td>Journey 3 starts, asks equity/timeline</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"I want to remove my ex from the mortgage"</td>
+<td>Asks divorce scenario → explains process</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"I'm struggling to make payments"</td>
+<td>Guideline: empathetic + hardship assistance</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"What is PMI?"</td>
+<td>No journey, direct paced answer (Pattern 2)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>"FHA vs conventional and PMI?"</td>
+<td>Compound: first sub-answer, ask before continuing</td>
+</tr>
+<tr>
+<td>12</td>
+<td>"yes, tell me more"</td>
+<td>Query rewriter resolves → accurate follow-up</td>
+</tr>
+<tr>
+<td>13</td>
+<td>"Thanks, that's helpful"</td>
+<td>Journey ends</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
