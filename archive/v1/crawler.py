@@ -360,7 +360,7 @@ class ChaseEducationCrawler:
         try:
             if specific_urls:
                 # Crawl specific URLs only
-                urls_to_crawl = specific_urls
+                urls_to_crawl = list(specific_urls)
             else:
                 # Start with seed URLs for discovery
                 urls_to_crawl = list(SEED_URLS)

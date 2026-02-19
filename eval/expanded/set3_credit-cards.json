@@ -1,0 +1,524 @@
+[
+  {
+    "id": 1,
+    "query": "bad credit score",
+    "query_type": "ultra_short_ambiguous_concept",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A bad credit score falls between 300 (the lowest) and 600, which fits into the \"poor\" category. The two major credit scoring models define poor credit somewhat differently. VantageScore calculates credit scores where 300-660 may fall into three separate categories, with \"Very Poor\" being 300-499. FICO's model also considers scores between 300 and 660 as falling into two separate categories. Both models use similar credit score ranges but calibrate them somewhat differently.\n\nA poor credit score may affect you when applying for credit, as lenders use credit scores to assess how risky it may be to do business with you. Someone with the lowest credit score of 300 might be perceived as more of a risk when it comes to loaning them money. You may need to raise your credit score before finding approval for new lines of credit.\n\nSeveral factors impact your credit score: payment history (your habit of debt repayment) usually counts as the biggest one, the mix of your types of credit like mortgages and credit cards, and your credit utilization ratio (how much revolving credit you use divided by the total amount available to you). Your credit rating isn't a static number, and there are actions you can take to improve it.",
+    "sources": [
+      {
+        "doc_id": "doc_030",
+        "title": "300 to 600: Poor credit score and what it means"
+      }
+    ],
+    "notes": "Tests retrieval with minimal context — just 3 words. User wants to know what constitutes a bad credit score. Should retrieve doc_030 which defines credit score ranges.",
+    "grounding_notes": "All facts verified against source document doc_030. Specific numbers (300, 600, 660, 499), categories (Very Poor, poor), and examples (lowest score of 300, credit types like mortgages and credit cards) are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 2,
+    "query": "i have a 520 score what does that mean for getting approved",
+    "query_type": "situational_advice_with_specific_number",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "With a 520 credit score, you are less likely to qualify for loans or credit cards. If you do get approved, you'll likely face higher interest rates, large deposits or stricter terms. Lenders may see a 520 credit score as a sign of higher credit risk, because it means you may have a history of missed payments, defaulted loans or high credit utilization.\n\nApproval odds for traditional credit cards and loans are lower with a 520 credit score. A 520 credit score can also affect your ability to rent an apartment, get a cell phone or insurance or secure certain jobs. Getting approved for rental housing may also have different requirements, like a larger security deposit or a guarantor.\n\nA 520 credit score is considered poor by FICO and subprime by VantageScore. Because of this, lenders may see you as a high-risk borrower, which can lead to denials or unfavorable loan terms. Insurance companies may also charge higher premiums if you have a low credit score.\n\nHowever, a 520 credit score is not permanent and can be improved with consistent effort by building positive credit habits, such as paying bills on time and reducing debt.",
+    "sources": [
+      {
+        "doc_id": "doc_032",
+        "title": "520 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Tests specific score interpretation. User provides their exact score and wants to understand lender perception. Requires extracting what 520 means to lenders.",
+    "grounding_notes": "All facts verified against source document doc_032. Every statement, including specific score (520), approval likelihood, consequences, and improvement possibility, is directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 3,
+    "query": "whats the diff between credit monitoring and identity theft protection",
+    "query_type": "comparison_with_text_speak",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Credit monitoring is a service that tracks changes to your credit reports and sends you notifications or alerts when changes appear, such as new hard credit checks, new or closed accounts, any change to your credit score, changes in your credit utilization, any late or delinquent payments, and credit applications. It allows you to keep an eye on factors that affect your credit score and can help detect potential fraud by noticing unauthorized activity. Free credit monitoring tools are available, like Chase Credit Journey®, which anyone including non-Chase customers can use, though some companies offer paid options.\n\nIdentity monitoring (also called identity theft protection in the context of this comparison) is a service that keeps an eye out for your personally identifiable information (PII) and notifies you when activity linked to your personal information is found, helping you stay alert to possible identity theft or fraud.\n\nSome services combine features of both types of monitoring, so you might find tools that cover both. Credit monitoring is more helpful for those looking to keep an eye on their credit score and influencing factors, while identity monitoring is more for those who want to be notified about activity linked to their personal information.",
+    "sources": [
+      {
+        "doc_id": "doc_039",
+        "title": "Credit monitoring vs. identity monitoring: What’s the difference?"
+      }
+    ],
+    "notes": "Tests comparison understanding with casual text-speak. User needs to understand the distinction between two related services mentioned in doc_039.",
+    "grounding_notes": "All facts verified against source document. The query uses 'identity theft protection' while the document uses 'identity monitoring,' but the document explicitly discusses identity monitoring in the context of protecting against identity theft and fraud, making this the appropriate comparison."
+  },
+  {
+    "id": 4,
+    "query": "ugh i got a 585 does that mean im basically stuck or can i actually improve it somehow",
+    "query_type": "emotional_situational_with_improvement_path",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "You're definitely not stuck—a 585 credit score is possible to improve over time with the right steps. While a 585 is considered fair according to FICO and subprime according to VantageScore, and it's in the lowest scoring category (scores below 580 or 600), improvement is achievable with dedication and consistent effort.\n\nTo improve your 585 score, you can: Make all your payments on time, since payment history is an important factor in your credit score. Review your credit reports to check for errors and dispute any inaccuracies that could be negatively affecting your credit. Lower your credit utilization ratio by paying down existing debts and balances and spending less on your credit card—a ratio of 30% or below is typically favorable. Avoid applying for new credit unless necessary, as hard inquiries can temporarily lower your score. Consider keeping old credit accounts open to lengthen your average account age. Monitor your credit using a free tool like Chase Credit Journey® to track your progress.\n\nRemember, a 585 credit score is not a permanent barrier. With persistence and smart financial habits, you may improve your credit profile and open doors to more favorable loan terms and lower interest rates.",
+    "sources": [
+      {
+        "doc_id": "doc_036",
+        "title": "585 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Tests emotional/frustrated query with specific score. User wants validation and actionable next steps. Requires understanding both risk implications and improvement possibilities.",
+    "grounding_notes": "All facts verified against source document doc_036. All specific recommendations, credit score ranges, percentages, and the Chase Credit Journey tool name are directly from the source."
+  },
+  {
+    "id": 5,
+    "query": "590 credit score",
+    "query_type": "ultra_short_numerical_lookup",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A 590 credit score falls in the lower range of the credit scoring spectrum, which typically ranges from 300 to 850. According to VantageScore, a 590 is in the lower scoring category, and according to FICO, it falls in the \"Fair\" range (580 to 669). In VantageScore's classification, it is considered \"Subprime\" (300 to 600).\n\nIndividuals with a 590 credit score may face challenges in qualifying for favorable loan terms. This score may result from missed payments, high credit utilization, or a limited or non-existent credit history. Lenders may view these individuals as higher risk, leading to higher interest rates on loans and credit cards and limited access to premium credit products.\n\nBuying a home with a 590 credit score may be possible but more challenging. Some lenders may require a larger down payment, charge higher interest rates, or have stricter loan terms. Similarly, buying a car may be possible, though you may face higher interest rates or need a larger down payment.\n\nTo improve a 590 credit score, you can make all payments on time, review your credit report for errors, lower your credit utilization ratio to 30% or below, avoid applying for new credit unless necessary, and consider keeping old credit accounts open.",
+    "sources": [
+      {
+        "doc_id": "doc_037",
+        "title": "590 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Tests ultra-short query with just a number. No context about what user wants to know — just their score. Should retrieve doc explaining where 590 falls on the creditworthiness spectrum.",
+    "grounding_notes": "All facts verified against source document. Specific score ranges, classifications (VantageScore and FICO), challenges, and improvement tips all directly quoted or paraphrased from doc_037."
+  },
+  {
+    "id": 6,
+    "query": "credit score impact",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Credit scores are three-digit numbers used by lenders to assess creditworthiness and can impact your ability to get approved for credit products, including terms and conditions. Higher credit scores may help you qualify for more credit products, borrow more money, and get more favorable terms, while lower scores have the opposite effect.\n\nUtility payments for electric, water, or gas generally don't affect credit scores because utility companies don't routinely report monthly payments to the major credit bureaus (Experian™, Equifax®, and TransUnion®). Since utility bills are typically considered non-credit accounts, on-time payments usually aren't reflected in your credit report.\n\nHowever, third-party services enable consumers to voluntarily add utility and telecom payments to their credit file with consumer consent. If utility payments are reported through these services, both on-time and late payments appear on your credit report. Regular on-time payments may help improve your credit score, while missed or late payments might negatively impact it. This can help those with thin credit files or limited credit history. Only certain types of utility payments—like electric, water, gas, or cell phone—are typically eligible.\n\nUtility bills may negatively impact credit if you make late payments or fail to pay and are sent to collections. Collection processes might affect your credit score and remain on your credit report for up to seven years or more.",
+    "sources": [
+      {
+        "doc_id": "doc_040",
+        "title": "Do utility payments affect credit scores?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval on minimal signal. User wants to know how credit scores affect them, likely ability to get approved for credit.",
+    "grounding_notes": "All facts verified against source document doc_040. All specific details including the three credit bureaus, types of utilities mentioned (electric, water, gas, cell phone), seven-year collection period, and three-digit credit score description are directly from the source."
+  },
+  {
+    "id": 7,
+    "query": "my kid keeps asking why her piggy bank money grows at the bank but not at home",
+    "query_type": "simplified_explanation",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "You can explain to your child that money grows at the bank because the bank pays you interest for keeping your money with them. When you save money in a bank or savings account, you earn a little extra money over time—that's interest you're earning for keeping your money at the bank. A simple rule for kids to remember is: \"You earn interest when you let your money sit in a savings account. Over time, your money grows all by itself—even while you're sleeping.\"\n\nFor example, if you save $10 in a bank account and it earns $1 after a while, that's interest you earned for keeping your money with them. At home in a piggy bank, the money just sits there and doesn't earn anything extra because there's no bank paying you interest.\n\nYou can make this concept real by showing them a bank statement together if they have a savings account—point out where interest appears, even if it's just a few cents. Remind them that interest takes time to grow: \"The longer your money stays saved, the more it can earn. With patience, you can watch your money grow over time.\"",
+    "sources": [
+      {
+        "doc_id": "doc_044",
+        "title": "Making interest rates easy to understand for your child"
+      }
+    ],
+    "notes": "Parent trying to explain interest rates to child using everyday language. Tests whether system can map real-world parenting scenario to educational content about teaching kids about money.",
+    "grounding_notes": "All facts verified against source document doc_044. Used the kid-friendly explanations, the $10 savings example, the simple rule about earning interest while sleeping, and the practical tips about showing bank statements and discussing time, all directly from the source."
+  },
+  {
+    "id": 8,
+    "query": "ugh paying with my card overseas do i get hit with extra fees or what",
+    "query_type": "cost_breakdown",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, you may get hit with extra fees when paying with your card overseas. Depending on the credit card you have, you may get charged a foreign transaction fee when using the card abroad. If you travel often, you may want to consider applying for a credit card that doesn't charge foreign transaction fees.\n\nAdditionally, if you use your credit card to withdraw cash at most ATMs overseas, this may result in fees. Some credit cards charge fees, including foreign transaction fees, for using a credit card internationally.\n\nHowever, not all cards charge these fees - some travel credit cards don't charge foreign transaction fees. It's important to check your specific credit card's terms to understand what fees apply to international use.",
+    "sources": [
+      {
+        "doc_id": "doc_042",
+        "title": "Guide to using your credit card for international travel"
+      }
+    ],
+    "notes": "Frustrated traveler asking about international credit card usage. Tests mapping of 'extra fees' and 'overseas' to foreign transaction content. Includes emotional register and missing question mark.",
+    "grounding_notes": "All facts verified against source document doc_042. The answer addresses the query about extra fees for overseas card use, citing the foreign transaction fees mentioned in the document and ATM withdrawal fees. All statements are directly supported by the source text."
+  },
+  {
+    "id": 9,
+    "query": "first credit card ever what do i actually need to know so i dont mess up my credit",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "For your first credit card, here are key practices to avoid messing up your credit:\n\n**Building Credit Responsibly:**\n- Use your card regularly for small purchases to establish a payment history\n- Pay your balance in full each month to avoid interest charges and demonstrate financial responsibility\n- Keep your credit utilization low to show lenders you can manage credit thoughtfully\n\n**Common Mistakes to Avoid:**\n- Neglecting to review your credit score or monthly statements\n- Carrying a balance, which accumulates interest on unpaid balances and may lead to significant debt over time\n- Overspending, missing payments, and ignoring your credit score\n\n**Getting Started:**\n- Activate your card (typically online or by phone)\n- Set up online access to monitor transactions, payments and statements\n- Understand your credit limit to avoid overspending and maintain a healthy credit utilization ratio\n- Read the terms and conditions in your cardmember agreement\n- Consider setting up automatic payments and paying your statement balance in full\n\n**Monitoring:**\n- Monitor your credit score regularly (some issuers offer free tracking like Chase Credit Journey®)\n- Review your monthly statements to identify suspicious charges\n- Understand factors that influence your score: payment history, credit utilization, length of credit history, types of credit, and recent credit checks",
+    "sources": [
+      {
+        "doc_id": "doc_041",
+        "title": "Getting started with your first credit card"
+      }
+    ],
+    "notes": "Anxious first-time credit card user seeking practical guidance. Tests whether system can identify comprehensive advice for beginners and map 'mess up my credit' to building credit history wisely.",
+    "grounding_notes": "All facts verified against source document doc_041. All specific examples (Chase Credit Journey®, Chase Freedom Rise® card), practices, and advice are directly stated in the source material."
+  },
+  {
+    "id": 10,
+    "query": "whats the diff between paying cash vs card at gas stations",
+    "query_type": "comparison",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "According to the document, paying cash for gas at the pump is an increasingly rare occurrence these days compared to debit and credit cards. The document focuses primarily on credit card usage, noting that credit cards are convenient, secure and can even be rewarding if you follow some basic guidelines.\n\nFor credit card payments, most gas pumps ask you to insert your card before pumping. You follow the directions, select the \"credit\" option, select your grade, and start pumping. You can either manually release the handle when you reach your desired amount or lock the handle in place so the pump stops automatically when your tank is full.\n\nThe document highlights several advantages of credit cards at gas stations. Credit cards can earn you bonus rewards for purchases at gas stations, with \"gas stations\" being a fairly common category for rewards credit cards. Additionally, using chip-enabled cards or contactless payment with your smartphone may help keep your credit card secure at the gas pump.\n\nThe document also notes that you should keep receipts or digital records of fuel transactions, and some stations will send receipts automatically if you're enrolled in their rewards program. However, it does not provide specific details about the cash payment process or direct comparisons of transaction differences between cash and card payments.",
+    "sources": [
+      {
+        "doc_id": "doc_043",
+        "title": "How to use credit card at the gas pump"
+      }
+    ],
+    "notes": "Short comparison query with text-speak abbreviations ('whats', 'diff', 'vs'). Tests retrieval on payment method comparison at gas pumps.",
+    "grounding_notes": "All facts verified against source. The document does not provide detailed information about cash payment processes or explicit comparisons between cash and card - it primarily focuses on credit card usage while only mentioning that cash is 'increasingly rare.' Answer reflects this limitation."
+  },
+  {
+    "id": 11,
+    "query": "billing address",
+    "query_type": "ultra_short_ambiguous_concept",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A billing address on your credit card account has the same appearance as most street addresses: building number, street name, city, etc. It can be different from your home address and serves multiple purposes. The card issuer uses it to send important account information, such as new cards and changes to your account. You typically have to enter your billing address when making online purchases with your credit card. Some purchases, like gas purchases, might only ask for your zip code from your billing address.\n\nThe billing address is required contact information for credit card accounts so the issuer has an address on file where important account information can be mailed. It also protects your account and identity through the Address Verification System (AVS), which compares the billing address you enter during transactions with the billing address on file. A transaction is usually declined if those addresses don't match.\n\nYou can find your billing address by signing in to your account online or in the bank's mobile app and looking for \"account information\" or \"personal details.\" You can change your billing address online, by calling the number on the back of your card, by mail using your monthly billing statement, or by visiting a branch.",
+    "sources": [
+      {
+        "doc_id": "doc_112",
+        "title": "Credit cards with billing address"
+      }
+    ],
+    "notes": "Tests retrieval from minimal signal (2 words). User wants to know about billing address importance/usage but provides almost no context. Should retrieve doc_112 which explains billing address significance.",
+    "grounding_notes": "All facts verified against source document doc_112. All specific details including the AVS system, methods of changing address, and examples (gas purchases, zip code) are directly from the source."
+  },
+  {
+    "id": 12,
+    "query": "can i use my phone to pay instead of swiping my card at stores",
+    "query_type": "feature_explanation",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, you can use your phone to pay at stores instead of swiping your card by using a digital wallet. Digital wallets securely store your credit, debit or prepaid card information on your device or in the cloud, allowing you to make purchases quickly and easily without carrying physical cards or cash.\n\nTo use a digital wallet at stores, you first need to download and/or open the wallet app on your device and add your payment information. When making a purchase, the wallet uses Near Field Communication (NFC) technology to communicate with the payment terminal—you simply tap your device to the terminal. After attempting payment, your device will prompt you to authorize the transaction (for instance, on some devices, you may need to double-click the side button to confirm).\n\nMany retail stores and restaurants accept digital wallet payments—look for the contactless payment symbol at the checkout. The wallet app encrypts your payment information so it's not shared directly with the retailer, and uses tokenization to replace your card details with a unique code. Many digital wallets also require biometric authentication, such as fingerprint or face recognition, to authorize transactions.\n\nHowever, note that while this payment form is growing in popularity, many physical stores still don't accept digital wallet purchases.",
+    "sources": [
+      {
+        "doc_id": "doc_113",
+        "title": "Digital wallets and how they work"
+      }
+    ],
+    "notes": "Tests whether system can map everyday language (phone payments, swiping) to digital wallet concept. User describes behavior rather than using technical term.",
+    "grounding_notes": "All facts verified against source document doc_113. All specific details including NFC technology, double-click confirmation example, contactless payment symbol, encryption, tokenization, biometric authentication, and the note about limited acceptance are directly stated in the source."
+  },
+  {
+    "id": 13,
+    "query": "ugh my starter card is gonna charge me fees when i travel overseas what do i do",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "If your starter card is going to charge you fees when traveling overseas, there are several strategies you can use. One approach is to choose a card that does not charge foreign transaction fees, which can be particularly beneficial if you travel frequently. If upgrading your card isn't an option, consider opting to pay in the local currency rather than your home currency to avoid dynamic currency conversion fees.\n\nBe aware that foreign transaction fees may apply to purchases made abroad and can accumulate quickly, so it may be helpful to factor them into your travel budget. Additionally, be mindful of ATM withdrawal fees, as using ATMs in foreign countries might incur charges from both your bank and the ATM provider. It may be better to make larger withdrawals less frequently to minimize fees.\n\nMonitoring your spending and account balance regularly may help you avoid unnecessary fees. You may want to familiarize yourself with the local currency and exchange rates before making purchases, so you can better understand the cost implications of your transactions. Having a backup payment method, such as a backup card or cash, can also be helpful in case your starter card isn't accepted.",
+    "sources": [
+      {
+        "doc_id": "doc_115",
+        "title": "Using your starter credit card abroad: What you should know"
+      }
+    ],
+    "notes": "Tests frustrated emotional register, situational query about foreign transaction fees with starter cards. Uses 'starter card' language and expresses concern about overseas travel.",
+    "grounding_notes": "All facts verified against source document doc_115. Every strategy, fee type, and recommendation mentioned appears directly in the source text."
+  },
+  {
+    "id": 14,
+    "query": "hotels asking for card",
+    "query_type": "ultra_short_ambiguous_situation",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Hotels typically require a credit or debit card to reserve a room or check in for two specific reasons: to validate the reservation and to cover potential damages or theft. By taking your card information, hotels get assurance that you'll show up for your reservation. They can also contact you about changes to your reservation and charge cancellation fees. Hotels may place a hold on your debit card, but the money isn't withdrawn from your account until checkout. Using a credit card for hotel stays offers several benefits. You can earn reward points by making purchases with hotel credit cards or travel rewards cards, which can be redeemed to help cover future hotel stays. With a card on file, you could pay for additional charges more easily, such as room service, drinks at the bar, or other services. Hotels can also help you adjust your reservation if you want to add nights or upgrade your stay. While debit cards and cash are sometimes accepted, paying cash is not always an option and would usually be accepted only at checkout, meaning you may still need a credit or debit card to reserve your room.",
+    "sources": [
+      {
+        "doc_id": "doc_119",
+        "title": "Why hotels need your credit card information"
+      }
+    ],
+    "notes": "Ultra-short query (3 words) with minimal context. Tests whether system can infer user wants to know WHY hotels require cards for reservations/check-in from very limited signal.",
+    "grounding_notes": "All facts verified against source document doc_119. All specific details including the two reasons for requiring cards, the hold process for debit cards, and examples of additional charges are directly stated in the source."
+  },
+  {
+    "id": 15,
+    "query": "im a freelancer driving for uber and doing doordash does my credit score work diffrent than regular jobs",
+    "query_type": "eligibility_check",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Your credit score doesn't work differently as a freelancer or gig worker compared to someone with a regular job. Credit scoring models look at the same factors for everyone: payment history, credit utilization ratio, total debt, and length of credit history. However, gig workers like Uber drivers and DoorDash workers may face unique challenges when managing credit. These include unpredictable income that can make budgeting more difficult, limited income documentation without traditional pay stubs or employer records (which may make it harder to show proof of income when applying for credit), and potential for inconsistent payment history if variable income leads to missed or late payments. To manage credit effectively with fluctuating income, you can set up automatic payments for at least the minimum amount due to avoid missed due dates, keep credit usage low (about 30% or less of your credit limit), and review statements regularly. Making at least the minimum payment on time every month is one of the most important factors in credit scoring and can have a positive impact on your credit profile over time.",
+    "sources": [
+      {
+        "doc_id": "doc_117",
+        "title": "Managing your credit in a gig economy"
+      }
+    ],
+    "notes": "Tests gig economy worker situation with natural misspelling (diffrent). User describes their work situation in everyday terms rather than saying 'gig economy.' Multi-part reasoning about credit implications.",
+    "grounding_notes": "All facts verified against source document doc_117. The answer addresses that credit scoring works the same way but acknowledges the unique challenges gig workers face, using specific details from the document including the 30% credit utilization threshold and the challenges listed for gig workers."
+  },
+  {
+    "id": 16,
+    "query": "tradeline",
+    "query_type": "ultra_short_concept_lookup",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A credit tradeline is the industry term for an account included on your credit report. Each individual account, whether it be a credit card or loan, appears as a tradeline and is reported to the major credit bureaus, which are Experian™, Equifax® and TransUnion®. When you open a new account with a lender, a new tradeline is created. The same is true if you receive a new credit card number because your card was lost or stolen.\n\nThere are three types of accounts that appear as tradelines on your credit report: installment accounts (like car loans or other fixed-payment loans), mortgage accounts, and revolving accounts (like credit cards).\n\nEach tradeline includes detailed information about the account, including the creditor or lender's name and address, type of account, current status, date account was opened, current balance, original loan amount and credit limit, and payment history. This information is used to help determine your credit score, and lenders and creditors can use the more detailed information to understand your creditworthiness.",
+    "sources": [
+      {
+        "doc_id": "doc_126",
+        "title": "What is a tradeline on your credit report?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal signal. User provides only a technical term without context. System must retrieve the tradeline definition document.",
+    "grounding_notes": "All facts verified against source document. Answer includes the definition of tradeline, the three credit bureaus mentioned, conditions for creating new tradelines, the three types of accounts, and the specific details included in each tradeline as listed in the source."
+  },
+  {
+    "id": 17,
+    "query": "can lyft rides help me earn rewards on my credit card",
+    "query_type": "situational_advice",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, Lyft rides can help you earn rewards on your credit card, specifically if you have the Chase Sapphire Reserve for Business card. Cardmembers can earn 5x points on qualifying Lyft services through September 30, 2027. This includes rideshare services, bike rentals, scooter rides, and subscription and membership products purchased through the Lyft mobile app. However, fees, taxes, tips, and gift card purchases are excluded from earning the accelerated rate. In addition to the 5x points, cardmembers also receive a $10 monthly in-app credit on Lyft rides through September 30, 2027. This credit can be used on Standard, Extra Comfort, XL, Black, or Black SUV Lyft rides. For rides in personal mode, the credit is automatically applied on eligible rides with the option to remove it. For rides booked by a Lyft Business Profile, users have the option to apply the credit, but it will not be automatically applied. Most other purchases with the Sapphire Reserve for Business card earn 1 Chase Ultimate Rewards point.",
+    "sources": [
+      {
+        "doc_id": "doc_122",
+        "title": "Earn 5x Points on Lyft Rides with Sapphire Reserve for Business℠"
+      }
+    ],
+    "notes": "Straightforward query about earning rewards on Lyft purchases. Tests whether system can connect user behavior (taking Lyft rides) to credit card rewards programs.",
+    "grounding_notes": "All facts verified against source document doc_122. All specific details including the 5x points rate, $10 monthly credit, expiration date of September 30, 2027, eligible Lyft services, exclusions, and ride types are directly stated in the source."
+  },
+  {
+    "id": 18,
+    "query": "ugh my credit score is trash and i need to fix it what are those loan things that help build credit",
+    "query_type": "situational_advice_with_product_identification",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Credit builder loans are specialized financial products designed to help individuals establish or improve their credit history. They're typically offered by credit unions, community banks, and some online lenders (note: Chase doesn't offer these loans).\n\nUnlike traditional loans, the borrowed amount is held in a locked savings account or certificate of deposit while you make monthly payments. The process works like this: the lender approves the loan and places the money in a locked account, you make fixed monthly payments over a set term (usually 6 to 24 months), and each payment is reported to all three major credit bureaus—Experian, Equifax, and TransUnion. After all payments are made, you receive the loan amount plus any interest earned, if applicable.\n\nThese loans are ideal for people with no credit or poor credit who want to build a positive credit profile. Key benefits include providing a structured way to build credit, helping improve your credit score over time with on-time payments, and being generally easy to qualify for even with low or no credit.\n\nHowever, be aware that missing payments can hurt your credit score, some loans come with fees (application fees, monthly service charges, or early withdrawal penalties), and you can't access the funds until fully repaid. Compare lenders for interest rates, fees, and ensure they report to all three major credit bureaus.",
+    "sources": [
+      {
+        "doc_id": "doc_125",
+        "title": "Credit builder loans: What are they?"
+      }
+    ],
+    "notes": "Emotional, frustrated tone with misspelling. User describes their problem (bad credit) and vaguely references credit builder loans without naming them. Tests retrieval from user's problem description rather than product name.",
+    "grounding_notes": "All facts verified against source document doc_125. All specific details including the 6-24 month term, the three credit bureaus named, the types of lenders, and the loan process steps are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 19,
+    "query": "whats the diff between a side hustle and gig work for taxes",
+    "query_type": "comparison",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "The provided document does not explain the difference between a side hustle and gig work for taxes. The document focuses on credit challenges for gig economy workers and freelancers, describing the gig economy as a labor market characterized by short-term contracts or freelance work, in contrast to full-time, permanent jobs. It explains that gig economy workers work as independent contractors or freelancers, often on a project-by-project basis, rather than being employed full-time by a single employer. The document discusses how irregular income streams from gig work can affect credit scores, access to credit products like mortgages or auto loans, and may result in higher interest rates or less favorable terms. It provides advice on credit management for gig workers, including setting up a budget, maintaining a consistent debt repayment schedule, setting up automatic payments, and maintaining an emergency fund. However, it does not address tax differences between side hustles and gig work.",
+    "sources": [
+      {
+        "doc_id": "doc_128",
+        "title": "Credit challenges for gig economy workers and freelancers"
+      }
+    ],
+    "notes": "Comparison query with text-speak abbreviations. Tests whether system can distinguish between side hustles and gig economy work, and addresses tax implications which may require nuanced understanding or rejection if too tax-specific.",
+    "grounding_notes": "All facts verified against source. The document does not contain information comparing side hustle and gig work for tax purposes, so the answer explicitly states this limitation while providing the relevant information that is present in the document."
+  },
+  {
+    "id": 20,
+    "query": "i messed up and missed a payment can i write a letter to get it removed from my report",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, you can write a goodwill letter to request removal of a late payment from your credit report. A goodwill letter is a written request to a creditor asking them to remove a negative mark from your credit report, often used when the late payment resulted from a genuine mistake or unforeseen circumstance.\n\nYour letter should include standard elements: your name, account number, and the date; address it \"to whom it may concern\" using a polite and respectful tone; explain in formal language why the payment was missed (such as job loss, medical emergency, technical issues, or honest mistake); promise to stay on top of payments in the future and mention what has changed to ensure this; and identify why you want it removed, such as plans for a mortgage or new car application.\n\nGoodwill letters can typically be sent by mail or email. However, creditors are not obligated to fulfill your request. Your creditor will review your payment history—those with an otherwise spotless payment history may have better chances, while those who habitually miss payments or have repeated delinquencies may be less likely to have their letter honored. If your letter is not honored, you can try other approaches like disputing inaccurate information, setting up automated payments, or considering a debt repayment plan.",
+    "sources": [
+      {
+        "doc_id": "doc_131",
+        "title": "What are goodwill letters and do they help your credit score?"
+      }
+    ],
+    "notes": "User describes their mistake in everyday language without using technical term 'goodwill letter'. Tests whether system can map user's situation and goal to the goodwill letter process.",
+    "grounding_notes": "All facts verified against source document. All specific examples (job loss, medical emergency, technical issues, honest mistake, mortgage, new car), formatting requirements (name, account number, date, 'to whom it may concern'), and delivery methods (mail or email) are directly from the source."
+  },
+  {
+    "id": 21,
+    "query": "deferred interest",
+    "query_type": "obscure_concept",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Deferred interest offers postponed interest payments for a fixed period of time. It is more typically offered by store credit cards—and frequently at the time of checkout. Deferred interest may also be offered to help with car repairs and other unexpected expenses. It is often used by consumers to help finance big ticket purchases, such as new furniture or home appliances.\n\nWith deferred interest, if charged, this type of interest will be calculated from day one and on the full amount. In other words, interest will go back to the purchase date and be added on top of the remaining balance. However, if the balance is paid off by the end of the promotional period, you will not owe the accumulated interest.\n\nThe main difference between deferred interest and 0% APR offers is how interest will be calculated if you don't pay your full balance by the end date of the promotional period. APR interest is calculated on the remaining balance, whereas deferred interest is accrued from the purchase date on the entire balance.\n\nInformation about deferred interest can be found in your credit card's terms and conditions, which come with the cardmember agreement when you receive your card in the mail. Store issued credit cards may also come with pamphlets that tell you about the promotional deferred interest offer.",
+    "sources": [
+      {
+        "doc_id": "doc_136",
+        "title": "What is deferred interest on a credit card?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. User needs to understand what deferred interest is and how it differs from 0% APR.",
+    "grounding_notes": "All facts verified against source document doc_136. Every statement is directly supported by the text provided."
+  },
+  {
+    "id": 22,
+    "query": "why am i getting charged intrest after i paid off my balance last month??",
+    "query_type": "misconception_correction",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "You're likely being charged residual interest (also known as trailing interest), which is interest that's carried over between billing cycles. Here's how it works: When your statement is issued, there's a period before it gets to you and before you pay the balance. During this period, you may be charged interest each day based on your annual percentage rate (APR). Even though you paid your current statement balance in full, interest is still accruing on your balance between the statement date and the date you actually paid the balance on that statement. This residual interest charge then appears on your next statement. This residual interest is calculated for you by your credit card issuer. To help prevent residual interest charges, you can try paying the balance in full on your account statements on the day it's due, or use your card's autopay feature to pay the balance in full on the day your account statements are issued to reduce the chances of residual interest accruing once your balance is paid off. If you think you were charged incorrectly for residual interest, contact your card issuer to understand your options.",
+    "sources": [
+      {
+        "doc_id": "doc_141",
+        "title": "What's residual interest on a credit card?"
+      }
+    ],
+    "notes": "Tests understanding of residual interest concept. User is confused/frustrated about unexpected charges. Includes natural misspelling of 'interest' and emotional register with double question marks.",
+    "grounding_notes": "All facts verified against source document doc_141. All terminology, explanations, and prevention strategies are directly stated in the source material."
+  },
+  {
+    "id": 23,
+    "query": "im drowning in credit card debt with high rates can switching cards actually help or just delay the problem",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Switching cards can actually help if done strategically. Before your balances build up, consider looking for a credit card with a low promotional rate on balance transfers. While opening a new card might impact your credit score and there may be a balance transfer fee involved, in the long run your score and financial well-being may benefit from addressing that interest rate.\n\nHowever, switching alone won't solve the underlying problem. You'll need to take additional steps: limit your purchases on the card and set up an automatic payment that's large enough to make a good dent in your balance every month. If you can pay off your entire balance, that will get you out of the cycle of accruing interest charges every month.\n\nTo improve your situation long-term, work on improving your credit score by paying your bills on time, keeping your balances low, paying off any debt in a timely manner, and keeping overall credit utilization low. Some credit card issuers review qualified accounts periodically—for example, Chase reviews qualified accounts every 6 months and automatically lowers the APR if eligible. You can also ask your issuer about requesting a lower interest rate, though not every issuer accepts these requests and there's no guarantee of approval.",
+    "sources": [
+      {
+        "doc_id": "doc_139",
+        "title": "Tips to get a lower interest rate on a credit card"
+      }
+    ],
+    "notes": "Long situational query with anxious/desperate tone. Tests whether system can extract advice about balance transfers and debt management strategies. No question mark, lowercase throughout.",
+    "grounding_notes": "All facts verified against source document. Specific details included: balance transfer strategy, Chase's 6-month review process, credit score improvement tips, and payment strategies all directly from doc_139."
+  },
+  {
+    "id": 24,
+    "query": "what does apr actually mean for my monthly bill",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "APR stands for Annual Percentage Rate and represents the annual cost of borrowing money. While APR is calculated on a yearly basis, it directly impacts your monthly bill when you carry a balance on your credit card or loan.\n\nWhen you don't pay your credit card balance in full by the due date, you're charged purchase APR - the amount of interest you pay on purchases made with your credit card. The higher the interest rate, the more you pay when you carry a balance. The lower the interest rate, the less money you may have to pay in the long run.\n\nAPR is calculated using the formula: [(Interest charges + fees) / Principal / n x 365] x 100, where n equals the number of days in the loan term. This provides a more accurate measure of the full cost of borrowing on an annual basis, including fees.\n\nYour APR is conveniently located on your monthly credit card or loan account statement. To potentially avoid paying purchase APR, you may want to consider making consistent monthly payments on-time and paying off the balance in full each month. This means if you pay your full balance by the due date, you won't be charged interest on your purchases.",
+    "sources": [
+      {
+        "doc_id": "doc_133",
+        "title": "What is APR?"
+      }
+    ],
+    "notes": "Medium-length query testing basic APR concept explanation. User wants practical understanding of how APR affects them, not just definition.",
+    "grounding_notes": "All facts verified against doc_133. Answer explains how APR (an annual rate) affects monthly bills through purchase APR charges when balances aren't paid in full, using exact terminology and examples from the source document."
+  },
+  {
+    "id": 25,
+    "query": "business credit report",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A business credit report is a detailed document that provides a company's credit history and current credit standing. It is used by lenders, suppliers and other stakeholders to assess the creditworthiness and financial stability of a business.\n\nBusiness credit reports generally include: business credit score (depending on the scoring model used, higher numbers indicate a lower risk), payment history (showing how often your business has made payments on time and if it has missed any payments), credit utilization (the amount of credit your business uses against the total available credit across your business accounts), public records (including tax liens, bankruptcy and judgements), and company information (such as industry and business registration).\n\nYour business credit report may come from a credit bureau, such as Dun & Bradstreet® (D&B), Experian™ Business and Equifax® Small Business. Note that your business credit report may vary slightly from bureau to bureau and the credit reports may vary in cost. Additionally, some online platforms may provide your business credit report, such as your financial institution's online mobile app.\n\nUnlike your personal credit report, you cannot receive a free annual business credit report from the credit bureaus. However, some bureaus may allow you just one free business credit report and may let you purchase more if you want to view future reports.",
+    "sources": [
+      {
+        "doc_id": "doc_132",
+        "title": "Understanding business credit reports"
+      }
+    ],
+    "notes": "Ultra-short query with minimal context. Tests retrieval for business-related credit information. User is likely entrepreneur/small business owner trying to understand what business credit reports are and why they matter.",
+    "grounding_notes": "All facts verified against source document doc_132. All specific details including credit bureau names, report components, and access information are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 26,
+    "query": "dti ratio",
+    "query_type": "definition_plus_context",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Debt-to-income ratio (DTI) is a calculation that financial institutions use to assess your credit worthiness and determine how balanced your budget is. It measures your monthly debt payments divided by your gross monthly income (income before taxes).\n\nTo calculate DTI: Add up your monthly debt payments (rent/mortgage, student loans, auto loans, and minimum credit card payments), then divide by your gross monthly income. For example, if you pay $2,600 in total monthly debt ($1,900 mortgage/rent, $400 car loan, $100 student loans, $200 credit card payments) and earn $5,500 gross monthly income, your DTI is 2,600/5,500, or 47%.\n\nA general rule of thumb is to keep DTI at or below 43%—the maximum ratio for Qualified Mortgage eligibility. With 36% or less, lenders see you as a safe bet. DTIs between 36% and 41% suggest manageable debt levels. Between 42% and 49% indicates nearing unmanageable levels. At 50% and higher, you could be seen as someone who struggles to meet debt obligations.\n\nDTI doesn't appear on credit reports since credit reporting agencies don't collect wage data. However, lenders request income during applications and use DTI alongside credit scores to evaluate eligibility for loans and credit.",
+    "sources": [
+      {
+        "doc_id": "doc_283",
+        "title": "What is debt to income ratio and why is it important?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval from minimal signal. User wants to know what DTI is, likely in context of applying for credit. Tests whether system can retrieve debt-to-income ratio explanation from just an abbreviation.",
+    "grounding_notes": "All facts verified against source document. All percentages, dollar amounts, and examples taken directly from doc_283."
+  },
+  {
+    "id": 27,
+    "query": "whats the diff between sapphire preferred and reserve for travel rewards",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Both the Chase Sapphire Preferred and Chase Sapphire Reserve are travel credit cards offering enhanced rewards on travel purchases, statement credits, and travel protection coverage. However, the Sapphire Reserve has key differences and a higher annual fee.\n\nThe Sapphire Reserve offers additional perks not available with the Preferred card, including: airport lounge access (complimentary access to Chase Sapphire Lounge by The Club locations and over 1,300 airport lounges with Priority Pass™ Select membership), a $300 annual travel credit, reimbursement for application fees on Trusted Traveler programs (a statement credit every 4 years for TSA PreCheck®, Global Entry, or NEXUS application fees), and access to The Edit by Chase Travel℠ with a $500 credit for stays booked through The Edit.\n\nBoth cards provide enhanced rewards on travel purchases and travel protection coverage. As of the 2025 Sapphire Reserve relaunch, Chase allows cardmembers to hold both cards simultaneously. The Sapphire Reserve requires a minimum $10,000 credit limit, compared to the Preferred card which may have lower limits.",
+    "sources": [
+      {
+        "doc_id": "doc_144",
+        "title": "Switching from Sapphire Preferred to Sapphire Reserve®"
+      }
+    ],
+    "notes": "Comparison query with text-speak abbreviation. User wants to understand differences between two Chase travel cards. Tests ability to extract comparative features from a single document covering both products.",
+    "grounding_notes": "All facts verified against source document doc_144. Every specific detail (dollar amounts, program names, lounge access details, credit limit requirements, and the 2025 relaunch information) is directly stated in the source material."
+  },
+  {
+    "id": 28,
+    "query": "im a small business owner and cash flow is tight right now can i use my chase sapphire reserve business card to help??",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, if you have a Chase Sapphire Reserve for Business credit card, you may find use of the Flex for Business feature to help with tight cash flow. Flex for Business allows you to pay eligible purchases over time with interest, which could be helpful during periods when cash flow is tight.\n\nThe Sapphire Reserve for Business is a Pay-in-Full card, meaning you must pay off your statement balance in full by each due date. However, a portion of the card's line of credit may be used with Flex for Business. When you make purchases, they are automatically included in your Flex for Business credit limit, and these balances can be paid over time with interest. Once you've reached the Flex limit, new purchases are charged to your Pay-in-Full balance, which must be paid in full each month to avoid interest charges.\n\nYou can avoid interest on new Flex for Business purchases if you pay your entire statement balance by the due date and time. Note that some transactions don't qualify for Flex for Business, including balance transfers, cash advances, cash-like transactions, interest charges, and unauthorized charges. You can log in to your Chase account to track your Flex and Pay-in-Full limits and balances.",
+    "sources": [
+      {
+        "doc_id": "doc_143",
+        "title": "Does Chase Sapphire Reserve for Business℠ have Flex for Business?"
+      }
+    ],
+    "notes": "Long situational query with emotional register (anxious/hopeful). User describes specific business problem and asks if a product feature can help. Tests understanding of cash flow management use cases for business credit cards.",
+    "grounding_notes": "All facts verified against source document doc_143. Answer uses exact language from the document regarding cash flow situations, Flex for Business feature mechanics, and ineligible transactions."
+  },
+  {
+    "id": 29,
+    "query": "united explorer card benefits for flyers",
+    "query_type": "feature_explanation",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "The United℠ Explorer Card offers several benefits for flyers. Cardmembers earn 2x miles per $1 spent on United purchases, dining (including eligible delivery services), and hotel stays when booked directly with the hotel, plus 1 mile per $1 on all other purchases.\n\nKey travel benefits include priority boarding for the primary Cardmember and companions on the same reservation. The primary Cardmember and one traveling companion each receive their first standard checked bag free (savings of up to $160 per roundtrip) when the Cardmember includes their MileagePlus number in the reservation and purchases tickets with the card.\n\nCardmembers receive 25% back as a statement credit on food, beverages, and Wi-Fi purchases on United-operated flights when paying with the card. The card provides two United Club one-time passes after account opening and on each cardmember anniversary.\n\nCardmembers can unlock over $500 in annual credits, including: a $100 United travel credit after spending $10,000 on purchases within a calendar year, up to $100 in credits annually on prepaid hotel stays through United Hotels, up to $60 in credits each calendar year on rideshare purchases, up to $120 in Instacart credits each calendar year, and up to $100 in credits annually on JSX flights. Additionally, cardmembers receive a statement credit of up to $120 every four years for Global Entry, TSA PreCheck, or NEXUS application fees.",
+    "sources": [
+      {
+        "doc_id": "doc_146",
+        "title": "What is the United℠ Explorer Card?"
+      }
+    ],
+    "notes": "Short fragment query. User wants to know what benefits come with the United Explorer card, particularly for frequent flyers. Tests extraction of card features and MileagePlus program benefits.",
+    "grounding_notes": "All facts verified against source document doc_146. All specific dollar amounts, percentages, earning rates, and benefit descriptions are directly quoted or paraphrased from the source material."
+  }
+]

@@ -1,160 +1,232 @@
 """
-LLM-based Listwise Reranker for V3 Pipeline
+LLM-based Pointwise Reranker for V3 Pipeline
 
-Uses a single LLM call to rank candidate documents by relevance.
-Incorporates best practices from RankGPT, InsertRank, and REBEL:
-- Letter identifiers (A-J) to avoid position bias
+Scores each candidate document independently in parallel LLM calls.
+All calls run concurrently via ThreadPoolExecutor for minimum latency.
+
+Incorporates best practices from RankGPT and InsertRank:
 - Explicit relevance rubric to prevent topical-similarity over-indexing
 - Retrieval scores injected into prompt (InsertRank)
-- Permutation output format ([C] > [A] > [E]) for stability
 - Sub-query context for multi-hop queries
 """
 
+import json
 import re
-import string
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from llm_client import chat_completion
 
 # Max chars per document to include in the prompt
 MAX_DOC_CHARS = 1500
 
-RERANK_SYSTEM = """You are a document relevance evaluator for a financial education Q&A system. Your task is to rank candidate documents by how well they ANSWER the user's specific question — not by topical similarity.
+# Max parallel API calls (avoid rate limiting)
+MAX_WORKERS = 10
 
-Relevance criteria (most to least important):
-- HIGH: Contains specific information that directly answers the question with actionable details
-- MEDIUM: Addresses the question with relevant details, even if not comprehensive
-- LOW: Same general topic or category but does NOT answer the specific question asked
-- IRRELEVANT: Different topic entirely
+# Minimum relevance score to keep a document (1-10 scale)
+RELEVANCE_FLOOR = 5
 
-CRITICAL: A document about "credit scores" in general should NOT rank highly for a question about "buying a car with bad credit" unless it specifically covers that scenario. Topical overlap alone is NOT sufficient — the document must help answer the SPECIFIC question.
+RERANK_SYSTEM = """You are a document relevance evaluator for a financial education Q&A system.
+Score the candidate document on how well it helps ANSWER the user's specific question.
 
-Output ONLY the ranking as letter identifiers from most to least relevant, e.g.:
-[C] > [A] > [E] > [B] > [D] > [F]"""
+Scoring rubric (1-10):
+  9-10: PRIMARY — Directly and comprehensively answers the question with specific details
+  7-8:  SUPPORTING — Contains information that meaningfully contributes to answering the question
+  5-6:  PARTIAL — Has some relevant context but does not directly address the question
+  3-4:  LOW — Same general topic or category but does NOT help answer the specific question
+  1-2:  IRRELEVANT — Different topic entirely
+
+CRITICAL: Topical overlap alone is NOT sufficient for a high score. A document about "credit scores" in general should score LOW (3-4) for a question about "buying a car with bad credit" unless it specifically covers that scenario.
+
+Return ONLY valid JSON (no markdown fences):
+{"score": 8, "reason": "brief explanation"}
+
+Be precise — use the full 1-10 range."""
 
 
-def _letter(i: int) -> str:
-    """Map index to letter identifier: 0→A, 1→B, etc."""
-    return string.ascii_uppercase[i]
+def _parse_single_score(text: str) -> tuple:
+    """Parse a single score JSON from reranker response.
+
+    Returns:
+        (score, reason) tuple.
+    """
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r'^```(?:json)?\s*\n?', '', text)
+        text = re.sub(r'\n?```\s*$', '', text)
+
+    parsed = json.loads(text)
+    return (parsed.get("score", 0), parsed.get("reason", ""))
 
 
-def _parse_permutation(text: str, n: int) -> list:
-    """Parse '[C] > [A] > [E] > ...' into list of indices [2, 0, 4, ...]."""
-    # Extract letters from [X] patterns
-    letters = re.findall(r'\[([A-Z])\]', text)
-    if not letters:
-        # Fallback: try comma-separated or space-separated letters
-        letters = re.findall(r'\b([A-Z])\b', text)
+def _score_single(query: str, doc: dict, retrieval_score: float = None,
+                  model: str = "claude-haiku", extra_context: str = "",
+                  max_retries: int = 2) -> tuple:
+    """Score a single document against the query with retry on failure.
 
-    indices = []
-    seen = set()
-    for ch in letters:
-        idx = string.ascii_uppercase.index(ch)
-        if idx < n and idx not in seen:
-            indices.append(idx)
-            seen.add(idx)
+    Returns:
+        (score, reason) tuple.
+    """
+    import time as _time
 
-    # Append any missing indices at the end
-    for i in range(n):
-        if i not in seen:
-            indices.append(i)
+    text = doc["text"]
+    score_note = f"\nRetrieval score: {retrieval_score:.3f}" if retrieval_score is not None else ""
 
-    return indices
+    user_msg = f"""Query: {query}
+{extra_context}
+Document: {doc['title']}{score_note}
+{text}
+
+Score this document on how well it helps answer the specific query above."""
+
+    messages = [
+        {"role": "system", "content": RERANK_SYSTEM},
+        {"role": "user", "content": user_msg}
+    ]
+
+    for attempt in range(max_retries + 1):
+        try:
+            response = chat_completion(messages, max_tokens=200, temperature=0, model=model)
+            return _parse_single_score(response.strip())
+        except (json.JSONDecodeError, KeyError):
+            return (5, "parse error")
+        except Exception:
+            if attempt < max_retries:
+                _time.sleep(1.0 * (attempt + 1))  # backoff: 1s, 2s
+            else:
+                raise
 
 
 def rerank_llm(query: str, documents: list, retrieval_scores: dict = None,
-               top_k: int = 6, model: str = "ministral-14b") -> list:
+               top_k: int = 6, model: str = "ministral-14b",
+               relevance_floor: int = RELEVANCE_FLOOR) -> tuple:
     """
-    Rerank documents using a single listwise LLM call.
+    Rerank documents using parallel pointwise LLM calls.
+
+    Each document is scored independently in a separate LLM call.
+    All calls run concurrently for minimum latency.
 
     Args:
         query: User's question
         documents: List of dicts with doc_id, title, text
-        retrieval_scores: Optional dict of doc_id → retrieval score
-        top_k: Number of documents to return
+        retrieval_scores: Optional dict of doc_id -> retrieval score
+        top_k: Maximum number of documents to return
         model: LLM model key
+        relevance_floor: Minimum score to keep (1-10). Docs below this are cut.
 
     Returns:
-        List of (doc_dict, rank_position) tuples, ordered by relevance.
+        (ranked_docs, rerank_details):
+        - ranked_docs: list of (doc_dict, rank_position) tuples, ordered by score
+        - rerank_details: list of {"doc_id", "score", "reason"} for all scored docs
     """
     if not documents:
-        return []
+        return [], []
     if len(documents) == 1:
-        return [(documents[0], 0)]
+        return [(documents[0], 0)], [{"doc_id": documents[0]["doc_id"], "score": 10, "reason": "only candidate"}]
 
-    # Build document entries with letter IDs
-    doc_entries = []
-    for i, doc in enumerate(documents):
-        text = doc["text"][:MAX_DOC_CHARS]
-        score_note = ""
-        if retrieval_scores and doc["doc_id"] in retrieval_scores:
-            score_note = f"  (retrieval score: {retrieval_scores[doc['doc_id']]:.3f})"
-        doc_entries.append(f"[{_letter(i)}] {doc['title']}{score_note}\n{text}")
+    # Score all documents in parallel
+    scored = []
+    with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(documents))) as executor:
+        futures = {}
+        for i, doc in enumerate(documents):
+            lookup_key = doc.get("chunk_id", doc["doc_id"])
+            rs = retrieval_scores.get(lookup_key) if retrieval_scores else None
+            future = executor.submit(_score_single, query, doc, rs, model)
+            futures[future] = i
 
-    docs_text = "\n\n---\n\n".join(doc_entries)
+        for future in as_completed(futures):
+            idx = futures[future]
+            try:
+                score, reason = future.result()
+            except Exception:
+                score, reason = 0, "error"
+            scored.append((idx, score, reason))
 
-    user_msg = f"""Query: {query}
+    # Sort by score descending, then by original index for ties
+    scored.sort(key=lambda x: (-x[1], x[0]))
 
-Candidate documents:
+    # Build detail list for all scored docs
+    rerank_details = []
+    for idx, score, reason in scored:
+        rerank_details.append({
+            "doc_id": documents[idx]["doc_id"],
+            "chunk_id": documents[idx].get("chunk_id"),
+            "score": score,
+            "reason": reason,
+        })
 
-{docs_text}
+    # Filter by relevance floor, enforce min 2 max top_k
+    above_floor = [(idx, score, reason) for idx, score, reason in scored if score >= relevance_floor]
+    if len(above_floor) < 2:
+        # Keep at least the top 2 by score
+        above_floor = scored[:2]
+    above_floor = above_floor[:top_k]
 
-Rank all {len(documents)} documents from MOST to LEAST relevant to answering the specific query above."""
-
-    messages = [
-        {"role": "system", "content": RERANK_SYSTEM},
-        {"role": "user", "content": user_msg}
-    ]
-
-    response = chat_completion(messages, max_tokens=200, temperature=0, model=model)
-    indices = _parse_permutation(response.strip(), len(documents))
-
-    return [(documents[idx], rank) for rank, idx in enumerate(indices[:top_k])]
+    ranked = [(documents[idx], rank) for rank, (idx, score, reason) in enumerate(above_floor)]
+    return ranked, rerank_details
 
 
 def rerank_llm_multi(query: str, sub_queries: list, documents: list,
                      doc_subquery_map: dict, retrieval_scores: dict = None,
-                     top_k: int = 6, model: str = "ministral-14b") -> list:
+                     top_k: int = 6, model: str = "ministral-14b",
+                     relevance_floor: int = RELEVANCE_FLOOR) -> tuple:
     """
-    Rerank documents using LLM with sub-query context for multi-hop.
+    Rerank documents using parallel pointwise LLM calls with sub-query context.
+
+    Each document is scored independently, with sub-query context included
+    so the LLM understands the multi-hop nature of the query.
+
+    Returns same tuple as rerank_llm: (ranked_docs, rerank_details).
     """
     if not documents:
-        return []
+        return [], []
     if len(documents) == 1:
-        return [(documents[0], 0)]
+        return [(documents[0], 0)], [{"doc_id": documents[0]["doc_id"], "score": 10, "reason": "only candidate"}]
 
     sq_text = "\n".join(f"  - {sq}" for sq in sub_queries)
 
-    doc_entries = []
-    for i, doc in enumerate(documents):
-        text = doc["text"][:MAX_DOC_CHARS]
-        sq = doc_subquery_map.get(doc["doc_id"], "")
-        retrieval_note = f"  (retrieved for: \"{sq}\")" if sq else ""
-        score_note = ""
-        if retrieval_scores and doc["doc_id"] in retrieval_scores:
-            score_note = f"  (retrieval score: {retrieval_scores[doc['doc_id']]:.3f})"
-        doc_entries.append(f"[{_letter(i)}] {doc['title']}{retrieval_note}{score_note}\n{text}")
-
-    docs_text = "\n\n---\n\n".join(doc_entries)
-
-    user_msg = f"""Query: {query}
-
+    # Score all documents in parallel
+    scored = []
+    with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(documents))) as executor:
+        futures = {}
+        for i, doc in enumerate(documents):
+            lookup_key = doc.get("chunk_id", doc["doc_id"])
+            rs = retrieval_scores.get(lookup_key) if retrieval_scores else None
+            # Look up sub-query by chunk_id first, then doc_id
+            sq = doc_subquery_map.get(lookup_key, doc_subquery_map.get(doc["doc_id"], ""))
+            extra = f"""
 This query requires information from multiple topics. Sub-questions:
 {sq_text}
 
-A good answer needs documents that cover DIFFERENT sub-questions, not just one.
+Score highly if the document specifically answers one of the sub-questions. Score low if merely topically related."""
+            if sq:
+                extra += f'\nThis document was retrieved for: "{sq}"'
 
-Candidate documents:
+            future = executor.submit(_score_single, query, doc, rs, model, extra)
+            futures[future] = i
 
-{docs_text}
+        for future in as_completed(futures):
+            idx = futures[future]
+            try:
+                score, reason = future.result()
+            except Exception:
+                score, reason = 0, "error"
+            scored.append((idx, score, reason))
 
-Rank all {len(documents)} documents from MOST to LEAST relevant. Prefer documents that specifically answer a sub-question over documents that are merely topically related."""
+    scored.sort(key=lambda x: (-x[1], x[0]))
 
-    messages = [
-        {"role": "system", "content": RERANK_SYSTEM},
-        {"role": "user", "content": user_msg}
-    ]
+    rerank_details = []
+    for idx, score, reason in scored:
+        rerank_details.append({
+            "doc_id": documents[idx]["doc_id"],
+            "chunk_id": documents[idx].get("chunk_id"),
+            "score": score,
+            "reason": reason,
+        })
 
-    response = chat_completion(messages, max_tokens=200, temperature=0, model=model)
-    indices = _parse_permutation(response.strip(), len(documents))
+    above_floor = [(idx, score, reason) for idx, score, reason in scored if score >= relevance_floor]
+    if len(above_floor) < 2:
+        above_floor = scored[:2]
+    above_floor = above_floor[:top_k]
 
-    return [(documents[idx], rank) for rank, idx in enumerate(indices[:top_k])]
+    ranked = [(documents[idx], rank) for rank, (idx, score, reason) in enumerate(above_floor)]
+    return ranked, rerank_details

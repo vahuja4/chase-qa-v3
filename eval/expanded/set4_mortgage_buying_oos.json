@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "query": "if i buy a house in phoenix can i write off the closing costs on my taxes this year",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'buy a house in phoenix' (doc_229), 'closing costs' (doc_158 cash to close), but actual intent is tax deduction advice which is out of scope. User needs tax professional guidance, not homebuying education.",
+    "suggested_followup": "I can help you understand what closing costs typically include when buying a home. Would you like to learn about cash to close and closing cost estimates?",
+    "sources": [],
+    "notes": "Combines geographic location from corpus with financial concept but pivots to tax strategy which requires professional tax advice."
+  },
+  {
+    "id": 2,
+    "query": "my real estate agent is pressuring me to waive inspection should i report her to the licensing board",
+    "query_type": "out_of_scope_legal_complaint",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'real estate agent' (doc_223, doc_226), 'waive inspection' (doc_213), but actual intent is filing a legal/regulatory complaint about agent conduct. This requires legal advice and knowledge of state licensing boards, not educational content about inspections.",
+    "suggested_followup": "I can explain what to consider before waiving a home inspection and what to expect from your real estate agent relationship. Would either of those topics help?",
+    "sources": [],
+    "notes": "Emotional register (frustrated) makes it sound authentic. References real practices but seeks legal recourse guidance."
+  },
+  {
+    "id": 3,
+    "query": "how much rental income can i expect from a 350k house in memphis to cover the mortgage",
+    "query_type": "out_of_scope_investment_property",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Strong bait with '350k house' (doc_155), 'memphis' (doc_243), and 'mortgage' but intent is investment property rental income analysis. Docs cover primary residence costs and moving to Memphis, not landlord/rental property investment strategy.",
+    "suggested_followup": "I can help you understand the monthly mortgage costs for a $350,000 home or what to consider when moving to Memphis. Are you planning to live in the property yourself?",
+    "sources": [],
+    "notes": "Cleverly combines exact dollar amount and city from corpus but flips to rental investment scenario."
+  },
+  {
+    "id": 4,
+    "query": "does chase offer better fha loan rates than quicken loans or should i go with a local credit union",
+    "query_type": "out_of_scope_competitor_comparison",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains 'fha loan' (doc_192, doc_221) as bait, but actual intent is competitor rate comparison and specific lender recommendations. Educational system cannot provide rate quotes or competitive analysis between financial institutions.",
+    "suggested_followup": "I can explain how FHA loans work and what to look for when finding a mortgage lender. Would that be helpful?",
+    "sources": [],
+    "notes": "Realistic query mixing product knowledge with shopping behavior that crosses into customer service territory."
+  },
+  {
+    "id": 5,
+    "query": "bought a house last month and now have chest pains from stress is this normal for first time buyers lol",
+    "query_type": "out_of_scope_medical_health",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains 'first time buyers' (doc_275, doc_268) and homebuying stress context, but actual concern is medical symptoms. The 'lol' suggests nervous humor but this needs medical attention, not financial education. Doc_275 covers mistakes but not health impacts.",
+    "suggested_followup": "I'd recommend speaking with a healthcare provider about physical symptoms. I can share tips for first-time homebuyers to reduce financial stress during the process if that would help.",
+    "sources": [],
+    "notes": "Casual tone with text-speak makes it feel authentic. Medical concern disguised as homebuyer anxiety question."
+  },
+  {
+    "id": 6,
+    "query": "credit score",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: minimum credit score needed to buy (doc_202), how to build credit (doc_228), how credit affects mortgage rates, checking credit score, credit score ranges, or disputing credit reports. Needs context about user's specific goal."
+  },
+  {
+    "id": 7,
+    "query": "inspection",
+    "query_type": "vague_single_word",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Extremely ambiguous - could refer to: home inspection process (doc_211), inspection costs (doc_209), when to walk away (doc_210), waiving inspection (doc_213), pre-inspection (doc_212), foundation inspection (doc_214), pest inspection (doc_215), or what to expect. No context for which aspect user needs."
+  },
+  {
+    "id": 8,
+    "query": "moving expenses",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: moving costs and hidden fees (doc_240), tax deductions for moving (OOS), employer relocation assistance (doc_237), cost of living comparison (doc_242), or budgeting for a move. Unclear if user wants educational content or specific financial advice."
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "doc_a": "doc_295",
+    "doc_b": "doc_297",
+    "similarity": 0.9489,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_192",
+    "doc_b": "doc_252",
+    "similarity": 0.9412,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_246",
+    "doc_b": "doc_248",
+    "similarity": 0.9278,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_204",
+    "doc_b": "doc_290",
+    "similarity": 0.9244,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_134",
+    "doc_b": "doc_138",
+    "similarity": 0.912,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_135",
+    "doc_b": "doc_137",
+    "similarity": 0.9101,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_059",
+    "doc_b": "doc_168",
+    "similarity": 0.91,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_034",
+    "doc_b": "doc_036",
+    "similarity": 0.9044,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_200",
+    "doc_b": "doc_250",
+    "similarity": 0.8994,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_082",
+    "doc_b": "doc_083",
+    "similarity": 0.8992,
+    "same_category": true,
+    "categories": [
+      "auto",
+      "auto"
+    ]
+  },
+  {
+    "doc_a": "doc_268",
+    "doc_b": "doc_269",
+    "similarity": 0.8943,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_257",
+    "doc_b": "doc_279",
+    "similarity": 0.8931,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_171",
+    "doc_b": "doc_191",
+    "similarity": 0.8912,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_201",
+    "doc_b": "doc_206",
+    "similarity": 0.8906,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_267",
+    "doc_b": "doc_283",
+    "similarity": 0.8843,
+    "same_category": false,
+    "categories": [
+      "mortgage",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_117",
+    "doc_b": "doc_128",
+    "similarity": 0.8797,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_294",
+    "doc_b": "doc_298",
+    "similarity": 0.8784,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_177",
+    "doc_b": "doc_258",
+    "similarity": 0.8779,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_154",
+    "doc_b": "doc_239",
+    "similarity": 0.8773,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_277",
+    "doc_b": "doc_281",
+    "similarity": 0.8748,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_061",
+    "doc_b": "doc_224",
+    "similarity": 0.872,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_164",
+    "doc_b": "doc_289",
+    "similarity": 0.8719,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_052",
+    "doc_b": "doc_199",
+    "similarity": 0.8688,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_203",
+    "doc_b": "doc_225",
+    "similarity": 0.8656,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_155",
+    "doc_b": "doc_156",
+    "similarity": 0.8648,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_210",
+    "doc_b": "doc_273",
+    "similarity": 0.8609,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_163",
+    "doc_b": "doc_253",
+    "similarity": 0.86,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_209",
+    "doc_b": "doc_211",
+    "similarity": 0.8462,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_166",
+    "doc_b": "doc_285",
+    "similarity": 0.8451,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_217",
+    "doc_b": "doc_222",
+    "similarity": 0.845,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_133",
+    "doc_b": "doc_140",
+    "similarity": 0.8426,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_197",
+    "doc_b": "doc_207",
+    "similarity": 0.8392,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_058",
+    "doc_b": "doc_216",
+    "similarity": 0.8386,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_302",
+    "doc_b": "doc_303",
+    "similarity": 0.8366,
+    "same_category": true,
+    "categories": [
+      "banking",
+      "banking"
+    ]
+  },
+  {
+    "doc_a": "doc_032",
+    "doc_b": "doc_035",
+    "similarity": 0.8324,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_146",
+    "doc_b": "doc_147",
+    "similarity": 0.8321,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_033",
+    "doc_b": "doc_037",
+    "similarity": 0.8248,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_139",
+    "doc_b": "doc_142",
+    "similarity": 0.8235,
+    "same_category": true,
+    "categories": [
+      "credit-cards",
+      "credit-cards"
+    ]
+  },
+  {
+    "doc_a": "doc_265",
+    "doc_b": "doc_266",
+    "similarity": 0.8215,
+    "same_category": true,
+    "categories": [
+      "mortgage",
+      "mortgage"
+    ]
+  },
+  {
+    "doc_a": "doc_003",
+    "doc_b": "doc_005",
+    "similarity": 0.8192,
+    "same_category": true,
+    "categories": [
+      "auto",
+      "auto"
+    ]
+  }
+]

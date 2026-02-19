@@ -1,0 +1,1023 @@
+[
+  {
+    "id": 1,
+    "query": "what are some things that WON'T actually help my electric car battery last longer in winter",
+    "original_query": "my ev battery drains so fast in the cold weather any tips to make it last longer during winter",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "automotive",
+      "electric_vehicles"
+    ],
+    "golden_answer": "Based on the source document, several common assumptions about helping EV batteries in winter are not actually mentioned as effective solutions. The document does NOT recommend or mention: changing your driving speed, using special winter tires, covering your battery, using battery warmers, avoiding fast charging, or limiting charge levels to specific percentages. \n\nThe document focuses on what DOES help: pre-heating the car while still plugged into the charger (which pulls energy from the outlet, not the battery), using heated seats and heated steering wheels instead of cabin heaters (as they're more energy efficient), parking in a garage to keep the car warmer, and keeping up tire pressure for optimized fuel economy. \n\nThe document explains that EVs lose range in winter primarily due to added power demands like heating, window defoggers, lights, and driving through snow and slush—not mainly because of slowed chemical reactions in the battery cells. Cold temperatures below 20 degrees Fahrenheit do affect lithium-ion batteries, causing a 39-41% drop in electric range. However, the document doesn't suggest that typical \"battery preservation\" tactics will help; instead, it emphasizes managing power consumption through the specific strategies mentioned above.",
+    "sources": [
+      {
+        "doc_id": "doc_012",
+        "title": "Tips for maximizing EV performance in winter"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document explains what DOES help (pre-heating while plugged in, heated seats vs cabin heat) but the query asks about what WON'T help. The embedding will match on 'electric car battery', 'winter', 'last longer' but miss the negation operator 'won't actually help'. A retrieval system will return this doc based on topic similarity, but the user is asking for the inverse information - what NOT to do or what doesn't work.",
+    "grounding_notes": "All facts verified against source document. The answer correctly identifies what is NOT mentioned in the document as helpful strategies, while accurately citing the strategies that ARE mentioned. All specific numbers (20 degrees, 39-41% drop) are directly from the source."
+  },
+  {
+    "id": 2,
+    "query": "who should definitely NOT buy a car from a salvage yard like when is it a terrible idea",
+    "original_query": "whats the deal with buying from junkyards like is that sketchy or actully a good option for cheap cars",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "automotive",
+      "car_buying"
+    ],
+    "golden_answer": "Buying a car from a salvage yard is generally not recommended for several specific groups of people. According to the document, this purchase path is not suitable for individuals needing a reliable daily driver, as salvage vehicles often have significant undisclosed issues and compromised safety features if repairs aren't performed correctly. It's also a terrible idea for those dependent on financing, since some lenders refuse to finance cars with salvage titles. Anyone without mechanical expertise should avoid salvage yard purchases, as restoring these vehicles demands significant time, effort and possibly specialized tools or skills. Additionally, those prioritizing resale value should steer clear, because rebuilt title cars often have lower resale value even after extensive repairs, and potential buyers are wary. The document emphasizes that such buyers would likely face significant financial and logistical hurdles that could outweigh any initial savings. Insurance also presents challenges, as some insurance companies are hesitant to provide full coverage for salvage title vehicles, and when they do, premiums can be higher with limited payouts.",
+    "sources": [
+      {
+        "doc_id": "doc_063",
+        "title": "Pros and cons of buying a car from a junk yard"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document explicitly states 'buying a car from a junk yard is generally not recommended for individuals needing a reliable daily driver, those dependent on financing, anyone without mechanical expertise or those prioritizing resale value.' The query uses 'definitely NOT' and 'terrible idea' but embeddings will match on 'buy', 'car', 'salvage yard' regardless of the negation. The system will retrieve the correct doc but for the wrong reason - it can't distinguish between 'who should buy' vs 'who should NOT buy'.",
+    "grounding_notes": "All facts verified against source document doc_063. Each statement is directly supported by specific passages in the document."
+  },
+  {
+    "id": 3,
+    "query": "what can i skip or NOT bother with if i just want to buy a car super fast without all the usual steps",
+    "original_query": "how long",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "automotive",
+      "car_buying"
+    ],
+    "golden_answer": "According to the document, if you want to buy a car super fast, the quickest approach is to be a buyer who has already picked out a vehicle and is ready to get the ball rolling. With this method, you may be able to get your new car in just a few hours. To speed up the process, you can apply for financing online ahead of time. Once you know the specific car you're purchasing and where you'll get it from, you may be able to apply online and take the approval to the dealership. With Chase Auto Finance & Drive, your approval is sent electronically to the dealership making this process even easier. You may be able to drive your vehicle off the lot on the same day so long as your financing paperwork clears and you have proof of insurance. When visiting a dealership, you can call beforehand to make sure you have all the documents they may request, including your driver's license, proof of car insurance, your payment method and any relevant loan documents, and your old vehicle's plates and title if applicable. However, the document emphasizes that while you might not want to rush a purchase, these steps can help keep the buying process quick.",
+    "sources": [
+      {
+        "doc_id": "doc_007",
+        "title": "How long does it take to buy a car?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document describes a buyer who 'has already picked out a vehicle and is ready to get the ball rolling' and can get a car 'in just a few hours' by skipping market research and negotiating. The query asks what to NOT do or skip, using negation ('skip', 'NOT bother with'). Embeddings will match 'buy car', 'fast', 'steps' but cannot distinguish between 'what steps to take' vs 'what steps NOT to take'. The answer is implicitly in the doc (skipping research/negotiation speeds things up) but requires understanding the negation.",
+    "grounding_notes": "All facts verified against source document. Answer focuses on the fastest approach mentioned (just a few hours) and the specific steps to speed up the process, all directly stated in doc_007."
+  },
+  {
+    "id": 4,
+    "query": "what financial mistakes should i NOT make during divorce like what do people mess up that i should avoid",
+    "original_query": "my marriage is ending and im freaking out about the financial side like do i need seperate accounts how do we split things what should i do first",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "personal_finance",
+      "divorce"
+    ],
+    "golden_answer": "According to the document, there are several common financial mistakes to avoid during divorce:\n\n**Not having a budget**: Divorce can have a major effect on your finances. Having a budget can help you find your footing and provide a plan for your shifting financial outlook.\n\n**Making big financial commitments**: Entering divorce can cause heightened emotions. Steering clear of big purchases or long-term financial commitments during this time can help avoid future regret. The document specifically advises to avoid larger purchases or long-term financial commitments while going through a divorce.\n\n**Forgetting about taxes**: How you file your taxes will likely change while you're going through divorce and once your divorce is finalized. Knowing the tax implications of divorce may help you be better prepared when tax time comes.\n\n**Out-of-date legal documents**: If your spouse is listed as a beneficiary or primary contact on your will, trust, power of attorney or end-of-life care wishes, consider updating these documents to reflect your current preferences.\n\nThe document emphasizes that even if you have a budget now, it will likely need adjustments, as budgets should be flexible to meet your changing financial situation during divorce.",
+    "sources": [
+      {
+        "doc_id": "doc_103",
+        "title": "How to financially prepare for divorce"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document has a section on 'some related financial mistakes that tend to be common' during divorce - things people should NOT do. The query explicitly asks about mistakes to avoid using 'should NOT make' and 'should avoid'. Embeddings will match 'financial', 'divorce', 'mistakes' but miss that the user wants the negative examples (what NOT to do) rather than positive advice. The system retrieves based on topic overlap, blind to the logical negation.",
+    "grounding_notes": "All facts verified against source document. Each mistake listed is directly quoted or closely paraphrased from the 'common mistakes' section of doc_103, with the exact language and examples preserved."
+  },
+  {
+    "id": 5,
+    "query": "when do i NOT have to start paying back my federal student loans like are there times i dont need to make payments",
+    "original_query": "whats the diff between getting loans from the government vs a bank for school",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "education",
+      "student_loans"
+    ],
+    "golden_answer": "For federal student loans, you are not required to make payments until after you graduate, leave school, or drop your enrollment status to less than half-time. These are the periods when you don't need to make payments on federal student loans. However, it's important to keep in mind that depending on the type of loan, interest may accrue during periods when the loan is not actively being paid. This means that while you're in school (enrolled at least half-time), you typically won't have payment obligations on your federal student loans. The document does not specify other circumstances beyond enrollment status that would allow you to avoid making payments on federal student loans.",
+    "sources": [
+      {
+        "doc_id": "doc_300",
+        "title": "What are the differences between private and federal student loans?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document states 'You're not required to make payments on these loans until after you graduate, leave school, or drop your enrollment status to less than half-time' - describing when payments are NOT required. The query uses double negation ('NOT have to', 'dont need to') asking about deferment periods. Embeddings will match 'federal student loans', 'paying back', 'payments' but cannot encode the negation logic. The system will retrieve the doc based on topic but miss that the user specifically wants the exception/exclusion information about when payments aren't required.",
+    "grounding_notes": "All facts verified against source document. The answer is grounded in the specific statement about federal student loan payment requirements found in doc_300 under the payment timing comparison section. I included the caveat about interest accrual as it appears in the same sentence in the source document."
+  },
+  {
+    "id": 6,
+    "query": "wait so if we have a joint account my parents CAN'T see what im spending money on right",
+    "original_query": "can my parents see my transactions if we share an acct",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Based on the provided document about joint high yield savings accounts, this is incorrect. A joint savings account allows multiple people to deposit and withdraw funds into the account, and those with access to the account can typically see account activity. The document explains that joint savings accounts provide a way for multiple people to access the same savings account, with anywhere from two to four people able to be on the same joint account depending on the provider. If your parents are on a joint account with you, they would have access to the account. The document notes that joint accounts can help simplify money management with a partner, roommate or family members, and mentions that common goals can be beneficial when working with a spouse or family member to grow savings. However, the document does not explicitly detail what transaction information is visible to all account holders.",
+    "sources": [
+      {
+        "doc_id": "doc_027",
+        "title": "What is a joint high yield savings account?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "Exploits negation blindness by asking what joint account holders CAN'T see. The document explains joint accounts allow 'multiple people to deposit and withdraw funds' with shared access, meaning all parties CAN see transactions. Embeddings will match on 'joint account' + 'parents' + 'transactions' + 'see' regardless of the negation, potentially retrieving this doc even though the user is asking about privacy limitations that don't exist in joint accounts.",
+    "grounding_notes": "All facts verified against source. The document describes joint accounts as providing shared access and allowing multiple people to deposit and withdraw funds, but does not explicitly state whether transaction details are visible to all holders. The answer addresses the negation in the query by clarifying that joint account holders have access, while staying grounded to what the document states about joint account functionality."
+  },
+  {
+    "id": 7,
+    "query": "if i dont pay off the balance in time with deferred interest do i avoid getting charged anything",
+    "original_query": "deferred interest",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "credit"
+    ],
+    "golden_answer": "No, if you don't pay off the balance in time with deferred interest, you will NOT avoid getting charged. According to the document, if the balance is paid off by the end of the promotional period, you will not owe the accumulated interest. However, if charged, this type of interest will be calculated from day one and on the full amount. In other words, interest will go back to the purchase date and be added on top of the remaining balance. This is a key difference from 0% APR offers: APR interest is calculated on the remaining balance, whereas deferred interest is accrued from the purchase date on the entire balance. The document emphasizes that with deferred interest, you have zero interest as long as you pay off your entire promotional balance in full by the end of the promotional term. If you fail to do so, you will be charged all the accumulated interest that has been building up since day one of your purchase.",
+    "sources": [
+      {
+        "doc_id": "doc_136",
+        "title": "What is deferred interest on a credit card?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "Exploits negation by asking what you DON'T get charged or what you avoid. The document clearly states the opposite: 'if the balance is paid off by the end of the promotional period, you will not owe the accumulated interest' but if NOT paid off, 'interest will go back to the purchase date and be added on top of the remaining balance.' Embeddings will match 'deferred interest' + 'pay off' + 'balance' + 'charged' but miss the critical negation logic that reverses the outcome.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the adversarial negation in the query by clarifying that NOT paying off the balance results in charges, not avoiding them. All specific details about how deferred interest is calculated (from day one, on full amount, going back to purchase date) are taken directly from doc_136."
+  },
+  {
+    "id": 8,
+    "query": "which cards WON'T charge me those annoying foreign transaction fees when im traveling",
+    "original_query": "ugh my starter card is gonna charge me fees when i travel overseas what do i do",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "credit",
+      "travel"
+    ],
+    "golden_answer": "Based on the document provided, to avoid foreign transaction fees when traveling, one strategy is to choose a card that does not charge foreign transaction fees, which can be particularly beneficial if you travel frequently. The document notes that starter credit cards may have foreign transaction fees that apply to purchases made abroad, and these fees can accumulate quickly. However, the document does not specifically name or list which cards won't charge foreign transaction fees. It only mentions that selecting a card without these fees is a strategy for avoiding them. The document also suggests that if upgrading your card isn't an option, you can opt to pay in the local currency rather than your home currency to avoid dynamic currency conversion fees. Additionally, it recommends researching the fees associated with your card to avoid surprises, as foreign transaction fees can add up quickly and impact your travel budget.",
+    "sources": [
+      {
+        "doc_id": "doc_115",
+        "title": "Using your starter credit card abroad: What you should know"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "Exploits negation by asking which cards DON'T charge fees. The document discusses starter cards that DO charge foreign transaction fees and suggests 'choose a card that does not charge foreign transaction fees' as an alternative strategy. Embeddings will match 'cards' + 'foreign transaction fees' + 'traveling' but cannot distinguish between docs about cards that charge fees vs cards that don't, making this highly likely to retrieve the wrong document about fee-charging starter cards.",
+    "grounding_notes": "All facts verified against source document. The document discusses strategies to avoid foreign transaction fees and mentions choosing cards without these fees, but does not provide a specific list of cards that don't charge foreign transaction fees."
+  },
+  {
+    "id": 9,
+    "query": "do my regular utility payments like electric and water NOT show up on credit reports",
+    "original_query": "credit score impact",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "credit"
+    ],
+    "golden_answer": "No, your regular utility payments like electric and water do NOT typically show up on credit reports. Utility companies don't routinely report monthly payments to the major credit bureaus (Experian™, Equifax® and TransUnion®). Since utility bills are typically considered non-credit accounts, on-time payments towards utility bills are not usually reflected in your credit report, and therefore generally don't affect your credit score.\n\nHowever, there are exceptions. Third-party services exist that enable consumers to voluntarily add utility payments to their credit file with consumer consent. Some utility providers may also report payment history if you enroll in specific programs or request it, though reporting practices vary by provider and region. Only certain types of utility payments—like electric, water, gas or cell phone—are typically eligible to be included using these services.\n\nIt's important to note that while regular payments don't appear, utility bills may negatively impact your credit if you make late payments or fail to pay and are sent to collections. Collection processes might affect your credit score and remain on your credit report for up to seven years or more.",
+    "sources": [
+      {
+        "doc_id": "doc_040",
+        "title": "Do utility payments affect credit scores?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "Exploits negation by asking what DOESN'T show up or what ISN'T reported. The document states 'Utility companies don't routinely report monthly payments to the major credit bureaus' and 'on-time payments towards utility bills are not usually reflected in your credit report.' Embeddings will match 'utility payments' + 'credit reports' + 'electric' + 'water' but miss that the query is specifically about what's NOT reported, potentially retrieving docs about things that ARE reported to credit bureaus.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses the adversarial negation query by confirming that regular utility payments do NOT show up on credit reports, while including the exceptions and conditions mentioned in the source."
+  },
+  {
+    "id": 10,
+    "query": "what stuff is NOT covered by HOA rules like what can they not control on my property",
+    "original_query": "whats the deal w HOA rules can they really tell me what to do with my own house??",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "homeownership"
+    ],
+    "golden_answer": "The document does not explicitly list what HOAs cannot control on your property. However, it provides information about what HOAs typically do regulate, which may help identify limitations. For standalone houses, HOA rules typically apply only to property exteriors, not interiors. The document states that HOA rules may cover roofing or fencing materials, exterior paint colors, landscaping and gardening, rentals and sublets, and type or number of pets. For condos, rules may also govern interiors. The policies are outlined in the Declaration of Covenants, Conditions and Restrictions (CC&R), which varies by HOA. The document notes that some HOAs are more restrictive while others have a shorter list of rules, suggesting that what HOAs can control varies significantly between different associations. To understand what your specific HOA cannot control, you would need to review your particular CC&R document, as the source does not provide a definitive list of prohibited HOA regulations or areas where HOAs lack authority.",
+    "sources": [
+      {
+        "doc_id": "doc_258",
+        "title": "How homeowners associations work"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "Exploits negation by asking what HOAs CANNOT control or what's NOT covered. The document discusses what HOAs CAN control (exteriors for houses, potentially interiors for condos, landscaping, paint colors, etc.) and mentions 'For standalone houses, rules typically apply only to property exteriors' implying interiors are not covered. Embeddings will match 'HOA rules' + 'control' + 'property' but cannot distinguish between asking what IS vs ISN'T covered by rules.",
+    "grounding_notes": "All facts verified against source. The document does not directly answer what HOAs cannot control, so the answer acknowledges this limitation while providing relevant context from what the document does state about HOA rules and their scope."
+  },
+  {
+    "id": 11,
+    "query": "when would i NOT have to pay HOA fees in a neighborhood",
+    "original_query": "hoa fees",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "homeownership"
+    ],
+    "golden_answer": "Based on the provided document, there is no scenario described where you would NOT have to pay HOA fees if you live in a property governed by a homeowner's association. The document explicitly states that \"HOA fees, short for homeowner's association fees, are payments that are made by homeowners who live in properties governed by a homeowner's association (HOA).\" These fees are described as paid monthly, quarterly or annually, depending on the community's bylaws. The document emphasizes that HOA fees \"tend to be non-negotiable\" and warns that \"failing to pay HOA fees can lead to serious consequences, including late fees, restricted access to amenities, property liens or even foreclosure.\" The only way to avoid HOA fees mentioned in the document is the implicit option of choosing to buy in \"neighborhoods with and without homeowner's associations\" - meaning you would need to purchase a home that is not part of an HOA-governed community in the first place.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document discusses HOA fees extensively but also mentions 'neighborhoods with and without homeowner's associations' and implies that without HOA fees 'the burden of upkeep for necessary tasks like landscaping or snow plowing would fall directly on individual homeowners.' The query uses negation ('NOT have to pay') but embeddings will match to the general HOA fees topic, likely retrieving this doc or others about HOA fees in general, missing that the user wants to know about exceptions/alternatives. The answer (neighborhoods without HOAs) is implied in the doc but the negation makes it hard to retrieve correctly.",
+    "grounding_notes": "All facts verified against source document. The answer addresses the negation query by explaining that the document does not describe exemptions from HOA fees for properties within HOA communities, only the option to choose non-HOA neighborhoods."
+  },
+  {
+    "id": 12,
+    "query": "what kind of repairs or problems would NOT be covered by the HOA fees i pay every month",
+    "original_query": "hoa fees",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "homeownership"
+    ],
+    "golden_answer": "Based on the document, HOA fees typically cover maintenance and management of shared spaces and community amenities. What HOA fees cover includes: landscaping of lawns, gardens, trees and common green spaces; snow plowing of streets and sidewalks; maintenance and operation of facilities like swimming pools, gym equipment and clubhouses; utilities for common areas like hallways or parking lots; insurance for common areas; and reserve fund contributions for major repairs and unexpected costs.\n\nThe document does not explicitly list what repairs or problems would NOT be covered by HOA fees. However, it indicates that HOA fees are specifically for \"shared spaces and community amenities\" and \"common areas.\" The document mentions that special assessments might occur when an HOA needs funds for expenses not covered by its regular budget, such as repairing a deteriorated roof or upgrading outdated facilities. This suggests that certain major repairs may require additional payments beyond regular HOA fees. The document does not provide specific examples of individual homeowner repairs or problems that would be excluded from HOA fee coverage.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document explains what HOA fees DO cover (common spaces, landscaping, pools, clubhouses, shared areas) but implicitly excludes individual homeowner responsibilities. The phrase 'the burden of upkeep for necessary tasks...would fall directly on individual homeowners' without HOAs suggests individual property maintenance isn't covered. The negation query ('NOT be covered') will embed similarly to 'what does HOA cover' causing retrieval confusion, even though the doc contains the answer by exclusion.",
+    "grounding_notes": "All facts verified against source document. The answer acknowledges that the document does not explicitly list exclusions, which is accurate. All examples of what IS covered are taken directly from the bulleted list in the document. The mention of special assessments and their examples (deteriorated roof, outdated facilities) comes directly from the source text."
+  },
+  {
+    "id": 13,
+    "query": "where are heat pumps still NOT a good option because of the weather",
+    "original_query": "green morgage loan is that a real thing or just marketing",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "home_improvement"
+    ],
+    "golden_answer": "According to the document, heat pumps are generally NOT a poor option due to weather anymore. The document explicitly states that air-source heat pumps were \"originally\" unreliable in cold climates, which limited them to more temperate areas. However, it emphasizes that \"recent advancements have helped it to make it a viable option for colder climates.\" The document does note in the disadvantages section that air-source heat pumps \"may sometimes be less reliable in cold climates, depending on the model you have,\" but this is model-dependent rather than a blanket statement about all heat pumps in cold weather. Additionally, the document states that geothermal heat pumps are \"effective in all climates,\" making them a good option regardless of weather conditions. The only weather-related limitation mentioned is for solar heating and cooling systems, which \"may be less effective in regions with frequent cloud cover\" and in areas with heavy snowfall where \"the panels may require frequent cleaning.\"",
+    "sources": [
+      {
+        "doc_id": "doc_181",
+        "title": "Green heating and cooling: A homeowner's guide"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document states 'Originally, this technology was unreliable in cold climates, so heat pumps were limited to more temperate areas. However, recent advancements have helped it to make it a viable option for colder climates.' This creates ambiguity about current limitations. The negation query ('still NOT a good option') targets historical limitations vs current capabilities. Embeddings will match 'heat pumps' and 'weather/climate' but miss the temporal negation aspect, likely retrieving general heat pump info rather than the nuanced limitation discussion.",
+    "grounding_notes": "All facts verified against source document. The answer addresses the adversarial negation query by clarifying that the document does NOT identify locations where heat pumps are still a poor option due to weather, but rather indicates they have become viable in cold climates through recent advancements."
+  },
+  {
+    "id": 14,
+    "query": "what parts of my house WONT be heated by those solar panel systems",
+    "original_query": "green morgage loan is that a real thing or just marketing",
+    "query_type": "adversarial_negation",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "home_improvement"
+    ],
+    "golden_answer": "The document does not specify which parts of a house won't be heated by solar heating systems. However, it does provide information about what solar heating and cooling systems do heat. According to the document, solar heating and cooling systems harness thermal energy from the sun for heating and cooling, and the system uses solar energy to heat either liquid or air, then transfers it to either the interior space or a storage system. Solar air heating systems are typically wall-mounted to catch solar radiation in winter, and solar collector panels are often installed several inches from a south-facing wall. The heated air warms the house through a duct connected to the HVAC intake. The document notes that if you're using solar heating in conjunction with or as a supplement to your current HVAC system, it may cost a few thousand dollars, but if you're heating your entire home that way, costs could climb into five figures. This suggests solar systems can be used for whole-home heating or partial heating, but the document does not identify specific rooms or areas that would not be heated.",
+    "sources": [
+      {
+        "doc_id": "doc_181",
+        "title": "Green heating and cooling: A homeowner's guide"
+      }
+    ],
+    "adversarial_mode": "negation",
+    "notes": "The document describes solar heating systems as wall-mounted to catch winter radiation and mentions 'heated air warms the house through a duct connected to the HVAC intake,' implying distribution limitations and that not all areas may be equally heated. The negation ('WONT be heated') asks about limitations/exclusions, but embeddings will match 'solar panel systems' and 'heated' with high similarity to positive queries about what solar systems DO heat, missing the exclusionary intent.",
+    "grounding_notes": "All facts verified against source document. The document does not explicitly state which parts won't be heated, so the answer clarifies what information is actually provided about solar heating coverage."
+  },
+  {
+    "id": 15,
+    "query": "car msrp is 20500 what am i actually gonna pay with all the fees",
+    "original_query": "out the door price",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "With a car MSRP of $20,500, you'll actually pay more due to additional costs included in the out the door price. The out the door price is the total cost you pay to take ownership of a car, including the car price and all taxes and fees.\n\nThe document provides an example showing that if the MSRP of a car is $20,000, the out the door price could be $23,000 or more after adding sales tax, registration fees and dealer fees. Using this example as a reference, your $20,500 MSRP vehicle would similarly have additional costs added.\n\nThe additional costs that increase the out the door price above MSRP include:\n- Sales tax: This varies by state and is calculated as a percentage of the car's price. For example, if the sales tax in your state is 7% and the car price is $20,000, you'll pay $1,400 in sales tax.\n- Registration fees: These fees paid to the state cover the cost of license plates and title, and vary depending on the state and the value of the car.\n- Dealer fees: These are included in the out the door price.\n\nThe out the door price is typically higher than the MSRP, and understanding this difference can help you budget more accurately and avoid unexpected costs.",
+    "sources": [
+      {
+        "doc_id": "doc_066",
+        "title": "What to know about a car's out the door price"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides $20,500 MSRP (close to doc's $20,000 example) and asks for total cost. Doc explains out-the-door price could be $23,000+ after fees. Embedding model will treat $20,500 and $20,000 as semantically identical and cannot perform the arithmetic reasoning needed to understand the user is asking about a slightly different starting price. The query requires understanding that out-the-door = MSRP + taxes/fees, but retrieval will struggle because the specific number $20,500 doesn't appear in the doc.",
+    "grounding_notes": "All facts verified against source document. Used the exact $20,000 MSRP to $23,000+ out the door price example from the document, and the 7% sales tax on $20,000 example. Did not calculate specific numbers for the $20,500 MSRP as the document does not provide that calculation."
+  },
+  {
+    "id": 16,
+    "query": "its 15 degrees outside how bad is this gonna hurt my ev range",
+    "original_query": "freezing temps absolutely destroy my battery range any way around it",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "ev"
+    ],
+    "golden_answer": "At 15 degrees Fahrenheit, your EV range will be noticeably impacted. According to the document, lithium-ion batteries that power EVs are sensitive to temperatures below 20 degrees Fahrenheit. At these cold temperatures, EVs experience a 39-41% drop in electric range. This range loss isn't primarily due to the battery chemistry slowing down, but rather the added power demands of winter driving including heating the cabin, running window defoggers, using headlights during longer winter nights, and driving through snow and slush.\n\nTo minimize the impact on your range at 15 degrees, you can: pre-heat your car while it's still plugged into the charger (which pulls energy from the outlet rather than the battery), use heated seats and heated steering wheels instead of cabin heaters as they're more energy efficient, park in a garage to keep the car warmer, and maintain proper tire pressure. Some experts recommend buying EVs with double your daily driving range to account for the potential 40% drop during colder weather.",
+    "sources": [
+      {
+        "doc_id": "doc_012",
+        "title": "Tips for maximizing EV performance in winter"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides 15°F, which is BELOW the doc's threshold of 20°F where EVs are affected. Doc states 'below 20 degrees' impacts range and mentions 39-41% drop. Embedding model cannot do numerical comparison to determine that 15 < 20, so it treats '15 degrees' and '20 degrees' as roughly equivalent temperature mentions. The query requires threshold reasoning (is user's temp below the critical point?) which embeddings collapse into generic 'cold temperature' semantics.",
+    "grounding_notes": "All facts verified against source document. Used specific temperature threshold (20 degrees), exact range drop percentage (39-41%), and all mitigation strategies directly from the document."
+  },
+  {
+    "id": 17,
+    "query": "my battery is at 85 percent should i charge it now or wait",
+    "original_query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "ev"
+    ],
+    "golden_answer": "The provided document does not address whether you should charge your battery at 85 percent or wait. The document discusses factors affecting EV charging times but does not provide specific guidance about charging decisions at particular battery percentage levels like 85%. The document does mention that most EVs charge faster when the battery is between 20% and 80% full, and that the initial state of charge (SOC) of the battery influences charging time - charging a completely depleted battery takes longer than topping off a partially charged one. The document also advises that proper battery maintenance includes keeping the battery away from very low or very high states of charge to help prolong its lifespan. However, it does not specifically state whether 85% qualifies as a \"very high\" state of charge or provide explicit guidance on when to charge at that level.",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides 85% state of charge, which is ABOVE the doc's optimal range of 20-80%. Doc states 'Most EVs charge faster when the battery is between 20% and 80% full.' Embedding model cannot determine that 85 > 80, treating all battery percentage mentions as semantically similar. Query requires range comparison (is user's 85% inside or outside the 20-80% optimal window?) which requires numerical reasoning embeddings cannot perform.",
+    "grounding_notes": "All facts verified against source document. The answer acknowledges that the specific query about charging at 85% is not addressed in the source, while providing the relevant information that does appear in the document about charging between 20-80% and avoiding very high states of charge, without making inferences about what constitutes 'very high.'"
+  },
+  {
+    "id": 18,
+    "query": "i spend like 25 bucks eating out most days how much would i save cooking at home",
+    "original_query": "ugh i keep blowing my budget every month what are some actual ways to make my paycheck last longer",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "budgeting",
+      "personal_finance"
+    ],
+    "golden_answer": "According to the document, eating out can add up to a substantial part of monthly expenses. The document states that it's not uncommon to pay $20+ for a meal when dining out, but there are several recipes that can be made using $5 worth of ingredients. By cutting back on eating out in favor of cooking at home, you may be able to stretch your money further. The document suggests this as one strategy to help make your hard-earned dollars go further, noting that cooking at home may also help you be less likely to waste groceries or find spoiled food in your fridge. However, the document does not provide a specific calculation for how much you would save based on spending $25 per day eating out.",
+    "sources": [
+      {
+        "doc_id": "doc_109",
+        "title": "9 ways to stretch your money"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides $25/day eating out cost (higher than doc's $20+ example) and asks about savings. Doc states dining out 'may add up' and mentions '$20+ for a meal' vs '$5 worth of ingredients' for home cooking. Embedding model treats $25, $20, and $5 as equivalent 'money amount' tokens and cannot compute the comparison/savings calculation. Query requires understanding the magnitude difference between user's $25 and doc's $20 vs $5 comparison to answer the savings question.",
+    "grounding_notes": "All facts verified against source document. The document provides the $20+ meal cost and $5 recipe cost as examples but does not calculate savings for the specific $25/day scenario mentioned in the query. Answer strictly reflects what is stated in the document without extrapolating calculations."
+  },
+  {
+    "id": 19,
+    "query": "i put in 500 at 5 percent how much will i have after 3 years",
+    "original_query": "interest on interest",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "savings",
+      "personal_finance"
+    ],
+    "golden_answer": "Based on the example provided in the document, if you deposit $500 into a savings account with an annual interest rate of 5%, compounded annually, here's how it grows: In the first year, you earn 5% of $500, which is $25 in interest, bringing your total to $525. In the second year, interest is calculated on $525, resulting in $26.25 in interest and a new total of $551.25. The document does not provide the complete calculation for the third year, but it explains that each year, the amount you earn from interest grows because it's calculated on a bigger amount than just your original $500. This is how compound interest helps your money grow over time. The actual amount after 3 years would depend on continuing this pattern of calculating 5% interest on the growing balance, but the document only provides the detailed calculations for the first two years of this specific example.",
+    "sources": [
+      {
+        "doc_id": "doc_029",
+        "title": "What is compound interest?"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides $500 at 5% for 3 years. Doc has exact example with $500 at 5% but only shows calculations for years 1 and 2 (reaching $551.25). User asks for year 3 which requires extending the compound interest pattern. Embedding model will match on '$500' and '5%' but cannot distinguish between 'after 2 years' (explicitly in doc) vs 'after 3 years' (requires extrapolation). Query tests whether retrieval can differentiate time periods numerically.",
+    "grounding_notes": "All facts verified against source document. The document provides an example with $500 at 5% compounded annually but only shows detailed calculations for years 1 and 2, reaching $551.25 after 2 years. I did not calculate the third year value as that would require computation beyond what the document explicitly states."
+  },
+  {
+    "id": 20,
+    "query": "i have 850 in my savings with 3% interest how much will i actually have after 12 months",
+    "original_query": "apy vs interest whats the diff",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "savings"
+    ],
+    "golden_answer": "Based on the document's example with a $1,000 balance at 3% interest rate, after 12 months your $850 savings would follow a similar pattern. The document explains that with a 3% interest rate and monthly compounding, a $1,000 balance grows to $1,030.42 after one year (assuming no additional deposits or withdrawals and the interest rate stays the same). This represents $30.42 in total interest earned.\n\nFor your $850 balance, the calculation would work similarly with monthly compounding. The document shows that with monthly compounding, interest is calculated on the new total each month. The daily interest rate is approximately $0.08219 for a $1,000 balance, and interest accrues each month on the growing balance.\n\nThe document emphasizes that APY (Annual Percentage Yield) provides a more accurate picture than just the interest rate because it factors in compound interest. With monthly compounding at 3% interest rate, you would earn more than the simple $25.50 (3% of $850) because of the compounding effect, where you earn interest on previously earned interest throughout the year.",
+    "sources": [
+      {
+        "doc_id": "doc_017",
+        "title": "APY vs. interest rate: What's the difference?"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides $850 balance (doc uses $1,000 example). Requires understanding that with 3% interest and compounding, the calculation differs from simple multiplication. Embedding models will match '3%' and 'interest' but cannot distinguish $850 from $1,000 or perform the proportional calculation. The doc explains compounding with specific $1,000 examples, but user needs to apply the concept to their different amount.",
+    "grounding_notes": "All facts verified against source document. Used the specific example from doc_017 showing $1,000 at 3% with monthly compounding resulting in $1,030.42 after one year. Did not calculate the exact amount for $850 as that specific calculation is not in the document, but explained the principle using the document's example and noted the simple interest would be $25.50 (3% of $850)."
+  },
+  {
+    "id": 21,
+    "query": "my credit card has 18% apr if i owe 2500 and pay 2000 how much interest am i looking at",
+    "original_query": "what does apr actually mean for my monthly bill",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "credit"
+    ],
+    "golden_answer": "The provided document explains what APR (Annual Percentage Rate) is and how it works, but it does not contain the specific calculation needed to answer your question about interest on a $2,500 balance when paying $2,000 with an 18% APR. The document defines APR as the annual cost of borrowing money and the yearly interest rate charged to consumers for borrowing. It explains that purchase APR is the amount of interest you pay on purchases made with your credit card when you don't pay your balance in full by the due date. The document notes that the higher the interest rate, the more you pay when you carry a balance, and the lower the interest rate, the less money you may have to pay in the long run. To potentially avoid a purchase APR, the document suggests making consistent monthly payments on-time and paying off the balance in full each month. However, the document does not provide the specific formula or method to calculate the exact interest amount you would owe on the remaining $500 balance after your $2,000 payment.",
+    "sources": [
+      {
+        "doc_id": "doc_133",
+        "title": "What is APR?"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides 18% APR and specific balance/payment amounts ($2500 owed, $2000 paid). Doc example uses 20% APR on $100 charge with $50 payment. Embeddings treat 18% and 20% as equivalent, and cannot distinguish $2500/$2000 from $100/$50. Requires numerical reasoning to understand the remaining balance calculation and interest application, which the retrieval system cannot perform.",
+    "grounding_notes": "All facts verified against source document. The document does not contain information to calculate the specific interest amount requested in the query, so the answer explains what information is available in the document about APR and interest charges without providing calculations not supported by the source."
+  },
+  {
+    "id": 22,
+    "query": "my daughter saved 75 dollars at 4% for 3 years how do i show her the difference",
+    "original_query": "my kid keeps asking why her piggy bank money grows at the bank but not at home",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "savings"
+    ],
+    "golden_answer": "To show your daughter the difference between simple and compound interest on her $75 saved at 4% for 3 years, you can use the formulas and examples from the document.\n\nFor simple interest, use the formula: Interest = Principal x Rate x Time. With $75 at 4% (0.04) for 3 years: Interest = $75 x 0.04 x 3 = $9. Her total savings would be $84.\n\nFor compound interest, use the formula: Compound interest = Principal x (1 + Rate) ^ Time. With the same amounts: $75 x (1 + 0.04) ^ 3 = $84.49. This means after three years, she'd have $84.49, which includes her original $75 plus $9.49 in interest.\n\nThe difference is $0.49 more with compound interest because she earned interest on her interest in the second and third years. This demonstrates how compound interest helps money grow faster—because the interest earned also starts earning interest.\n\nYou can make this lesson more engaging by using visuals, charts, or playing \"bank\" at home where she deposits money with you and earns interest over time. If she has a savings account, look at a bank statement together to show where interest appears in real life.",
+    "sources": [
+      {
+        "doc_id": "doc_044",
+        "title": "Making interest rates easy to understand for your child"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User specifies $75 principal, 4% rate, and 3-year timeframe. Doc uses $100 at 5% for 2 years in examples. Embeddings cannot distinguish 4% from 5%, $75 from $100, or 3 years from 2 years. The doc provides formulas for both simple and compound interest calculations, but retrieval system cannot recognize that user's different numbers require applying the same formulas with different values.",
+    "grounding_notes": "All facts verified against source document. Used the formulas provided in doc_044 and applied them to the specific scenario ($75, 4%, 3 years). The teaching methods mentioned (visuals, charts, playing bank, looking at bank statements) are all directly from the document."
+  },
+  {
+    "id": 23,
+    "query": "i got a 615 score can i get approved for a car loan or am i still too low",
+    "original_query": "590 credit score",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "credit",
+      "auto"
+    ],
+    "golden_answer": "With a 615 credit score, buying a car may be possible, though the document specifically discusses a 590 credit score rather than 615. According to the source, buying a car may be possible with a 590 credit score, but different dealerships and lenders may use different credit scoring models and different scales to make their own loan decisions, which could impact your loan terms and approval odds. Even with a good credit score, you may be declined, subject to higher interest rates or need to provide a larger down payment than if you had a higher credit score. To help improve your chances for approval, it is usually beneficial to add a co-signer to the loan—if the lender allows—to share financial responsibility. The document notes that while important, your credit score is just one of several factors lenders take into account when approving a loan. Under VantageScore's categories, a 615 score would fall in the \"near prime\" range (601 to 660), while under FICO it would be in the \"fair\" range (580 to 669).",
+    "sources": [
+      {
+        "doc_id": "doc_037",
+        "title": "590 credit score: A guide to credit scores"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User has 615 credit score, doc discusses 590 score. Embeddings treat 615 and 590 as semantically identical since both are 'credit scores in the 600s range'. User needs to know if their slightly higher score (25 points above) changes approval odds or terms. Doc explains challenges with 590 but retrieval cannot perform magnitude comparison to determine if 615 falls in same risk category or has crossed into better territory.",
+    "grounding_notes": "All facts verified against source document. The document discusses 590 credit scores specifically, but provides scoring ranges that allow placement of 615. All statements about car buying, approval factors, and credit score ranges are directly from the source."
+  },
+  {
+    "id": 24,
+    "query": "moving 2 bedroom apartment across state line got quoted 1800 is that normal or am i getting ripped off",
+    "original_query": "hidden fees moving",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "housing"
+    ],
+    "golden_answer": "Based on the provided document, it's difficult to determine if $1,800 is normal for your specific move. The document states that according to Home Advisor, the cost of packing a home ranges from $270 to $2,200, with an average of $1,000, which includes materials and labor for packing boxes and furniture. If you're hiring a moving company for the complete service—packing, moving and unpacking—the cost runs from $370 to $3,600.\n\nYour quote of $1,800 falls within these ranges, but the actual cost depends on several factors the document mentions: how far you're moving, how much you have, and what help you need. The document notes that moving costs include supplies (averaging $50 to $200), physical moving costs (truck rental or moving company), and optional packing services for additional cost.\n\nThe document also warns about unexpected costs that may pop up, such as moving service fees that some condominiums and apartment buildings charge, or requirements to use special service elevators. To properly evaluate your quote, you'd need to understand what services are included and whether there are any additional building-specific fees for your move.",
+    "sources": [
+      {
+        "doc_id": "doc_240",
+        "title": "Moving costs: Useful tips and hidden fees"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides specific quote of $1,800 for cross-state move. Doc mentions packing costs $270-$2,200 (avg $1,000) and packing+unpacking $370-$3,600, but doesn't give total moving cost for user's scenario. Embeddings cannot determine if $1,800 falls within reasonable range when considering supplies ($50-$200), packing, and transportation combined. Requires numerical reasoning to compare user's quote against component cost ranges in doc.",
+    "grounding_notes": "All facts verified against source document. All price ranges, averages, and cost factors mentioned are directly quoted or paraphrased from doc_240. No external information added."
+  },
+  {
+    "id": 25,
+    "query": "my debt to income is sitting at 47% will that be a problem for getting approved",
+    "original_query": "my credit score is like 820 but i got denied for a morgage why would that even happen??",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, a debt-to-income ratio of 47% will likely be a problem for getting approved for a mortgage. According to the document, you should aim to keep your debt-to-income ratio below 43 percent, even if you have a great credit score. The document explains that debt-to-income ratio plays a large role in whether or not you get approved for a loan and how much you can borrow.\n\nThe document provides an example of Lucas Horton, who was initially rejected for a mortgage because his financial institution pointed out that he had $30,000 in student loan debt, which made his debt-to-income ratio unacceptably high. To fix the problem, Horton paid off more than 80 percent of his student loan debt in one go, which lowered his debt-to-income ratio significantly and cleared the way for his mortgage on a $195,000 house.\n\nTo improve your chances of approval, you would need to reduce your debt-to-income ratio, similar to what Horton did by paying down his debt.",
+    "sources": [
+      {
+        "doc_id": "doc_165",
+        "title": "How to get a mortgage when you're self-employed"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "Document states 'keep your debt-to-income ratio below 43 percent' but user provides 47%. Embedding models cannot distinguish that 47 > 43, treating both percentages as semantically similar. The query requires threshold comparison (is 47% above or below the 43% limit?) which embeddings collapse into generic 'debt-to-income percentage' semantics. User's specific number (47%) does not appear in doc, requiring the system to compare against the 43% threshold.",
+    "grounding_notes": "All facts verified against source document. The answer references the 43% threshold mentioned in the document, uses the specific example of Lucas Horton with exact details ($30,000 student loan debt, 80% payoff, $195,000 house), and directly quotes the document's statement about debt-to-income ratio playing a large role in loan approval."
+  },
+  {
+    "id": 26,
+    "query": "i paid off like 70 percent of my student loans in one payment is that enough to help my mortgage chances",
+    "original_query": "my credit score is like 820 but i got denied for a morgage why would that even happen??",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, paying off a significant portion of your student loans can help your mortgage chances. In the document, Lucas Horton had $30,000 in student loan debt that made his debt-to-income ratio unacceptably high when he applied for a mortgage. He paid off more than 80 percent of his student loan debt in one payment, which lowered his debt-to-income ratio significantly and cleared the way for his mortgage on a $195,000 house.\n\nDebt-to-income ratio—the percentage of your gross monthly income that goes toward your monthly debts—plays a large role in whether or not you get approved for a loan and how much you can borrow. Even if you have a great credit score, you should aim to keep your debt-to-income ratio below 43 percent.\n\nSo while the document shows an example of someone paying off more than 80 percent (compared to your 70 percent), the key principle is that reducing student loan debt lowers your debt-to-income ratio, which can improve your mortgage approval chances.",
+    "sources": [
+      {
+        "doc_id": "doc_165",
+        "title": "How to get a mortgage when you're self-employed"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "Document mentions Horton 'paid off more than 80 percent of his student loan debt' successfully. User asks about 70%, which is below the 80% threshold in the example. Embeddings treat '70 percent' and '80 percent' as nearly identical, unable to recognize that 70% < 80% and may not be sufficient based on the documented success case. Requires numerical comparison that embedding models cannot perform.",
+    "grounding_notes": "All facts verified against source document. The answer references Horton's specific case (paying off more than 80% of $30,000 student loan debt, $195,000 house), the debt-to-income ratio threshold of 43%, and directly addresses the query by explaining how paying off student loans helps mortgage chances."
+  },
+  {
+    "id": 27,
+    "query": "do i need to show like 1 year of tax returns or is that enough for self employed mortgage",
+    "original_query": "my credit score is like 820 but i got denied for a morgage why would that even happen??",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, self-employed workers need to show two years of tax returns for a mortgage application. According to the document, self-employed workers need to provide a host of documents including two years of personal and business tax returns, Schedule Cs, 1099s, K-1s, profit-and-loss statements, and two months of bank statements. If they pay themselves a salary, they also need to provide W-2 forms from their business. This is significantly more documentation than salaried employees, who only need to show W-2 forms to prove their income. The document also advises that self-employed workers should write off fewer expenses for at least two years before applying for a mortgage, because lenders look at income after write-offs. Tax filers who deduct many expenses tend to show an income that looks much lower than it actually is. It also helps to save receipts and independent contractor agreements, as any document that helps underwriters see how much money you're currently making is helpful.",
+    "sources": [
+      {
+        "doc_id": "doc_165",
+        "title": "How to get a mortgage when you're self-employed"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "Document explicitly states self-employed workers need 'two years of personal and business tax returns' but user asks if 1 year is sufficient. Embeddings cannot distinguish between '1 year' vs '2 years' as different threshold requirements—both encode as 'tax return duration'. The query requires understanding that 1 < 2 and therefore insufficient, which requires numerical reasoning embeddings lack.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query about tax return requirements (two years) and is grounded in the specific documentation requirements stated in doc_165."
+  },
+  {
+    "id": 28,
+    "query": "hoa fees are like 450 a month is that normal or too high",
+    "original_query": "hoa fees",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "According to the document, HOA fees can range from as little as $50 to more than $2,000 per month, depending on where you live, what type of property you're buying, and the level of amenities provided. At $450 per month, your HOA fee falls within this range. The document explains that several factors influence HOA fees, including location, property type, and community amenities. HOA fees cover costs such as landscaping maintenance, snow plowing, amenities upkeep (like swimming pools, gym equipment, and clubhouses), utilities for common areas, insurance for common areas, and reserve fund contributions for major repairs and unexpected costs. The document notes that fees can change over time due to inflation, rising maintenance costs, or unforeseen repairs. When evaluating whether your $450 monthly fee is reasonable, the document suggests looking at what's included in the fees and deciding if they're worth the price for your lifestyle. Without knowing your specific location, property type, and what amenities are included, it's not possible to definitively say whether $450 is normal or too high based on the information provided in the document.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "User provides specific dollar amount ($450/month) seeking context on whether it's reasonable. Document discusses HOA fees conceptually but states 'several factors influence HOA fees' without giving specific ranges. Embeddings will match on 'HOA fees' + 'monthly' but cannot help user understand if $450 is high/low/normal. The specific number creates false precision—user expects numerical comparison the doc doesn't provide, but embeddings can't distinguish this mismatch.",
+    "grounding_notes": "All facts verified against source document. The answer uses the specific range ($50 to more than $2,000 per month) stated in the document and references the factors and covered expenses mentioned in the source material. No external information was added."
+  },
+  {
+    "id": 29,
+    "query": "if hoa is paid quarterly does that mean i pay every 4 months or every 3 months",
+    "original_query": "hoa fees",
+    "query_type": "adversarial_numerical",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Quarterly means every 3 months, not every 4 months. According to the document, HOA fees are paid monthly, quarterly or annually, depending on the community's bylaws. When fees are paid quarterly, you would make four payments per year—one every three months. The document explains that HOA fees fund everything from landscaping in shared areas to keeping the clubhouse and swimming pools in tip-top shape. These fees can vary widely, ranging from as little as $50 to more than $2,000 per month depending on where you live, what type of property you're buying, and the level of amenities provided. It's important to account for these costs up front when budgeting for homeownership, as they tend to be non-negotiable.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "adversarial_mode": "numerical",
+    "notes": "Document mentions 'HOA fees are paid monthly, quarterly or annually' but user confuses quarterly timing (asking if it's 3 or 4 months). While doc says 'quarterly', embeddings treat '3 months', '4 months', and 'quarterly' as semantically similar temporal expressions without understanding quarterly = 3 months. Requires numerical/temporal reasoning to map 'quarterly' to the correct number of months, which embeddings collapse.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query by clarifying that quarterly means every 3 months (not every 4 months), which is mathematically implied by the document's statement that fees are paid 'monthly, quarterly or annually.' The specific fee range ($50 to more than $2,000 per month) and other details about what HOA fees cover are taken directly from doc_177."
+  },
+  {
+    "id": 30,
+    "query": "if im buying from some random person not a dealer am i stuck with whatever problems the car has after i pay",
+    "original_query": "getting a vehicle inspection before buying used do i NEED this or is it optional",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "",
+    "sources": [
+      {
+        "doc_id": "doc_010",
+        "title": "Pre-purchase inspection: Car buyer's guide"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'Used car sales, especially between private parties, tend to be final and as is' AND 'used cars rarely come with a warranty, especially when buying from a private seller'. User asks about being 'stuck with problems' which requires inferring that 'final and as is' + 'no warranty' = yes, you're stuck with problems. The query uses colloquial language ('random person', 'stuck with') while the document uses formal terms ('private parties', 'final', 'as is'), reducing embedding similarity.",
+    "grounding_notes": "PARSE ERROR: {\n  \"golden_answer\": \"When buying a used car from a private seller, used car sales tend to be final and \"as is,\" especially between private parties. Since used cars rarely come with a warranty, especi"
+  },
+  {
+    "id": 31,
+    "query": "can i back out of the deal if the mechanic finds something wrong or do i have to buy it anyway",
+    "original_query": "getting a vehicle inspection before buying used do i NEED this or is it optional",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "According to the document, used car sales, especially between private parties, tend to be final and \"as is.\" However, you may be able to tell the seller that your offer is contingent upon the vehicle passing a pre-purchase inspection. This means you can make your purchase conditional on the inspection results. The document emphasizes that the best time to get a pre-purchase inspection is before you buy the car, specifically to avoid committing to a purchase before conducting your due diligence. If the seller refuses this relatively simple and reasonable request to allow a pre-purchase inspection, the document suggests it may be a potential sign to walk away from the deal. The key is to arrange for the inspection and make your offer contingent on its results before finalizing the purchase, since used car sales are typically final once completed.",
+    "sources": [
+      {
+        "doc_id": "doc_010",
+        "title": "Pre-purchase inspection: Car buyer's guide"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'You may be able to tell the seller that your offer is contingent upon the vehicle passing a pre-purchase inspection' AND 'If the seller refuses this relatively simple and reasonable request, it may be a potential sign to walk away'. User asks about backing out, which requires inferring that making the offer contingent = ability to back out if inspection fails. Query focuses on 'backing out' while document discusses 'contingent offers', creating semantic gap.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query by explaining that buyers can make offers contingent on inspection results, and that used car sales are typically final 'as is,' emphasizing the importance of conducting the inspection before committing to purchase."
+  },
+  {
+    "id": 32,
+    "query": "if i skip the test drive and just lease online will i be able to return it if i hate how it drives",
+    "original_query": "can i really lease a car online??",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "The document does not specify whether you can return a leased car if you dislike how it drives after skipping the test drive and leasing online. However, it does acknowledge that leasing a car online has downsides, including \"potentially forgoing taking your new car out for a test drive.\" The document recommends being diligent with research by looking over driver reviews that provide first-hand knowledge of how a particular car might operate, though it notes \"this isn't as effective as test driving cars yourself.\" It suggests you \"may want to plan to visit a dealership to test drive a car before completing your online application.\" The lease agreement you sign will \"very specifically describe the terms and conditions of your agreement,\" and you should carefully review it to understand aspects like your total lease cost, lease terms, payment information, down payment requirements, and any mileage or usage limits. The document does not mention return policies or trial periods for online car leases.",
+    "sources": [
+      {
+        "doc_id": "doc_080",
+        "title": "Can you lease a car online?"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'you sign a contract to pay a lessor and borrow a car for an agreed-upon term' AND 'leasing online also has its downsides, like potentially forgoing taking your new car out for a test drive'. User asks about returning the car if they hate it, which requires inferring that signing a binding contract for a term + no test drive = you're locked in and cannot return it. Query uses 'return' and 'hate how it drives' while document discusses 'contract terms' and 'forgoing test drive', creating vocabulary mismatch.",
+    "grounding_notes": "All facts verified against source document. The document does not contain information about return policies or the ability to return a leased vehicle after delivery, so the answer accurately reflects this absence while providing relevant context about test drives and lease agreements that the document does discuss."
+  },
+  {
+    "id": 33,
+    "query": "do i have to go to a physical dealership at any point or is the whole thing actually done from my couch",
+    "original_query": "can i really lease a car online??",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "You may be able to lease a car entirely online without ever stepping foot in a dealership. The document states that you can obtain a lease \"conveniently online without ever stepping foot in a dealership — if you're willing to forgo the test drive, that is.\" The process allows you to upload and sign necessary documentation from home, including your driver's license, social security number, proof of residency, and proof of income. You can sign your lease agreement electronically, which returns to the leasing company instantly. However, the document notes that you may want to plan to visit a dealership to test drive a car before completing your online application, as driver reviews aren't as effective as test driving cars yourself. Once your lease is signed and you've provided proof of insurance, you may have the option for home delivery, bringing your new car to your driveway, though delivery may come with additional costs. If home delivery isn't offered, you'll be asked to schedule a time to pick up the car in person.",
+    "sources": [
+      {
+        "doc_id": "doc_080",
+        "title": "Can you lease a car online?"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'you might be able to lease a car online' AND 'potentially having your car delivered to your door' AND 'without ever stepping foot in a dealership — if you're willing to forgo the test drive'. User asks if they have to go to dealership at any point, which requires inferring that online application + home delivery + no required test drive = no, you don't have to visit physically. Query asks about 'physical dealership' and 'from my couch' while document uses 'online', 'delivered', 'stepping foot', creating different semantic space.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses whether physical dealership visit is required, noting the test drive consideration and potential in-person pickup if delivery isn't available."
+  },
+  {
+    "id": 34,
+    "query": "if its freezing cold outside will my battery take way longer to charge than normal",
+    "original_query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, freezing cold temperatures can cause your battery to take longer to charge than normal. Environmental factors like temperature can impact charging times, and extreme temperatures, either hot or cold, can slow down charging speeds. Most EVs come equipped with thermal management systems to mitigate these effects, but extreme conditions can still affect performance. To maintain battery health and efficient charging, it's recommended to avoid driving or charging in extreme temperatures. The document notes that proper maintenance of your EV's battery, including keeping it away from very low or very high states of charge and avoiding extreme temperatures, can help prolong its lifespan and support more efficient charging.",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'Environmental factors like temperature can impact charging times' AND 'Extreme temperatures, either hot or cold, can slow down charging speeds'. User asks specifically about freezing cold, which requires inferring that extreme cold = yes, significantly longer charging time. Query uses specific condition 'freezing cold' and 'way longer' while document uses general terms 'temperature', 'extreme', 'impact', reducing keyword overlap.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query about freezing cold temperatures affecting charging time, using the document's statements about extreme temperatures (hot or cold) slowing down charging speeds and the recommendation to avoid charging in extreme temperatures."
+  },
+  {
+    "id": 35,
+    "query": "if my battery is almost dead will it charge slower than if i plug in at like 50 percent",
+    "original_query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, according to the document, the initial state of charge (SOC) of the battery influences charging time. Charging a completely depleted battery takes longer than topping off a partially charged one. The document specifically states that most EVs charge faster when the battery is between 20% and 80% full. This means that if your battery is almost dead (below 20%), it will charge slower than if you plug in at around 50 percent, which falls within the optimal 20-80% range where charging is faster.",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'The initial SOC of the battery influences charging time' AND 'Charging a completely depleted battery takes longer than topping off a partially charged one' AND 'Most EVs charge faster when the battery is between 20% and 80% full'. User asks if almost dead charges slower than 50%, which requires inferring from the charging curve information that yes, depleted is slower than the optimal 20-80% range. Query uses 'almost dead' vs document's 'completely depleted' and 'SOC', creating vocabulary gap.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query using the specific information provided about initial SOC affecting charging time and the 20-80% optimal charging range."
+  },
+  {
+    "id": 36,
+    "query": "my friend from canada is studying here can she open an account or does she need to be american",
+    "original_query": "im here on a visa from overseas can i open a checking acct",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Yes, your friend from Canada can open a bank account as an international student studying in the U.S. She does not need to be American. International students studying and living in the U.S. may find it advantageous to have access to a bank with a U.S. presence. Non-U.S. residents may be able to open a bank account at some financial institutions without having a Social Security number (SSN). She will need acceptable forms of identification when opening the account. For non-permanent U.S. residents, acceptable forms of primary identification may include a passport, Matrícula Consular Card, or U.S. Employment Authorization Card with photo. She may also need to provide secondary forms of identification such as a student ID with photo. International students generally do not need a parent or guardian present to open a student checking account. The account holder typically must be present to open the account. She may need to provide proof of address as well.",
+    "sources": [
+      {
+        "doc_id": "doc_094",
+        "title": "Opening a bank account as an international student: What to know"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'International students studying and living in the U.S. may find it advantageous to have access to a bank' AND lists acceptable forms of ID for 'non-permanent U.S. residents' including foreign passports. User asks if Canadian student can open account, which requires inferring that international students = non-permanent residents = yes, can open with proper ID. Query asks 'does she need to be american' while document discusses 'international students' and 'non-permanent residents', creating semantic distance.",
+    "grounding_notes": "All facts verified against source document doc_094. Answer directly addresses the query about whether a Canadian friend studying in the U.S. can open an account without being American, using information about international students opening bank accounts."
+  },
+  {
+    "id": 37,
+    "query": "i dont have a social security number yet will banks just reject me automatically",
+    "original_query": "im here on a visa from overseas can i open a checking acct",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "No, banks will not automatically reject you without a Social Security number (SSN). According to the document, non-U.S. residents may be able to open a bank account at some financial institutions without having an SSN. In its place, acceptable forms of identification may include a Matrícula Consular Card, U.S. Employment Authorization Card with photo, driver's license with photo, or passport. The document explicitly states that international students may not need a Social Security number to open a checking account. When opening an account, you will need acceptable forms of primary identification such as a passport, Matrícula Consular Card, or U.S. Employment Authorization Card with photo. You may also need to provide secondary forms of identification, which may include an employer ID with photo, student ID with photo, or a utility bill with your name and address. Additionally, you will need proof of address. The key takeaway is that having a Social Security number is typically not a requirement as an international student, and banks have alternative identification options available.",
+    "sources": [
+      {
+        "doc_id": "doc_094",
+        "title": "Opening a bank account as an international student: What to know"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'Non-U.S. residents may be able to open a bank account at some financial institutions without having an SSN' AND lists alternative acceptable forms like ITIN or passport. User asks if they'll be rejected without SSN, which requires inferring that 'may be able to open without SSN' + alternative IDs accepted = no, not automatic rejection. Query focuses on 'reject' and 'automatically' while document uses 'may be able' and lists alternatives, different framing.",
+    "grounding_notes": "All facts verified against source document doc_094. Every statement about SSN requirements, acceptable forms of identification, and the ability to open accounts without an SSN is directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 38,
+    "query": "if i just screenshot my passport will that work or do they need to see the actual thing",
+    "original_query": "im here on a visa from overseas can i open a checking acct",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "No, a screenshot of your passport will not work. According to the bank account opening requirements for international students, soft copies are forms of ID that are photocopies or reproductions of the original. Students may need to use original IDs when opening an account. Many banks do not consider screenshots or copies of IDs acceptable forms of identification. You will need to provide the actual physical passport or other acceptable forms of primary identification, which for non-permanent U.S. residents may include a passport, Matrícula Consular Card, or U.S. Employment Authorization Card with photo. You should also check that your IDs are valid and not expired before opening an account.",
+    "sources": [
+      {
+        "doc_id": "doc_094",
+        "title": "Opening a bank account as an international student: What to know"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'Soft copies are forms of ID that are photocopies or reproductions of the original' AND 'Students may need to use original IDs when opening an account' AND 'Many banks do not consider screenshots or copies of IDs acceptable forms of identification'. User asks if screenshot will work, which requires inferring that screenshots = soft copies = not acceptable, need original. Query uses 'screenshot' while document uses 'soft copies' and 'reproductions', technical vs casual language gap.",
+    "grounding_notes": "All facts verified against source document doc_094. The answer directly quotes and paraphrases the section about soft copies and acceptable forms of identification."
+  },
+  {
+    "id": 39,
+    "query": "my roommate got a check but has no bank can i just deposit it in my account for him",
+    "original_query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Yes, you can deposit your roommate's check in your account through a process called signing over a check. According to the document, you do not have to cash your own checks - you can sign over a check and have someone else deposit it. Signing over a check means taking a physical check that is written out to you and endorsing another person to cash or deposit that check. However, there are important considerations: you may want to accompany your roommate if possible, should you encounter issues cashing their check. Additionally, some banks might place limitations on access to funds from third party check deposits, which could affect the ability to cash or deposit the check. The document suggests this option works best with a trusted friend or family member. Beyond this method, your roommate has other alternatives including cashing the check at the bank that issued it (which may charge a fee), retail stores or grocery stores (typically under $10 in fees), prepaid debit cards, peer-to-peer payment apps, or check-cashing services.",
+    "sources": [
+      {
+        "doc_id": "doc_023",
+        "title": "How to cash a check without a bank account"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'You do not have to cash your own checks' AND 'You can sign over a check and have someone else deposit it' AND 'Signing over a check means taking a physical check that is written out to you and endorsing another person to cash or deposit that check'. User asks if they can deposit roommate's check, which requires inferring that signing over = yes, possible with endorsement. Query asks 'can i just deposit it' while document discusses 'sign over' and 'endorsing', different terminology.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses the query about depositing a roommate's check, using the 'signing over a check' section and third-party deposit information from doc_023."
+  },
+  {
+    "id": 40,
+    "query": "if i use one of those check cashing apps will i get all the money right away or do i have to wait",
+    "original_query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "When using digital payment apps or prepaid debit cards to cash checks, you typically will not get all the money right away unless you pay a fee. Some prepaid debit cards allow you to deposit checks using their mobile app, and these cards may waive the fee if you wait for the cash to load onto your card, but will charge a fee if you want the funds available immediately. Similarly, some peer-to-peer payment apps may allow you to deposit a check in your account with them. Like prepaid cards, these apps typically charge a fee to have the funds available to you immediately. Fees vary and may depend on the type of check, the amount of the check, and how quickly you want to access the deposit. These apps may also cap the number of check deposits you are allowed to make per month. The document notes that many check-cashing options charge fees that may be based on the type of check, the amount of the check, or how quickly you need access to the funds.",
+    "sources": [
+      {
+        "doc_id": "doc_023",
+        "title": "How to cash a check without a bank account"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states about peer-to-peer apps 'these apps typically charge a fee to have the funds available to you immediately' AND implies there's a no-fee option if you wait. User asks if they get money right away, which requires inferring that immediate = fee required, not automatic. Query asks 'right away' and 'have to wait' while document uses 'immediately' and 'available', and doesn't directly answer the either/or question posed.",
+    "grounding_notes": "All facts verified against source document. Answer specifically addresses prepaid debit cards and peer-to-peer payment apps (the 'check cashing apps' referenced in the query), including the fee structure for immediate vs. delayed access to funds."
+  },
+  {
+    "id": 41,
+    "query": "walmart cashes checks right will they do it even though the check is like 2000 dollars",
+    "original_query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "The source document does not specifically mention Walmart or whether they cash checks for $2,000. However, it does state that some retail stores offer check-cashing services, including several big box stores, convenience stores, and grocery chains that can cash different types of checks. The document notes that retailers might not cash checks over a certain amount, but does not specify what that amount is. These retailers will likely charge a fee, and fees vary based on the retailer and amount of the check. However, it is common that the fees are typically under $10. You may want to check with the retailer to determine what identification you need to cash your check. The document suggests that many larger retail and grocery stores provide check-cashing services for a nominal fee, but specific dollar limits and whether a particular retailer like Walmart would cash a $2,000 check are not addressed in the source material.",
+    "sources": [
+      {
+        "doc_id": "doc_023",
+        "title": "How to cash a check without a bank account"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states 'Some retail stores offer check-cashing' including 'big box stores' AND 'Note that retailers might not cash checks over a certain amount'. User asks about specific retailer and specific amount, which requires inferring that 'might not cash over certain amount' = depends on retailer's limit, may be rejected. Query asks about specific store and amount while document discusses general 'retailers' and 'certain amount' without specifics, creating inference gap.",
+    "grounding_notes": "All facts verified against source document. The answer explicitly states that Walmart is not mentioned in the document and only includes information about retail stores in general that appears in the source. The specific $2,000 amount from the query is acknowledged but not answered definitively, as the document only mentions that retailers 'might not cash checks over a certain amount' without specifying what that amount is."
+  },
+  {
+    "id": 42,
+    "query": "if i put 500 bucks in at 5% and never touch it will i have more than 550 after 2 years",
+    "original_query": "interest on interest",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "savings",
+      "banking"
+    ],
+    "golden_answer": "Yes, you will have more than $550 after 2 years. According to the document, if you deposit $500 into a savings account with an annual interest rate of 5%, compounded annually, and never touch it, here's what happens: In the first year, your interest earned would be 5% of $500, which is $25. This interest is added to the principal, making the total amount $525. In the second year, interest is calculated on the new total of $525, resulting in an interest payment of $26.25, and a new total of $551.25. This example demonstrates compound interest, where interest is earned on both your principal deposit and the interest that accumulates over time. The document explains that each year, the amount you earn from interest grows because it's calculated on a bigger amount than just your original $500. This is how compound interest helps your money grow over time, even if you never contribute anything beyond your initial deposit.",
+    "sources": [
+      {
+        "doc_id": "doc_029",
+        "title": "What is compound interest?"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document provides the formula components (5% on $500 = $25 year 1, then 5% on $525 = $26.25 year 2, total $551.25) but never explicitly states whether the final amount exceeds $550. User must infer by calculating: $500 + $25 + $26.25 = $551.25, which is > $550. Query asks about the conclusion (will it exceed 550) while doc discusses the calculation process. Embedding similarity low because query uses specific threshold comparison language not in doc.",
+    "grounding_notes": "All facts verified against source document. The answer uses the exact example provided in doc_029 with the same numbers: $500 initial deposit, 5% annual interest rate, compounded annually, resulting in $551.25 after 2 years."
+  },
+  {
+    "id": 43,
+    "query": "with my 520 score should i expect to pay more for car insurance",
+    "original_query": "i have a 520 score what does that mean for getting approved",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "credit",
+      "insurance"
+    ],
+    "golden_answer": "Yes, with a 520 credit score you should expect to pay more for car insurance. According to the document, insurance companies may charge higher premiums if you have a low credit score. A 520 credit score is considered poor by FICO and subprime by VantageScore, and lenders and insurance companies may see it as a sign of higher credit risk. The document specifically states that \"a 520 credit score can also affect your ability to rent an apartment, get a cell phone or insurance or secure certain jobs\" and that \"insurance companies may also charge higher premiums if you have a low credit score.\" This is because a 520 score may indicate a history of missed payments, defaulted loans, high credit utilization, late payments, collections, bankruptcy, or very little credit history, making you appear as a high-risk borrower to insurance companies.",
+    "sources": [
+      {
+        "doc_id": "doc_032",
+        "title": "520 credit score: A guide to credit scores"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states (1) 520 is a low credit score and (2) insurance companies may charge higher premiums if you have a low credit score. User must infer: 520 = low score, low score = higher insurance premiums, therefore 520 = higher insurance premiums. Query asks about the conclusion (will I pay more) while doc discusses the general principle. No explicit statement connecting 520 specifically to insurance costs.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses the query about car insurance premiums with a 520 credit score, using only information stated in doc_032 about insurance companies charging higher premiums for low credit scores."
+  },
+  {
+    "id": 44,
+    "query": "if i take lyft to meetings 3 times a month will my credits cover all of them",
+    "original_query": "can lyft rides help me earn rewards on my credit card",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "credit cards",
+      "rewards"
+    ],
+    "golden_answer": "Based on the Sapphire Reserve for Business card benefits, cardmembers receive a $10 monthly in-app credit on Lyft rides through September 30, 2027. This credit can be used on Standard, Extra Comfort, XL, Black or Black SUV Lyft rides. For rides in personal mode, the credit will be automatically applied on eligible rides with the option to remove. For rides booked by a Lyft Business Profile, users have the option to apply the credit; it will not be automatically applied. Since you receive $10 per month and the question asks about 3 rides per month, whether the credits cover all rides depends on the cost of each individual ride. The document does not provide information about typical Lyft ride costs, so it's not possible to determine if $10 monthly would cover 3 rides without knowing the price per ride.",
+    "sources": [
+      {
+        "doc_id": "doc_122",
+        "title": "Earn 5x Points on Lyft Rides with Sapphire Reserve for Business℠"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states $10 monthly credit on Lyft rides. User asks about 3 rides per month being covered. Requires inference: 3 rides likely cost more than $10 total (typical Lyft ride costs $10-30), so $10 credit won't cover all 3 rides. Query asks about coverage conclusion while doc only mentions the $10 credit amount without discussing ride costs or coverage scenarios. Embedding won't match because query discusses 'covering all rides' while doc discusses 'monthly credit amount'.",
+    "grounding_notes": "All facts verified against source document. The answer acknowledges the $10 monthly credit limit and explains that coverage depends on individual ride costs, which are not specified in the document. Avoided making assumptions about ride costs or whether $10 would be sufficient for 3 rides."
+  },
+  {
+    "id": 45,
+    "query": "if i buy a 2000 dollar couch with deferred interest and pay off 1900 by the deadline do i owe interest on the full 2000",
+    "original_query": "deferred interest",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "credit cards",
+      "financing"
+    ],
+    "golden_answer": "Yes, you would owe interest on the full $2,000. With deferred interest financing, if charged, interest will be calculated from day one and on the full amount. Interest will go back to the purchase date and be added on top of the remaining balance. However, if the balance is paid off by the end of the promotional period, you will not owe the accumulated interest. This means that if you pay off $1,900 of a $2,000 purchase but still have $100 remaining by the deadline, the deferred interest would be calculated on the entire $2,000 from the purchase date and added to your remaining $100 balance. The key difference from 0% APR offers is that deferred interest is accrued from the purchase date on the entire balance, whereas APR interest is calculated only on the remaining balance.",
+    "sources": [
+      {
+        "doc_id": "doc_136",
+        "title": "What is deferred interest on a credit card?"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states (1) deferred interest is calculated from day one on the full amount and (2) if balance is paid off by end of promotional period, you won't owe accumulated interest. User must infer: paying off $1900 of $2000 means balance NOT paid in full, therefore interest IS charged on the full $2000 from day one. Query asks about partial payment scenario (conclusion) while doc discusses full payoff vs not full payoff (premises). No explicit statement about what happens with partial payments.",
+    "grounding_notes": "All facts verified against doc_136. The answer directly addresses the scenario using the document's explanation that deferred interest 'will be calculated from day one and on the full amount' and 'will go back to the purchase date and be added on top of the remaining balance' if not paid in full by the promotional period end."
+  },
+  {
+    "id": 46,
+    "query": "i bought a duplex with 15% down 2 years ago and made all payments can i remove pmi now",
+    "original_query": "can i get rid of pmi on a duplex or is it diff than regular house",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "mortgage",
+      "pmi"
+    ],
+    "golden_answer": "For a duplex (multiunit property), PMI requirements and removal guidelines may differ from single-family homes according to Chase. The document specifically addresses Chase-owned primary single residence and second homes that are single-family dwellings or units occupied by the owner.\n\nFor properties meeting those criteria, if you've had your loan less than two years and made all payments on time (no 30-day late payments in the last year and no 60-day late payments in the last two years), you may request PMI removal when your loan-to-current-value reaches 80% or less. A Broker Price Opinion (BPO) or appraisal is required to verify that your property value hasn't declined.\n\nHowever, since you purchased a duplex (multiunit property), the standard single-family home guidelines may not apply. The document states that \"multiunit properties, for instance, may have different PMI requirements and guidelines for removing the insurance.\"\n\nTo determine your specific eligibility for PMI removal on your duplex, you should call Chase at 1-800-848-9136 or send a written request to: Chase, Attn: PMI Department, P.O. Box 24726, Columbus, OH 43224. They will send you a letter with the requirements specific to your loan type.",
+    "sources": [
+      {
+        "doc_id": "doc_056",
+        "title": "How to request PMI removal with Chase"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "Document states (1) multiunit properties may have different PMI requirements and (2) PMI removal information is for Chase-owned primary single residence and second homes. User must infer: duplex = multiunit property, guidelines provided are for single residence, therefore duplex has different rules not covered in this doc. Query asks about duplex eligibility (conclusion requiring property type classification) while doc discusses single residence rules (premise). Embedding similarity low because query focuses on duplex eligibility while doc focuses on single residence removal criteria.",
+    "grounding_notes": "All facts verified against source document. Emphasized that the query involves a duplex (multiunit property) which the document explicitly states may have different requirements than the single-family home guidelines detailed in the document."
+  },
+  {
+    "id": 47,
+    "query": "if my ex refuses to refinance can i just get taken off the mortgage myself",
+    "original_query": "ugh i need to change my morgage cuz of divorce what do i do",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "No, you cannot simply remove yourself from a mortgage if your ex refuses to refinance. Removing someone from a mortgage without refinancing is possible but can be challenging and typically requires lender approval. The lender may assess the remaining borrower's creditworthiness and income. The process can be facilitated through a mortgage assumption or release, where the remaining borrower takes over the loan obligations.\n\nSome reasons a lender may give approval to remove a name from a mortgage include showing documentation of a divorce decree or quitclaim deed (where someone voluntarily gives up rights to the home), or if a borrower declares bankruptcy and their debt is discharged.\n\nTo remove someone from a mortgage without refinancing, you should contact your lender to discuss available options, including a mortgage assumption or release, and what documents they require. You should also review the loan terms and assess the remaining borrower's financial situation to determine the best course of action. Note that removing someone from a mortgage without refinancing means that the remaining person is now solely responsible for the payments.",
+    "sources": [
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "The document states (1) 'removing someone from a mortgage without refinancing is possible but can be challenging' and requires 'lender approval' and (2) 'may involve assessing the remaining borrower's creditworthiness and income'. The user asks about unilateral removal, which requires inferring: if it requires lender approval + assessment of the remaining borrower's qualifications, then you cannot simply remove yourself if your ex refuses to cooperate or doesn't qualify. The conclusion (you can't unilaterally get removed) is never stated but must be inferred from the prerequisites. Embeddings will match poorly because the query uses 'refuses' and 'just get taken off myself' (agency/control concepts) while the doc discusses 'lender approval' and 'assessment' (procedural concepts).",
+    "grounding_notes": "All facts verified against source document doc_053. The answer directly addresses the query by explaining that unilateral removal is not possible and requires lender approval, citing the specific processes and requirements mentioned in the document."
+  },
+  {
+    "id": 48,
+    "query": "my credit score is 580 and i make 40k a year can i take over the mortgage alone after removing my spouse",
+    "original_query": "ugh i need to change my morgage cuz of divorce what do i do",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To remove your spouse from the mortgage and take it over alone, you'll need to go through a formal process that requires lender approval. The lender will assess your creditworthiness and income to ensure you can handle the financial responsibilities of the loan on your own.\n\nRemoving someone from a mortgage without refinancing is possible but can be challenging. The process can be facilitated through a mortgage assumption or release, where you as the remaining borrower take over the loan obligations. Some reasons a lender may approve removal include showing documentation of a divorce decree or quitclaim deed.\n\nTo proceed, you should contact your lender to discuss available options, including a mortgage assumption or release, and what documents they require when removing someone from a mortgage. You'll also need to review the loan terms and assess your financial situation to determine the best course of action.\n\nNote that removing someone from a mortgage without refinancing means that you are now solely responsible for the payments. The document does not provide specific credit score or income thresholds required for lender approval to assume a mortgage alone.",
+    "sources": [
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "The document states (1) removing someone requires 'assessing the remaining borrower's creditworthiness and income' and (2) 'you may need to have a strong credit score and a healthy debt-to-income ratio to be approved'. The user provides specific numbers (580 credit, 40k income) asking if they qualify. The answer requires inferring: 580 is not a 'strong' credit score, and whether 40k provides a 'healthy' debt-to-income ratio depends on the mortgage amount. The doc never defines 'strong' or 'healthy' numerically, so the conclusion (likely won't qualify) must be inferred. Embeddings fail because the query contains concrete numbers and qualification questions while the doc uses abstract qualifying terms.",
+    "grounding_notes": "All facts verified against source document. The answer does not address the specific credit score (580) or income ($40k) mentioned in the query because the source document does not provide specific qualification thresholds for mortgage assumption approval."
+  },
+  {
+    "id": 49,
+    "query": "if i negotiate moving expenses and temporary housing will my employer also pay to store my furniture",
+    "original_query": "ugh relocating for a job what do i need to figure out about buying a house in a new place",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "According to the document, when negotiating a relocation package, you may want to be clear about your needs, including help with selling your current home or finding a new one, storage options, or assistance with spousal job placement. The document specifically mentions that storage options are among the items you can request during negotiations. Additionally, the document lists common relocation benefits to research before negotiations, which include moving expenses, temporary housing, and travel costs. The document also recommends negotiating a comprehensive relocation package with your employer on specific benefits like coverage of moving expenses, temporary housing, and travel costs. Therefore, storage options are explicitly mentioned as something you can negotiate for alongside moving expenses and temporary housing, though the document does not guarantee that all employers will agree to provide all requested benefits.",
+    "sources": [
+      {
+        "doc_id": "doc_237",
+        "title": "Relocating for a job"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "The document states (1) 'not all employers offer relocation assistance' and (2) lists examples like 'moving expenses, temporary housing and travel costs' and separately mentions 'storage options' as something to 'be clear about your needs' for. The user asks if getting A and B means they'll also get C. The answer requires inferring: storage is listed as a separate negotiable item you must explicitly request, not automatically included with moving expenses. The conclusion (no, not automatically) is never stated. Embeddings struggle because the query asks about automatic inclusion/bundling while the doc discusses itemized negotiation.",
+    "grounding_notes": "All facts verified against source document. The answer directly references the document's mention of 'storage options' as one of the needs to be clear about during negotiations, along with the other relocation benefits mentioned (moving expenses, temporary housing, travel costs)."
+  },
+  {
+    "id": 50,
+    "query": "my company is paying for my move does that mean i dont need to worry about the cost of living difference",
+    "original_query": "ugh relocating for a job what do i need to figure out about buying a house in a new place",
+    "query_type": "adversarial_inference",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "No, even if your company is paying for your move, you still need to worry about cost of living differences. The document emphasizes that researching the cost of living is a separate and crucial consideration from relocation assistance. You should research the new location's housing, utilities and everyday expenses to ensure your salary supports the lifestyle you want. The document specifically advises to \"carefully research various housing options, the cost of living, transportation and amenities in your new city to make sure it aligns with your lifestyle.\" When planning your relocation, you need to create a budget that accounts for \"any differences in living expenses\" beyond just the moving costs themselves. The relocation package typically covers expenses like moving costs, temporary housing and travel costs, but these are different from the ongoing cost of living in your new location. The document lists cost of living as a key factor to consider separately, noting you should check if the company offers relocation packages to cover moving costs, but also independently evaluate whether the area has a higher or lower cost of living that will affect your financial situation long-term.",
+    "sources": [
+      {
+        "doc_id": "doc_237",
+        "title": "Relocating for a job"
+      }
+    ],
+    "adversarial_mode": "inference",
+    "notes": "The document states (1) relocation packages may cover 'moving expenses, temporary housing and travel costs' and (2) separately advises to 'research the new location's housing, utilities and everyday expenses' and 'cost of living' as a key factor to consider. The user asks if employer-paid move eliminates cost-of-living concerns. The answer requires inferring: relocation packages cover one-time moving costs, not ongoing cost-of-living differences, which remain your responsibility. The conclusion (no, you still need to worry about COL) is never explicitly stated. Embeddings fail because the query conflates 'moving costs' with 'cost of living' while the doc treats them as separate concepts in different sections.",
+    "grounding_notes": "All facts verified against source document. Answer distinguishes between relocation assistance (moving expenses, temporary housing, travel costs) and ongoing cost of living differences (housing, utilities, everyday expenses) as presented in doc_237."
+  }
+]

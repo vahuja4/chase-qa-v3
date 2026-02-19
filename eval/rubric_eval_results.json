@@ -1,0 +1,3314 @@
+{
+  "dev_Q1": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "According to the available documents, **EV range can drop by approximately 40% during colder weather** [0]. This range loss occurs primarily due to **added power demands of winter driving** rather than just the slowdown in battery chemical reactions [0]. Lithium-ion batteries that power most EVs are sensitive to temperatures **below 20 degrees Fahrenheit**, where cold temps slow down the chemical reactions in battery cells, affecting overall range [0]. Because more electrical power is diverted to other vehicle systems during winter (such as heating), **less power is available for the motor**, which is why EV range decreases in winter [0]. To account for this potential loss, some experts recommend **only buying EVs with a range that's double your daily driving needs** as a safety buffer [0]. Additionally, document [1] notes that **avoiding driving or charging in extreme temperatures** and keeping the battery away from very low or very high states of charge can help maintain battery health and efficiency [1].",
+      "sources": [
+        "doc_012",
+        "doc_000"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 23322,
+      "score": 10,
+      "max_score": 16,
+      "pct": 62.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that EVs can lose approximately 39-41% of their electric range in cold weather",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states 'EV range can drop by approximately 40% during colder weather,' which falls within the 39-41% range specified."
+        },
+        {
+          "id": "C2",
+          "description": "Mentions cabin heaters, window defoggers, headlights, or driving through snow/slush as contributing factors to the range drop",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions 'heating' and 'other vehicle systems' generically but does not specifically name cabin heaters, window defoggers, headlights, or driving through snow/slush as contributing factors."
+        },
+        {
+          "id": "C3",
+          "description": "States that lithium-ion EV batteries are particularly sensitive below 20 degrees Fahrenheit",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states 'Lithium-ion batteries that power most EVs are sensitive to temperatures below 20 degrees Fahrenheit.'"
+        },
+        {
+          "id": "C4",
+          "description": "Mentions the recommendation to buy an EV with a range that's double your daily driving needs to account for winter range loss",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer includes the recommendation that 'some experts recommend only buying EVs with a range that's double your daily driving needs as a safety buffer.'"
+        },
+        {
+          "id": "C5",
+          "description": "States that gas-powered cars see a 15-24% range drop in cold weather for comparison",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention gas-powered cars or provide a 15-24% range drop comparison for them."
+        },
+        {
+          "id": "C6",
+          "description": "States that hybrids see a 30-34% range drop in cold weather for comparison",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention hybrids or provide a 30-34% range drop comparison for them."
+        },
+        {
+          "id": "C7",
+          "description": "Attributes the range loss primarily to added power demands (not just battery chemistry alone)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly attributes range loss primarily to 'added power demands of winter driving' and states this occurs 'rather than just the slowdown in battery chemical reactions.'"
+        }
+      ]
+    }
+  ],
+  "dev_Q2": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Private Mortgage Insurance (PMI)** is mortgage insurance required when your down payment is less than 20% [1]. It protects the lender if you default on the loan and adds to your monthly mortgage payment [1]. **To remove PMI with Chase**, you have two main paths [0]. **Path 1: With significant property improvements** \u2014 if you've made improvements that increased your home's value, you can request PMI removal by calling **1-800-848-9136** or mailing a written request to Chase, Attn: PMI Department, P.O. Box 24726, Columbus, OH 43224 [0]. **Path 2: Without improvements** \u2014 PMI removal eligibility depends on your loan type and state/federal guidelines, but generally requires: your loan originated on or after July 29, 1999; your home is a single-family dwelling occupied by you; and your mortgage payments are current [0]. **Loan-to-value (LTV) thresholds vary by how long you've held the loan**: if you've had the loan **less than 2 years**, LTV must be **80% or less**; if **2-5 years**, LTV must be **80% or less** (or **75% or less** depending on circumstances); if **more than 5 years**, LTV must be **80% or less** [0]. Chase will send you a letter detailing your specific requirements once you request removal [0]. Note: **SONYMA (State of New York Mortgage Agency)** does not allow customers to waive an updated appraisal or BPO when requesting PMI removal [0].",
+      "sources": [
+        "doc_056",
+        "doc_061"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15877,
+      "score": 13,
+      "max_score": 17,
+      "pct": 76.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Defines PMI as Private Mortgage Insurance, a type of mortgage insurance required when the homeowner pays less than a 20% down payment",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly defines PMI as 'Private Mortgage Insurance' and states it is 'required when your down payment is less than 20%'"
+        },
+        {
+          "id": "C2",
+          "description": "States that PMI protects the lender if the borrower defaults",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states PMI 'protects the lender if you default on the loan'"
+        },
+        {
+          "id": "C3",
+          "description": "States that PMI cancellation can be requested when the loan-to-value ratio reaches 80% based on original value",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer mentions LTV thresholds of '80% or less' for PMI removal eligibility across different loan tenure periods"
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that the loan must have been originated on or after July 29, 1999 for PMI removal on a Chase-owned mortgage",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'your loan originated on or after July 29, 1999' as a requirement for PMI removal"
+        },
+        {
+          "id": "C5",
+          "description": "States that a Broker Price Opinion or appraisal is required to verify the property value hasn't declined",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that a Broker Price Opinion or appraisal is required to verify property value. It only mentions SONYMA's appraisal/BPO policy but does not establish this as a general requirement for Chase PMI removal"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions payment history requirements: no 30-day late payments in the last year and no 60-day late payments in the last two years",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not specify payment history requirements regarding 30-day late payments in the last year or 60-day late payments in the last two years. It only mentions 'mortgage payments are current'"
+        },
+        {
+          "id": "C7",
+          "description": "States that the property must be a single-family dwelling occupied by the borrower and payments must be up to date",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states 'your home is a single-family dwelling occupied by you' and 'your mortgage payments are current'"
+        },
+        {
+          "id": "C8",
+          "description": "Provides Chase contact information: phone number 1-800-848-9136 or mailing address (Chase PMI Department, P.O. Box 24726, Columbus, OH 43224)",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer provides the phone number '1-800-848-9136' and mailing address 'Chase, Attn: PMI Department, P.O. Box 24726, Columbus, OH 43224'"
+        }
+      ]
+    }
+  ],
+  "dev_Q3": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Interest rate** and **Annual Percentage Yield (APY)** are related but distinct concepts [0]. An **interest rate** is the base percentage of earnings on your savings or loan [0], while **APY is the total interest you earn from an account in one year, including compound interest** [0]. The key difference is that APY accounts for **compounding** \u2014 earning interest on your interest \u2014 whereas a simple interest rate does not [1]. For example, a **$1,000 balance with a 3% interest rate earns $30 per year** in simple terms [0], but with monthly compounding, your actual balance after one year would be **$1,030.42** rather than $1,030, because interest is calculated on the growing balance each month [0]. In the first month, you earn approximately $2.47 in interest; in the second month, the bank calculates interest on the new total of $1,002.47, earning approximately $2.55 [0]. **APY generally provides a more accurate picture of how much money a savings account actually earns in one year** [0], making it the better metric for comparing savings products like accounts or CDs [0]. **Compound interest tends to provide a higher rate of return than simple interest**, which only grows based on the original principal deposit [1].",
+      "sources": [
+        "doc_017",
+        "doc_029"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15630,
+      "score": 14,
+      "max_score": 16,
+      "pct": 87.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Defines interest rate as the percentage showing how much interest you'll earn on a deposit (or pay on a loan), typically expressed annually",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer defines interest rate as 'the base percentage of earnings on your savings or loan,' which captures the essential meaning of a percentage showing how much interest will be earned/paid."
+        },
+        {
+          "id": "C2",
+          "description": "States that the interest rate typically does not account for compounding",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states that 'a simple interest rate does not' account for compounding, clearly distinguishing interest rate from compounding."
+        },
+        {
+          "id": "C3",
+          "description": "Defines APY (Annual Percentage Yield) as the total interest earned over one year factoring in compound interest",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer defines APY as 'the total interest you earn from an account in one year, including compound interest,' which matches the criterion's requirement."
+        },
+        {
+          "id": "C4",
+          "description": "Provides an example illustrating the difference, such as $1,000 at 3% earning $30 after one year without compounding",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer provides the exact example requested: '$1,000 balance with a 3% interest rate earns $30 per year' without compounding."
+        },
+        {
+          "id": "C5",
+          "description": "Explains that with compounding (e.g., monthly), the APY would be higher than the stated interest rate because interest earned also earns interest",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explains that with monthly compounding, the actual balance becomes $1,030.42 instead of $1,030, and provides detailed explanation that 'interest is calculated on the growing balance each month' and gives specific monthly calculations showing interest earning interest."
+        },
+        {
+          "id": "C6",
+          "description": "States that higher compounding frequency (daily, monthly, quarterly) generally results in more interest earned",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not explain that higher compounding frequency (daily, monthly, quarterly) results in more interest earned. While it demonstrates monthly compounding, it doesn't compare different frequencies or state that more frequent compounding yields higher returns."
+        },
+        {
+          "id": "C7",
+          "description": "States that APY gives a clearer picture of actual returns than the interest rate alone when comparing savings accounts",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states 'APY generally provides a more accurate picture of how much money a savings account actually earns in one year' and notes it's 'the better metric for comparing savings products like accounts or CDs.'"
+        }
+      ]
+    }
+  ],
+  "dev_Q4": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Buying a car before a house can complicate your mortgage approval, though it's not always a dealbreaker [0]. **Impact on mortgage eligibility:** A car loan raises your **debt-to-income ratio**, which lenders scrutinize heavily during mortgage approval\u2014depending on your financial standing, this increase may result in complications [0]. Additionally, the car loan triggers **recent hard inquiries into your credit**, which can lower your credit score, and any **delinquent payments** on the car loan will further damage your score [0]. Repairing a damaged credit history takes time, so the negative effects may not be immediately reversible [0]. **Financial risks:** A car loan means **monthly payments** that reduce the funds available for a down payment and increase your overall debt burden [0]. While not explicitly stated in the documents, this suggests taking on a car loan before saving for a house down payment could delay your home purchase timeline. **Prioritization:** The documents indicate that **mortgages require much deeper financial investigation than car loans**, making car approval easier [0]. However, the documents do not directly address whether you should prioritize a car or down payment savings\u2014this depends on your specific financial situation and timeline. If your credit score is already weak (e.g., 590), buying a car could further damage it, making mortgage approval even more challenging with higher interest rates and larger down payment requirements [1].",
+      "sources": [
+        "doc_002",
+        "doc_037"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 16726,
+      "score": 11,
+      "max_score": 18,
+      "pct": 61.1,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that buying a car before a house can negatively affect mortgage approval but is not always a bad idea",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'it's not always a dealbreaker' and discusses how it can 'complicate' mortgage approval, establishing that it's not always a bad idea while acknowledging negative impacts."
+        },
+        {
+          "id": "C2",
+          "description": "Explains that a car loan raises your debt-to-income (DTI) ratio, which affects mortgage eligibility",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly explains that 'A car loan raises your debt-to-income ratio, which lenders scrutinize heavily during mortgage approval.'"
+        },
+        {
+          "id": "C3",
+          "description": "Mentions the 43% debt-to-income ratio as a maximum threshold many lenders use for mortgage eligibility",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the specific 43% debt-to-income ratio threshold that many lenders use for mortgage eligibility."
+        },
+        {
+          "id": "C4",
+          "description": "Explains that a car loan impacts credit score \u2014 clean payment history can boost it, but delinquent payments or hard inquiries can lower it",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explains that car loans impact credit score through hard inquiries (which lower it) and delinquent payments (which damage it). While it doesn't explicitly mention that clean payment history boosts credit, it adequately covers the negative impacts on credit score."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions that buying a car reduces available funds for a down payment on a house",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'A car loan means monthly payments that reduce the funds available for a down payment and increase your overall debt burden.'"
+        },
+        {
+          "id": "C6",
+          "description": "States that buying a car first can still work if paying cash for the car",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that buying a car with cash (rather than financing) could avoid the negative mortgage impacts."
+        },
+        {
+          "id": "C7",
+          "description": "States that buying a car first can work if your DTI ratio remains low enough or if you aren't getting a mortgage for some time and can use the car loan to build credit",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not explain that buying a car first can work if DTI remains low enough or if you aren't getting a mortgage soon and can use the car loan to build credit history."
+        },
+        {
+          "id": "C8",
+          "description": "States that mortgages are more sensitive to credit fluctuations than auto loans",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not state that mortgages are more sensitive to credit fluctuations than auto loans. It mentions mortgages require 'deeper financial investigation' but doesn't address differential sensitivity to credit changes."
+        }
+      ]
+    }
+  ],
+  "dev_Q5": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "With a 520 credit score classified as **poor (FICO) / subprime (VantageScore)** [0], your options are limited but not nonexistent. **What you can do now:** You are **less likely to qualify for loans or credit cards** [0], and a 520 score can affect your ability to rent an apartment, get a cell phone or insurance, or secure certain jobs [0]. However, for **car purchases**, you have practical strategies: make a **larger down payment** to lower your borrowing requirement and signal lower risk to lenders [2], or find a **co-signer with good credit** who legally agrees to pay off the debt if you can't, which lowers lending risk and improves approval odds [2]. You may also need to consider a **less expensive vehicle** given interest rates and overall borrowing costs [2]. For **mortgages**, government-backed loans like **FHA mortgages may have lower credit requirements**, though approval isn't guaranteed [4]. **How to improve from 520:** Start by checking your score **free through Credit Journey\u00ae**, which you can access on your Chase Mobile\u00ae app if you bank with Chase [1]. Use Credit Journey's **free credit monitoring, alerts, and credit-building tools** to track progress and understand how your credit responds to your behaviors [1]. You're also entitled to **one free credit report annually from the three major credit bureaus** [1]. Actionable steps include: **pay bills on time, reduce credit utilization, avoid opening too many new accounts, consider a secured credit card, and diversify your credit mix** [3]. You can also **pay off credit cards, settle overdue debt, and make on-time payments** to raise your score [2]. **Important:** Credit score improvements **take several months to a few years of consistent effort** [0], so planning ahead and potentially delaying major purchases while you build credit could result in better interest rates and terms long-term [2].",
+      "sources": [
+        "doc_032",
+        "doc_030",
+        "doc_003",
+        "doc_034",
+        "doc_031",
+        "doc_037"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 21708,
+      "score": 11,
+      "max_score": 17,
+      "pct": 64.7,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that a 520 credit score falls in the 'poor' range or category",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states '520 credit score classified as poor (FICO)' in the opening sentence."
+        },
+        {
+          "id": "C2",
+          "description": "Indicates that the poor credit range is approximately 300-600",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the approximate range of 300-600 for the poor credit category. It only classifies 520 as poor without providing the range context."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions difficulty getting approved for new credit and/or less favorable terms or higher interest rates with this score",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states 'less likely to qualify for loans or credit cards' and mentions higher interest rates and borrowing costs as consequences of the 520 score."
+        },
+        {
+          "id": "C4",
+          "description": "Identifies payment history as the biggest/most important factor in credit score calculation and advises paying bills on time",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "While the answer mentions 'pay bills on time' as an actionable step, it does not identify payment history as the biggest or most important factor in credit score calculation. It lists payment history among other factors without emphasizing its primacy."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions credit utilization ratio \u2014 keeping revolving credit usage low relative to total available credit",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly mentions 'reduce credit utilization' as an actionable step to improve credit score."
+        },
+        {
+          "id": "C6",
+          "description": "Notes that closing credit accounts can lower your score by increasing your utilization ratio",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that closing credit accounts can lower your score by increasing utilization ratio."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions diversifying credit mix (e.g., having multiple types of credit like mortgages and credit cards) as a way to improve score",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly advises to 'diversify your credit mix' as one of the actionable steps to improve the score."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions Chase Credit Journey as a free tool for checking credit score or credit monitoring",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer mentions 'Credit Journey\u00ae' and notes it can be accessed through the Chase Mobile\u00ae app, describing it as providing free credit monitoring and credit-building tools."
+        }
+      ]
+    }
+  ],
+  "dev_Q6": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Amortization** is a schedule for your mortgage that shows your total monthly payment and breaks down how much goes toward interest versus paying down the principal balance [0]. Here's how it works: loans with amortization schedules start with a **higher percentage of each payment going toward interest**; as the loan amount decreases, so does the interest portion, with the remainder going to principal until the mortgage is fully repaid [0]. Most conventional mortgages use amortized repayment schedules with **same-size fixed monthly payments** over the entire loan term [0]. Your fixed monthly payment is calculated using a specific formula: **M = P x r x (1 + r)^n / (1 + r)^n - 1**, where M is the monthly payment, P is the principal, r is the monthly interest rate (annual rate divided by 12), and n is the total number of payments [0]. For example, a **$200,000 loan at 5% interest** results in a fixed monthly payment of approximately **$1,073.64** [0]. Before finalizing your mortgage, you'll receive the proposed amortization schedule so you can see exactly how each payment is allocated [0]. If you want to pay off your mortgage faster, you can make extra principal payments through increased monthly contributions, annual lump sums, or bi-weekly payments, which can shorten the repayment period by months or years [1]. Alternatively, a **mortgage recast** allows you to make a large lump-sum principal payment, after which the lender recalculates your monthly payments based on the new lower balance while keeping the original interest rate and loan term unchanged [1].",
+      "sources": [
+        "doc_059",
+        "doc_048"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15911,
+      "score": 11,
+      "max_score": 16,
+      "pct": 68.8,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Explains that amortization is the repayment schedule showing how each monthly payment is split between interest and principal",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly explains that amortization is a schedule showing total monthly payment and breaks down how much goes toward interest versus principal."
+        },
+        {
+          "id": "C2",
+          "description": "States that early in the loan, most of each payment goes toward interest, and over time more goes toward principal",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer states that early in the loan, a higher percentage goes toward interest, and as the loan decreases, the interest portion decreases with the remainder going to principal."
+        },
+        {
+          "id": "C3",
+          "description": "Provides the example of a $200,000 loan at 5% interest over 30 years with a monthly payment of approximately $1,073.64",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer provides the exact example: $200,000 loan at 5% interest with a monthly payment of approximately $1,073.64."
+        },
+        {
+          "id": "C4",
+          "description": "States that in the first month of the example, about $833.33 goes to interest and only about $240.31 goes to principal",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not provide the specific breakdown for the first month showing approximately $833.33 to interest and $240.31 to principal."
+        },
+        {
+          "id": "C5",
+          "description": "States that by the final months, nearly the entire payment goes to principal",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that by the final months, nearly the entire payment goes to principal."
+        },
+        {
+          "id": "C6",
+          "description": "Presents the mortgage payment formula M = P \u00d7 r \u00d7 (1 + r)^n / ((1 + r)^n - 1) or describes its components (P = principal, r = monthly interest rate, n = total number of payments)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer presents the mortgage payment formula M = P x r x (1 + r)^n / (1 + r)^n - 1 and identifies all components (M, P, r, n)."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that making additional payments can shorten the loan term and reduce total interest paid",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "The answer mentions that making extra principal payments can shorten the repayment period by months or years, which implies reducing total interest paid."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that some lenders may charge prepayment penalties for making additional payments",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention prepayment penalties that some lenders may charge."
+        }
+      ]
+    }
+  ],
+  "dev_Q7": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**How Credit Card Skimmers Work at Gas Stations:** Credit card skimmers are fraudulent devices installed at gas pumps that have technology capable of stealing your card's information and exposing your account to fraud [0]. These devices can be installed either on the outside of the pump (where you might be able to pull on the reader and detach the skimmer) or hidden inside the pump itself, making them difficult to detect [0].\n\n**Best Ways to Protect Your Card:**\n\n1. **Visual Inspection:** Before using any gas pump, carefully examine the credit card reader. If it looks strange or tampered with, don't use it [0]. You can also check for tamper-evident stickers on the pump \u2014 if they're broken or show \"void,\" that's a warning sign, though be aware that these stickers can be fake [0].\n\n2. **Physical Testing:** Sometimes you can pull on the reader, and if a skimmer is present, it will detach \u2014 that's your signal to avoid that pump [0].\n\n3. **When in Doubt, Don't Use It:** If you're uncertain about a pump's security, simply don't use it at all [0].\n\n4. **Report Suspicious Pumps:** If you find a suspicious pump, show an employee what you discovered and do the station a favor by reporting it [0].\n\n5. **Use Secure Payment Methods:** Using a **chip-enabled card** or **contactless payment with your smartphone** may help keep your credit card secure at the gas pump [0].\n\n6. **Monitor Your Account:** Use credit and identity monitoring services like **Chase Credit Journey** to get notified of suspicious activity as soon as possible so you can act fast on potential fraud [1]. These services will monitor for your information on the dark web and alert you to data breaches [1].",
+      "sources": [
+        "doc_043",
+        "doc_047"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 18184,
+      "score": 8,
+      "max_score": 17,
+      "pct": 47.1,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Identifies gas pumps as common places where scammers install credit card skimmers to steal card information",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly identifies gas pumps as places where skimmers are installed and explains they steal card information, stating 'Credit card skimmers are fraudulent devices installed at gas pumps that have technology capable of stealing your card's information.'"
+        },
+        {
+          "id": "C2",
+          "description": "Recommends using a chip-enabled card and explains that chip transactions create a unique encrypted digital signature that is difficult to copy",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "While the answer recommends using a chip-enabled card, it does NOT explain that chip transactions create a unique encrypted digital signature that is difficult to copy. The answer only mentions chip cards as a secure payment method without explaining the mechanism."
+        },
+        {
+          "id": "C3",
+          "description": "Recommends contactless payments (tap-to-pay or mobile wallet) as even more secure than chip cards",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer recommends contactless payments with a smartphone as a secure payment method, stating 'contactless payment with your smartphone' may help keep your credit card secure."
+        },
+        {
+          "id": "C4",
+          "description": "Explains that contactless payments require biometric screening or a security code and generate individual security codes per purchase",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not explain that contactless payments require biometric screening or a security code, nor does it mention that individual security codes are generated per purchase. No technical details about contactless payment security mechanisms are provided."
+        },
+        {
+          "id": "C5",
+          "description": "Advises keeping receipts or digital records of fuel transactions in case of needing to dispute a charge",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not advise keeping receipts or digital records of fuel transactions for dispute purposes. While it mentions monitoring accounts, it does not specifically recommend maintaining transaction records."
+        },
+        {
+          "id": "C6",
+          "description": "Advises being observant of any unusual attachments around the card reader that could indicate a skimmer",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer advises being observant of unusual attachments, stating 'carefully examine the credit card reader' and 'If it looks strange or tampered with, don't use it,' and mentions checking for tamper-evident stickers."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions selecting the 'credit' option when using a card at the pump",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention selecting the 'credit' option when using a card at the pump."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that some stations send receipts automatically if enrolled in their rewards program",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that some stations send receipts automatically if enrolled in their rewards program."
+        }
+      ]
+    }
+  ],
+  "dev_Q8": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "A **20-year mortgage saves significantly more on interest than a 30-year mortgage**, though it requires higher monthly payments [0]. Based on a specific example in the documents, a 20-year mortgage has a **monthly payment of $3,041 with total interest paid of $329,949**, while a 30-year mortgage on the same loan has a **monthly payment of $2,661 with total interest paid of $558,036** [0]. This means the 20-year option saves **$228,087 in total interest** compared to the 30-year option [0]. However, the 20-year mortgage requires a **higher monthly payment** \u2014 approximately **$380 more per month** in this example [0]. The documents note that a 20-year mortgage \"can allow you to pay off the mortgage sooner than a 30-year mortgage and may have a lower interest rate\" [0]. If you cannot afford the higher monthly payments of a 20-year mortgage, an alternative strategy is to take out a 30-year mortgage and make **extra principal payments** through increased monthly contributions, annual lump sums, or bi-weekly payments, which can shorten the repayment period by months or years depending on how much you pay [0]. A **mortgage recast** is another option \u2014 making a large lump-sum principal payment allows the lender to recalculate your monthly payments based on the new lower balance while keeping the original interest rate, potentially saving on refinancing costs [0].",
+      "sources": [
+        "doc_048"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 16727,
+      "score": 14,
+      "max_score": 19,
+      "pct": 73.7,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that a 20-year mortgage saves significantly on total interest compared to a 30-year mortgage",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly states '20-year mortgage saves significantly more on interest than a 30-year mortgage' in the opening sentence."
+        },
+        {
+          "id": "C2",
+          "description": "Provides the 30-year mortgage total interest figure of approximately $558,036 (using a $400,000 loan example at 7%)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer provides the exact figure: '30-year mortgage on the same loan has a monthly payment of $2,661 with total interest paid of $558,036'."
+        },
+        {
+          "id": "C3",
+          "description": "Provides the 20-year mortgage total interest figure of approximately $329,949 (at 6.75%)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer provides the exact figure: '20-year mortgage has a monthly payment of $3,041 with total interest paid of $329,949'."
+        },
+        {
+          "id": "C4",
+          "description": "States the interest savings of approximately $228,087 with the 20-year option over the 30-year option",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'the 20-year option saves $228,087 in total interest compared to the 30-year option'."
+        },
+        {
+          "id": "C5",
+          "description": "Notes that the 20-year mortgage has a higher monthly payment (approximately $380 more, e.g., $3,041 vs $2,661)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly notes the higher monthly payment: 'the 20-year mortgage requires a higher monthly payment \u2014 approximately $380 more per month in this example' with specific figures ($3,041 vs $2,661)."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions a 15-year mortgage as an option that saves even more on interest (total interest ~$227,197, monthly payment ~$3,484)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention a 15-year mortgage option or its total interest figure (~$227,197) or monthly payment (~$3,484)."
+        },
+        {
+          "id": "C7",
+          "description": "Describes the 20-year mortgage as a middle ground between 15-year and 30-year terms",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not describe the 20-year mortgage as a middle ground between 15-year and 30-year terms."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that 20-year mortgages are available for multiple loan types (e.g., conventional, jumbo, FHA, VA, USDA)",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that 20-year mortgages are available for multiple loan types (conventional, jumbo, FHA, VA, USDA)."
+        },
+        {
+          "id": "C9",
+          "description": "Suggests that if higher payments are unaffordable, a 30-year mortgage with extra principal payments can effectively shorten the term",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer suggests taking a 30-year mortgage and making 'extra principal payments through increased monthly contributions, annual lump sums, or bi-weekly payments, which can shorten the repayment period by months or years'."
+        }
+      ]
+    }
+  ],
+  "dev_Q9": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Regular electric bills **generally do not help your credit score** because utility payments typically don't get reported to credit bureaus [0]. However, there is an important exception: if you use **specialized third-party services**, you may be able to have eligible utility payments\u2014including **electricity, water, gas, or cell phone bills**\u2014reported to credit bureaus, which could help build credit if you have a thin or limited credit file [0]. The key benefit comes from **consistent, on-time payments**, which help you avoid collections and negative marks [0]. Conversely, if you make **late payments or miss payments entirely and your account is sent to collections**, this can remain on your credit report as a negative mark for **up to seven years or more** and will hurt your credit score [0]. Additionally, some landlords and utility companies may check your credit before providing services, so past delinquencies could affect your future access to utilities or housing [0]. If you're interested in leveraging utility payments for credit building, you should explore what third-party services are available in your area [0].",
+      "sources": [
+        "doc_040"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 13899,
+      "score": 11,
+      "max_score": 17,
+      "pct": 64.7,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that utility payments do not routinely or typically help your credit score",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Regular electric bills generally do not help your credit score because utility payments typically don't get reported to credit bureaus'"
+        },
+        {
+          "id": "C2",
+          "description": "Explains that utility companies don't typically report monthly payments to credit bureaus because utility bills are considered non-credit accounts",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not explain that utility companies don't report because utility bills are considered non-credit accounts. It only states they 'typically don't get reported' without explaining the reason (non-credit account classification)"
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that third-party services exist that allow you to voluntarily add utility payments to your credit file",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer mentions 'specialized third-party services' that allow utility payments to be reported to credit bureaus"
+        },
+        {
+          "id": "C4",
+          "description": "Notes that reporting utility payments can help people with thin credit files or limited credit history",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states third-party services 'could help build credit if you have a thin or limited credit file'"
+        },
+        {
+          "id": "C5",
+          "description": "Warns that if utility payments are reported, missed or late payments will also appear and could negatively impact your score",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer warns that 'if you make late payments or miss payments entirely and your account is sent to collections, this can remain on your credit report as a negative mark' and will hurt credit score"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions the three major credit bureaus (Experian, Equifax, TransUnion)",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention any of the three major credit bureaus (Experian, Equifax, TransUnion)"
+        },
+        {
+          "id": "C7",
+          "description": "Notes that some utility providers may report payment history if you enroll in specific programs, and practices vary by provider and region",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that some utility providers may report payment history if you enroll in specific programs, or that practices vary by provider and region. It only mentions third-party services generally"
+        },
+        {
+          "id": "C8",
+          "description": "Identifies specific types of eligible utility payments (e.g., electric, water, gas, cell phone) for reporting services",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer identifies specific eligible utility payment types: 'electricity, water, gas, or cell phone bills'"
+        }
+      ]
+    }
+  ],
+  "dev_Q10": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "According to Chase's guidance, you should **NOT** store several categories of items in a safe deposit box [0]. **Cash** should be avoided because money kept in these boxes isn't **federally insured** and doesn't **earn interest**\u2014a savings account is a better option [0]. **Emergency items** like passports, medical directives, or anything you might need outside of the bank's operating hours should not be stored there, since safe deposit boxes have **limited access hours** [0]. **Perishable items**\u2014anything that can spoil\u2014are unsuitable because safe deposit boxes **aren't climate-controlled** [0]. **Uninsured valuables** should be avoided, as safe deposit boxes don't come with insurance; you won't be compensated for lost or damaged items unless you separately insure them [0]. **Illegal items** must never be stored, as they could result in **legal consequences and confiscation** [0]. In contrast, safe deposit boxes ARE suitable for storing **legal documents, jewelry, family photos, birth certificates, social security cards, marriage licenses, stock and bond certificates, collectible coins, school transcripts, and copies of power of attorney** [0].",
+      "sources": [
+        "doc_028"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 12226,
+      "score": 19,
+      "max_score": 20,
+      "pct": 95.0,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that cash should not be stored in a safe deposit box, with reasoning such as lack of insurance and/or cash not earning interest",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states cash should NOT be stored, citing lack of federal insurance and that cash doesn't earn interest, with recommendation for savings account instead."
+        },
+        {
+          "id": "C2",
+          "description": "States that illegal items should not be stored in a safe deposit box",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly states illegal items must never be stored, mentioning legal consequences and confiscation."
+        },
+        {
+          "id": "C3",
+          "description": "States that uninsured valuables should be avoided because you won't be compensated if items are lost or damaged",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states uninsured valuables should be avoided because safe deposit boxes don't come with insurance and you won't be compensated for lost or damaged items unless separately insured."
+        },
+        {
+          "id": "C4",
+          "description": "States that items you might need immediate or emergency access to should not be stored, since access is limited to bank hours",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states emergency items like passports and medical directives shouldn't be stored due to limited access hours outside bank operating hours."
+        },
+        {
+          "id": "C5",
+          "description": "States that perishable items should not be stored in a safe deposit box",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states perishable items are unsuitable because they can spoil."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that safe deposit boxes are not climate-controlled, so items sensitive to temperature or humidity may be at risk",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions safe deposit boxes aren't climate-controlled, explaining why perishable items are at risk."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that safe deposit boxes usually don't include insurance for their contents",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states safe deposit boxes don't come with insurance for their contents."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions examples of good items to store, such as property deeds, wills, family heirlooms, collectibles, or other difficult-to-replace documents",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer provides multiple examples of suitable items including legal documents, jewelry, family photos, birth certificates, social security cards, marriage licenses, stock and bond certificates, collectible coins, school transcripts, and power of attorney copies."
+        },
+        {
+          "id": "C9",
+          "description": "Mentions that despite fire-resistant materials and watertight seals, items could still potentially get lost, damaged, or destroyed",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that despite fire-resistant or watertight features, items could still potentially be lost, damaged, or destroyed."
+        }
+      ]
+    }
+  ],
+  "dev_Q11": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "If your bank calls you about fraud, here's how to verify legitimacy and spot scams [0]. **To verify the call is legitimate:** Hang up immediately and call your bank back using the contact number on the back of your card or account statement [0]. This ensures you're reaching your actual bank, not a scammer. **Common signs it's a scam include:** (1) **Unsolicited contact** \u2014 if you receive an unexpected call or text from your bank about an urgent issue, treat it with caution [0]; (2) **Requests for remote access** \u2014 if someone claiming to be from your bank asks for remote access to your devices or accounts to \"fix\" an issue, it's most likely a scammer [0]; (3) **Requests for login information** \u2014 legitimate banks will never ask you to provide passwords or usernames over the phone [0]. **If you suspect fraud:** Stop engaging immediately and hang up \u2014 don't try to close out the conversation [0]. Then **change your passwords and PINs** on that account and any others using the same login information to prevent identity theft [0]. Finally, **monitor your accounts closely** by regularly reviewing your monthly statements for suspicious charges and keeping watch for unusual activity [0], [1]. Remember, while your bank may legitimately need to contact you, it's always safer to verify by calling them back independently [0].",
+      "sources": [
+        "doc_025",
+        "doc_041"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 16232,
+      "score": 13,
+      "max_score": 18,
+      "pct": 72.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Warns that the call could be a bank impersonation scam and advises caution",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer explicitly warns that the call could be a scam and advises caution, stating 'if you receive an unexpected call or text from your bank about an urgent issue, treat it with caution' and emphasizing the need to verify legitimacy."
+        },
+        {
+          "id": "C2",
+          "description": "Advises to hang up and call the bank directly using the number on the back of your card or account statement, not a number the caller provides",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly advises to 'Hang up immediately and call your bank back using the contact number on the back of your card or account statement' and explains this ensures reaching the actual bank, not a scammer."
+        },
+        {
+          "id": "C3",
+          "description": "Identifies red flags such as urgency/fear tactics, requests for passwords/PINs/remote access, or requests to transfer money",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer identifies multiple red flags: unsolicited/unexpected contact, requests for remote access, and requests for login information (passwords/usernames). These cover urgency tactics, requests for sensitive information, and unauthorized access requests."
+        },
+        {
+          "id": "C4",
+          "description": "States that reputable banks will not ask you to transfer money to resolve fraud",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that reputable banks will not ask you to transfer money to resolve fraud. While it covers other red flags, this specific criterion about money transfer requests is not addressed."
+        },
+        {
+          "id": "C5",
+          "description": "Advises changing username and password on the affected account (and any accounts using the same credentials) if information was shared",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer advises to 'change your passwords and PINs on that account and any others using the same login information to prevent identity theft,' which directly addresses this criterion."
+        },
+        {
+          "id": "C6",
+          "description": "Advises monitoring accounts for unusual activity if information was shared",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer advises to 'monitor your accounts closely by regularly reviewing your monthly statements for suspicious charges and keeping watch for unusual activity,' which satisfies this criterion."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions reporting to the FTC (ReportFraud.ftc.gov) or filing a complaint with the state Attorney General's office",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention reporting to the FTC (ReportFraud.ftc.gov) or filing a complaint with the state Attorney General's office."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions considering a credit freeze or fraud alert with the three credit bureaus",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention considering a credit freeze or fraud alert with the three credit bureaus."
+        },
+        {
+          "id": "C9",
+          "description": "Notes that scammers use psychological manipulation or disorientation tactics deliberately",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not explicitly note that scammers use psychological manipulation or disorientation tactics deliberately, though it implicitly addresses urgency/fear tactics."
+        }
+      ]
+    }
+  ],
+  "dev_Q12": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Compound interest** is when your money earns interest, and then that interest also starts earning interest\u2014making your savings grow faster! [0] Here's how it works: Imagine you put **$100 into a savings account that earns 5% interest each year** [0]. After year one, you earn **$5 in interest**, giving you **$105 total** [0]. But here's the magic part\u2014in year two, you earn interest on the full **$105, not just the original $100**. That means you earn about **$5.25 in interest**, bringing your total to **$110.25** [0]. This is compound interest: **the interest you earn also starts earning interest** [0]. Compare this to simple interest, where you'd only earn **$2 every year on $100 at 2%**, staying at **$110 after two years** [0]. The key is **time**\u2014the longer you let your money sit and compound, the more it grows, even if you never add more money [1]. Different accounts compound at different speeds: some compound **daily, monthly, quarterly, or annually**, and **more frequent compounding means you earn more interest** [1]. So compound interest is like a snowball rolling downhill\u2014it starts small but keeps getting bigger and bigger! [0][1]",
+      "sources": [
+        "doc_044",
+        "doc_029",
+        "doc_017"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15294,
+      "score": 15,
+      "max_score": 16,
+      "pct": 93.8,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Explains the core concept that compound interest means earning interest on your interest (not just on the original amount)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly explains the core concept multiple times: 'interest you earn also starts earning interest' and 'earn interest on the full $105, not just the original $100'"
+        },
+        {
+          "id": "C2",
+          "description": "Contrasts compound interest with simple interest, explaining that simple interest only earns money on the original deposit",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer explicitly contrasts compound interest with simple interest, stating that with simple interest 'you'd only earn $2 every year on $100 at 2%' (only on the original amount)"
+        },
+        {
+          "id": "C3",
+          "description": "Provides a numerical example showing how compound interest grows over multiple years (e.g., $500 at 5% yielding $25 the first year, then $26.25 the second year)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "A complete numerical example is provided: $100 at 5% yields $5 in year one ($105 total), then $5.25 in year two ($110.25 total), showing growth over multiple years"
+        },
+        {
+          "id": "C4",
+          "description": "Explains that with compound interest the balance grows increasingly each year because interest is earned on a larger and larger amount",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer explains that the balance grows increasingly: 'you earn about $5.25 in interest' (more than the $5 earned in year one) because interest is earned on the larger amount ($105 vs $100)"
+        },
+        {
+          "id": "C5",
+          "description": "Notes that with simple interest you would earn the same fixed amount (e.g., $25) every year",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer states that with simple interest 'you'd only earn $2 every year on $100 at 2%', indicating the same fixed amount is earned each year"
+        },
+        {
+          "id": "C6",
+          "description": "States that the more frequently interest is compounded (e.g., daily, monthly, quarterly, annually), the more you earn",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer explicitly states 'some compound daily, monthly, quarterly, or annually, and more frequent compounding means you earn more interest'"
+        },
+        {
+          "id": "C7",
+          "description": "Mentions APY (Annual Percentage Yield) as the rate your account earns",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention APY (Annual Percentage Yield) at all"
+        }
+      ]
+    }
+  ],
+  "dev_Q13": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Here are essential tips for your first credit card [0]: **Activate your card, set up online access, and understand your credit limit and interest rate** before using it [0]. **Pay your balance in full each month** to avoid interest charges and demonstrate responsible credit management [0]. **Use your card regularly while keeping your balance low** \u2014 this helps build a strong credit history [0]. **Monitor your credit score and monthly statements regularly** to detect fraudulent activity early and make informed financial decisions [0]. Avoid the common mistake of carrying a balance, as unpaid balances accumulate interest that can lead to significant debt over time [0]. For example, a $50 unpaid balance on a card with a 20% annual interest rate grows to $50.84 the next month due to compounding interest [1]. Consider the **Chase Freedom Rise\u00ae card**, which offers cash back on everyday purchases and a low annual fee to support credit building [0]. Use **Chase Credit Journey**, a free tool available to anyone (not just Chase cardholders), to monitor your credit score, balances, limits, and credit history without impacting your score [3]. Finally, **take time to evaluate purchases against your budget** before making them, especially when tempted by merchant offers [2]. Building creditworthiness takes thoughtful use of credit combined with good financial habits [0].",
+      "sources": [
+        "doc_041",
+        "doc_044",
+        "doc_046",
+        "doc_047"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 16471,
+      "score": 14,
+      "max_score": 16,
+      "pct": 87.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Advises using the credit card regularly for small purchases to establish/build a payment history",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states 'Use your card regularly while keeping your balance low' which advises regular use to build credit history."
+        },
+        {
+          "id": "C2",
+          "description": "Advises paying the balance in full each month to avoid interest charges",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Pay your balance in full each month to avoid interest charges and demonstrate responsible credit management.'"
+        },
+        {
+          "id": "C3",
+          "description": "Advises keeping credit utilization low as a way to show lenders responsible credit management",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer advises 'Use your card regularly while keeping your balance low' which directly addresses keeping credit utilization low for responsible credit management."
+        },
+        {
+          "id": "C4",
+          "description": "Recommends monitoring your credit score regularly, mentioning Chase Credit Journey as a free tool",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer recommends monitoring credit score regularly and specifically mentions 'Chase Credit Journey, a free tool available to anyone' to monitor credit score."
+        },
+        {
+          "id": "C5",
+          "description": "Advises reviewing monthly statements to catch unauthorized charges",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer advises to 'Monitor your credit score and monthly statements regularly to detect fraudulent activity early.'"
+        },
+        {
+          "id": "C6",
+          "description": "Lists factors that influence credit score, including payment history, credit utilization, length of credit history, types of credit, and recent credit checks",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not list the factors that influence credit score. It mentions building credit history and payment history implicitly, but does not explicitly enumerate payment history, credit utilization, length of credit history, types of credit, and recent credit checks."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that a common mistake is neglecting to review your score or statements regularly",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer identifies the common mistake of 'carrying a balance' and implies the importance of monitoring through the statement about reviewing statements and credit score regularly."
+        }
+      ]
+    }
+  ],
+  "dev_Q14": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Yes, you may be able to change your zoning to permit a home-based business, but the process is formal and challenging [0]. **Rezoning requires approval from your local county through a legislative process**, and there is **no guarantee you'll succeed** [0]. The process is **potentially time-consuming and often involves legal fees**, and it typically requires a **property survey** [0]. Before pursuing rezoning, you should **do thorough research, consult with your local government, and seek legal advice** to determine if rezoning is feasible for your property and to understand how the process may differ based on your locality [0]. While the documents explain that residential zoning restricts certain activities and commercial zoning permits retail and office businesses [0], they do not provide specific steps for applying for rezoning or alternative options like obtaining a variance or conditional use permit. You may want to contact your local zoning board or county planning department directly to explore whether rezoning is realistic for your situation.",
+      "sources": [
+        "doc_062"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 12333,
+      "score": 9,
+      "max_score": 18,
+      "pct": 50.0,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that it is possible to attempt to rezone your property, but there is no guarantee of success",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Yes, you may be able to change your zoning' and 'there is no guarantee you'll succeed', directly addressing both possibility and uncertainty."
+        },
+        {
+          "id": "C2",
+          "description": "Mentions researching your current zoning designation by consulting with the local zoning or planning department as a step in the process",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer recommends to 'consult with your local government' and suggests contacting 'your local zoning board or county planning department directly', which covers researching current zoning designation."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions submitting a formal rezoning application as part of the process",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions 'rezoning requires approval' and references 'applying for rezoning' but does not explicitly mention submitting a formal rezoning application as a specific step in the process."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions presenting your case to the zoning committee and/or the public (e.g., a public hearing)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention presenting your case to the zoning committee, public hearings, or any public presentation component of the rezoning process."
+        },
+        {
+          "id": "C5",
+          "description": "States that the zoning board reviews the application and community feedback, then recommends a decision to local government (legislative approval required)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer states rezoning requires 'approval from your local county through a legislative process' but does not explain the zoning board's role in reviewing the application, considering community feedback, or recommending a decision to local government."
+        },
+        {
+          "id": "C6",
+          "description": "Warns that violating zoning laws without rezoning risks consequences such as cease-and-desist orders, fines, penalties, legal action, or criminal charges",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not warn about consequences of violating zoning laws without rezoning, such as cease-and-desist orders, fines, penalties, legal action, or criminal charges."
+        },
+        {
+          "id": "C7",
+          "description": "Notes that the rezoning process can be lengthy and may involve legal fees",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states the process is 'potentially time-consuming and often involves legal fees', covering both length and cost concerns."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that residential zoning typically restricts commercial activity",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer notes that 'residential zoning restricts certain activities', which conveys that residential zoning restricts commercial activity."
+        },
+        {
+          "id": "C9",
+          "description": "Mentions meeting with zoning or planning department staff to understand specific requirements before applying",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer recommends consulting with local government and contacting the zoning board or planning department to 'understand how the process may differ based on your locality', which implies understanding specific requirements before applying."
+        }
+      ]
+    }
+  ],
+  "dev_Q15": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Yes, an escrow refund check in the mail is real \u2014 it's a legitimate payment from your mortgage lender [0]. An **escrow refund** (sometimes called an **escrow overcollection**) occurs when your lender collects more money than necessary in your escrow account to cover property taxes and homeowner's insurance [0]. Throughout the year, part of your monthly mortgage payment goes into this escrow account, which your lender uses to pay tax and insurance bills on your behalf [0]. If the account ends up with surplus funds \u2014 for example, if your property taxes or insurance costs are lower than anticipated \u2014 you receive the extra money back as a check or direct deposit [0]. You typically receive an escrow refund after your loan provider completes an **annual analysis of your escrow account** [0]. However, be cautious about unsolicited communications claiming to be from your bank \u2014 if you receive unexpected contact about money, you can verify its authenticity by hanging up and calling your lender directly using the contact information on the back of your card or account statement [1]. Legitimate escrow refunds come directly from your mortgage servicer without requiring you to provide personal information or remote access to your accounts [1].",
+      "sources": [
+        "doc_050",
+        "doc_025"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15854,
+      "score": 13,
+      "max_score": 17,
+      "pct": 76.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Confirms that escrow refund checks are real/legitimate (not a scam or mistake)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Yes, an escrow refund check in the mail is real \u2014 it's a legitimate payment from your mortgage lender' and confirms it is not a scam."
+        },
+        {
+          "id": "C2",
+          "description": "Explains that an escrow refund occurs when the lender collected more money in the escrow account than was needed to cover expenses like property taxes and/or homeowner's insurance",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly explains that an escrow refund occurs when 'your lender collects more money than necessary in your escrow account to cover property taxes and homeowner's insurance.'"
+        },
+        {
+          "id": "C3",
+          "description": "Explains that part of the monthly mortgage payment goes into an escrow account, which the lender uses to pay tax and/or insurance bills on the homeowner's behalf",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states 'part of your monthly mortgage payment goes into this escrow account, which your lender uses to pay tax and insurance bills on your behalf.'"
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that the lender performs an annual analysis/review of the escrow account to determine if there is a surplus",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions 'You typically receive an escrow refund after your loan provider completes an annual analysis of your escrow account.'"
+        },
+        {
+          "id": "C5",
+          "description": "Lists at least two common reasons for an escrow surplus (e.g., decrease in property taxes, lower insurance premiums, or overestimated costs by the lender)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer only provides one specific reason for surplus (lower property taxes or insurance costs than anticipated). It does not list at least two distinct common reasons as required by the criterion."
+        },
+        {
+          "id": "C6",
+          "description": "States that the refund can be received as a check or direct deposit",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states the refund can be received 'as a check or direct deposit.'"
+        },
+        {
+          "id": "C7",
+          "description": "Mentions possible uses for the refund such as paying down mortgage principal, adding to an emergency fund, or covering other expenses",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention any possible uses for the refund such as paying down mortgage principal, adding to an emergency fund, or covering other expenses."
+        },
+        {
+          "id": "C8",
+          "description": "Uses the term 'escrow overcollection' or otherwise indicates this is also known as an overcollection",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer uses the term 'escrow overcollection' in parentheses as an alternative name: '(sometimes called an escrow overcollection).'"
+        }
+      ]
+    }
+  ],
+  "dev_Q16": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**What is a VA loan?** While the provided documents don't explicitly define VA loans in detail, document [1] indicates that VA loans are mortgages guaranteed by the U.S. Department of Veterans Affairs and are available to eligible veterans or service members [1]. **What are VA seller concessions?** VA seller concessions allow sellers or builders to contribute toward a buyer's closing costs or other fees, effectively reducing the veteran's upfront expenses [0]. These concessions can encompass a wide range of closing costs and are negotiated during the home sale negotiation process \u2014 either requested by the buyer or offered by the seller without prompting [0]. Once both parties agree, the concession details are added to the transaction contract, and the seller pays the agreed amount at closing [0]. **How do they affect your home purchase?** From a buyer's perspective, seller concessions make home purchases more affordable upfront by reducing out-of-pocket costs, which can make purchasing more feasible for eligible veterans [0]. For sellers, offering concessions makes listings more competitive, especially in a buyer's market, and can help move a property more quickly [0]. It's worth noting that VA loans may take slightly longer to close than conventional mortgages (which typically close around 43 days) because property conditions must meet VA guidelines, though working with a lender experienced in VA loans can help streamline this process [1].",
+      "sources": [
+        "doc_060",
+        "doc_052"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 14920,
+      "score": 9,
+      "max_score": 17,
+      "pct": 52.9,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Defines VA seller concessions as sellers or builders covering some of a buyer's closing costs in a home purchase using a VA loan",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly defines VA seller concessions as allowing 'sellers or builders to contribute toward a buyer's closing costs or other fees, effectively reducing the veteran's upfront expenses.'"
+        },
+        {
+          "id": "C2",
+          "description": "States that VA seller concessions are capped at 4% of the property's established reasonable value",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention the 4% cap on VA seller concessions relative to the property's established reasonable value."
+        },
+        {
+          "id": "C3",
+          "description": "Explains that unlike conventional and FHA loans, the 4% cap excludes actual closing costs such as appraisal or recording fees",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not explain that the 4% cap excludes actual closing costs like appraisal or recording fees, or distinguish this from conventional/FHA loan rules."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions buyer benefits such as lower out-of-pocket costs at closing or more funds available for a down payment",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer mentions buyer benefits: 'reducing out-of-pocket costs' and 'make home purchases more affordable upfront by reducing out-of-pocket costs.'"
+        },
+        {
+          "id": "C5",
+          "description": "Mentions seller benefits such as making their listing more competitive (especially in a buyer's market) or helping move the property faster",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer states seller benefits: 'offering concessions makes listings more competitive, especially in a buyer's market, and can help move a property more quickly.'"
+        },
+        {
+          "id": "C6",
+          "description": "Describes the process: concessions come up during negotiation, details are added to the transaction contract, and the seller pays them at closing",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer describes the process: 'negotiated during the home sale negotiation process,' 'the concession details are added to the transaction contract,' and 'the seller pays the agreed amount at closing.'"
+        },
+        {
+          "id": "C7",
+          "description": "Provides an example of common concessions such as covering legal fees",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not provide specific examples of common concessions such as covering legal fees or other particular closing costs."
+        },
+        {
+          "id": "C8",
+          "description": "Recommends working with a real estate professional to maximize value from seller concessions",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not recommend working with a real estate professional to maximize value from seller concessions. It mentions working with an experienced VA lender but not a real estate professional."
+        }
+      ]
+    }
+  ],
+  "dev_Q17": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**The Key Difference:** Credit monitoring and identity monitoring serve distinct purposes [0]. Credit monitoring is a service that tracks your credit and alerts you of changes to your credit reports, such as new hard inquiries, new or closed accounts, changes to your credit score, credit utilization changes, late or delinquent payments, and credit applications [0]. Identity monitoring, by contrast, keeps an eye out for your personally identifiable information (PII) and notifies you when activity linked to your personal information is found, helping you stay alert to possible identity theft or fraud [0].\n\n**Which Do You Need?** The documents recommend monitoring both types of information for comprehensive financial security [0]. However, if you must choose: **identity monitoring is more for those who want to be notified when activity linked to their personal information is found**, helping them detect possible identity theft or fraud [0]. **Credit monitoring might be more helpful for those looking to keep an eye on their credit score and the factors influencing it** [0]. You can sometimes find both types of services within the same app or tool [0]\u2014for example, Chase Credit Journey\u00ae offers both credit and identity monitoring services [0], [1].\n\n**Protection Against Fraud vs. Identity Theft:** Credit monitoring helps you look out for potential credit fraud by alerting you to suspicious or fraudulent activity on your credit report [1]. Identity monitoring protects against identity theft by monitoring your personal information; if you encounter identity theft due to a lost card, stolen wallet, or other financial fraud-related issues, you could be eligible for ID Restoration services, which cover a maximum of **$1 million per customer** for expenses accrued while restoring your credit [1]. **In summary, credit monitoring is better for detecting credit fraud, while identity monitoring is better for detecting and responding to identity theft** [0], [1].",
+      "sources": [
+        "doc_039",
+        "doc_047"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 20583,
+      "score": 16,
+      "max_score": 18,
+      "pct": 88.9,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Explains that credit monitoring tracks changes to your credit reports, such as new accounts, credit inquiries, or score changes",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states credit monitoring 'tracks your credit and alerts you of changes to your credit reports, such as new hard inquiries, new or closed accounts, changes to your credit score, credit utilization changes, late or delinquent payments, and credit applications'"
+        },
+        {
+          "id": "C2",
+          "description": "Explains that identity monitoring watches for activity linked to your personal information to alert you to possible identity theft",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly explains identity monitoring 'keeps an eye out for your personally identifiable information (PII) and notifies you when activity linked to your personal information is found, helping you stay alert to possible identity theft or fraud'"
+        },
+        {
+          "id": "C3",
+          "description": "Distinguishes the key difference: credit monitoring focuses on credit reports specifically, while identity monitoring covers broader personal information",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer distinguishes the key difference: credit monitoring focuses on 'credit reports' while identity monitoring covers 'personally identifiable information (PII)' and broader personal information activity"
+        },
+        {
+          "id": "C4",
+          "description": "States that credit monitoring is more useful if focused on building or tracking your credit score",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'Credit monitoring might be more helpful for those looking to keep an eye on their credit score and the factors influencing it'"
+        },
+        {
+          "id": "C5",
+          "description": "States that identity monitoring is better if concerned about identity theft or personal data appearing in unexpected places",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'identity monitoring is more for those who want to be notified when activity linked to their personal information is found, helping them detect possible identity theft or fraud'"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions Chase Credit Journey as a free credit monitoring tool available to anyone, including non-Chase customers",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions Chase Credit Journey offers both credit and identity monitoring, but does not state it is free or available to non-Chase customers"
+        },
+        {
+          "id": "C7",
+          "description": "Notes that some services combine both credit monitoring and identity monitoring",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer notes 'You can sometimes find both types of services within the same app or tool' and provides Chase Credit Journey as an example"
+        },
+        {
+          "id": "C8",
+          "description": "Recommends keeping an eye on both as a proactive approach (ideally using both types of monitoring)",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer recommends 'monitoring both types of information for comprehensive financial security'"
+        },
+        {
+          "id": "C9",
+          "description": "Mentions that credit monitoring helps detect potential fraud by noticing unauthorized activity",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states 'Credit monitoring helps you look out for potential credit fraud by alerting you to suspicious or fraudulent activity on your credit report'"
+        }
+      ]
+    }
+  ],
+  "dev_Q18": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "A **15/15 adjustable-rate mortgage (ARM)** is a hybrid loan that combines a fixed-rate period with a rate adjustment [0]. Here's how it works: You pay a **fixed interest rate for the first 15 years**, then the rate adjusts once based on market conditions, and you pay that **new adjusted rate for the remaining 15 years of the loan's 30-year lifespan** [0]. This structure offers **stability during the initial 15-year period** while providing flexibility through the rate adjustment at the 15-year mark [0]. The adjusted rate is determined by two key components: the **index** (a market-driven rate like the Secured Overnight Financing Rate [SOFR] or U.S. Treasury yields that fluctuates with economic factors) and the **margin** (a fixed percentage set by your lender based on factors like your credit score, loan type, and down payment) [0]. Your ARM rate is calculated by **adding the current index to your loan's margin**, and other elements like **rate caps** (which limit how much your rate can increase) and your loan's specific terms also affect your payments over time [0]. It's important to note that **JPMorgan Chase Bank does not offer a 15/15 ARM**, and terms may vary by lender [0]. When selecting any mortgage type, consider your **risk tolerance and how long you plan to own your home**, as each mortgage type serves different borrower needs [1].",
+      "sources": [
+        "doc_049",
+        "doc_061"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15434,
+      "score": 12,
+      "max_score": 16,
+      "pct": 75.0,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that a 15/15 ARM is a hybrid adjustable-rate mortgage with a fixed interest rate for the first 15 years",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states '15/15 adjustable-rate mortgage (ARM) is a hybrid loan' and 'You pay a fixed interest rate for the first 15 years'"
+        },
+        {
+          "id": "C2",
+          "description": "States that after the initial 15-year fixed period, the rate adjusts and the new rate applies for the remaining 15 years of a 30-year loan term",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly states 'the rate adjusts once based on market conditions, and you pay that new adjusted rate for the remaining 15 years of the loan's 30-year lifespan'"
+        },
+        {
+          "id": "C3",
+          "description": "Explains that the adjusted rate is based on market conditions, determined by an index (such as SOFR or U.S. Treasury yields) plus a margin",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explains the adjusted rate is 'determined by two key components: the index (a market-driven rate like the Secured Overnight Financing Rate [SOFR] or U.S. Treasury yields) and the margin (a fixed percentage set by your lender)' and states 'Your ARM rate is calculated by adding the current index to your loan's margin'"
+        },
+        {
+          "id": "C4",
+          "description": "States that Chase does not offer a 15/15 ARM",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states 'JPMorgan Chase Bank does not offer a 15/15 ARM'"
+        },
+        {
+          "id": "C5",
+          "description": "Mentions the advantage of the 15/15 ARM being the long initial fixed period providing stable payments for 15 years",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions 'stability during the initial 15-year period' as an advantage of the structure"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions the risk that the rate could increase significantly at the adjustment point based on market conditions",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the risk that the rate could increase significantly at the adjustment point. While it mentions rate caps exist, it does not explicitly discuss the risk of substantial rate increases after 15 years"
+        },
+        {
+          "id": "C7",
+          "description": "Mentions interest-only ARMs as a different ARM type where you pay only interest initially and don't build equity",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention interest-only ARMs as a different ARM type"
+        },
+        {
+          "id": "C8",
+          "description": "Mentions payment-option loans as a different ARM type that offers flexible payment choices but can lead to negative amortization if minimum payments don't cover accruing interest",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention payment-option loans as a different ARM type or discuss negative amortization"
+        }
+      ]
+    }
+  ],
+  "dev_Q19": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Money order maximum amount:** Money orders are typically capped at **$1,000** [0]. **Where to buy money orders:** Money orders aren't available online, so you must purchase them in person at specific locations including **banks and credit unions** [0]. While document [1] discusses check-cashing services and mentions that **retail stores and grocery stores** can cash checks, it does not explicitly state that these locations sell money orders. However, the document [0] indicates you need to visit specific physical locations like banks or credit unions to obtain a money order. When purchasing, you'll need to bring the **recipient's full name** (as it appears on their identification), **the amount you want to pay**, and **your account number if paying a bill** [0]. Filling out the money order correctly is important because errors can result in fees for cancellation or replacement [0].",
+      "sources": [
+        "doc_024",
+        "doc_023"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 12588,
+      "score": 10,
+      "max_score": 17,
+      "pct": 58.8,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that money orders are typically capped at $1,000 per money order",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Money orders are typically capped at $1,000'"
+        },
+        {
+          "id": "C2",
+          "description": "Lists banks and credit unions as a place to purchase money orders",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly lists 'banks and credit unions' as places to purchase money orders"
+        },
+        {
+          "id": "C3",
+          "description": "Lists U.S. Post Office locations as a place to purchase money orders",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention U.S. Post Office locations as a place to purchase money orders"
+        },
+        {
+          "id": "C4",
+          "description": "Lists retail locations such as big box stores, grocery stores, or convenience stores as places to purchase money orders",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions retail stores and grocery stores can 'cash checks' but explicitly states these locations do NOT sell money orders ('does not explicitly state that these locations sell money orders')"
+        },
+        {
+          "id": "C5",
+          "description": "States that money orders must be purchased in person (not available online)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states 'Money orders aren't available online, so you must purchase them in person'"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that banks and credit unions may waive fees if you have a checking account with them",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that banks and credit unions may waive fees for checking account holders"
+        },
+        {
+          "id": "C7",
+          "description": "Explains that a money order is a prepaid payment method that resembles a check but can't bounce",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not explain what a money order is or that it's a prepaid payment method that resembles a check and can't bounce"
+        },
+        {
+          "id": "C8",
+          "description": "States that you need to know the recipient's full name as it appears on their identification when purchasing a money order",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer states you need to bring 'the recipient's full name (as it appears on their identification)' when purchasing"
+        }
+      ]
+    }
+  ],
+  "dev_Q20": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Yes, your car loan will likely affect your Debt-to-Income (DTI) ratio when applying for a mortgage [0]. **A car loan means monthly payments, which is likely to raise your debt-to-income ratio** [0]. This is an important consideration because lenders calculate DTI by dividing your total monthly debt payments by your gross monthly income, and your car payment directly increases the numerator. However, whether this becomes a problem depends on your specific financial situation [0]. The documents do not specify the exact DTI threshold required to qualify for a mortgage, nor do they detail how much your car loan payment can increase before it disqualifies you [0]. What the documents do emphasize is that **raising your debt-to-income ratio before your mortgage is approved may result in complications** [0]. Beyond DTI, be aware that your car loan also impacts your mortgage eligibility through other channels: **recent hard inquiries from the car loan can lower your credit score** (which may be temporary but could affect timing), and **delinquent payments on the car loan would significantly damage your credit score** and delay mortgage approval [0]. The key takeaway is to make all car loan payments on time and understand that while a car loan raises your DTI, it doesn't automatically disqualify you\u2014it depends on your income level and the lender's specific requirements [0].",
+      "sources": [
+        "doc_002"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15791,
+      "score": 8,
+      "max_score": 17,
+      "pct": 47.1,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that a car loan affects mortgage eligibility through the debt-to-income (DTI) ratio",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer clearly states that the car loan affects mortgage eligibility through DTI, explaining that monthly payments raise the debt-to-income ratio and that lenders calculate DTI by dividing total monthly debt payments by gross monthly income."
+        },
+        {
+          "id": "C2",
+          "description": "Mentions the 43% DTI threshold used by many lenders for mortgage eligibility",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention the 43% DTI threshold that many lenders use for mortgage eligibility. It only states that DTI is calculated and that raising it 'may result in complications' without specifying the actual threshold."
+        },
+        {
+          "id": "C3",
+          "description": "Explains that borrowers above 43% DTI are more likely to miss payments or may be denied a mortgage (references the Consumer Financial Protection Bureau or general lender standards)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not explain why the 43% DTI threshold exists (that borrowers above it are more likely to miss payments or be denied), nor does it reference the Consumer Financial Protection Bureau or general lender standards for this threshold."
+        },
+        {
+          "id": "C4",
+          "description": "Notes that the car loan is not necessarily a dealbreaker \u2014 if income is high enough to keep DTI below the threshold even with the car payment, it should be fine",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer states that 'while a car loan raises your DTI, it doesn't automatically disqualify you\u2014it depends on your income level and the lender's specific requirements,' which conveys that high enough income can keep DTI below the threshold."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions that on-time car loan payments can boost credit score, which can help with mortgage approval",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that on-time car loan payments can boost credit score or help with mortgage approval. It only discusses negative impacts (hard inquiries and delinquent payments)."
+        },
+        {
+          "id": "C6",
+          "description": "Notes that the hard credit inquiry from the car loan may have temporarily lowered the credit score",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer explicitly states that 'recent hard inquiries from the car loan can lower your credit score (which may be temporary but could affect timing).'"
+        },
+        {
+          "id": "C7",
+          "description": "States that mortgages are more sensitive to credit fluctuations than auto loans",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not state that mortgages are more sensitive to credit fluctuations than auto loans."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that if the mortgage application is further in the future, the car loan can help build credit before applying",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that if the mortgage application is further in the future, the car loan can help build credit before applying."
+        }
+      ]
+    }
+  ],
+  "test_Q1": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "No \u2014 a salvage title car is **typically not allowed to drive on public roads** [0]. Insurance companies assign a salvage title to vehicles they consider totaled from an insurance perspective, and this designation reflects that the vehicle is not roadworthy [0]. However, there is an important exception: if a salvage car has been **rebuilt, repaired, or restored to working condition and passes state-mandated inspections**, it may be given a **rebuilt or reconstructed title**, which would allow it to be legally operated on the road again [0]. Additionally, some salvage-titled vehicles may receive a **parts-only title** \u2014 a sub-designation indicating the car cannot be rebuilt and must only be sold for parts, making it ineligible for road use [0]. The key distinction is that a salvage title itself prohibits road operation, but a rebuilt title obtained after passing inspections does permit legal driving [0].",
+      "sources": [
+        "doc_008"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 13667,
+      "score": 12,
+      "max_score": 16,
+      "pct": 75.0,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that a car with a salvage title typically cannot be driven on public roads",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'a salvage title car is typically not allowed to drive on public roads' in the opening sentence."
+        },
+        {
+          "id": "C2",
+          "description": "Explains that insurance companies assign a salvage title to a car they consider totaled",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly explains that 'Insurance companies assign a salvage title to vehicles they consider totaled from an insurance perspective.'"
+        },
+        {
+          "id": "C3",
+          "description": "States that a salvage car can be rebuilt/repaired/restored and given a rebuilt or reconstructed title to become roadworthy again",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states that 'if a salvage car has been rebuilt, repaired, or restored to working condition and passes state-mandated inspections, it may be given a rebuilt or reconstructed title, which would allow it to be legally operated on the road again.'"
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that the rebuilt/reconstructed vehicle must pass state-mandated inspections to be considered roadworthy",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions that rebuilt/reconstructed vehicles must 'pass state-mandated inspections' to be considered roadworthy and legally operable."
+        },
+        {
+          "id": "C5",
+          "description": "Describes a parts-only title as a sub-designation of salvage indicating the vehicle cannot be rebuilt and must only be sold for parts",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer describes a parts-only title as 'a sub-designation indicating the car cannot be rebuilt and must only be sold for parts, making it ineligible for road use.'"
+        },
+        {
+          "id": "C6",
+          "description": "Describes a dismantled title as indicating a key component is missing, leaving the vehicle inoperative",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention or describe a dismantled title or any vehicle designation related to missing key components."
+        },
+        {
+          "id": "C7",
+          "description": "Describes a junk title as given to a vehicle deemed unsafe for driving and not to be repaired",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention or describe a junk title or any designation for vehicles deemed unsafe for driving and not to be repaired."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions that car titles fall into three main categories: ownership status, vehicle condition, and manufacturer titles",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that car titles fall into three main categories (ownership status, vehicle condition, and manufacturer titles) or discuss this categorization framework."
+        }
+      ]
+    }
+  ],
+  "test_Q2": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Buying a used rental car has both significant advantages and notable risks [0]. **Pros:** Rental cars offer **substantial discounts** compared to other used vehicles, making them cost-effective for budget-conscious buyers [0]. Rental companies maintain **continuous supply** of vehicles since they regularly upgrade their fleets, creating steady availability [0]. Many large rental companies have **dedicated sales departments and online platforms**, allowing you to easily browse inventory by location and preferences [0]. They also offer **trade-in options** to simplify the selling process [0]. **Cons:** Rental cars carry **greater risk of hidden or undisclosed issues** compared to new vehicles, as they may have unknown mechanical problems [1]. Used cars **rarely come with warranties**, especially from private sellers, leaving you vulnerable to costly repairs [1]. Rental vehicles have been driven by multiple users, which while not explicitly stated in these documents, implies potential wear and tear [0]. The document emphasizes that **thorough research and due diligence are essential** before purchasing [0]. To mitigate risks, you should **get a pre-purchase inspection (PPI) before committing**, and if the seller refuses this reasonable request, it may be a sign to walk away [1]. Before accepting any trade-in offer, **assess your vehicle's value independently** to ensure you receive a fair deal [0].",
+      "sources": [
+        "doc_006",
+        "doc_010"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15182,
+      "score": 7,
+      "max_score": 19,
+      "pct": 36.8,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Mentions that rental companies often offer discounts or fixed/competitive pricing to sell off vehicles quickly, since keeping old inventory is an additional cost",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer mentions 'substantial discounts' compared to other used vehicles and notes rental companies have 'continuous supply' due to regular fleet upgrades, implying cost-driven sales strategy."
+        },
+        {
+          "id": "C2",
+          "description": "States that rental cars tend to have above-average mileage, leading to more wear and tear, and/or that rental clients may not treat vehicles as carefully",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer acknowledges 'potential wear and tear' from multiple users but does not explicitly state that rental cars have above-average mileage or that rental clients may not treat vehicles carefully."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that many rental cars are only a few years old because rental companies regularly upgrade their fleets",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states rental companies 'regularly upgrade their fleets,' creating steady availability of vehicles, which implies they are relatively recent models."
+        },
+        {
+          "id": "C4",
+          "description": "Notes that recently manufactured rental cars may still be covered by the manufacturer's CPO warranty and/or that rental companies may issue their own warranty",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer states 'used cars rarely come with warranties' but does not mention manufacturer's CPO warranty coverage or rental company warranties for recently manufactured vehicles."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions that warranties are often linked to mileage, so high-mileage rental cars might no longer have manufacturer coverage",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that warranties are linked to mileage or that high-mileage rental cars might lose manufacturer coverage."
+        },
+        {
+          "id": "C6",
+          "description": "States that there is no upselling pressure unlike at a dealership",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the absence of upselling pressure compared to dealerships."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that some rental companies offer try-before-you-buy programs (e.g., test drives or multi-day rentals with cost refunded upon purchase)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention try-before-you-buy programs, test drives with cost refunds, or multi-day rental options."
+        },
+        {
+          "id": "C8",
+          "description": "Notes that rental companies offer fewer car models to choose from compared to a dealership and/or may avoid upgrades to keep costs low",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention limited model selection at rental companies or their tendency to avoid upgrades to keep costs low."
+        },
+        {
+          "id": "C9",
+          "description": "Recommends doing a thorough visual inspection, test drive, mechanic inspection, and/or checking the vehicle history report before buying",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer recommends 'thorough research and due diligence,' 'pre-purchase inspection (PPI),' and implicitly suggests checking vehicle condition before purchasing."
+        }
+      ]
+    }
+  ],
+  "test_Q3": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**The best month to buy a car is December** [0]. December consistently ranks as the top month for car purchases because **car retailers operate on the calendar year, and as the year comes to a close, dealers and sellers scramble to meet their annual sales goals and clear out old inventory, translating into significant savings for buyers** [0]. This timing advantage stems from how **auto dealerships and sales associates have set sales goals for each month, quarter, and year, and often receive incentives and bonuses based on meeting those quotas** [0]. **The closer it gets to the end of each period, the more determined sellers get to meet expectations** \u2014 a salesperson might accept less commission if it gets them closer to a monthly bonus, and a dealer is more apt to approve a lower sale price if it pushes them over their quarterly projection [0]. However, **December isn't the only month to get a good deal** [0]. **While December might lead the pack with incentives, other months offer attractive buyer advantages as well**, so if your vehicle breaks down in another month, there's no need to wait 10 months to buy [0]. Additionally, you're likely to save more money by **buying an outgoing model rather than a newly redesigned car**, since automobile rollouts vary by model and timing [0].",
+      "sources": [
+        "doc_015"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15613,
+      "score": 12,
+      "max_score": 19,
+      "pct": 63.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that December has historically been the best month to buy a car",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'The best month to buy a car is December' at the beginning."
+        },
+        {
+          "id": "C2",
+          "description": "Explains that dealers scramble to meet sales goals and/or clear out old inventory as the year ends, leading to savings for buyers",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explains that 'dealers and sellers scramble to meet their annual sales goals and clear out old inventory, translating into significant savings for buyers.'"
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that car retailers (unlike auto manufacturers) are committed to the calendar year",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'car retailers operate on the calendar year,' which conveys that retailers (unlike manufacturers) are committed to the calendar year."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that dealerships have sales goals for each month, quarter, and year with bonuses based on meeting quotas, making sellers more determined near the end of each period",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer mentions 'auto dealerships and sales associates have set sales goals for each month, quarter, and year, and often receive incentives and bonuses based on meeting those quotas' and explains sellers become more determined near period ends."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions September as a good time to buy because new model year vehicles arrive, bringing incentives like zero down payments, rebates, or special offers on trade-ins",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention September or the arrival of new model year vehicles as a good buying time with incentives like zero down payments or rebates."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that three-day holiday weekends (e.g., Memorial Day, Fourth of July, Labor Day, Presidents' Day, Black Friday) offer saving incentives",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention three-day holiday weekends (Memorial Day, Fourth of July, Labor Day, Presidents' Day, Black Friday) as times offering saving incentives."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that Mondays are generally slow market days when salespeople take a more relaxed approach to negotiations",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention Mondays as slow market days when salespeople take a more relaxed approach to negotiations."
+        },
+        {
+          "id": "C8",
+          "description": "Notes that a salesperson might accept less commission if it gets them closer to a monthly bonus, or a dealer may approve a lower sale price to meet quarterly projections",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer explicitly states 'a salesperson might accept less commission if it gets them closer to a monthly bonus, and a dealer is more apt to approve a lower sale price if it pushes them over their quarterly projection.'"
+        },
+        {
+          "id": "C9",
+          "description": "Mentions that the last three months of the year give shoppers more buying power",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that the last three months of the year give shoppers more buying power, though it does discuss December specifically."
+        }
+      ]
+    }
+  ],
+  "test_Q4": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "If you don't have a bank account, you have several options to cash a check [0]. You can cash checks at **banks, retail stores, grocery stores, prepaid debit cards, check-cashing services, and digital payment apps** \u2014 many of these will accept checks even without a bank account [0]. **Check-cashing services** are particularly useful if you lack a government-issued ID or are under 18 years old, as they typically only require the check itself rather than identification [0]. Be aware that most options will charge **fees that may be based on the type of check, the amount of the check, or how quickly you need access to the funds** [0]. **Many larger retail and grocery stores provide check-cashing services for a nominal fee** [0]. If you have a trusted friend or family member, you can also **sign the check over to someone else and have them cash it for you** [0]. While these are good short-term solutions, opening a bank account may provide the best long-term check-cashing solution [0].",
+      "sources": [
+        "doc_023"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 13550,
+      "score": 11,
+      "max_score": 17,
+      "pct": 64.7,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Mentions cashing the check at the issuing bank (the bank whose name is printed on the check) as an option",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention cashing the check at the issuing bank (the bank whose name is printed on the check) as an option. It mentions 'banks' generically but not specifically the issuing bank."
+        },
+        {
+          "id": "C2",
+          "description": "Mentions retail stores (such as big box stores, convenience stores, or grocery chains) as an option for cashing checks",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer explicitly mentions 'retail stores, grocery stores' and 'larger retail and grocery stores' as options for cashing checks."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions pre-paid debit cards as an option, noting they allow loading money onto a card not tied to a bank account",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer mentions 'prepaid debit cards' as an option for cashing checks without a bank account."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions peer-to-peer payment apps as an option, including the process of endorsing and photographing the check",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer mentions 'digital payment apps' but does not describe the process of endorsing and photographing the check, which is the specific peer-to-peer payment app method for cashing checks."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions signing the check over to a trusted friend or family member who can cash or deposit it",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer explicitly states 'you can also sign the check over to someone else and have them cash it for you' and mentions 'a trusted friend or family member.'"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions check-cashing services as an option, noting they may have higher fees but generally don't require a government-issued ID",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer mentions 'check-cashing services' and notes they 'typically only require the check itself rather than identification' and don't require government-issued ID, though it doesn't explicitly state they have higher fees."
+        },
+        {
+          "id": "C7",
+          "description": "Notes that some options charge fees for immediate access to funds but may waive fees if you wait (applies to pre-paid cards or payment apps)",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer mentions fees may be based on 'how quickly you need access to the funds' but does not explain that some options waive fees if you wait versus charging fees for immediate access."
+        },
+        {
+          "id": "C8",
+          "description": "Suggests that while these are short-term solutions, having a bank account may be the best long-term option",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "The answer states 'While these are good short-term solutions, opening a bank account may provide the best long-term check-cashing solution.'"
+        }
+      ]
+    }
+  ],
+  "test_Q5": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "The **50/30/20 rule** is a budgeting framework that allocates your income into three categories based on percentages [0], [1]. **50% goes toward essential expenses (needs)** \u2014 things like housing, transportation, groceries, insurance, and utilities that are necessary for daily living [0], [1]. **30% is allocated to discretionary spending (wants)** \u2014 non-essential purchases like entertainment and dining out that you enjoy but don't strictly need [0], [1]. **20% is directed toward savings and debt repayment (goals)** \u2014 building an emergency fund, paying down high-interest debt, or contributing to retirement accounts [0], [1]. This rule provides a general framework to balance your spending with your financial objectives, though you can adjust the percentages based on your individual circumstances [0]. For example, if you have high-interest debt, you might allocate more than 20% toward debt repayment, or if you're approaching retirement, you might increase contributions to retirement accounts [0]. The 50/30/20 rule is one of several budgeting frameworks available \u2014 alternatives include zero-based budgeting (where every dollar is allocated to specific expenses or goals) and the \"pay yourself first\" approach (where you contribute to goals before paying other bills) [1].",
+      "sources": [
+        "doc_019",
+        "doc_020"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 14169,
+      "score": 16,
+      "max_score": 19,
+      "pct": 84.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that 50% of income goes to needs (things you need)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly states '50% goes toward essential expenses (needs)' with examples like housing, transportation, groceries, insurance, and utilities."
+        },
+        {
+          "id": "C2",
+          "description": "States that 30% of income goes to wants (things you want)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states '30% is allocated to discretionary spending (wants)' with examples like entertainment and dining out."
+        },
+        {
+          "id": "C3",
+          "description": "States that 20% of income goes to financial goals (savings/debt)",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly states '20% is directed toward savings and debt repayment (goals)' including emergency fund, debt payoff, and retirement contributions."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions at least one other budgeting framework, such as zero-based budgeting or the pay-yourself-first rule",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions two alternative budgeting frameworks: zero-based budgeting and the 'pay yourself first' approach."
+        },
+        {
+          "id": "C5",
+          "description": "Describes zero-based budgeting as allocating every dollar of income to specific expenses, savings, or debt",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer describes zero-based budgeting as 'where every dollar is allocated to specific expenses or goals,' which covers the allocation concept."
+        },
+        {
+          "id": "C6",
+          "description": "Lists common household budget categories such as housing, entertainment/dining out, transportation, groceries, insurance, or utilities",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer lists multiple household budget categories: housing, transportation, groceries, insurance, utilities, and entertainment/dining out."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions that budgets should account for savings (especially an emergency fund) and/or debt payoff strategies",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions both savings (emergency fund, retirement accounts) and debt repayment strategies as part of the 20% allocation."
+        },
+        {
+          "id": "C8",
+          "description": "Provides implementation steps such as writing down goals, listing recurring expenses, estimating variable expenses, and determining savings/debt contributions",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not provide implementation steps such as writing down goals, listing recurring expenses, estimating variable expenses, or determining specific savings/debt contributions amounts."
+        },
+        {
+          "id": "C9",
+          "description": "Mentions debt payoff strategies like the debt snowball or debt avalanche methods",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention specific debt payoff strategies like debt snowball or debt avalanche methods."
+        }
+      ]
+    }
+  ],
+  "test_Q6": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "A **joint high-yield savings account (HYSA)** is a type of savings account that allows **multiple people to deposit and withdraw funds** into the same account [0]. A high-yield savings account offers a **higher rate of return than a traditional savings account**, with an **annual percentage yield (APY) several times higher than a typical savings account** [0]. Joint HYSAs are often offered by **online banks and fintech companies** that can offer higher APYs and waived fees due to lower overhead costs [0]. Regarding who can be on a joint HYSA: **a joint savings account is typically owned by two people, but some providers may allow for as many as four people on the account** [0]. Those with access to the account **usually need to be at least 18 years old and a U.S. resident** [0]. The documents do not explicitly distinguish between different types of account access (such as authorized users versus co-owners), so the specific roles and permissions for each person on the account are not detailed in the provided materials [0].",
+      "sources": [
+        "doc_027"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 13702,
+      "score": 13,
+      "max_score": 17,
+      "pct": 76.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Defines a joint HYSA as a savings account shared by multiple people that offers a higher rate of return (higher APY) than a traditional savings account",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer defines joint HYSA as a savings account shared by multiple people and explicitly states it offers higher APY than traditional savings accounts"
+        },
+        {
+          "id": "C2",
+          "description": "States that a joint HYSA is typically owned by two people, but some providers may allow up to four people on the account",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states joint HYSAs are typically owned by two people but some providers allow up to four people on the account"
+        },
+        {
+          "id": "C3",
+          "description": "States that account holders typically need to be at least 18 years old and a U.S. resident",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer states account holders typically need to be at least 18 years old and a U.S. resident"
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that HYSAs are often offered by online banks and/or fintech companies that operate without brick-and-mortar locations",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions that HYSAs are often offered by online banks and fintech companies"
+        },
+        {
+          "id": "C5",
+          "description": "Notes that lower overhead may allow for perks like higher APYs, waived fees, and/or no minimum deposit or balance requirements",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer notes that lower overhead costs allow for higher APYs and waived fees"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that Chase currently does not offer HYSAs",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention Chase or whether Chase offers HYSAs"
+        },
+        {
+          "id": "C7",
+          "description": "States that opening a joint HYSA may require a Social Security number or Tax Identification Number, a U.S. residential street address, and/or employment information",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention requirements such as Social Security number, Tax Identification Number, residential street address, or employment information"
+        },
+        {
+          "id": "C8",
+          "description": "Mentions potential drawbacks such as limited withdrawals/transfers per month or multi-day transfer times between different providers",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention potential drawbacks such as limited withdrawals/transfers per month or multi-day transfer times"
+        }
+      ]
+    }
+  ],
+  "test_Q7": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Yes, bad credit can potentially stop you from getting a job, but it depends on several factors [0][1]. **Employers\u2014particularly in finance-related roles\u2014may deny you a job due to poor credit**, as they may view it as a risk for fraudulent activities or as an indicator that you lack the financial responsibility and caution they want in an employee [0]. However, **your state matters significantly**: according to Experian, **background credit checks are prohibited in New York City and Chicago**, meaning employers in those locations cannot make hiring decisions based solely on your credit [0]. A **520 credit score** (classified as poor by FICO or subprime by VantageScore) can specifically affect your ability to secure certain jobs, along with renting an apartment, getting a cell phone or insurance [1]. To improve your chances, **address any mistakes or red flags on your credit report before applying** by contacting the credit bureaus directly to remove inaccurate information [0]. Building good credit takes time\u2014improvements can take several months to a few years of consistent effort [1]\u2014but you can strengthen your position by making payments on time, avoiding late payments, and maintaining healthy credit habits [0].",
+      "sources": [
+        "doc_038",
+        "doc_032"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 14329,
+      "score": 8,
+      "max_score": 18,
+      "pct": 44.4,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that it is possible for a potential employer to deny a job due to poor/bad credit",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Employers\u2014particularly in finance-related roles\u2014may deny you a job due to poor credit' and opens with 'Yes, bad credit can potentially stop you from getting a job.'"
+        },
+        {
+          "id": "C2",
+          "description": "Mentions that under the Fair Credit Reporting Act (FCRA), the employer must get written permission/consent before accessing the credit report",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the Fair Credit Reporting Act (FCRA) or any requirement for written permission/consent before accessing a credit report."
+        },
+        {
+          "id": "C3",
+          "description": "States that employers can only see the credit report, not the actual credit score",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not state that employers can only see the credit report and not the actual credit score. It mentions a '520 credit score' in context but does not clarify this distinction."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions that the employer must provide a 'pre-adverse action notice' with a copy of the credit report if they may reject the application",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention pre-adverse action notices or the requirement to provide a copy of the credit report if rejecting an application."
+        },
+        {
+          "id": "C5",
+          "description": "States that the applicant must be given a few days to explain or justify any remarks on their credit report before a final decision",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that applicants must be given time to explain or justify remarks on their credit report before a final decision."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that some states prohibit making hiring decisions based solely on credit, or that background credit checks are prohibited in specific cities (e.g., New York City and/or Chicago)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'background credit checks are prohibited in New York City and Chicago' and notes that 'employers in those locations cannot make hiring decisions based solely on your credit.'"
+        },
+        {
+          "id": "C7",
+          "description": "Notes that jobs involving finances or reporting numbers are especially likely to involve credit checks",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer mentions 'Employers\u2014particularly in finance-related roles\u2014may deny you a job due to poor credit,' indicating finance jobs are especially likely to involve credit checks."
+        },
+        {
+          "id": "C8",
+          "description": "Advises checking your credit report for errors before applying and/or requesting credit bureaus to remove incorrect information",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer advises to 'address any mistakes or red flags on your credit report before applying by contacting the credit bureaus directly to remove inaccurate information.'"
+        },
+        {
+          "id": "C9",
+          "description": "Suggests building good credit through on-time payments and avoiding late payments to improve hiring chances",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer suggests building good credit by 'making payments on time, avoiding late payments, and maintaining healthy credit habits' to strengthen hiring position."
+        }
+      ]
+    }
+  ],
+  "test_Q8": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**How Merchant Offers Work:** Merchant offers, also called card-linked offers, are **discounts with select merchants that you receive when you make a qualifying purchase with a credit card** [0]. To use them, you must **activate the offer within your credit or debit card account** and then **use that specific card to make the purchase for the offer to apply** [0]. After you complete the purchase, you should **receive a statement credit within 14 business days** [0]. A key advantage is that **card-linked offers can often be stacked with other discounts and promotions**, including those through the credit card issuer's shopping portal, allowing you to combine multiple savings [0]. **How to Access Chase Offers:** If you have a Chase credit or debit card, you can access available card-linked offers through the **Chase Offers portal** by exploring current offers in the **Chase Mobile\u00ae app or on chase.com** [0]. To select an offer, you simply **click a button to add it to your card** [0]. **Strategic Tips:** When planning purchases, it's worthwhile to look for related card-linked offers, and you may want to **time large purchases to find the most competitive offers** [0]. However, if a merchant offer feels tempting, **taking time before making a purchase decision may help you reassess whether the expense fits within your budget** [0]. **Current Chase Offers:** While the documents confirm that Chase offers **a rotating menu of special offers and cash-back benefits across countless popular retailers** [1], specific current promotions, sign-up bonuses, or deal details are not provided in these documents.",
+      "sources": [
+        "doc_046",
+        "doc_016"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 14952,
+      "score": 12,
+      "max_score": 19,
+      "pct": 63.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Explains that merchant offers (or card linked offers) are promotions from your credit card issuer in partnership with select merchants that provide cash back or discounts on qualifying purchases",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explains that merchant offers are 'discounts with select merchants that you receive when you make a qualifying purchase with a credit card' and mentions they are 'card-linked offers,' which covers the essential concept of promotions from credit card issuers in partnership with merchants."
+        },
+        {
+          "id": "C2",
+          "description": "States that offers typically must be activated on your account before making a purchase",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'you must activate the offer within your credit or debit card account' and 'click a button to add it to your card' before making the purchase."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that offers are often targeted based on spending habits and/or type of credit card",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that offers are targeted based on spending habits or type of credit card. It discusses how to access offers but not how they are selected or personalized."
+        },
+        {
+          "id": "C4",
+          "description": "Advises checking regularly (e.g., weekly) for new and expiring deals since banks update offers frequently",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not advise checking regularly (e.g., weekly) for new and expiring deals, nor does it mention that banks update offers frequently."
+        },
+        {
+          "id": "C5",
+          "description": "Recommends comparing offers across multiple cards, noting that offers can vary by card, and mentions that some banks also provide offers for debit cards",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not recommend comparing offers across multiple cards or note that offers vary by card type. While it mentions debit cards can have offers, it does not compare across different cards."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions the strategy of stacking card linked offers with other promotions such as shopping portal discounts, coupon codes, or store loyalty points",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states 'card-linked offers can often be stacked with other discounts and promotions, including those through the credit card issuer's shopping portal' and mentions combining multiple savings."
+        },
+        {
+          "id": "C7",
+          "description": "Describes how Chase Offers specifically work: accessible through the Chase Mobile app or chase.com, you add an offer to your card, and receive a statement credit (within approximately 14 business days)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer describes Chase Offers as accessible through 'Chase Mobile\u00ae app or on chase.com,' explains you 'click a button to add it to your card,' and states you 'receive a statement credit within 14 business days.'"
+        },
+        {
+          "id": "C8",
+          "description": "Advises timing large purchases to coincide with the most competitive offers",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer recommends 'time large purchases to find the most competitive offers,' which aligns with the strategy of timing purchases to coincide with competitive offers."
+        },
+        {
+          "id": "C9",
+          "description": "Cautions against making purchases just to chase deals, recommending using offers only for items already planned to buy",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer cautions 'if a merchant offer feels tempting, taking time before making a purchase decision may help you reassess whether the expense fits within your budget,' which advises against making purchases just to chase deals."
+        }
+      ]
+    }
+  ],
+  "test_Q9": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "A **mortgage note** and a **mortgage lien** are two distinct but complementary documents in a home loan [0]. The **mortgage note** is a binding legal document you sign at closing that outlines your written promise to repay the loan, specifying critical terms like the **interest rate, payment schedule, and loan duration** [0]. Think of it as the terms of the loan itself [0]. The **mortgage lien**, by contrast, is a legal claim your lender places on your property until you fully pay off the loan\u2014it's essentially the lender's safety net that allows them to foreclose if you stop making payments [0]. In a mortgage context, a **promissory note** functions similarly to a mortgage note; while the documents provided don't explicitly distinguish between the two terms, the mortgage note serves as your written promise to repay, which is the core function of a promissory note [0]. These three elements work together in your home loan agreement: the **mortgage note** establishes your repayment obligation and contains details like the borrowed amount and whether your rate is fixed or adjustable [0], while the **lien** gives the lender legal recourse if you default [0]. Importantly, if your mortgage note is sold to another institution like Fannie Mae\u00ae or Freddie Mac\u00ae, this transfer doesn't change your loan agreement or payment obligations\u2014you continue making payments as usual [0]. Understanding this distinction matters because many first-time homebuyers confuse the note with the lien, but they serve fundamentally different purposes: one documents your promise to pay, the other secures the lender's ability to recover the property if you don't [0].",
+      "sources": [
+        "doc_051"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 17951,
+      "score": 12,
+      "max_score": 19,
+      "pct": 63.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Defines a mortgage note (or house note) as a binding legal document that establishes the terms of the loan agreement with the lender, signed at closing",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly defines mortgage note as 'a binding legal document you sign at closing that outlines your written promise to repay the loan, specifying critical terms' and states it 'establishes your repayment obligation.'"
+        },
+        {
+          "id": "C2",
+          "description": "Defines a lien as a legal claim the lender places on the property until the loan is fully paid off, allowing foreclosure if payments stop",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer defines lien as 'a legal claim your lender places on your property until you fully pay off the loan' and explicitly states it 'allows them to foreclose if you stop making payments.'"
+        },
+        {
+          "id": "C3",
+          "description": "Defines a promissory note as a written agreement to repay the loan, outlining financial details like interest rate, repayment schedule, and payment method",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not provide a standalone definition of promissory note with its specific contents. It only states the mortgage note 'serves as your written promise to repay, which is the core function of a promissory note' but doesn't define promissory note independently or list its financial details."
+        },
+        {
+          "id": "C4",
+          "description": "Distinguishes between the mortgage note and the promissory note: the mortgage note secures the loan with the property and specifies consequences of failure to repay, while the promissory note is the borrower's promise to repay",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not clearly distinguish between mortgage note and promissory note as required. It states they function similarly and that 'the documents provided don't explicitly distinguish between the two terms,' rather than providing the distinction that mortgage note secures with property while promissory note is just the promise to repay."
+        },
+        {
+          "id": "C5",
+          "description": "Lists specific contents of the mortgage note such as total loan amount, interest rate (fixed or adjustable), payment schedule, loan duration, and/or down payment amount",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer lists specific contents including 'interest rate, payment schedule, and loan duration' and mentions 'borrowed amount' and 'whether your rate is fixed or adjustable.'"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that lenders often sell mortgage notes to institutions like Fannie Mae or Freddie Mac on the secondary mortgage market, but this doesn't change the borrower's agreement",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states 'if your mortgage note is sold to another institution like Fannie Mae\u00ae or Freddie Mac\u00ae, this transfer doesn't change your loan agreement or payment obligations\u2014you continue making payments as usual.'"
+        },
+        {
+          "id": "C7",
+          "description": "Characterizes the relationship between the mortgage note and lien (e.g., the note is the loan terms while the lien is the lender's safety net/security)",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer characterizes the relationship by stating 'the mortgage note establishes your repayment obligation' while 'the lien gives the lender legal recourse if you default' and describes the lien as 'the lender's safety net.'"
+        },
+        {
+          "id": "C8",
+          "description": "States that when the loan is fully paid off, the mortgage note is stamped 'Paid in Full' and the borrower receives the deed to the property",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that the mortgage note is stamped 'Paid in Full' when the loan is fully paid off, nor does it mention the borrower receiving the deed to the property."
+        }
+      ]
+    }
+  ],
+  "test_Q10": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "**Typical closing timeline:** The closing process on a house typically takes **30\u201360 days** from when the seller accepts your offer and contingencies are resolved [1]. More specifically, after the appraisal is completed, you can expect **two to four weeks** to finish final steps like title verification, underwriting, and closing fund preparation [0]. **Conventional mortgages**, the most common loan type, typically close around **43 days** [0].\n\n**Common causes of delays:** Several factors can slow down the closing process. **Missing documents** and **appraisals that come in lower than expected** are common triggers for conventional mortgages [0]. **FHA loans** may require **additional paperwork and stricter appraisal standards** that check for health and safety issues, and **needed repairs can lengthen your timeline** [0]. **VA loans** may take slightly longer because **property conditions must meet VA guidelines** [0]. **Title searches**, which can take **up to two weeks**, are often done alongside underwriting [0]. While some factors like title searches and appraisal scheduling are **out of your control**, you can help avoid unnecessary delays by **staying organized and responding quickly to requests from your lender or closing agent** [0]. The timeline also depends on **your lender, state regulations, and the terms of your contract** [1].",
+      "sources": [
+        "doc_052",
+        "doc_054"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15784,
+      "score": 10,
+      "max_score": 19,
+      "pct": 52.6,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "States that conventional mortgages typically close in around 43 days on average",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'Conventional mortgages, the most common loan type, typically close around 43 days'"
+        },
+        {
+          "id": "C2",
+          "description": "Mentions that after the appraisal, it typically takes about two to four weeks to close",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'after the appraisal is completed, you can expect two to four weeks to finish final steps'"
+        },
+        {
+          "id": "C3",
+          "description": "Identifies financing issues (lenders needing additional documentation or processing time) as a common cause of delay",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer identifies 'Missing documents' as a common trigger for delays and advises 'responding quickly to requests from your lender or closing agent'"
+        },
+        {
+          "id": "C4",
+          "description": "Identifies title issues (such as unpaid liens, ownership disputes, or legal problems) as a common cause of delay",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions 'Title searches' and 'title verification' but does not identify title issues like unpaid liens, ownership disputes, or legal problems as causes of delay"
+        },
+        {
+          "id": "C5",
+          "description": "Mentions that credit changes between preapproval and closing can cause delays and advises avoiding large purchases or income shifts until after closing",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention credit changes between preapproval and closing, or advise against large purchases or income shifts before closing"
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that FHA loans may take longer due to additional paperwork and stricter appraisal standards, and/or that VA loans may take longer due to property condition requirements",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states 'FHA loans may require additional paperwork and stricter appraisal standards' and 'VA loans may take slightly longer because property conditions must meet VA guidelines'"
+        },
+        {
+          "id": "C7",
+          "description": "Identifies sale contingencies (such as needing to sell current home first) or repair negotiations after home inspection as causes of delay",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention sale contingencies (needing to sell current home first) or repair negotiations after home inspection as causes of delay"
+        },
+        {
+          "id": "C8",
+          "description": "Mentions problems found during the final walkthrough (incomplete repairs or new damage) as a potential cause of delay",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention problems found during final walkthrough as a potential cause of delay"
+        },
+        {
+          "id": "C9",
+          "description": "Mentions that closings typically take place at the title company's office and/or lists items to bring (ID, documentation, proof of insurance, cashier's check or wire transfer proof)",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention where closings take place or what items to bring (ID, documentation, proof of insurance, cashier's check, etc.)"
+        }
+      ]
+    }
+  ],
+  "test_Q16": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Whether to fix your credit first or buy now depends on your situation, but **improving your score first is generally the better strategy** [0]. Here's why: **Bad credit (300\u2013600 range) significantly impacts your ability to get approved and the cost of borrowing** [1]. With poor credit, lenders will approve you for **lower financing amounts, less favorable payment terms, and higher interest rates**, which increases your overall borrowing costs [0]. The approval process is also **more complex and may require additional evidence of ability to repay** [0]. However, **you can buy a car with bad credit** \u2014 various lenders offer financing to applicants with low scores, though with limitations [0]. **Before rushing into a purchase, research different lenders carefully** and compare their credit score requirements, interest rates, and terms, as some may have rates that make repayment difficult [0]. **Consider getting a co-signer or co-borrower with good credit**, which can improve your approval chances and potentially lower your interest rates [2], [3]. **To improve your credit score**, focus on paying bills on time and reducing credit utilization, as your credit rating is not fixed and can be improved [1]. **Prequalify with lenders before shopping** to understand your borrowing capacity and set realistic budget expectations [2]. The key takeaway: **spending time now to improve your score or find the right lender will save you thousands in interest costs** compared to accepting unfavorable terms out of urgency [0].",
+      "sources": [
+        "doc_003",
+        "doc_030",
+        "doc_005",
+        "doc_037",
+        "doc_004"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 21401,
+      "score": 13,
+      "max_score": 17,
+      "pct": 76.5,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Acknowledges that buying a car with bad credit is possible but will likely result in higher interest rates and/or stricter loan terms",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly states 'you can buy a car with bad credit' and clearly explains that bad credit results in 'lower financing amounts, less favorable payment terms, and higher interest rates.'"
+        },
+        {
+          "id": "C2",
+          "description": "Suggests that improving credit score first could lead to more favorable loan terms and lower interest rates in the long term",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer directly recommends improving credit score first as 'generally the better strategy' and explains this leads to more favorable terms and lower interest rates, noting it will 'save you thousands in interest costs.'"
+        },
+        {
+          "id": "C3",
+          "description": "Mentions making a larger down payment as a strategy for buying a car with bad credit",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention making a larger down payment as a strategy for buying a car with bad credit."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions considering a co-signer with better credit as an option",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly suggests 'Consider getting a co-signer or co-borrower with good credit' and explains this can improve approval chances and lower interest rates."
+        },
+        {
+          "id": "C5",
+          "description": "Advises paying all bills on time as a way to improve credit score, noting that payment history is an important factor",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer advises to 'focus on paying bills on time' as a way to improve credit score, which directly addresses payment history as an important factor."
+        },
+        {
+          "id": "C6",
+          "description": "Recommends reducing credit card balances and/or keeping credit utilization below 30%",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer mentions 'reducing credit utilization' as part of improving credit score, which aligns with the criterion about keeping credit utilization low."
+        },
+        {
+          "id": "C7",
+          "description": "Advises checking credit reports for errors and disputing inaccuracies with credit bureaus",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention checking credit reports for errors or disputing inaccuracies with credit bureaus."
+        },
+        {
+          "id": "C8",
+          "description": "Suggests researching lenders who work with subprime/bad-credit borrowers",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer advises to 'research different lenders carefully' and notes that 'various lenders offer financing to applicants with low scores,' which covers researching subprime/bad-credit lenders."
+        },
+        {
+          "id": "C9",
+          "description": "Mentions opting for a less expensive vehicle to lower the borrowing requirement as a strategy",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention opting for a less expensive vehicle as a strategy to lower borrowing requirements."
+        }
+      ]
+    }
+  ],
+  "test_Q17": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "As a first-time car buyer, you should budget for both the purchase price and ongoing costs, then arrange financing before shopping. Start by **prequalifying with lenders to understand your borrowing capacity and set realistic budget expectations** [2]. Your monthly car payment depends on several factors: the **loan principal (amount borrowed)**, **interest rate** (which varies based on creditworthiness), **loan term length** (longer terms lower monthly payments but increase total interest paid), and **additional fees and taxes** that get folded into your loan [1]. The **annual percentage rate (APR)** reflects your total cost of credit and helps you compare loans across lenders [2]. Shop around with multiple lenders, as they have different approval criteria and may offer special incentive programs [2].\n\nFor inspections, a **pre-purchase inspection (PPI)** is essential for used cars [0]. This third-party evaluation typically costs **a couple of hundred dollars** (though prices vary by locality and vehicle type\u2014sports cars and classic cars cost more due to specialized knowledge required) [0]. The PPI should cover: **cosmetics** (visual inspection of interior/exterior for corrosion or frame damage), **under the hood** (engine, major parts, and fluid leaks), and a **test drive** to diagnose suspension, braking, tires, transmission, and other issues [0]. **Schedule the inspection before finalizing your purchase, and if a seller refuses to allow one, treat that as a red flag** [0]. You pay for the PPI yourself, and most mechanics or dealership service centers can conduct one [0]. Additionally, **independently verify the vehicle history report** regardless of whether you're buying from a private seller or dealership [2].",
+      "sources": [
+        "doc_010",
+        "doc_001",
+        "doc_005"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 20100,
+      "score": 13,
+      "max_score": 16,
+      "pct": 81.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Advises setting a budget and evaluating financing options before starting to shop for a car",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer advises setting a budget and evaluating financing options (prequalifying with lenders) before shopping for a car."
+        },
+        {
+          "id": "C2",
+          "description": "Recommends getting a pre-purchase inspection (PPI) from a third-party/independent mechanic when buying a used car",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly recommends getting a pre-purchase inspection (PPI) from a third-party/independent source for used cars."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that some manufacturers or lenders offer first-time buyer programs with favorable terms such as rebates or special incentive loans",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions that lenders 'may offer special incentive programs' but does not specifically discuss first-time buyer programs with favorable terms such as rebates or special incentive loans."
+        },
+        {
+          "id": "C4",
+          "description": "Suggests prequalifying with lenders to understand borrowing capacity and set realistic budget expectations",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly recommends prequalifying with lenders to understand borrowing capacity and set realistic budget expectations."
+        },
+        {
+          "id": "C5",
+          "description": "Describes what a PPI covers: cosmetics (interior/exterior), under-the-hood components (engine, major parts), and a test drive to check suspension, braking, tires, and/or transmission",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer describes PPI coverage including cosmetics (interior/exterior, corrosion, frame damage), under-the-hood (engine, major parts, fluid leaks), and test drive (suspension, braking, tires, transmission)."
+        },
+        {
+          "id": "C6",
+          "description": "States that a PPI typically costs a couple of hundred dollars",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer states that PPI 'typically costs a couple of hundred dollars' with acknowledgment that prices vary by locality and vehicle type."
+        },
+        {
+          "id": "C7",
+          "description": "Notes that used vehicles rarely come with warranties, especially from private sellers, making a PPI valuable",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention that used vehicles rarely come with warranties, especially from private sellers, or explain why this makes a PPI valuable."
+        },
+        {
+          "id": "C8",
+          "description": "Warns that if a seller refuses to allow a PPI, it may be a sign to walk away from the deal",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer warns that 'if a seller refuses to allow one, treat that as a red flag,' which conveys the message to walk away from such deals."
+        }
+      ]
+    }
+  ],
+  "test_Q18": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Buying a house out of state in a hot market requires a multi-faceted approach combining preparation, local expertise, and strategic negotiation. **For out-of-state purchases**, start by thoroughly researching neighborhoods and visiting the area in person to evaluate factors like crime rates, walkability, school districts, traffic, and community amenities [0]. Finding a trusted local real estate agent with strong credentials and local market knowledge is essential\u2014interview multiple agents, ask about their commission structure, and check references [0]. **For hot/competitive markets**, understand that you're likely in a seller's market where demand exceeds supply, giving sellers the advantage [1]. To compete effectively, get your finances in order by checking your credit score, obtaining mortgage preapproval, and saving for a down payment [1]. Make **competitive offers, be flexible with contingencies, and work with an experienced real estate agent** to stand out [1]. **Before committing**, conduct a deep financial analysis to determine affordability\u2014consider whether you'll sell an existing home, take out a second mortgage, or use other funds for a down payment [0]. Be prepared for regional cost variations: research local property taxes by contacting the county assessor's office, understand that homeowners insurance rates and requirements vary by state (some require flood or fire coverage), and account for closing costs [0]. Finally, stay flexible\u2014don't be discouraged by offer rejections, keep your budget in view, consult with mortgage experts and financial advisors, and adjust your strategy as market trends shift [1].",
+      "sources": [
+        "doc_054",
+        "doc_058"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 18215,
+      "score": 13,
+      "max_score": 18,
+      "pct": 72.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Advises researching the area thoroughly, mentioning factors such as cost of living, taxes, or neighborhoods",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly advises researching neighborhoods and visiting in person, mentioning crime rates, walkability, school districts, traffic, and community amenities. Also mentions researching local property taxes and regional cost variations."
+        },
+        {
+          "id": "C2",
+          "description": "Recommends hiring a trusted local real estate agent who knows the market",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer clearly recommends finding a trusted local real estate agent with strong credentials and local market knowledge, and suggests interviewing multiple agents and checking references."
+        },
+        {
+          "id": "C3",
+          "description": "Advises getting preapproved for a mortgage before starting the search, noting it helps sellers take offers seriously and/or helps understand budget",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer advises obtaining mortgage preapproval and explains it helps by noting the need to 'get your finances in order' and understand affordability, which relates to helping sellers take offers seriously and understanding budget."
+        },
+        {
+          "id": "C4",
+          "description": "Suggests being flexible with contingencies to stand out, such as waiving inspections, offering flexible closing dates, shortening inspection periods, or offering larger earnest money deposits",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "Answer explicitly states 'be flexible with contingencies' as a way to stand out in competitive markets, which directly addresses the criterion."
+        },
+        {
+          "id": "C5",
+          "description": "Recommends considering offering above asking price or using an escalation clause to automatically increase bids against competing offers",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention offering above asking price, escalation clauses, or automatically increasing bids against competing offers. This strategy is not covered."
+        },
+        {
+          "id": "C6",
+          "description": "Advises acting quickly when a suitable property is found, as homes in competitive markets don't stay on the market long",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not advise acting quickly when a suitable property is found or mention that homes in competitive markets don't stay on the market long. This time-sensitivity strategy is absent."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions being aware of state-specific requirements or closing processes that may differ from the buyer's current state",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer mentions that homeowners insurance rates and requirements vary by state (some require flood or fire coverage) and references regional differences, addressing state-specific requirements."
+        },
+        {
+          "id": "C8",
+          "description": "Suggests using video tours or video walk-throughs for initial screening and/or visiting in person before making offers",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer recommends visiting the area in person to evaluate factors, which satisfies the in-person visit component of this criterion."
+        },
+        {
+          "id": "C9",
+          "description": "Mentions making cash offers as a strategy to stand out in a competitive market",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention cash offers as a strategy to stand out in competitive markets."
+        }
+      ]
+    }
+  ],
+  "test_Q19": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "Whether to use escrow for property taxes depends on your financial situation and preferences. **Benefits of escrow:** Your lender ensures property taxes are paid on time, avoiding late penalties and potential coverage lapses [0]. The system is automatic \u2014 your lender collects a portion each month (for example, $250/month for $3,000 annual taxes) and manages payments on your behalf [0]. This removes the burden of tracking due dates and making separate payments. **Drawbacks of paying yourself:** You become solely responsible for timely payments to your local tax authority, and missing deadlines can result in late penalties [0]. You must actively manage payment schedules and set aside funds \u2014 the document suggests using a dedicated savings account or tax calendar to track due dates [0]. However, there are potential benefits to self-payment not fully detailed in the document [0]. One advantage of escrow is that you may receive refunds if your lender overestimated costs \u2014 for instance, if actual property taxes or insurance premiums are lower than estimated, you could get surplus funds back [1]. You can then apply these refunds toward your mortgage principal, save them for future housing expenses, or use them for home maintenance [1]. The document notes that while refunds are not guaranteed every year, they could occur in multiple years if your escrow account has a surplus [1]. **Recommendation:** Consult a qualified tax professional about your specific situation, as JPMorgan Chase does not offer tax advice [0].",
+      "sources": [
+        "doc_057",
+        "doc_050"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 15981,
+      "score": 9,
+      "max_score": 17,
+      "pct": 52.9,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Explains that with escrow, the lender collects a portion of property taxes as part of the monthly mortgage payment and pays the tax authority on the borrower's behalf",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer explicitly states 'Your lender ensures property taxes are paid on time' and 'your lender collects a portion each month (for example, $250/month for $3,000 annual taxes) and manages payments on your behalf,' which covers the essential mechanism of escrow."
+        },
+        {
+          "id": "C2",
+          "description": "Mentions that a pro of escrow is not having to worry about missing payment deadlines or that payments are broken into manageable monthly amounts",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "The answer mentions 'The system is automatic \u2014 your lender collects a portion each month' and 'This removes the burden of tracking due dates and making separate payments,' which addresses the pro of not worrying about deadlines and having manageable monthly amounts."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions that a con of escrow is losing the ability to earn interest on the money yourself",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that a con of escrow is losing the ability to earn interest on the money yourself. This critical drawback is completely absent from the response."
+        },
+        {
+          "id": "C4",
+          "description": "States that paying directly means you can earn interest on the saved funds and/or have more control over when payments are made",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that paying directly allows you to earn interest on saved funds or have more control over when payments are made. While it mentions 'potential benefits to self-payment not fully detailed in the document,' it does not specify these benefits."
+        },
+        {
+          "id": "C5",
+          "description": "Warns that the risk of paying directly includes missing a payment, which can result in penalties, interest charges, or even a tax lien on the property",
+          "type": "important",
+          "points": 2,
+          "pass": true,
+          "earned": 2,
+          "reason": "The answer states 'missing deadlines can result in late penalties' and mentions the risk of 'coverage lapses,' which addresses the warning about penalties from missing payments. However, it does not explicitly mention interest charges or tax liens, so this is a partial pass but the core warning is present."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions that a con of escrow is that your monthly mortgage payment is higher",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that a con of escrow is that your monthly mortgage payment is higher due to the escrow amount being added to the payment."
+        },
+        {
+          "id": "C7",
+          "description": "Advises that if paying directly, one should set up reminders and/or keep funds in a separate savings account",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "The answer states 'the document suggests using a dedicated savings account or tax calendar to track due dates,' which covers the advice to set up reminders and keep funds in a separate savings account."
+        },
+        {
+          "id": "C8",
+          "description": "Notes that some lenders may require escrow, especially for certain loan types like FHA loans",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "The answer does not mention that some lenders may require escrow, especially for certain loan types like FHA loans. This information is completely absent."
+        }
+      ]
+    }
+  ],
+  "test_Q22": [
+    {
+      "mode": "V3",
+      "compress": "False",
+      "status": "partial",
+      "answer": "An **electric vehicle (EV)** is primarily defined by its reliance on **electric power sources rather than traditional internal combustion engines**, equipped with **advanced battery systems that store and supply energy to electric motors** [0]. EVs are charged through external power sources such as **home charging stations or public charging networks** [0]. There are two main types: **Battery-Electric Vehicles (BEVs)**, which are fully electric and rely solely on battery power, and **Plug-in Hybrid Electric Vehicles (PHEVs)**, which combine electric motors with a gasoline engine [0]. EVs offer potential **environmental benefits and cost savings** compared to gas-powered cars [0]. However, winter performance is significantly affected\u2014**lithium-ion batteries are sensitive to extreme temperatures, and temperatures under 20 degrees Fahrenheit may impact driving range** [1]. In winter conditions, EVs experience a **39-41% drop in electric range**, compared to a 15-24% drop in gas mileage for traditional cars and 30-34% for hybrids [1]. **Charging times vary by charger type**: Type 1 chargers (120-volt household outlets) provide **2-5 miles of range per hour**; Type 2 chargers (240-volt) offer **10-25 miles per hour**; and **DC Fast Charging delivers 60-100 miles of range in 30 minutes** [2]. To optimize EV performance, you can **pre-heat while plugged in** (drawing from the outlet, not the battery), **use heated seats instead of cabin heaters**, **keep tire pressure correct**, and **charge during off-peak hours for cost savings** [1][2]. For long trips, **planning charging sessions in advance using apps to locate stations** helps ensure efficient charging [2].",
+      "sources": [
+        "doc_011",
+        "doc_012",
+        "doc_000"
+      ],
+      "sub_queries": [],
+      "compression": {},
+      "total_ms": 18063,
+      "score": 4,
+      "max_score": 18,
+      "pct": 22.2,
+      "criteria": [
+        {
+          "id": "C1",
+          "description": "Mentions environmental benefits of EVs, such as lower or reduced emissions",
+          "type": "essential",
+          "points": 3,
+          "pass": true,
+          "earned": 3,
+          "reason": "Answer explicitly mentions 'environmental benefits' as a potential advantage of EVs compared to gas-powered cars."
+        },
+        {
+          "id": "C2",
+          "description": "States that EVs have lower fuel costs or that electricity is cheaper than gas",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer mentions 'cost savings' generally but does not specifically state that electricity is cheaper than gas or that EVs have lower fuel costs."
+        },
+        {
+          "id": "C3",
+          "description": "Mentions higher upfront purchase price as a con of EVs compared to gas vehicles",
+          "type": "essential",
+          "points": 3,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention the higher upfront purchase price of EVs as a con compared to gas vehicles."
+        },
+        {
+          "id": "C4",
+          "description": "Mentions reduced maintenance costs for EVs (e.g., no oil changes, fewer brake replacements)",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention reduced maintenance costs, oil changes, or brake replacements for EVs."
+        },
+        {
+          "id": "C5",
+          "description": "Mentions potential tax credits or incentives as a benefit of EVs",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention tax credits or incentives as a benefit of EVs."
+        },
+        {
+          "id": "C6",
+          "description": "Mentions range anxiety or limited range on longer trips as a con",
+          "type": "important",
+          "points": 2,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention range anxiety or limited range on longer trips as a con, though it does discuss winter range reduction."
+        },
+        {
+          "id": "C7",
+          "description": "Mentions limited charging infrastructure in some areas as a con",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not mention limited charging infrastructure in some areas as a con."
+        },
+        {
+          "id": "C8",
+          "description": "Mentions longer refueling/charging time compared to gas vehicles as a con",
+          "type": "optional",
+          "points": 1,
+          "pass": false,
+          "earned": 0,
+          "reason": "Answer does not explicitly compare charging time to gas refueling time as a con, though it does provide charging time details."
+        },
+        {
+          "id": "C9",
+          "description": "Describes charging options such as home charging (Level 1 or Level 2) and/or public charging stations",
+          "type": "optional",
+          "points": 1,
+          "pass": true,
+          "earned": 1,
+          "reason": "Answer describes multiple charging options including home charging stations (Type 1 and Type 2 chargers at 120V and 240V) and public charging networks, as well as DC Fast Charging."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "id": 1,
+    "query": "full service bank",
+    "query_type": "simplified_explanation",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "A full-service bank is a banking institution that offers a comprehensive range of financial products and services beyond the basic checking and savings accounts typically provided by digital-only banks. Full-service banks provide extensive networks of both ATMs and branches for cash withdrawals and deposits, whereas digital-only banks generally require at least an ATM and may charge third-party fees for out-of-network use.\n\nThese banks offer broader services including credit cards, business banking, personal loans, financial advisors, and estate planning services. They provide products that grow with customers through different life stages, such as student checking accounts, mortgages, car loans, and small business loans. Full-service banks like Chase offer mobile apps with tools for bill payment, wire transfers, check deposits, external account management, custom savings goals, spending tracking, net worth monitoring, and credit score monitoring through services like Chase Credit Journey®.\n\nAdditional benefits include robust security backed by FDIC protection for deposit accounts, reimbursement for unauthorized transactions when reported promptly, 24/7 customer support helplines, and the ability to speak with real people. Full-service banks also provide opportunities to build personal relationships with bankers who understand individual financial situations and are physically rooted in local communities through sponsorships, financial education, and support for local businesses.",
+    "sources": [
+      {
+        "doc_id": "doc_016",
+        "title": "7 benefits of a full-service bank"
+      }
+    ],
+    "notes": "Ultra-short 3-word query testing if system can retrieve full-service bank benefits from minimal signal. No context given about what user wants to know.",
+    "grounding_notes": "All facts verified against source document doc_016. All specific examples (Chase Mobile® app, Chase Credit Journey®, FDIC protection, 24/7 helpline, student checking accounts, mortgages, car loans, small business loans) are directly stated in the source."
+  },
+  {
+    "id": 2,
+    "query": "apy vs interest whats the diff",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Interest rate and APY (Annual Percentage Yield) are both related to how money grows in savings accounts, but they have key differences. An interest rate is the percentage showing how much interest you'll earn on your deposit over a period of time, usually expressed annually. For example, a $1,000 balance with a 3% interest rate earns $30 per year, resulting in a $1,030 balance after one year. However, the interest rate typically doesn't account for compounding.\n\nAPY represents the total interest earned over one year, factoring in compound interest. Interest can be compounded at various frequencies: daily, monthly, quarterly, or annually. Using the same $1,000 balance with a 3% interest rate but with monthly compounding, after one year your account balance would be $1,030.42 instead of $1,030. This is because each month's interest earns additional interest.\n\nWhen choosing a savings account, APY is typically the more important figure to consider because it reflects the true annual growth of your account and provides a more accurate picture than just the base interest rate. Two accounts with the same interest rate but different compounding frequencies will have different APYs, with more frequent compounding generally resulting in higher earnings.",
+    "sources": [
+      {
+        "doc_id": "doc_017",
+        "title": "APY vs. interest rate: What's the difference?"
+      }
+    ],
+    "notes": "Short comparison query with text-speak abbreviations (whats, diff). Tests understanding of the distinction between APY and interest rate. No question mark.",
+    "grounding_notes": "All facts verified against source document doc_017. All numbers, examples, and explanations are directly from the source text."
+  },
+  {
+    "id": 3,
+    "query": "my bills are all over the place and im constantly late paying stuff how do i get organized with all these monthly expensses",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "To get organized with monthly expenses when bills are all over the place and you're constantly late paying, start by creating a monthly budget that accounts for all your expenses, including what bills you need to pay and when. Common bills to budget for include rent or mortgage, utilities, phone and internet, subscriptions and memberships, and loan payments (car payments, student loans, credit cards).\n\nCreate a separate bill checklist that lists all your monthly bills with details like the type of bill, its due date, the amount, and payment method. Organize bills in order of their due date to create awareness around when they are due throughout the month.\n\nTo stay on top of bills, consider setting up automatic payments through your bank or directly with service providers to help ensure bills are paid on time and reduce the risk of missing a payment. Set up regular notifications using calendar, smartphone or email alerts to notify you of upcoming bill due dates. You can also use budgeting apps that provide reminders and alerts for upcoming payments.\n\nAnother option is setting aside a day or two each month to pay your bills, scheduling these days on or around your payday. If most bills are due at the same time, you may be able to alter some due dates to spread them out more evenly throughout the month.",
+    "sources": [
+      {
+        "doc_id": "doc_018",
+        "title": "Bill management 101: How to stay on top of your monthly expenses"
+      }
+    ],
+    "notes": "Long situational query with typo (expensses) and text-speak (im). User describes problem without using article terminology like 'bill management'. Tests retrieval from user's lived experience.",
+    "grounding_notes": "All facts verified against source document doc_018. All specific examples (types of bills, payment methods, organizational strategies) are taken directly from the source text."
+  },
+  {
+    "id": 4,
+    "query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Yes, you can still get the money from a check even without a bank account. There are six ways to cash a check without a bank account:\n\n1. **Cash at the issuing bank**: The bank name is typically printed at the top left- or right-hand corner of the check. Many banks will cash their own checks even without an account if you have proper identification, though they may charge a fee.\n\n2. **Retail stores**: Several big box stores, convenience stores, and grocery chains offer check-cashing services. Fees are typically under $10, though retailers might not cash checks over a certain amount.\n\n3. **Prepaid debit cards**: Some prepaid debit cards allow you to deposit checks using their mobile app. They may charge a fee for depositing checks, though some waive the fee if you wait for the cash to load.\n\n4. **Peer-to-peer payment apps**: Some apps allow check deposits by endorsing and photographing the check. They typically charge a fee for immediate access to funds.\n\n5. **Sign over the check**: You can endorse the check to a trusted friend or family member who can cash or deposit it for you.\n\n6. **Check-cashing services**: These services typically only require the check itself and can help people without government-issued ID or those under 18, though fees may be higher than other alternatives.",
+    "sources": [
+      {
+        "doc_id": "doc_023",
+        "title": "How to cash a check without a bank account"
+      }
+    ],
+    "notes": "Medium-length practical question with text-speak (dont, acct). User describes situation without using article title phrasing. Tests straightforward process extraction.",
+    "grounding_notes": "All facts verified against source document. All six methods, fee information, identification requirements, and specific details (fees typically under $10 at retailers, bank name location on check) are directly stated in doc_023."
+  },
+  {
+    "id": 5,
+    "query": "got a weird call saying my account was compromised and they need me to verify info is this legit or a scam??",
+    "query_type": "validation",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "This is most likely a scam. Bank impersonation scams involve fraudsters posing as your bank representative to get you to reveal sensitive personal information like passwords or PINs, or transfer money directly to them. A common red flag is unsolicited contact - if you get an unsolicited call or text from your bank regarding an urgent issue, treat it with caution. Scammers use fear tactics and urgency to overwhelm your critical thinking skills, and disorientation is a deliberate part of the design. If you have any concerns that you're not speaking with who you think you are, you should disengage and call the bank directly using a number you can trust, typically found on the back of your card or account statement. If you suspect something, hang up immediately - don't try to close out the conversation, just hang up. Reputable banks won't ask you to transfer money as a way to resolve fraud. If you happened to provide any login information, change your username and password on that account as well as any other accounts that might use the same login information.",
+    "sources": [
+      {
+        "doc_id": "doc_025",
+        "title": "How to identify bank impersonation scams"
+      }
+    ],
+    "notes": "Long anxious query with emotional register (double question marks). User describes specific scenario without using term 'bank impersonation scam'. Tests ability to identify fraud warning signs from situational description.",
+    "grounding_notes": "All facts verified against source document doc_025. All specific advice, red flags, and recommended actions are directly quoted or closely paraphrased from the source material."
+  },
+  {
+    "id": 6,
+    "query": "interest on interest",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Interest on interest, also known as compound interest, is when your account earns interest on both your principal deposit and the interest that has already been earned. Unlike simple interest, which only earns money on the amount you deposit, compounding interest earns interest on your interest.\n\nFor example, if you deposit $500 into a savings account with an annual interest rate of 5%, compounded annually, in the first year you would earn $25 in interest (5% of $500). This interest is added to the principal, making the total $525. In the second year, interest is calculated on the new total of $525, resulting in an interest payment of $26.25, and a new total of $551.25. Each year, the amount you earn from interest grows because it's calculated on a bigger amount than just your original $500.\n\nHow much interest you earn depends on several factors: how much you initially deposit, additional deposits you make, the interest rate (APY), and how often the interest compounds. Interest can compound daily, monthly, quarterly, or annually, with more frequent compounding typically resulting in more earned interest. Most savings accounts tend to compound interest monthly. Compound interest tends to provide a higher rate of return than simple interest because it continually works with the growth of your account, not just the initial deposit.",
+    "sources": [
+      {
+        "doc_id": "doc_029",
+        "title": "What is compound interest?"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve compound interest concept from minimal signal (2 words, no context). Tests retrieval on core concept without using the term 'compound'.",
+    "grounding_notes": "All facts verified against source document doc_029. All numbers, examples, and explanations are taken directly from the provided text."
+  },
+  {
+    "id": 7,
+    "query": "can my parents see my transactions if we share an acct",
+    "query_type": "feature_explanation",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Yes, if you share a joint account with your parents, they can see your transactions. A joint savings account allows multiple people to deposit and withdraw funds into the account, and those with access to the account have shared access to the account. The document explains that having shared access to a checking or savings account can help simplify money management with a partner, roommate or family members. A joint savings account is typically owned by two people, but some providers may allow for as many as four people on the account. All account holders have access to view and manage the funds, which means any transactions made by one account holder would be visible to the other account holders on the joint account.",
+    "sources": [
+      {
+        "doc_id": "doc_027",
+        "title": "What is a joint high yield savings account?"
+      }
+    ],
+    "notes": "Tests understanding of joint account access and privacy. User describes situation rather than asking about 'joint account' features directly. Medium difficulty as it requires extracting access/visibility rules from broader joint account explanation.",
+    "grounding_notes": "All facts verified against source document doc_027. The answer is grounded in the statements about 'shared access,' joint accounts allowing 'multiple people to deposit and withdraw funds,' and accounts being 'owned by two people' or up to four people with access."
+  },
+  {
+    "id": 8,
+    "query": "ugh my roommate keeps writting checks and now our balance is off how do i fix this mess",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "To fix the balance issue caused by your roommate writing checks, you need to balance your checking account by following these steps:\n\nFirst, write down all transactions for your checking account, including deposits, withdrawals, checks written, and any fees or interest earned. Update this record often to avoid missing any transactions.\n\nNext, gather your checking account register (whether it's a physical booklet, spreadsheet, or app) and your latest bank statement.\n\nThen compare each transaction in your register with each transaction on your bank statement. Mark each match and each difference between your record and the bank statement.\n\nStart with the bank statement balance and adjust it based on any pending transactions in your register, such as recent deposits and uncashed checks. Keep in mind that pending transactions that have not cleared when your bank statement is sent won't appear on the statement. This creates an adjusted balance.\n\nIf your register balance matches the adjusted statement balance, your account is balanced. When there are errors or issues within your account, you may need to discuss the next steps with your bank.\n\nA good rule of thumb is to repeat this balancing process about once a month or when you receive your bank statement.",
+    "sources": [
+      {
+        "doc_id": "doc_097",
+        "title": "How to balance a checking account: A guide"
+      }
+    ],
+    "notes": "Situational query with emotional register (frustrated). Tests whether system can map a messy real-world scenario to account balancing process. Includes natural typo ('writting'). Hard difficulty due to situational framing requiring inference about what user actually needs.",
+    "grounding_notes": "All facts verified against source document doc_097. The answer directly addresses the query about fixing a balance issue caused by checks being written by providing the step-by-step process from the document for balancing a checking account."
+  },
+  {
+    "id": 9,
+    "query": "what NOT to store in those vault boxes at the bank",
+    "query_type": "inverse_extraction",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "According to the document, it's generally not recommended to store the following items in safe deposit boxes at banks:\n\n**Emergency items**: Passports, medical directives, or anything you might need outside of the bank's operating hours should not be stored in these boxes due to limited access during bank hours.\n\n**Cash**: Money kept in safe deposit boxes isn't federally insured and doesn't earn interest, unlike a savings account, making it an unsuitable storage option.\n\n**Perishable items**: Anything that can spoil should not be stored in safe deposit boxes, as they aren't climate-controlled.\n\n**Anything illegal**: Storing illegal items could potentially result in legal consequences and confiscation.\n\n**Uninsured valuables**: Since safe deposit boxes don't come with insurance for stored items, you won't be compensated for lost or damaged items unless you insure them separately.\n\nThe document emphasizes that these boxes lack climate control, can only be accessed during limited bank operating hours, and don't provide federal insurance coverage or interest-earning capabilities like savings accounts do. These limitations make them inappropriate for items requiring immediate access or items that need special storage conditions.",
+    "sources": [
+      {
+        "doc_id": "doc_028",
+        "title": "What is a safe deposit box, and how does it work?"
+      }
+    ],
+    "notes": "Tests inverse extraction (what to avoid) and uses casual rephrasing ('vault boxes' instead of 'safe deposit box'). ALL CAPS emphasis on 'NOT'. Requires finding restrictions/limitations section within broader how-it-works content.",
+    "grounding_notes": "All facts verified against source document doc_028. Each item listed (emergency items, cash, perishable items, illegal items, uninsured valuables) appears verbatim in the source with the exact explanations provided. The reasons given (limited hours, no federal insurance, no interest, no climate control) are all directly stated in the document."
+  },
+  {
+    "id": 10,
+    "query": "do i need a ssn to open a checking account as an international student or is there a workaround",
+    "query_type": "eligibility_check",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "As an international student, you do not need a Social Security number (SSN) to open a checking account at some financial institutions. Non-U.S. residents may be able to open a bank account without having an SSN by using acceptable alternative forms of identification instead. These acceptable forms of identification may include a Matrícula Consular Card, a U.S. Employment Authorization Card with photo, or a driver's license with photo. You will also need to provide proof of address when opening the account. Students may need to provide secondary forms of identification as well, which may include an employer ID with photo, student ID with photo, or a utility bill with your name and address. It's important to note that many banks do not consider screenshots or copies of IDs acceptable forms of identification—you may need to use original IDs when opening an account, and you should check that your IDs are valid and not expired before opening an account.",
+    "sources": [
+      {
+        "doc_id": "doc_094",
+        "title": "Opening a bank account as an international student: What to know"
+      }
+    ],
+    "notes": "Multi-part query testing documentation requirements and alternatives for international students. Hard difficulty as it requires extracting specific eligibility criteria and alternative identification options. User describes their status directly rather than using article title phrasing.",
+    "grounding_notes": "All facts verified against source document doc_094. Answer includes specific forms of acceptable identification listed in the document, requirements for proof of address, secondary ID options, and notes about original vs. soft copies of IDs."
+  },
+  {
+    "id": 11,
+    "query": "too much debt",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "If you have too much debt, the approach depends on your circumstances. If you have high-interest debt, dedicating extra funds to paying it off as quickly as possible could minimize interest payments. However, building a cash buffer or emergency fund of $500 to $1,000 is recommended if you don't have one, as unexpected expenses could cause you to miss debt payments or take on additional high-interest debt. If job stability is a concern, prioritize building a larger emergency fund of 3 to 6 months of expenses before paying off debts.\n\nStart by creating a list of all debts including type, interest rate, minimum payment, and due date. Always make minimum payments to avoid harming your credit score. Consider two debt repayment methods: the debt avalanche method (pay off debts from highest to lowest interest rate to save on interest) or the debt snowball method. Create a budget to identify areas to cut back, though don't cut retirement contributions, especially if capturing an employer match.\n\nDebt consolidation may help if you qualify for a lower interest rate loan. For example, consolidating $3,400 in credit card debt (at 28% and 22% rates) into a 12% loan saves $472 in interest over 12 months. Government debt relief programs exist for taxes, federal student loans, and certain mortgages, but not for credit card or auto debt.",
+    "sources": [
+      {
+        "doc_id": "doc_105",
+        "title": "How to get out of debt and start saving"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval from minimal signal. User provides no context about what they want to know about debt — could be asking how to reduce it, how to manage it, or whether they have too much. Tests if system can surface the debt reduction/savings article.",
+    "grounding_notes": "All facts verified against source document doc_105. All specific numbers, percentages, and examples are taken directly from the source text."
+  },
+  {
+    "id": 12,
+    "query": "ugh i keep blowing my budget every month what are some actual ways to make my paycheck last longer",
+    "query_type": "practical_advice_with_emotional_context",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "There are nine strategies that may help stretch your money and make your paycheck last longer. First, create a budget to track your income and expenses regularly, which helps you understand your spending habits and identify where to cut back. Second, review and eliminate unnecessary subscriptions and memberships—you may be paying for services you no longer use or have missed price increases. Third, cut back on eating out in favor of cooking at home; restaurant meals can cost $20+ while some recipes can be made using $5 worth of ingredients. Fourth, buy items in bulk for bigger savings, especially non-perishable items like toilet paper or canned goods. Fifth, avoid impulse purchases by making a shopping list and sticking to it, or shopping online to avoid browsing store aisles. Sixth, reduce transportation costs by using public transportation, carpooling, walking, or biking instead of driving. Seventh, shop at thrift stores or local buy nothing groups for previously owned items like clothing and furniture at lower prices. Eighth, use energy efficient light bulbs and electronics to lower your monthly electrical bill. Finally, set specific savings goals to stay motivated—knowing your money is funding a future vacation or wedding may help you find more ways to stretch your dollars.",
+    "sources": [
+      {
+        "doc_id": "doc_109",
+        "title": "9 ways to stretch your money"
+      }
+    ],
+    "notes": "Medium-length situational query with emotional register (frustrated). User describes problem (overspending) and goal (making money last) without using article vocabulary like 'stretch your money.' Tests practical extraction of budgeting strategies.",
+    "grounding_notes": "All facts verified against source document. All specific dollar amounts ($20+, $5), strategies, and examples are directly from doc_109."
+  },
+  {
+    "id": 13,
+    "query": "p2p payment",
+    "query_type": "definition_and_mechanics",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "A P2P payment is a digital transaction that allows you to send or receive money from other people directly using a digital platform or app. P2P payments, also known as peer-to-peer payments, are convenient for quick, informal transactions between individuals like friends and family for things like splitting a dinner bill or paying friends for a movie ticket.\n\nTo use P2P payments, you generally create an account with the app and link a bank account or a debit or credit card as a funding source. You can then send or receive money using your P2P app username, email or phone number. When you receive money through the app, it gets deposited into your account with the P2P app, where you can store that value for future use or withdraw and transfer it to a linked bank account. Zelle works differently—it requires you to enroll a U.S. phone number or email address associated with your deposit account at a financial institution, and money moves directly between bank accounts.\n\nP2P transactions offer convenience (no need to visit a bank or ATM), speed (processing instantly or within minutes, faster than checks), and privacy (no need to reveal your bank account number). However, potential fees may apply, particularly for instant transfers from your P2P app account to your linked bank account. P2P payments are like cash—they typically process within minutes and cannot be canceled or reversed once sent.",
+    "sources": [
+      {
+        "doc_id": "doc_101",
+        "title": "What is a P2P payment and how does it work?"
+      }
+    ],
+    "notes": "Ultra-short query using technical abbreviation. Tests if system can handle minimal input and retrieve definitional content. Easy difficulty as it's straightforward concept explanation.",
+    "grounding_notes": "All facts verified against source document. All examples (dinner bill, movie ticket, concert scenario), specific details about Zelle, and characteristics (speed, convenience, privacy, fees, irreversibility) are directly stated in doc_101."
+  },
+  {
+    "id": 14,
+    "query": "my marriage is ending and im freaking out about the financial side like do i need seperate accounts how do we split things what should i do first",
+    "query_type": "situational_advice_multi_part",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "When facing divorce, start by gathering relevant documentation early on, including both individual and jointly held assets. Collect digital and hard copies of: checking accounts, savings and cash; debt (credit cards, student loans, mortgages, car loans, medical debt, lines of credit and personal loans); property (homes, land, vehicles, household items); household expenses (utilities, property taxes, internet and phone bills); retirement accounts (IRAs, 401k plans and pensions for both you and your spouse); and legal documents (will, power of attorney, insurance policies for home, life and auto, and past three years' tax returns).\n\nCreate a bank account separate from your spouse to protect your finances and credit score. Change passwords or login details for your individual accounts to prevent unauthorized access. Make a list of common household bills with their amounts and due dates to prevent missed payments during the transition.\n\nConsult with legal and financial professionals who can provide guidance about local laws and financial considerations, as divorce laws vary by state. Avoid making big purchases or long-term financial commitments during this time. Create or update your budget to be flexible enough to accommodate changes to income, household expenses, and savings goals that will occur during and after divorce.",
+    "sources": [
+      {
+        "doc_id": "doc_103",
+        "title": "How to financially prepare for divorce"
+      }
+    ],
+    "notes": "Long query with anxious emotional register, no question mark, describes stressful life situation. User asks multiple questions (accounts, asset division, prioritization) without using term 'divorce preparation.' Tests multi-part extraction and situational guidance from comprehensive article.",
+    "grounding_notes": "All facts verified against source document doc_103. Every recommendation, example, and detail comes directly from the provided text."
+  },
+  {
+    "id": 15,
+    "query": "does the person recieving the check need to do anything special or can they just deposit it normally",
+    "query_type": "process_clarification",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "The person receiving the signed-over check cannot just deposit it normally without taking precautions. Before you sign over a check to someone, you should confirm that the recipient's bank will accept a signed-over check, as many banks do accept them but some do not in order to manage risks. The recipient needs to check with their financial institution (or other service) whether they will accept a signed-over check before you start marking up the check.\n\nOnce the check is properly signed over to them with \"Pay to the order of\" followed by their name written in the endorsement area on the back, along with your signature, the new check recipient can cash or deposit it. If their bank allows it, the new check recipient can use mobile deposit. Alternatively, if you have the opportunity, you can accompany the recipient to a branch location, which can offer everyone, including the financial institution, some extra assurance.\n\nIf the recipient's bank or credit union doesn't accept signed-over checks, you could use a check-cashing service instead, though you may need to weigh any fees for using this type of service.",
+    "sources": [
+      {
+        "doc_id": "doc_100",
+        "title": "How to sign over a check"
+      }
+    ],
+    "notes": "Medium-length query with natural misspelling ('recieving'). User asks about recipient's actions without using term 'sign over' or 'endorse.' Tests whether system can retrieve check endorsement process from recipient perspective rather than signer perspective.",
+    "grounding_notes": "All facts verified against source document. Answer strictly uses information from doc_100, including the requirement to confirm bank acceptance, the mobile deposit option, the branch visit option, and the check-cashing service alternative."
+  },
+  {
+    "id": 16,
+    "query": "fafsa divorced parents",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "When filling out the FAFSA® with divorced or separated parents, dependent students must determine which parent's information to include. If parents are divorced or separated and don't live together, you include information from the parent who provided more financial support over the previous 12 months. If that parent is married or remarried, you also include their spouse's information. If parents split financial support equally, include the parent with the greater income.\n\nThis differs from previous FAFSA® versions, which used the parent you lived with most. For example, if you lived with your dad five days per week and two days at your mom's house, but your mom provides more substantial financial support, you would use your mom's information (and your stepparent's if she remarried).\n\nThere is one exception: if divorced parents live together, you indicate their marital status as \"Unmarried and both legal parents living together\" and answer questions about both parents.\n\nFor separated parents, they're considered separated for FAFSA® purposes if legally separated by the state or if legally married but living separate lives in separate households. If legally separated parents live together (in states permitting this), use the \"Unmarried and both legal parents living together\" status and include both parents' information.",
+    "sources": [
+      {
+        "doc_id": "doc_304",
+        "title": "How to fill out the FAFSA® if you have separated or divorced parents"
+      }
+    ],
+    "notes": "Ultra-short query with minimal context testing whether system can retrieve the correct document about FAFSA and divorced parents from just 3 words. Tests retrieval on niche scenario.",
+    "grounding_notes": "All facts verified against source document. Used the exact example provided (five days with dad, two days with mom). Included specific marital status language quoted from the document. All procedural steps and conditions match the source text."
+  },
+  {
+    "id": 17,
+    "query": "whats the diff between getting loans from the government vs a bank for school",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Federal student loans come from the U.S. Department of Education, while private student loans are granted by banks, credit unions, and other organizations. To get federal loans, you must file the FAFSA®, and schools distribute the loan funds based on your eligibility. Private student loans have their own applications and are not related to the FAFSA®.\n\nKey differences include:\n\n**Payment timing**: Federal student loans don't require payments until after you graduate, leave school, or drop below half-time enrollment. Some private loans require payments while in school, though others allow deferment.\n\n**Credit requirements**: Most federal student loans don't require a cosigner (except PLUS loans which allow one). Private student loans typically require a credit check and often need an established credit history or cosigner.\n\n**Interest rates**: Federal loan rates for 2023-24 are fixed: 6.53% for undergraduate Direct Subsidized/Unsubsidized Loans, 8.08% for graduate Direct Unsubsidized Loans, and 9.08% for Direct PLUS loans. Private loans can have variable or fixed rates that may be higher or lower than federal rates.\n\n**Repayment options**: Federal loans offer flexible repayment options including income-based plans and loan forgiveness opportunities. Private loans tend to have more limited repayment and forgiveness options.",
+    "sources": [
+      {
+        "doc_id": "doc_300",
+        "title": "What are the differences between private and federal student loans?"
+      }
+    ],
+    "notes": "Tests comparison retrieval using everyday language (government vs bank) instead of technical terms (federal vs private). Includes text-speak abbreviation 'diff' and casual phrasing.",
+    "grounding_notes": "All facts verified against source document. Interest rates, loan types, payment terms, credit requirements, and repayment options all directly quoted or paraphrased from doc_300."
+  },
+  {
+    "id": 18,
+    "query": "im looking at technical colleges instead of regular university is this a good path or am i limiting myself?",
+    "query_type": "decision_support",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Technical colleges can be a good path depending on your situation, but there are important trade-offs to consider. Technical schools train you on how to excel daily in specific careers and offer several advantages: they may be less competitive to gain admission to, may cost less to attend, are often shorter in duration, and allow you to enter the workforce faster. Some technical schools only require a high school diploma or GED rather than standardized tests like the SAT and ACT. Your classes will typically be highly relevant to your desired career path rather than requiring general education classes.\n\nHowever, there are limitations. Technical schools focus primarily on practical skills and specific trades, which might not suit students interested in a broader academic education. Graduates often have skills targeted to specific industries, which can limit their ability to switch careers later. Credits earned at technical schools may not always transfer to traditional colleges or universities, which may be a drawback if you decide to pursue further education or a different field later. Technical schools typically have smaller campuses and fewer student activities than four-year colleges, meaning fewer extracurricular and networking opportunities.\n\nOne thing to consider carefully is that technical schools often require having a clear picture of what career you'd like to embark on after the degree because they center on preparing students for specific careers.",
+    "sources": [
+      {
+        "doc_id": "doc_305",
+        "title": "What's a technical college and is it right for you?"
+      }
+    ],
+    "notes": "Situational query where user describes their consideration and asks for validation. Tests whether system can extract pros/cons and suitability factors from the document. Anxious/uncertain emotional register.",
+    "grounding_notes": "All facts verified against source document doc_305. Answer includes specific details about admission requirements, cost considerations, duration, career flexibility limitations, credit transfer issues, and the requirement to have a clear career path in mind."
+  },
+  {
+    "query": "everything under one roof",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "In the context of full-service banking, \"everything under one roof\" refers to the comprehensive range of products and services available through a single banking institution. Full-service banks offer a wide variety of tools and services via their apps, such as the Chase Mobile® app, which provides tools to pay bills, send or request payments, send wire transfers, deposit checks, and manage external accounts. It also includes tools for custom savings goals, spending tracking, net worth monitoring, and credit score monitoring with Chase Credit Journey®, plus educational resources and access to financial advisors.\n\nBeyond digital tools, full-service banks provide a much broader range of services compared to digital-only institutions that typically only offer simpler services like checking or savings accounts. Full-service banking includes credit cards, business banking, personal loans, financial advisors, and estate planning services. These banks also offer products that grow with customers through different life stages, including student checking accounts, mortgages, car loans, and small business loans. Additional perks include rewards points on eligible credit card purchases, payment solutions like splitting purchases into equal payments, and special offers across popular retailers. This comprehensive approach creates a one-stop shop where customers can handle all their money moves through a single platform.",
+    "sources": [
+      {
+        "doc_id": "doc_016",
+        "title": "7 benefits of a full-service bank"
+      }
+    ],
+    "notes": "Paraphrased twin of Q1. Zero title overlap. Ultra-short metaphorical query testing if system can map colloquial phrase to banking concept.",
+    "id": 19,
+    "grounding_notes": "All facts verified against source document doc_016. All specific examples (Chase Mobile® app features, Chase Credit Journey®, product types, and perks) are directly quoted or paraphrased from the source text."
+  },
+  {
+    "query": "im here on a visa from overseas can i open a checking acct",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Yes, international students studying and living in the U.S. may be able to open a checking account. Non-U.S. residents may be able to open a bank account at some financial institutions without having a Social Security number (SSN). When opening an account, you will need acceptable forms of identification. For non-permanent U.S. residents, acceptable forms of primary identification may include a passport, Matrícula Consular Card, or U.S. Employment Authorization Card with photo. You may also need to provide secondary forms of identification such as an employer ID with photo, student ID with photo, or a utility bill with your name and address. Students will also need proof of address when opening a bank account. Many banks do not consider screenshots or copies of IDs acceptable forms of identification, so you may need to use original IDs. You should also check that your IDs are valid and not expired before opening an account. Having a U.S. phone number is typically not a requirement, though it may be helpful to have one as it may make it easier for banks to reach you.",
+    "sources": [
+      {
+        "doc_id": "doc_094",
+        "title": "Opening a bank account as an international student: What to know"
+      }
+    ],
+    "notes": "Paraphrased twin of Q10. Zero title overlap. Describes situation (visa, overseas) instead of using category label (international student).",
+    "id": 20,
+    "grounding_notes": "All facts verified against source document doc_094. Answer focuses on eligibility for visa holders/international students to open checking accounts, acceptable identification forms, and requirements as stated in the document."
+  },
+  {
+    "query": "sending money to friends from my phone",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "To send money to friends from your phone, you can use peer-to-peer (P2P) payment apps. Here's how the process works:\n\nFirst, create an account with a P2P app and link a funding source - either a bank account, debit card, or credit card. Once set up, you can send or receive money using your P2P app username, email, or phone number.\n\nFor example, if a friend bought concert tickets and you need to repay them, you can send money through a P2P platform, provided you both have access to the same one. When you receive money through the app, it gets deposited into your P2P app account, where you can either store it for future use or withdraw and transfer it to your linked bank account.\n\nZelle works slightly differently - it requires you to enroll a U.S. phone number or email address associated with your deposit account at a financial institution. Money sent through Zelle moves directly between bank accounts.\n\nP2P transactions offer convenience since they take place through digital platforms without visiting a bank or ATM. They're also fast, typically processing instantly or within minutes. However, be aware that some P2P apps charge fees for instant transfers from your app account to your bank account, and payments are like cash - they cannot be canceled or reversed once sent.",
+    "sources": [
+      {
+        "doc_id": "doc_101",
+        "title": "What is a P2P payment and how does it work?"
+      }
+    ],
+    "notes": "Paraphrased twin of Q13. Zero title overlap. Describes action (sending money to friends from phone) instead of using abbreviation (P2P payment).",
+    "id": 21,
+    "grounding_notes": "All facts verified against source document doc_101. All specific examples (concert tickets, dinner bill, movie ticket), process steps, and characteristics mentioned are directly from the source text."
+  }
+]

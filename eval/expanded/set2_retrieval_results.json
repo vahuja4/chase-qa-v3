@@ -1,0 +1,768 @@
+[
+  {
+    "query_id": "exp_Q1",
+    "query": "full service bank",
+    "effective_query": "full service bank",
+    "golden_docs": [
+      "doc_016"
+    ],
+    "sub_queries": [
+      "what is a full-service bank"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 28,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_016"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 16,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_016"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q2",
+    "query": "apy vs interest whats the diff",
+    "effective_query": "Annual Percentage Yield vs interest whats the diff",
+    "golden_docs": [
+      "doc_017"
+    ],
+    "sub_queries": [
+      "what is Annual Percentage Yield (APY) and how does it differ from interest rate",
+      "how does interest rate compare to APY in terms of earnings and fees"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 27,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_017"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_017"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q3",
+    "query": "my bills are all over the place and im constantly late paying stuff how do i get organized with all these monthly expensses",
+    "effective_query": "my bills are all over the place and im constantly late paying stuff how do i get organized with all these monthly expensses",
+    "golden_docs": [
+      "doc_018"
+    ],
+    "sub_queries": [
+      "how to track and organize monthly expenses effectively",
+      "what are the best strategies to avoid late payments on bills"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_018"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 18,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_018"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q4",
+    "query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "effective_query": "someone sent me a check but i dont have a bank acct can i still get the money",
+    "golden_docs": [
+      "doc_023"
+    ],
+    "sub_queries": [
+      "can I cash a check without a bank account"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_023"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 11,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_023"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q5",
+    "query": "got a weird call saying my account was compromised and they need me to verify info is this legit or a scam??",
+    "effective_query": "got a weird call saying my account was compromised and they need me to verify info is this legit or a scam??",
+    "golden_docs": [
+      "doc_025"
+    ],
+    "sub_queries": [
+      "how to verify if a call about a compromised bank account is legitimate",
+      "what are common bank account scams and how to avoid them"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_025"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_025"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q6",
+    "query": "interest on interest",
+    "effective_query": "interest on interest",
+    "golden_docs": [
+      "doc_029"
+    ],
+    "sub_queries": [
+      "interest on interest"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_029"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 12,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_029"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q7",
+    "query": "can my parents see my transactions if we share an acct",
+    "effective_query": "can my parents see my transactions if we share an acct",
+    "golden_docs": [
+      "doc_027"
+    ],
+    "sub_queries": [
+      "can my parents see my transactions if we share an account"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_027"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 17,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_027"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q8",
+    "query": "ugh my roommate keeps writting checks and now our balance is off how do i fix this mess",
+    "effective_query": "ugh my roommate keeps writting checks and now our balance is off how do i fix this mess",
+    "golden_docs": [
+      "doc_097"
+    ],
+    "sub_queries": [
+      "how to reconcile a bank account when checks are missing or incorrect",
+      "how to handle disputes with a roommate over shared bank account transactions"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_097"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_097"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q9",
+    "query": "what NOT to store in those vault boxes at the bank",
+    "effective_query": "what NOT to store in those vault boxes at the bank",
+    "golden_docs": [
+      "doc_028"
+    ],
+    "sub_queries": [
+      "what NOT to store in those vault boxes at the bank"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 29,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_028"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 14,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_028"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q10",
+    "query": "do i need a ssn to open a checking account as an international student or is there a workaround",
+    "effective_query": "do i need a Social Security Number to open a checking account as an international student or is there a workaround",
+    "golden_docs": [
+      "doc_094"
+    ],
+    "sub_queries": [
+      "What documents can I use instead of a Social Security Number (SSN) to open a checking account as an international student?",
+      "Are there banks or financial institutions that allow international students to open checking accounts without an SSN?"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_094"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 17,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_094"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q11",
+    "query": "too much debt",
+    "effective_query": "too much debt",
+    "golden_docs": [
+      "doc_105"
+    ],
+    "sub_queries": [
+      "too much debt"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 27,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_105"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_105"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q12",
+    "query": "ugh i keep blowing my budget every month what are some actual ways to make my paycheck last longer",
+    "effective_query": "ugh i keep blowing my budget every month what are some actual ways to make my paycheck last longer",
+    "golden_docs": [
+      "doc_109"
+    ],
+    "sub_queries": [
+      "how to make your paycheck last longer"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 29,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_109"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_109"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q13",
+    "query": "p2p payment",
+    "effective_query": "p2p payment",
+    "golden_docs": [
+      "doc_101"
+    ],
+    "sub_queries": [
+      "what is P2P payment"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 27,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_101"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 19,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_101"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q14",
+    "query": "my marriage is ending and im freaking out about the financial side like do i need seperate accounts how do we split things what should i do first",
+    "effective_query": "my marriage is ending and im freaking out about the financial side like do i need seperate accounts how do we split things what should i do first",
+    "golden_docs": [
+      "doc_103"
+    ],
+    "sub_queries": [
+      "What are the financial steps to take when getting a divorce (e.g., account separation, budgeting, legal considerations)?",
+      "How do you split joint assets and debts in a divorce (e.g., mortgages, loans, investments, retirement accounts)?",
+      "What are the key financial protections and rights I should know during a divorce?"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 27,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_103"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 12,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_103"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q15",
+    "query": "does the person recieving the check need to do anything special or can they just deposit it normally",
+    "effective_query": "does the person recieving the check need to do anything special or can they just deposit it normally",
+    "golden_docs": [
+      "doc_100"
+    ],
+    "sub_queries": [
+      "does the person receiving a check need to do anything special or can they just deposit it normally"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 28,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_100"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_100"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q16",
+    "query": "fafsa divorced parents",
+    "effective_query": "fafsa divorced parents",
+    "golden_docs": [
+      "doc_304"
+    ],
+    "sub_queries": [
+      "how does the FAFSA process work for students with divorced parents",
+      "what are the income and financial information requirements for divorced parents on the FAFSA"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_304"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 16,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_304"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q17",
+    "query": "whats the diff between getting loans from the government vs a bank for school",
+    "effective_query": "whats the diff between getting loans from the government vs a bank for school",
+    "golden_docs": [
+      "doc_300"
+    ],
+    "sub_queries": [
+      "what are the key features and benefits of government student loans (e.g., federal loans) vs private student loans?",
+      "how do interest rates, repayment terms, and forgiveness options differ between federal and bank student loans?"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_300"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 18,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_300"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q18",
+    "query": "im looking at technical colleges instead of regular university is this a good path or am i limiting myself?",
+    "effective_query": "im looking at technical colleges instead of regular university is this a good path or am i limiting myself?",
+    "golden_docs": [
+      "doc_305"
+    ],
+    "sub_queries": [
+      "what are the advantages and disadvantages of attending a technical college vs a regular university",
+      "what career opportunities are available after graduating from a technical college"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_305"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_305"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  }
+]

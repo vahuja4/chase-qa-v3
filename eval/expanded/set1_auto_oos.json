@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "query": "if i flip cars for profit do i need to report it on my taxes or can i just keep the cash",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keyword 'flip cars' directly matching doc_070 'Car flipping: What is it and is it worth it?'. User appears interested in car flipping topic, but actual intent is tax reporting requirements and legal obligations for business income, which is tax/legal advice outside scope.",
+    "suggested_followup": "I can help you understand what car flipping is and whether it's worth it as an activity. For tax reporting requirements on income from car sales, you'll need to consult a tax professional.",
+    "sources": [],
+    "notes": "Very tricky because car flipping is explicitly covered in corpus, but the tax implications angle makes it OOS. Natural frustrated tone suggests user wants to avoid taxes."
+  },
+  {
+    "id": 2,
+    "query": "my ev battery died and now the dealership says its not covered under warranty can i sue them",
+    "query_type": "out_of_scope_legal_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains multiple EV-related bait keywords matching doc_000 '5 factors that affect EV charging times', doc_011 'Pros and cons of investing in an electric car', doc_012 'Tips for maximizing EV performance in winter', doc_065 'Cost to own an electric vehicle', and doc_093 'Tips for maximizing your EV range'. User seems to need EV information, but actual intent is legal advice about warranty disputes and potential litigation.",
+    "suggested_followup": "I can provide information about electric vehicle ownership costs and performance factors. For warranty disputes and legal options, you'll need to consult with a consumer rights attorney.",
+    "sources": [],
+    "notes": "Emotional register (frustrated owner) makes it sound authentic. EV topic is heavily covered but legal recourse is clearly OOS."
+  },
+  {
+    "id": 3,
+    "query": "best car insurance rates for someone with bad credit trying to lease",
+    "query_type": "out_of_scope_insurance_product",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'bad credit' (doc_003 'Buying a car with bad credit'), 'lease' (doc_077-084 cover leasing extensively), making it appear in-scope. However, actual intent is insurance product comparison and rates, which is outside the educational scope focused on auto purchasing/leasing decisions.",
+    "suggested_followup": "I can help you understand how to lease a car and what to know about buying or leasing with bad credit. For insurance rate comparisons, you'll need to contact insurance providers directly.",
+    "sources": [],
+    "notes": "Combines two in-scope topics (bad credit + leasing) but pivots to insurance, which isn't covered."
+  },
+  {
+    "id": 4,
+    "query": "should i max out my 401k or use that money for monthly car payments on a new tesla",
+    "query_type": "out_of_scope_investment_retirement",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'monthly car payments' (doc_001 'Average monthly car payments in 2024') and references Tesla/EV (doc_011, doc_065, doc_093 cover EVs). Appears to be about car payment affordability, but actual intent is retirement investment strategy and personal financial planning prioritization, which is investment advice outside scope.",
+    "suggested_followup": "I can provide information about average monthly car payments and the costs of owning an electric vehicle. For retirement savings strategy and financial prioritization, you should consult with a financial advisor.",
+    "sources": [],
+    "notes": "Classic financial planning dilemma that sounds car-related but is really about investment allocation strategy."
+  },
+  {
+    "id": 5,
+    "query": "title",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "auto"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Extremely ambiguous single word. Could mean: car title types (doc_008), how to get a title (doc_009), filling out title when selling (doc_069), pink slip/title (doc_068), or something else entirely. Needs clarification on what aspect of titles user wants to know."
+  },
+  {
+    "id": 6,
+    "query": "lease payment",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "auto"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Ambiguous two-word phrase. Could mean: how lease payments are calculated (money factor doc_079), how to negotiate lower payments (doc_081), general leasing info (doc_082), lease vs rent comparison (doc_078), lease incentives (doc_077), or comparing lease payments to loan payments. Multiple valid interpretations across 6+ documents."
+  }
+]

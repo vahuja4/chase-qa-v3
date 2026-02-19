@@ -1,0 +1,1070 @@
+[
+  {
+    "id": 1,
+    "query": "if i finance a new car this month will it mess up my chances of getting approved for a house loan in like 3 months",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "Yes, financing a new car this month could negatively impact your chances of getting approved for a house loan in 3 months. A car loan will raise your debt-to-income ratio (DTI) by adding monthly payments to your debt obligations. Many lenders use a maximum debt-to-income threshold of 43 percent to assess mortgage eligibility, and going beyond this number can result in denial of a mortgage request. Additionally, a recent car loan implies one or more recent hard inquiries into your credit, which can lower your credit score. This may be relatively minor and temporary, but depending on the timing, it may be enough to affect your mortgage approval. Lenders look at DTI to assess your financial health and creditworthiness - if a large chunk of your income goes toward paying down debt, your DTI is high, and lenders typically want to see that your DTI is low. However, buying a car before buying a house can still be viable if your debt-to-income ratio is low enough or if you aren't getting a mortgage for some time and can use the car loan to build up your credit.",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      },
+      {
+        "doc_id": "doc_267",
+        "title": "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+      }
+    ],
+    "notes": "Tests understanding that car loan adds monthly payment → increases DTI → impacts mortgage qualification. Requires doc_002 for timing/sequencing considerations and doc_267 for DTI mechanics and thresholds.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about the 43% DTI threshold, hard inquiries, timing impact, and viable conditions all come directly from doc_002. DTI definition and lender assessment criteria come from doc_267."
+  },
+  {
+    "id": 2,
+    "query": "my scores around 580 is that good enough to get a mortgage or do i need to bring it up first",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "golden_answer": "A 580 credit score is considered fair by FICO and subprime by VantageScore, placing it toward the lower end of the credit score range. For mortgage purposes, a 580 score can qualify you for an FHA loan if you're paying 3.5% down. However, conventional loans typically require a minimum credit score of around 620, though exceptions occasionally apply.\n\nWith a 580 score, lenders may view you as a higher risk, potentially leading to less favorable terms such as higher interest rates or stricter approval requirements. If you have a co-borrower, co-signer, or joint mortgage with someone with a higher credit score, it may be possible to qualify for a conventional loan.\n\nTo improve your chances of better mortgage terms, you could work on raising your credit score by: making payments on time (as payment history is an important factor), lowering your credit utilization ratio to 30% or below by paying down existing debts, reviewing your credit reports for errors, avoiding applying for new credit unless necessary, and considering keeping old credit accounts open to lengthen your average account age. Although a higher credit score doesn't guarantee a certain interest rate, higher credit scores can correlate with more competitive interest rates.",
+    "sources": [
+      {
+        "doc_id": "doc_202",
+        "title": "What's the minimum credit score needed to buy a house?"
+      },
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Requires doc_202 for loan type minimums (FHA vs conventional) and doc_034 to contextualize what 580 means, limitations, and improvement strategies. Tests whether user qualifies and what options exist.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about 580 score qualifying for FHA loans with 3.5% down from doc_202, credit score characterization and improvement tips from both documents, conventional loan requirements and co-borrower options from doc_202."
+  },
+  {
+    "id": 3,
+    "query": "im putting down 5% on a house do i have to pay that extra insurance forever or can i get rid of it eventually",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "With a 5% down payment on a conventional loan, you will need to pay private mortgage insurance (PMI), but you can get rid of it eventually. PMI is typically required when your down payment is less than 20% or your loan-to-value (LTV) ratio is over 80%. You can request PMI cancellation once you reach 20% equity in your home. Additionally, your lender may be required to cancel PMI once your mortgage balance reaches 78% of the original home value (22% equity). To reach 20% equity faster and pay off PMI early, you can make extra payments towards your mortgage principal. However, if you take out an FHA loan instead (which requires as little as 3.5% down), the mortgage insurance premium (MIP) works differently - the annual MIP may not be cancelled and is for the life of the loan or 11 years depending on the term of the loan. So with a conventional loan and PMI, yes, you can eventually eliminate the insurance payment, but with an FHA loan and MIP, you typically cannot.",
+    "sources": [
+      {
+        "doc_id": "doc_252",
+        "title": "FHA loan: requirements, limits and how to qualify"
+      },
+      {
+        "doc_id": "doc_171",
+        "title": "The 20% myth: What you really need for your down payment"
+      },
+      {
+        "doc_id": "doc_250",
+        "title": "PMI: A guide to private mortgage insurance"
+      }
+    ],
+    "notes": "Tests understanding of FHA MIP (permanent with <10% down) vs conventional PMI (removable at 20% equity). Requires doc_252 for FHA rules, doc_171 for down payment context, doc_250 for PMI removal mechanics.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about PMI cancellation at 20% equity and 78% LTV from doc_250. Information about FHA MIP being for life of loan or 11 years from doc_252. Information about conventional loans requiring PMI with less than 20% down from doc_171 and doc_250."
+  },
+  {
+    "id": 4,
+    "query": "theres 4 other offers on the house i want what can i do to make mine stand out without going way over asking",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When facing 4 other offers on a house, there are several ways to make your offer stand out without going way over asking price. First, having your documents in order is crucial—particularly a mortgage preapproval letter, which is a lender's detailed summary based on a hard credit inquiry and official financial documents like W2 forms and employment verification. This shows the seller your offer is serious and your lender is prepared to give you the mortgage listed. Second, you could consider an all-cash offer if possible, as sellers find these more desirable because they don't have to worry about financing falling through. Third, you might drop certain contingencies from your offer, though you should consult a real estate professional before waiving any to ensure you're making a safe purchase. Fourth, writing a personal letter to the seller attached to your offer adds a unique and personal touch—some buyers mention why they'd still be a good candidate for the home. While increasing your offer is typically the most direct means of winning a bidding war, these other strategies can make your offer competitive without jeopardizing your financial safety.",
+    "sources": [
+      {
+        "doc_id": "doc_201",
+        "title": "Mortgage preapproval: What is it and how do you get one?"
+      },
+      {
+        "doc_id": "doc_217",
+        "title": "How to navigate bidding wars as a homebuyer"
+      }
+    ],
+    "notes": "Requires doc_201 to understand preapproval strength and doc_217 for competitive offer strategies beyond price. Tests synthesis of preparation step + execution tactics.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information drawn from doc_217 regarding bidding war strategies and doc_201 regarding mortgage preapproval details."
+  },
+  {
+    "id": 5,
+    "query": "im a veteran and qualify for that special loan but i dont have much saved up can the seller pay some of my closing stuff",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, as a veteran using a VA loan, the seller can help pay your closing costs through seller concessions. For VA home loans, seller concessions are based on 4% of the established reasonable value of the property. Unlike other loan types, this 4% maximum for VA loans excludes actual closing costs (such as appraisal or recording fees), meaning the seller can pay those closing costs in addition to the 4% concession limit.\n\nSeller concessions can cover a wide range of closing costs, including legal fees if required during the transaction. These concessions are negotiated during the home sale process—you can ask for them, or the seller might offer them without prompting. Once agreed upon, the details are added to the transaction contract, and the seller pays these concessions at closing.\n\nFor buyers like you with limited savings, seller concessions provide lower upfront purchasing costs and allow you to put more of your savings toward a down payment instead of covering closing costs. This makes homeownership more feasible for buyers who might otherwise struggle with out-of-pocket expenses. Consider working with a real estate professional when negotiating for seller concessions to get the most value out of the transaction.",
+    "sources": [
+      {
+        "doc_id": "doc_170",
+        "title": "VA loan requirements: What you need to know"
+      },
+      {
+        "doc_id": "doc_169",
+        "title": "VA loan closing costs: Explained for beginners"
+      },
+      {
+        "doc_id": "doc_060",
+        "title": "VA seller concessions: A complete guide"
+      }
+    ],
+    "notes": "Tests VA eligibility → what costs remain despite no down payment → concession limits and mechanics. Requires all three docs for complete picture of VA cost structure.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. The 4% seller concession limit, exclusion of actual closing costs from this limit, examples of covered costs (legal fees, appraisal, recording fees), negotiation process, and benefits for buyers with limited savings are all directly stated in doc_060 and doc_169."
+  },
+  {
+    "id": 6,
+    "query": "i missed 3 car payments last year and my score dropped to like 590 what do i need to do to fix this",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "",
+    "sources": [
+      {
+        "doc_id": "doc_086",
+        "title": "Auto loan delinquency: What it is and how it impacts you"
+      },
+      {
+        "doc_id": "doc_127",
+        "title": "How to rebuild credit"
+      }
+    ],
+    "notes": "Requires doc_086 for delinquency impact timeline and doc_127 for concrete rebuilding steps. Tests recovery path from specific damage type.",
+    "multihop": true,
+    "grounding_notes": "PARSE ERROR: {\n  \"golden_answer\": \"To fix your credit after missing 3 car payments, start by catching up on your bills. When you make the minimum payment on accounts that are behind, the account can move to \"paid\""
+  },
+  {
+    "id": 7,
+    "query": "paying that extra insurance thing every month is killing me can i refi to drop it or do i have to wait",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, you can refinance to drop PMI (private mortgage insurance) without having to wait in certain circumstances. According to the documents, you can request PMI cancellation once your loan-to-value (LTV) ratio reaches 80% of the property's original value or lower. You may need to submit a formal request to your loan provider along with documentation such as proof of home value and a solid payment history.\n\nRefinancing is one of the common ways to get rid of PMI. One specific benefit mentioned is \"changing the loan type to get rid of mortgage insurance costs\" as a reason to refinance. The documents note that conventional wisdom says you need an LTV of 80% or lower (20% equity) to refinance, though the exact threshold depends on the loan, lender, and your application. One reason 20% equity is mentioned for refinancing conventional loans is that it's the threshold at which PMI can be dropped from the loan, increasing monthly savings.\n\nHowever, be aware that refinancing involves closing costs, which the documents describe as potentially significant. You'll need to ensure the benefits outweigh these costs. The documents also note there's usually a \"cooldown\" or \"seasoning\" period of at least six months after closing on a loan before you can refinance with the same lender.",
+    "sources": [
+      {
+        "doc_id": "doc_257",
+        "title": "How to refinance a mortgage"
+      },
+      {
+        "doc_id": "doc_279",
+        "title": "Essential requirements for refinancing your mortgage"
+      },
+      {
+        "doc_id": "doc_200",
+        "title": "How to help get rid of PMI (Private Mortgage Insurance)"
+      }
+    ],
+    "notes": "Tests refi as PMI removal strategy vs automatic cancellation. Requires doc_257 for refi process, doc_279 for qualification requirements, doc_200 for PMI removal thresholds and alternatives.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific details about 80% LTV threshold, refinancing to drop PMI, closing costs, and seasoning periods are all directly stated in the provided documents."
+  },
+  {
+    "id": 8,
+    "query": "whats the diff between a 15 and 30 year loan for building up ownership in my house faster",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A 15-year mortgage builds home ownership (equity) significantly faster than a 30-year mortgage in several ways. First, the loan is amortized over 180 months instead of 360 months, meaning you pay off the same loan in half the time. Second, 15-year mortgages typically have lower interest rates than 30-year mortgages. Using a $400,000 mortgage example: with a 30-year mortgage at 7% interest, you'd pay $558,036 in total interest, while a 15-year mortgage at 6.5% interest would result in only $227,197 in total interest—saving $330,839. Even if both loans had the same 7% rate, the 15-year mortgage would save $310,880 in interest. The monthly payment for the 15-year option is higher ($3,484 versus $2,661 in the first example), but more of each payment goes toward principal rather than interest, accelerating equity buildup. The shorter repayment period means you own your home in less time, allowing you to devote less income toward housing and providing increased financial flexibility. If you need a 30-year mortgage for affordability, you can still build equity faster by making extra payments toward principal, switching to biweekly payments (equivalent to 13 monthly payments per year), or refinancing to a shorter term later.",
+    "sources": [
+      {
+        "doc_id": "doc_289",
+        "title": "15- vs. 30-year mortgages: Understanding the key differences"
+      },
+      {
+        "doc_id": "doc_293",
+        "title": "How to build equity in your home: A guide"
+      }
+    ],
+    "notes": "Tests understanding that shorter term = faster equity buildup through principal paydown. Requires doc_289 for term comparison and doc_293 for equity mechanics.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used exact figures from doc_289's $400,000 mortgage examples and equity-building strategies from both documents."
+  },
+  {
+    "id": 9,
+    "query": "just got my first credit card ever how long til i can use this to help me buy a house",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "golden_answer": "Building credit with your first credit card takes time before you can use it to help buy a house. According to the documents, there are no shortcuts to establishing a solid pattern of timely payments, as lenders look for consistency in your financial behaviors and historical information.\n\nPayment history represents the greatest percentage of your credit score at 35%, making it the most important factor. Length of credit history accounts for 15% of your score, and lenders look for established long-time credit as a crucial factor showing responsibility and reliability.\n\nTo prepare for a mortgage, you should use your card regularly for small purchases to establish a payment history, pay your balance in full each month to avoid interest charges, and keep your credit utilization low (ideally lowering balances to 30% of your credit limit). If you have delinquencies or late payments, it's recommended to keep your accounts current for several months before applying for a mortgage.\n\nThe documents emphasize that building good credit is a gradual process. Negative information like delinquencies remains on your credit report for 7 years, and inquiries appear for 2 years. Every on-time payment is important as a step toward improving your credit history and brings you closer to homeownership.",
+    "sources": [
+      {
+        "doc_id": "doc_041",
+        "title": "Getting started with your first credit card"
+      },
+      {
+        "doc_id": "doc_228",
+        "title": "9 ways to build good credit"
+      }
+    ],
+    "notes": "Tests credit building timeline from zero history to mortgage-ready. Requires doc_041 for first card best practices and doc_228 for homebuying-specific credit requirements.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific percentages (35% payment history, 15% length of credit history, 30% credit utilization), timeframes (7 years for delinquencies, 2 years for inquiries), and recommendations are directly quoted or paraphrased from doc_041 and doc_228."
+  },
+  {
+    "id": 10,
+    "query": "i have 60k in student loans will that stop me from getting approved for a home loan",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking",
+      "mortgage"
+    ],
+    "golden_answer": "Having $60,000 in student loans will not automatically stop you from getting approved for a home loan, but it will be factored into your mortgage application evaluation. Student loans are among the liabilities that mortgage lenders typically review when you apply for a home loan, even if they are deferred depending on the loan program.\n\nThe key factor is your debt-to-income (DTI) ratio, which compares your total monthly debt payments to your gross monthly income. To calculate it: add up all monthly debt payments (including student loan payments, car loans, minimum credit card payments, and other recurring liabilities), divide by your gross monthly income, and multiply by 100. Most loan providers prefer to see a DTI ratio below 36% because it suggests you have a stronger ability to manage monthly mortgage payments. Some lenders may approve a DTI as high as 40%-50% if you have strong compensating factors, such as an excellent credit score or substantial cash reserves.\n\nDuring the underwriting process, the nature of your liabilities may be weighed differently. For instance, long-term student loans with low interest rates might not be viewed as negatively as short-term, high-interest debts like credit cards. Your credit score may also reflect how well you've managed your liabilities in the past, and a higher credit score could possibly offset higher debt levels in some cases.",
+    "sources": [
+      {
+        "doc_id": "doc_102",
+        "title": "Tips for managing and paying off student loan debt"
+      },
+      {
+        "doc_id": "doc_292",
+        "title": "Liabilities on mortgage application"
+      }
+    ],
+    "notes": "Tests how student debt counts as liability and impacts DTI/approval. Requires doc_102 for payment strategies and doc_292 for how lenders calculate liability impact.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about student loans as liabilities, DTI ratio calculation and thresholds, compensating factors, and underwriting considerations all directly sourced from doc_292."
+  },
+  {
+    "id": 11,
+    "query": "my credits pretty bad like 550 got denied for a car loan should i try again with my dad as a cosigner",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, trying again with your dad as a cosigner could help improve your chances of getting approved for a car loan after being denied. With a credit score of 550, you fall into the category of having a low credit score, which is a common reason for auto loan denial.\n\nA co-signer is someone who is added to a loan and is responsible for making payments should the original borrower be unable to. Co-signers are often added to loans where the borrower has a poor credit score or credit history. A co-signer with good credit provides added assurance to the lender when it comes to recovering their funds, which lowers the risk of lending and could make it more likely the lender will approve the application.\n\nHaving a co-signer on your car loan offers several potential benefits: increased potential for getting approved for a loan, the possibility of better loan terms (which could potentially lower your monthly payment or give you a better repayment timeline), and potential for lower interest rates, which could potentially save you money.\n\nBefore applying with your dad as a co-signer, make sure you both discuss the decision and that he is aware of the responsibilities and risks involved, such as the potential impact on his credit score and his liability if you are unable to make your payments. Clear communication and understanding the terms can help make adding a co-signer a smoother process.",
+    "sources": [
+      {
+        "doc_id": "doc_003",
+        "title": "Buying a car with bad credit"
+      },
+      {
+        "doc_id": "doc_089",
+        "title": "Pros and cons of having a co-signer on a car loan"
+      },
+      {
+        "doc_id": "doc_087",
+        "title": "What to do if you were denied an auto loan"
+      }
+    ],
+    "notes": "Tests denial → cosigner as solution path. Requires doc_003 for bad credit context, doc_089 for cosigner pros/cons, doc_087 for post-denial options.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific benefits of co-signers, definition, and communication requirements are directly quoted or paraphrased from doc_003, doc_089, and doc_087."
+  },
+  {
+    "id": 12,
+    "query": "me and my girlfriend are buying together her score is 720 mine is 680 which one do they use",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When you and your girlfriend apply for a joint mortgage together, lenders will use what's called the \"lower middle score.\" Here's how it works: Lenders look at each applicant's middle credit score from the three credit bureaus (Equifax, Experian, and TransUnion), then use the lower of the two middle scores.\n\nFor example, if your three credit scores are 723, 716, and 699, your middle score is 716. If your girlfriend's scores are 688, 657, and 649, her middle score is 657. The lender would then use 657 as the qualifying score for your joint mortgage application.\n\nIn your specific case with scores of 720 and 680, the lender would first need to see all three scores from each credit bureau for both of you to determine each person's middle score. Then they would use whichever middle score is lower between the two of you.\n\nThis \"lower middle score\" system means both applicants' credit scores matter on a joint mortgage, but the lower score matters most. The score used affects your interest rate and loan approval—the higher your credit score, the better interest rate you're likely to get, which means a lower monthly mortgage payment.",
+    "sources": [
+      {
+        "doc_id": "doc_266",
+        "title": "Whose credit score is used on a joint mortgage"
+      },
+      {
+        "doc_id": "doc_263",
+        "title": "Joint mortgage: What it is and how to apply"
+      }
+    ],
+    "notes": "Tests joint application mechanics and which score matters. Requires doc_266 for score selection rules and doc_263 for joint application process and considerations.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. The answer uses the exact example from doc_266 (scores 723, 716, 699 and 688, 657, 649 with resulting score of 657) and explains the lower middle score methodology as described in the source material. I clarified that the specific scores mentioned in the query (720 and 680) would need all three bureau scores to determine the actual middle scores used."
+  },
+  {
+    "id": 13,
+    "query": "i owe more than my cars worth and need to trade it in does it matter if i go to a dealer or get a loan from my bank",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "When you owe more than your car is worth (negative equity), both dealer and bank financing options have distinct considerations. According to the documents, getting pre-approved for a car loan from a bank can give you a better understanding of what you're eligible for and may help improve negotiating power at the dealership. Banks typically offer lower interest rates compared to dealership financing, which can result in lower overall costs and savings over time. Banks may also offer more flexible loan terms, from the length of the loan to the payment schedule.\n\nHowever, dealership financing provides convenience through \"one-stop shopping\" for financing and purchasing a vehicle in one place. Dealerships may offer financing incentives like lower rates or cash back on certain models, which banks typically do not offer. Dealers might also be more willing to finance buyers with less-than-perfect credit, as they often have relationships with multiple lenders.\n\nFor negative equity specifically, you can arrange a negative equity trade-in and negotiate a deal that rolls over the negative equity into your new car loan. Before stepping into the dealership, getting prequalified helps you save time and stay within your budget. The choice should be based on a thorough comparison of total costs, flexibility of terms, and your personal financial situation.",
+    "sources": [
+      {
+        "doc_id": "doc_073",
+        "title": "How to trade in a car with negative equity"
+      },
+      {
+        "doc_id": "doc_088",
+        "title": "Where to get a car loan: Bank or dealer?"
+      }
+    ],
+    "notes": "Tests how financing source affects negative equity handling. Requires doc_073 for rollover mechanics and doc_088 for bank vs dealer financing differences.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about negative equity trade-ins comes from doc_073, while bank vs. dealer financing comparisons come from doc_088. All specific claims, including quotes about 'one-stop shopping' and pre-approval advantages, are directly stated in the source documents."
+  },
+  {
+    "id": 14,
+    "query": "the house im looking at is in a flood area do i have to get special insurance and how much does that cost",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, if the house is in a Special Flood Hazard Area (SFHA), you will likely need to get flood insurance. Lenders require flood insurance if your property is located in an SFHA as designated by FEMA. Most homes in SFHAs require flood insurance as part of the homeowners insurance policies. Insurance companies assess a home's historic and projected flood risk on a case-by-case basis to determine what policy and premium are appropriate. However, the source documents do not provide specific cost information for flood insurance. What is mentioned is that flood insurance often raises your premium because it serves as increased coverage and typically has a higher deductible. To determine if your home is in an SFHA, you or a trusted real estate agent can look up your home's address using FEMA's flood map service. The flood maps display the flood zone rating, boundaries and base flood elevation (BFE), which is used to help determine rates for flood insurance policies. You should speak to your insurer to learn more about specific policy coverage and costs for your situation.",
+    "sources": [
+      {
+        "doc_id": "doc_276",
+        "title": "Buying a house in a flood zone: 5 things to know"
+      },
+      {
+        "doc_id": "doc_278",
+        "title": "The basics guide to flood insurance"
+      }
+    ],
+    "notes": "Tests flood zone requirements → insurance mandate and costs. Requires doc_276 for SFHA purchase requirements and doc_278 for coverage details and pricing factors.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. No specific dollar amounts for flood insurance costs were provided in the source materials, so this limitation is noted in the answer."
+  },
+  {
+    "id": 15,
+    "query": "getting divorced soon how do i prepare financially and get my ex wifes name off our house",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking",
+      "mortgage"
+    ],
+    "golden_answer": "To financially prepare for divorce, gather documentation early including checking accounts, savings, debt (credit cards, student loans, mortgages, car loans, medical debt, lines of credit and personal loans), property (homes, land, vehicles), household expenses (utilities, property taxes, internet and phone bills), retirement accounts (IRAs, 401k plans and pensions), and legal documents (will, power of attorney, insurance policies and past three years' tax returns). Collect both hard copies and digital files for individual and joint assets. Create a separate bank account from your spouse to protect your finances and credit score, and change passwords on individual accounts. Make a list of household bills with amounts and due dates to prevent missed payments. Avoid larger purchases or long-term financial commitments during divorce. Consider hiring legal and financial professionals who understand local laws, as divorce laws vary by state.\n\nTo remove your ex-wife's name from the house, contact your lender to discuss available options, including mortgage assumption (where one person assumes responsibility) or showing documentation of a divorce decree or quitclaim deed (where someone voluntarily gives up rights to the home). Review loan terms and assess your financial situation to determine the best course. Note that removing someone from a mortgage without refinancing means you become solely responsible for payments. You may need to file a quitclaim deed to remove the name from the deed and transfer the house to your name only. Consider working with your lender and a lawyer through this process.",
+    "sources": [
+      {
+        "doc_id": "doc_103",
+        "title": "How to financially prepare for divorce"
+      },
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      }
+    ],
+    "notes": "Tests divorce financial prep → mortgage name removal mechanics. Requires doc_103 for overall financial planning and doc_053 for specific removal process and requirements.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about financial preparation comes from doc_103, and information about removing a name from the mortgage comes from doc_053. All specific examples, lists, and procedures are directly quoted or paraphrased from the source documents."
+  },
+  {
+    "id": 16,
+    "query": "im trying to budget for both a new car and putting an offer on a house how much should i expect to pay monthly for the car and what total cash do i need upfront for the home",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "For the car, monthly payments depend on several factors including your loan principal, interest rate, loan term, and additional fees. The source recommends using tools like the Chase Auto Payment Calculator to estimate your specific payment, as there's no single figure provided. To reduce monthly payments, you can: choose a less expensive or used car, make a larger down payment upfront, sell or trade in your current car, negotiate the car's price, or select a longer loan term (though this increases total interest paid).\n\nFor the house, upfront cash needed includes: a down payment of 3% to 20% of the purchase price (for example, $9,000 to $60,000 on a $300,000 home), and closing costs of about 2% to 5% of the purchase price. You may also need an earnest money deposit of typically 1% to 3% of the home's purchase price, though this is sometimes optional and can be applied toward closing costs or the down payment. Closing costs include appraisal fees, home inspection fees, title search and insurance, lender origination and underwriting fees, credit report fees, recording fees, attorney or settlement fees, prepaid interest, and prepaid property taxes and homeowner's insurance.",
+    "sources": [
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      },
+      {
+        "doc_id": "doc_189",
+        "title": "How much money do you need to buy a house?"
+      }
+    ],
+    "notes": "Tests cross-product planning across two major purchases. Requires doc_001 for monthly car payment expectations and doc_189 for upfront homebuying costs (down payment, closing costs, etc.). User needs both to create complete budget.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Car payment information from doc_001, home purchase costs from doc_189. Used exact percentages and dollar examples as stated in sources."
+  },
+  {
+    "id": 17,
+    "query": "looking at teslas and other evs but theyre expensive af... whats the real total cost to own one and can i get better financing rates for going green",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "EVs are expensive upfront—the average new electric car costs around $55,500 in the U.S., with prices ranging from around $29,000 to more than $100,000 for luxury models. However, the total cost of ownership can be lower due to several factors.\n\nFor financing, green auto loans are specifically designed for EVs and environmentally-friendly vehicles. These loans may offer lower interest rates, discounts, and extended payment terms compared to conventional auto loans, helping offset the higher purchase price. You'll need to apply through specialty lenders or credit unions, as green auto loans aren't as widely available as conventional loans, and may have potentially higher credit score requirements.\n\nTo reduce upfront costs, federal tax credits offer up to $7,500 for new EVs and $4,000 for select pre-owned vehicles, with additional state incentives varying by location.\n\nOngoing costs are generally lower: EVs have fewer moving parts, eliminating oil and filter changes, leading to lower maintenance costs. Charging costs less than gasoline. However, consider that insurance costs can be higher due to EVs' higher initial cost and more expensive parts. Battery replacement, while rare, can cost between $4,000 and more than $30,000. Registration fees vary by state—some offer reduced fees while others charge additional fees to offset lost gas tax revenue.",
+    "sources": [
+      {
+        "doc_id": "doc_065",
+        "title": "Cost to own an electric vehicle"
+      },
+      {
+        "doc_id": "doc_090",
+        "title": "Green auto loans: What are they and what you need to know"
+      }
+    ],
+    "notes": "Tests understanding of total EV ownership economics plus specialized financing. Requires doc_065 for purchase price, charging, maintenance costs and doc_090 for green loan incentives and interest savings. User weighing whether green financing makes EVs more affordable.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific numbers, ranges, and details taken directly from doc_065 and doc_090. Green auto loan benefits and requirements from doc_090; cost breakdown and incentives from doc_065."
+  },
+  {
+    "id": 18,
+    "query": "got a job offer 45 mins away should i move closer or just drive it every day which one costs less money",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "banking"
+    ],
+    "golden_answer": "To determine which option costs less, you need to consider multiple factors from both scenarios. If you drive 45 minutes daily, commuting costs include prices of gas and fueling up your car, cost of tolls and parking, and vehicle maintenance. Daily commutes add up over time and can quietly dip into your budget. The commute also contributes to wear and tear on your car, including brake system maintenance (especially in heavy traffic), tire replacement and rotation, oil changes, battery checks and replacements, transmission service (particularly with stop-and-go traffic), exhaust system repairs, and cooling system maintenance. All these factors contribute to faster depreciation of the vehicle and can lead to more maintenance costs such as emergency repairs.\n\nIf you relocate closer to work, you need to research the new location's housing, utilities and everyday expenses to ensure your salary supports the lifestyle you want. You should create a budget that accounts for moving costs, temporary housing and any differences in living expenses. Moving expenses can include booking movers or a truck, and there may be financial costs associated with a higher cost of living in some areas.\n\nThe documents recommend including the cost of commuting as part of your monthly budget and checking if the company offers relocation packages to cover moving costs or temporary housing, which could affect the overall cost comparison.",
+    "sources": [
+      {
+        "doc_id": "doc_085",
+        "title": "How commuting can affect your finances"
+      },
+      {
+        "doc_id": "doc_237",
+        "title": "Relocating for a job"
+      }
+    ],
+    "notes": "Tests financial comparison between two life choices. Requires doc_085 for commuting costs (gas, wear, time value) and doc_237 for relocation costs (moving, deposits, cost of living changes). User needs both to make informed decision.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Answer draws from doc_085 for commuting costs and doc_237 for relocation considerations, without making a definitive recommendation since neither document directly compares the two options."
+  },
+  {
+    "id": 19,
+    "query": "i owe more than my cars worth and need to trade it in but im also trying to sell my current house and buy a new one at the same time how do i handle both",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "When handling both situations simultaneously, you're trying to time one mortgage process with another, which is a delicate balance where a delay on one could cause a delay on the other.\n\nFor your car with negative equity, you have several options. You can pay off the negative equity all at once out of your own pocket. For example, if you owe $15,000 on your car and the dealer offers $12,000 for trade-in, you can make up the $3,000 difference to your lender. Alternatively, you can roll over the negative equity into your next car loan, though this immediately puts you into negative equity on the new loan. Consider purchasing a less expensive car, possibly a used model, to offset depreciation. Get prequalified before visiting the dealership to stay within your budget.\n\nFor your home situation, ideally you would close on your old home and use those proceeds to close on your new home with as little time between as possible. If you can't pay a down payment on the new home until you sell the old one, selling first may be best. You could also negotiate a lease-back arrangement where you rent back from the buyer for a short period after closing until your new home is ready. If you close on the new home before selling the old one, you may qualify for a bridge loan to carry two mortgages temporarily if your credit is good enough.",
+    "sources": [
+      {
+        "doc_id": "doc_073",
+        "title": "How to trade in a car with negative equity"
+      },
+      {
+        "doc_id": "doc_167",
+        "title": "Buying a home while selling another"
+      }
+    ],
+    "notes": "Tests managing overlapping complex financial transactions. Requires doc_073 for handling underwater car trade-in options and doc_167 for timing simultaneous home purchase/sale. User juggling multiple debt situations.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used exact examples from doc_073 ($15,000 owed, $12,000 trade-in offer, $3,000 difference) and incorporated timing/coordination language from doc_167. All strategies mentioned appear in the source documents."
+  },
+  {
+    "id": 20,
+    "query": "my score is like 520 i think thats bad right can i still get approved for a car or am i screwed",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "A score of 520 falls into the \"poor\" credit category. According to VantageScore, scores between 300 and 660 fall into poor categories, and under the FICO model, scores between 300 and 660 fall into two separate categories including \"Very Poor: 300–499\" and poor ranges. You can still get approved for a car with bad credit - there are various lenders who offer financing to applicants with low credit scores or no credit history. However, since this group carries higher lending risks, the financing may come with certain limitations. The approved financing amount could be significantly lower, you may face less favorable payment terms and higher interest rates, which could increase the overall cost of borrowing. The approval process could also be more complex and could require additional evidence of ability to repay. To improve your chances: research lenders who offer financing for borrowers with credit like yours, save up for a bigger down payment (which can lower your borrowing requirement and signal lower risk), consider a co-signer with good credit, or opt for a less expensive vehicle. You can also work on improving your credit score over time by paying off credit cards, settling overdue debt, and making on-time bill payments.",
+    "sources": [
+      {
+        "doc_id": "doc_003",
+        "title": "Buying a car with bad credit"
+      },
+      {
+        "doc_id": "doc_030",
+        "title": "300 to 600: Poor credit score and what it means"
+      }
+    ],
+    "notes": "Tests understanding credit score interpretation plus specific lending impact. Requires doc_030 to explain what 520 score means (poor range) and doc_003 for how that specifically affects car financing options. User needs context + application.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Score of 520 confirmed to fall within poor credit ranges defined in doc_030. All financing limitations, tips, and approval possibilities directly quoted or paraphrased from doc_003."
+  },
+  {
+    "id": 21,
+    "query": "if i finance a car now for like $400/month will that mess up my chances of getting approved for a mortgage in 6 months",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "Yes, financing a car for $400/month could affect your mortgage approval in 6 months. A car loan will raise your debt-to-income ratio (DTI), which is a key factor lenders use to assess mortgage eligibility. Many lenders use a maximum DTI threshold of 43% for mortgage approval, and going beyond this number can result in denial of your mortgage request.\n\nUsing the example from the documents: if you pay $1,900 for rent/mortgage, $400 for a car loan, $100 in student loans, and $200 in credit card payments, your total monthly debt is $2,600. With a gross monthly income of $5,500, your DTI would be 47%—above the 43% threshold that qualifies you for a Qualified Mortgage.\n\nThe car loan will also impact your credit score through recent hard inquiries, which can temporarily lower your score. Additionally, a recent car loan may show delinquent payments if you miss any, further damaging your credit. However, buying a car before a house can still be viable if your DTI ratio is low enough, you aren't getting a mortgage for some time and can use the car loan to build credit, or you're paying cash (though this reduces funds for a down payment).",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      },
+      {
+        "doc_id": "doc_283",
+        "title": "What is debt to income ratio and why is it important?"
+      }
+    ],
+    "notes": "Tests impact analysis of one purchase on another. Requires doc_002 for sequencing considerations and doc_283 for DTI calculation showing how $400 payment affects mortgage qualification. User needs to understand the mechanism of impact.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the exact example from doc_283 ($1,900 rent/mortgage, $400 car loan, $100 student loans, $200 credit cards, $5,500 gross income, 47% DTI). Referenced the 43% threshold mentioned in both documents and the conditions under which buying a car before a house might be viable from doc_002."
+  },
+  {
+    "id": 22,
+    "query": "my credits damaged from a bunch of stuff can i get someone to cosign my car loan and will making those payments actually help fix my score",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, you can get someone to cosign your car loan if your credit is damaged. A co-signer is someone who is added to a loan and is responsible for making payments should the original borrower be unable to. Co-signers are often added to loans where the borrower has a poor credit score or credit history. Having a co-signer with a healthy credit score can help improve your chances of getting approved and potentially get better loan terms and lower interest rates than if you applied without one.\n\nRegarding whether making payments will help fix your score: Payment history is the most significant portion of how your credit score is calculated. Staying up to date on bills that are reported to credit bureaus can help prevent negative information from impacting your credit score. When you make the minimum payment on a credit card that's behind on payments, the account can move to \"paid\" status, helping your credit score. The most crucial factor in rebuilding credit is managing finances responsibly. However, rebuilding your credit takes time and patience - if you manage your credit responsibly, your score will improve gradually over time. Delinquencies can stay on your report for up to 7 years, though as negative items age, they have less effect on your score.",
+    "sources": [
+      {
+        "doc_id": "doc_089",
+        "title": "Pros and cons of having a co-signer on a car loan"
+      },
+      {
+        "doc_id": "doc_127",
+        "title": "How to rebuild credit"
+      }
+    ],
+    "notes": "Tests recovery path strategy combining two credit repair approaches. Requires doc_089 for cosigner option to get approved and doc_127 for whether/how loan payments rebuild credit. User seeking both access to credit and repair.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about co-signers comes from doc_089, and information about payment history and credit rebuilding comes from doc_127. All specific details (payment history being most significant, delinquencies staying 7 years, minimum payments moving accounts to 'paid' status) are directly quoted or paraphrased from the source documents."
+  },
+  {
+    "id": 23,
+    "query": "saw the average car payment is around $500 but what does the apr actually do to that number like how much is interest vs the actual car",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "APR (Annual Percentage Rate) represents the annual cost of borrowing money and is the yearly interest rate charged for loans. The formula used is: Annual Percentage Rate = [(Interest charges + fees) / Principal / n x 365] x 100, where n equals the number of days in the loan term.\n\nFor car payments specifically, APR directly affects how much you pay monthly. The higher your interest rate, the higher your monthly car payments will be. Your monthly payment consists of two parts: the loan principal (the amount you borrowed to purchase the vehicle) plus the interest on that loan. You must pay interest in addition to paying back the initial amount borrowed.\n\nThe interest rate for your auto loan depends on factors including your credit history - specifically your debt to income ratio and credit score. The higher your credit score, the lower your interest rate may be. Additionally, longer loan terms mean your loan remains active longer, causing you to pay more interest over that span of time, even though your monthly payment may be lower.\n\nTo understand the breakdown between principal and interest for your specific situation, you can use tools like the Chase Auto Payment Calculator to see how APR impacts your $500 monthly payment.",
+    "sources": [
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      },
+      {
+        "doc_id": "doc_133",
+        "title": "What is APR?"
+      }
+    ],
+    "notes": "Tests understanding how financing cost components create total payment. Requires doc_001 for payment benchmarks and doc_133 for APR explanation showing how interest rate affects monthly amount. User needs to decompose the payment.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about APR formula and definition from doc_133, car payment mechanics and interest impact from doc_001. Did not add specific numerical breakdowns not present in the sources."
+  },
+  {
+    "id": 24,
+    "query": "i have both federal and private student loans which ones should i focus on paying off first and do they have different options for me",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "When deciding which loans to prioritize, it's often recommended to fill out the FAFSA® to determine your eligibility for federal student loans before utilizing private student loans. Federal and private student loans have different options available.\n\nFor federal student loans, you have access to flexible repayment options including income-driven repayment plans that base monthly payments on your income and extend repayment to 20 or 25 years, with potential loan forgiveness at the end. Federal loans also offer deferment or forbearance options if you're experiencing financial hardship. The standard 10-year repayment plan is often the fastest option for paying off federal loans.\n\nPrivate student loans, offered by banks or credit unions, tend to have more limited repayment and loan forgiveness options compared to federal loans. They may have variable interest rates and less flexible repayment terms. Interest usually accrues while you're in school and capitalizes when repayment begins, potentially increasing the total loan cost.\n\nIf you have multiple loans with varying interest rates, you can use the debt avalanche method (prioritizing highest interest rate) or debt snowball method (prioritizing smallest balance) while making minimum payments on all loans. However, if you refinance federal student loans into private loans, you may lose certain federal student loan benefits.",
+    "sources": [
+      {
+        "doc_id": "doc_102",
+        "title": "Tips for managing and paying off student loan debt"
+      },
+      {
+        "doc_id": "doc_300",
+        "title": "What are the differences between private and federal student loans?"
+      }
+    ],
+    "notes": "Tests strategic repayment planning requiring loan type differentiation. Requires doc_300 to explain key differences between loan types and doc_102 for repayment strategies that apply differently to each. User needs both to prioritize.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information about prioritization recommendation, federal vs private loan options, repayment plans, interest rates, and refinancing consequences all directly sourced from doc_102 and doc_300."
+  },
+  {
+    "id": 25,
+    "query": "me and my girlfriend wanna get preapproved together for a mortgage but we both have different credit scores how do they figure out what to use for us",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When you and your girlfriend apply for a joint mortgage together, lenders will look at both of your credit scores using what's called the \"lower middle score\" system. Here's how it works: Lenders collect credit scores from all three credit bureaus (Equifax, Experian, and TransUnion) for each applicant and look at each person's middle score. For example, if your credit scores from the three bureaus are 723, 716 and 699, your middle score is 716. If your girlfriend's scores are 688, 657 and 649, her middle score is 657. Lenders will then use the lower of the two middle scores—in this case, 657—to evaluate your joint mortgage application. This means both applicants' credit scores matter, but the lower score matters most. The lower middle score will affect what interest rate you qualify for and your monthly mortgage payment. The higher your credit score, the better interest rate you're likely to get, which means a lower monthly mortgage payment. One benefit of applying jointly is that you'll have more combined income, which may help you get approved for a larger mortgage amount.",
+    "sources": [
+      {
+        "doc_id": "doc_201",
+        "title": "Mortgage preapproval: What is it and how do you get one?"
+      },
+      {
+        "doc_id": "doc_266",
+        "title": "Whose credit score is used on a joint mortgage and how is it calculated?"
+      }
+    ],
+    "notes": "Tests process understanding for joint application with complication. Requires doc_201 for preapproval process/requirements and doc_266 for how multiple applicant scores are evaluated. User needs both to understand their joint application.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. The example with scores 723, 716, 699 and 688, 657, 649 is taken directly from doc_266. The explanation of the lower middle score system, the three credit bureaus, and the impact on interest rates are all explicitly stated in doc_266."
+  },
+  {
+    "id": 26,
+    "query": "trying to figure out what price house i can afford... how do they calculate what ill qualify for and how much do i need saved up to put down",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Lenders calculate what you'll qualify for primarily using your debt-to-income ratio (DTI). To calculate DTI, add up all your monthly debt payments (mortgage/rent, student loans, credit cards, personal loans, lines of credit, child support or alimony) and divide by your gross monthly income, then multiply by 100. The formula is: DTI = (Total monthly debt payments / gross monthly income) x 100. Most lenders use a \"back-end\" ratio that includes all debt obligations plus housing expenses. The 28/36 rule is commonly used: spend no more than 28% of gross monthly income on total housing expenses and no more than 36% on total debt.\n\nFor down payment, a 20% down payment is recommended for agency loans (FHA loans require 3.5%). To calculate what house price your savings can cover with 20% down, use: Total Savings / 0.2 = House Price. For example, if you have $25,000 saved, that covers 20% down on a $125,000 house. However, don't empty your savings—set aside an emergency fund of three to six months' worth of expenses (lenders may require more in reserves). Also budget for closing costs, appraisal fees, inspections, title fees, and unexpected expenses after moving in.",
+    "sources": [
+      {
+        "doc_id": "doc_267",
+        "title": "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+      },
+      {
+        "doc_id": "doc_191",
+        "title": "How to determine your down payment"
+      }
+    ],
+    "notes": "Tests affordability calculation from two angles. Requires doc_267 for DTI determining max loan amount and doc_191 for down payment affecting total price range. User needs both components to determine affordable home price.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. DTI calculation, 28/36 rule, and down payment formula all directly from doc_267 and doc_191. Used the exact $25,000/$125,000 example from doc_191."
+  },
+  {
+    "id": 27,
+    "query": "my property taxes are high af can i get any exemptions to lower them and should i just pay directly or let the mortgage company handle it",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, you may qualify for property tax exemptions depending on your situation. Property tax exemptions are created and administered by local governments to promote social welfare. Eligible groups typically include seniors (often over age 65, sometimes with income criteria), veterans (some areas provide relief for all veterans, others limit it based on service or disability), and those with disabilities (if they meet certain criteria with proof of disability). The application process varies by locality, and in many places exemption applications are due before the fiscal year starts. You may need to submit documentation confirming your age, disability, or veteran status. Check eligibility criteria with your local tax assessor.\n\nRegarding payment methods: when you have a mortgage, your lender likely requires an escrow account to pay property taxes. The lender collects a portion of your property taxes each month as part of your mortgage payment and pays the bills when due. For example, if your annual property taxes are $3,000, your lender may collect $250 per month. Some homeowners consider paying property taxes separately, which gives more control over payments but means you're responsible for making timely payments to avoid late penalties. Before opting out of escrow, confirm with your lender whether this is permitted under your mortgage agreement. Some loans, including many government-backed loans, require escrow for property taxes.",
+    "sources": [
+      {
+        "doc_id": "doc_057",
+        "title": "The pros and cons of paying property taxes through escrow vs. direct payment"
+      },
+      {
+        "doc_id": "doc_280",
+        "title": "Property tax exemptions, explained"
+      }
+    ],
+    "notes": "Tests optimization of tax burden then payment method. Requires doc_280 for exemptions that reduce tax amount and doc_057 for escrow vs direct payment comparison. Amount reduction should inform payment method choice.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Exemption information from doc_280, payment method information from doc_057. Used exact examples from documents (e.g., $3,000 annual taxes, $250 monthly, age 65 threshold)."
+  },
+  {
+    "id": 28,
+    "query": "whats the diff between apy and apr like ones for my savings account and ones for credit cards right how do i compare them",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking",
+      "credit-cards"
+    ],
+    "golden_answer": "APY (Annual Percentage Yield) and APR (Annual Percentage Rate) serve different purposes. APY is used for savings accounts and represents the total interest you earn in one year, including compound interest. For example, a $1,000 savings account with a 3% interest rate that compounds monthly would have a balance of $1,030.42 after one year, making the APY slightly higher than 3%. APY accounts for how frequently interest compounds (daily, monthly, quarterly, or annually), with higher compounding frequency typically resulting in more interest earned.\n\nAPR is used for credit cards and loans and represents the annual cost of borrowing money, including fees. The formula is: [(Interest charges + fees) / Principal / n x 365] x 100, where n equals the number of days in the loan term. APR gives you a holistic view of the total cost of borrowing.\n\nWhen comparing: For savings accounts, focus on APY because it provides a more accurate picture of your earnings after a year of compound interest. For credit cards and loans, compare APRs across different lenders to understand the full cost of borrowing. The higher the APR on a credit card, the more you pay when carrying a balance.",
+    "sources": [
+      {
+        "doc_id": "doc_017",
+        "title": "APY vs. interest rate: What's the difference?"
+      },
+      {
+        "doc_id": "doc_133",
+        "title": "What is APR?"
+      }
+    ],
+    "notes": "Tests understanding of two similar-sounding but opposite concepts. Requires doc_017 for APY on deposits/savings and doc_133 for APR on borrowing/credit cards. User needs both to understand the distinction and use cases.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the exact $1,000 example with 3% interest rate and monthly compounding from doc_017, showing the $1,030.42 final balance. Included the APR formula from doc_133. All statements about APY, APR, compounding, and comparison guidance are directly from the source documents."
+  },
+  {
+    "id": 29,
+    "query": "im drowning in debt from like 5 different cards should i consolidate everything into one loan and will that hurt my score even more",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "banking"
+    ],
+    "golden_answer": "Debt consolidation can help when you're managing multiple credit cards. It involves taking out a new loan to pay off existing debts, potentially providing a lower annual percentage rate (APR) and combining many bills into a single monthly payment. For example, if you owe $2,200 on credit card A (28% interest) and $1,200 on credit card B (22% interest), you could consolidate with a $3,400 loan at 12% interest. Paying this off over 12 months would save you $472 on interest payments compared to paying the cards separately.\n\nRegarding your credit score, consolidation will have some initial impact. When you apply, the lender conducts a hard credit check, which may temporarily impact your score. However, when you use the loan to repay credit cards, your credit utilization may go down, which could improve your score. Long-term effects depend on how you manage the loan—making timely payments on the consolidation loan may have a positive impact on your credit score over the two or more years of repayment. The key is ensuring you don't accumulate new debt after consolidating, as you'll still need to pay back the consolidation loan itself.",
+    "sources": [
+      {
+        "doc_id": "doc_105",
+        "title": "How to get out of debt and start saving"
+      },
+      {
+        "doc_id": "doc_130",
+        "title": "How debt consolidation loans can impact your credit"
+      }
+    ],
+    "notes": "Tests debt solution strategy plus credit impact concern. Requires doc_105 for debt reduction strategies including consolidation and doc_130 for specific credit score effects of consolidation. User needs to weigh solution against potential damage.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the exact example from doc_105 ($2,200 card A at 28%, $1,200 card B at 22%, $3,400 loan at 12%, $472 savings). Credit score impacts and timeline details taken directly from doc_130."
+  },
+  {
+    "id": 30,
+    "query": "just got my first credit card ever how do i use it without messing up and how does the interest thing work if i dont pay it all off",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "To use your first credit card without messing up, you should use it regularly for small purchases to establish a payment history, and pay your balance in full each month to avoid interest charges and demonstrate financial responsibility. Keep your credit utilization low, which shows lenders you can manage credit thoughtfully. Review your monthly statements regularly to identify any suspicious charges, and avoid common mistakes like overspending, missing payments, and carrying a balance.\n\nRegarding interest: Credit card purchase interest is what the issuer charges when you don't pay off your statement balance in full by the end of the billing cycle. Most credit cards provide an interest-free grace period of around 21 days from when your statement is generated to when payment is due. If you don't pay during that time, interest charges go into effect. Interest accrues on a daily basis using the Daily Periodic Rate (DPR), calculated by dividing your card's APR by 365. For example, if your card has a 15.99% APR, your DPR would be 0.0438%. The interest calculated each day is added to your balance for the next day, creating compounding interest charges. Even if you pay the minimum payment, you could still get charged interest—only paying in full avoids interest charges.",
+    "sources": [
+      {
+        "doc_id": "doc_041",
+        "title": "Getting started with your first credit card"
+      },
+      {
+        "doc_id": "doc_138",
+        "title": "How does credit card interest work?"
+      }
+    ],
+    "notes": "Tests foundational credit card knowledge plus cost mechanism. Requires doc_041 for best practices using first card and doc_138 for interest calculation/charges. New user needs both usage guidelines and cost consequences.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used specific examples from doc_138 (15.99% APR, 0.0438% DPR, 21-day grace period) and key practices from doc_041 (paying in full, keeping utilization low, reviewing statements)."
+  },
+  {
+    "id": 31,
+    "query": "my scores in the low 600s after some missed payments last year and i also have like 45% dti... can i still get approved for a house or do i need to fix both first",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "golden_answer": "With a credit score in the low 600s and a 45% debt-to-income (DTI) ratio, you face significant challenges for mortgage approval. Your DTI of 45% falls in the 42%-49% range, which suggests you're nearing unmanageable levels of debt relative to your income. At this level, lenders might not be convinced that you will be able to meet payments for another line of credit. Additionally, a DTI ratio over 43% may prevent you from getting a Qualified Mortgage—a type of home loan designed to be stable and borrower-friendly. The general rule of thumb is to keep your overall debt-to-income ratio at or below 43%.\n\nRegarding your credit score, missed payments significantly impact your score since payment history is the most significant portion of how your score is calculated. To improve approval chances, you should focus on both issues: catch up on bills to move accounts to \"paid\" status, which helps your credit score, and work to reduce your DTI ratio below 43%. This means either paying off debt obligations or increasing your income. Rebuilding credit takes time and patience—delinquencies can stay on your report for up to 7 years, though negative items have less effect as they age.",
+    "sources": [
+      {
+        "doc_id": "doc_127",
+        "title": "How to rebuild credit"
+      },
+      {
+        "doc_id": "doc_283",
+        "title": "What is debt to income ratio and why is it important?"
+      }
+    ],
+    "notes": "Tests cross-document reasoning about two separate qualification factors for mortgages. Requires doc_127 for credit score improvement strategies after financial hardship, and doc_283 for understanding DTI calculation and what percentage is acceptable to lenders. User needs both pieces to know if they should work on credit, DTI, or both before applying.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. DTI percentages and ranges from doc_283, credit score information and payment history impact from doc_127. Did not add any external knowledge about specific lender requirements beyond what documents state."
+  },
+  {
+    "id": 32,
+    "query": "just got my first card last week and im going to europe next month what do i need to do so it actually works over there",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Before traveling to Europe with your new credit card, there are several important steps you should take. First, notify your bank about your international plans to prevent your card from being flagged for suspicious activity. This step can help you avoid disruptions in your ability to make purchases abroad.\n\nYou should also check with your card issuer to confirm whether your card is accepted worldwide, as not all starter cards have the same level of acceptance. It may be helpful to familiarize yourself with the local banking infrastructure and availability of ATMs in your destination country.\n\nBe aware of potential fees: foreign transaction fees may apply to purchases made abroad, and ATM withdrawal fees might be charged by both your bank and the ATM provider. Starter credit cards may come with lower credit limits compared to travel cards, so monitor your spending closely to avoid maxing out your card while abroad.\n\nAdditional tips include: keeping your bank's contact information accessible in case you need to report lost cards or suspicious charges, having a backup payment method such as a backup card or cash, checking current exchange rates to understand the real cost of purchases, and having a plan for accessing emergency funds in case your card is lost or stolen.",
+    "sources": [
+      {
+        "doc_id": "doc_041",
+        "title": "Getting started with your first credit card"
+      },
+      {
+        "doc_id": "doc_115",
+        "title": "Using your starter credit card abroad: What you should know"
+      }
+    ],
+    "notes": "Tests combining foundational card management knowledge with international usage specifics. Requires doc_041 for basic card setup and activation steps, and doc_115 for travel notifications, foreign transaction fees, and international acceptance. User is a beginner who needs both basic usage guidance and travel-specific preparation.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Every recommendation and detail comes directly from doc_115, which specifically addresses using a starter credit card abroad."
+  },
+  {
+    "id": 33,
+    "query": "trying to figure out if im ready to buy... my fico is 620 and i make 5k a month but have about 1800 in monthly payments between car student loans and cards",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "With a FICO score of 620 and $1,800 in monthly debt payments on a $5,000 monthly income, your debt-to-income (DTI) ratio is 36% ($1,800 is 36% of $5,000). Your credit score of 620 meets the minimum requirement for conventional loans, which typically require a credit score of about 620. However, your DTI ratio is at the upper limit of the 28/36 rule, which states that a household should spend no more than 36% on total debt.\n\nLenders use DTI to assess whether you can manage monthly payments, and they typically want to see a low DTI. Your current 36% DTI means you're at the threshold before additional housing expenses are added. When you apply for a mortgage, lenders will add your proposed housing costs (mortgage, taxes, insurance) to your existing $1,800 in monthly payments, which could push your total DTI higher.\n\nTo improve your readiness, you could pay off debt to reduce your DTI ratio, or increase your income. Lenders will also review your credit history, down payment amount, assets, and cash reserves (enough saved to keep making mortgage payments for a few months if income dips). Your debt-to-income ratio is considered more important than credit score alone, as it helps lenders see the bigger picture of your finances.",
+    "sources": [
+      {
+        "doc_id": "doc_202",
+        "title": "What's the minimum credit score needed to buy a house?"
+      },
+      {
+        "doc_id": "doc_267",
+        "title": "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+      }
+    ],
+    "notes": "Tests understanding both qualification thresholds lenders use. Requires doc_202 to evaluate if 620 meets minimum requirements for different loan types, and doc_267 to calculate DTI (1800/5000 = 36%) and assess if that ratio is acceptable. User provides specific numbers requiring interpretation through both lenses.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. DTI calculation (36%) derived from query numbers using formula from doc_267. Credit score minimum (620 for conventional loans) from doc_202. The 28/36 rule and DTI importance statements from doc_267. All recommendations about paying off debt, increasing income, and lender considerations are directly from the source documents."
+  },
+  {
+    "id": 34,
+    "query": "paying like 24% apr on 3 different cards and thinking about getting one of those loans to combine everything but will that tank my score even more",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A debt consolidation loan can help combine your multiple credit card debts into a single monthly payment, potentially with a lower APR than the 24% you're currently paying. However, it will have some impact on your credit score. When you apply for a consolidation loan, the lender will conduct a hard credit check, which may temporarily impact your score. On the positive side, when you use the loan funds to pay off your credit cards, your credit utilization may go down (especially if you've been using 30% or more of your available credit), which could improve your score. Long-term effects depend on how you manage the loan. Making timely payments on the consolidation loan over its term (which may last two or more years) can have a positive impact on your credit score. The loan provides fixed monthly payments that could be easier to budget for than scattered debt. If the consolidation loan has a lower interest rate than your current 24% APR, you may owe less each month and improve your debt-to-income ratio. However, the loan doesn't prevent you from accumulating new debt, and if you have difficulties making payments, it could negatively impact your credit score.",
+    "sources": [
+      {
+        "doc_id": "doc_138",
+        "title": "How does credit card interest work?"
+      },
+      {
+        "doc_id": "doc_130",
+        "title": "How debt consolidation loans can impact your credit"
+      }
+    ],
+    "notes": "Tests understanding interest burden versus credit impact trade-offs. Requires doc_138 to understand how 24% APR compounds and total interest costs across multiple cards, and doc_130 to evaluate short-term score impact (hard inquiry, new account) versus long-term benefits of consolidation. User needs both to make informed decision.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific details included: 24% APR from query, 30% credit utilization threshold from doc_130, hard credit check impact from doc_130, two or more years loan term from doc_130, and fixed payment structure from doc_130."
+  },
+  {
+    "id": 35,
+    "query": "looking at a 320k house and trying to figure out how much cash i actually need at closing not just the initial chunk",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "For a $320,000 house, you'll need cash for both the down payment and closing costs at closing. The down payment typically ranges from 3% to 20% of the purchase price, which would be $9,600 to $64,000 on a $320,000 home. Closing costs typically range from about 2% to 5% of the home's purchase price ($6,400 to $16,000 for your $320,000 house) and vary by lender, loan type and location.\n\nClosing costs include: appraisal fee, home inspection fee, title search and title insurance costs, lender origination and underwriting fee, credit report fee, recording fee, attorney or settlement fees (in some states), prepaid interest, and prepaid property taxes and homeowner's insurance.\n\nYou may also need an earnest money deposit (typically 1% to 3% of the purchase price, or $3,200 to $9,600), though this is sometimes optional and can typically be applied toward closing costs or the down payment.\n\nBeyond closing, budget for moving expenses and set aside an emergency fund of three to six months' worth of average monthly expenses. Depending on the mortgage product you choose, your lender may require more in reserves. Also account for any additional costs like movers, new furniture or renovations.",
+    "sources": [
+      {
+        "doc_id": "doc_191",
+        "title": "How to determine your down payment"
+      },
+      {
+        "doc_id": "doc_189",
+        "title": "How much money do you need to buy a house?"
+      }
+    ],
+    "notes": "Tests understanding difference between down payment and total closing costs. Requires doc_191 to calculate down payment amount based on loan type and percentage, and doc_189 to understand additional closing costs (appraisal, title, inspection, etc.) beyond the down payment. User specifically distinguishes between 'initial chunk' and total cash needed.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the query's $320,000 house price and applied the percentage ranges from doc_189 to calculate specific dollar amounts for down payment, closing costs, and earnest money deposit. All percentages, ranges, and cost categories come directly from the source documents."
+  },
+  {
+    "id": 36,
+    "query": "my lease ends in 2 months and i also want to buy a house this year... if i finance a car now will that mess up my mortgage approval and what payment should i keep it under",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "Yes, financing a car now can affect your mortgage approval. A car loan means monthly payments, which is likely to raise your debt-to-income ratio. Many lenders use a maximum debt-to-income threshold of 43 percent to assess mortgage eligibility, and raising your debt-to-income ratio before your mortgage is approved may result in complications. Some lenders may even deny a mortgage request that puts you over the 43 percent threshold.\n\nAdditionally, a recent car loan implies one or more recent hard inquiries into your credit, which can lower your credit score. This may be relatively minor and temporary, but depending on the timing, it may be enough to affect your mortgage approval.\n\nRegarding what payment to keep it under, the documents don't provide a specific dollar amount. However, they emphasize keeping your debt-to-income ratio low enough and staying under the 43 percent threshold. To determine an appropriate payment amount, you would need to consider your monthly gross income and ensure your total debt obligations (including the new car payment) don't exceed 43 percent of that income. The documents suggest that buying a car before buying a house can still be viable if your debt-to-income ratio is low enough.",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      },
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      }
+    ],
+    "notes": "Tests timing strategy and DTI impact planning. Requires doc_002 to understand how car purchase affects mortgage qualification (DTI increase, hard inquiry timing, new debt), and doc_001 to benchmark what monthly payment range keeps DTI manageable for mortgage approval. User has specific timeline requiring both strategic and tactical guidance.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. The answer addresses both parts of the query: whether financing will affect mortgage approval (yes, through DTI ratio and credit inquiries) and payment considerations (must keep DTI under 43% threshold). No specific dollar amount is provided in the documents, so the answer correctly explains the DTI calculation principle instead."
+  },
+  {
+    "id": 37,
+    "query": "considering an ev but need to know if the higher sticker price is worth it long term... whats the actual cost difference over like 5 years compared to gas",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Electric vehicles have a higher upfront cost, with the average new EV priced around $55,500 according to Kelley Blue Book, ranging from around $29,000 to more than $100,000 for luxury models. However, EVs can offer long-term savings through reduced fuel and maintenance expenses.\n\nFor charging costs, electricity is generally cheaper than gasoline. Home charging with Type 1 chargers takes 30-50 hours but uses less energy than powering a computer for the same time. Type 2 chargers reach 80-90% charge in 5-10 hours with higher costs, while Type 3 DC fast chargers achieve this in 20-40 minutes but are most expensive.\n\nMaintenance savings come from EVs having fewer moving parts than traditional cars. EV owners can save on expenses like oil and filter changes, leading to lower maintenance costs over the vehicle's lifetime. The main exception is battery replacement, which can cost between $4,000 and more than $30,000, though most batteries come with long-term warranties.\n\nTo offset the higher initial cost, federal tax credits can provide up to $7,500 for new EVs and $4,000 for select pre-owned vehicles, with additional state incentives varying by location. While upfront costs are higher, the potential savings in fuel, maintenance and available tax credits can make EVs a cost-effective choice in the long run.",
+    "sources": [
+      {
+        "doc_id": "doc_011",
+        "title": "Pros and cons of investing in an electric car"
+      },
+      {
+        "doc_id": "doc_065",
+        "title": "Cost to own an electric vehicle"
+      }
+    ],
+    "notes": "Tests comprehensive financial analysis combining qualitative factors with quantitative costs. Requires doc_011 for pros/cons including resale value, environmental benefits, and charging infrastructure considerations, and doc_065 for specific cost breakdown (purchase premium, fuel savings, maintenance, insurance, tax credits). User needs both to calculate total cost of ownership.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specific numbers, price ranges, charging times, and cost figures taken directly from doc_011 and doc_065. No external information added."
+  },
+  {
+    "id": 38,
+    "query": "owe 18k on my car but its only worth 14k and i need to get out of it... should i try to trade it in or sell privately when theres still a loan on it",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "With $18,000 owed on a car worth $14,000, you have $4,000 in negative equity. Both trading in and selling privately are options, but they work differently with a lien.\n\nFor trading in: A dealership can handle the paperwork regarding the lien and title transfer. If the dealer offers less than you owe (your negative equity situation), they may add the $4,000 difference to your new loan if you're trading in with that dealer. However, rolling over negative equity immediately puts you into negative equity on the new car loan, creating a larger loan amount with more interest. This option should only be considered if you don't have money to pay off the negative equity and are struggling with current payments, or if the new loan has a lower interest rate or you're buying a less expensive car.\n\nFor selling privately: You are required to pay off the remainder of your loan before selling to a private party. Once paid off, the lienholder releases the lien, making the sales process easier. This means you'd need to cover the $4,000 gap yourself.\n\nTrading in is generally easier since dealers handle the paperwork, while private sales require paying off the loan first but might get you a better price.",
+    "sources": [
+      {
+        "doc_id": "doc_073",
+        "title": "How to trade in a car with negative equity"
+      },
+      {
+        "doc_id": "doc_071",
+        "title": "How to sell a car with a lien"
+      }
+    ],
+    "notes": "Tests comparing two exit strategies for underwater loan. Requires doc_073 to understand how negative equity ($4k) gets handled in trade-in (rolled into new loan, cash payment options), and doc_071 for lien payoff process in private sale scenario. User has specific numbers and needs to evaluate which path better handles the $4k gap.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the query's specific numbers ($18k owed, $14k worth = $4k negative equity) and grounded all advice and processes in the exact language and examples from doc_073 and doc_071."
+  },
+  {
+    "id": 39,
+    "query": "been paying that extra insurance on my mortgage for 3 years now and i think i have enough equity to drop it... whats the process with chase specifically",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To request PMI removal with Chase after 3 years, you'll need to meet specific criteria. Since you've had your loan between 2 and 5 years, your loan-to-value (LTV) ratio must reach 75% or less based on current value to be eligible for removal. Your account must not have any 30-day late payments in the last year and no 60-day late payments in the last two years, and your mortgage payments must be up to date with no outstanding late charge balance.\n\nTo initiate the process, call Chase at 1-800-848-9136 or send a written request to: Chase, Attn: PMI Department, P.O. Box 24726, Columbus, OH 43224. Chase will send you a letter with the specific requirements to cancel your PMI.\n\nA Broker Price Opinion (BPO) or appraisal will be required to verify that your property value hasn't declined. If you've made significant improvements that increased your property value, different requirements may apply. The requirements vary depending on your loan type and applicable state, federal, and investor guidelines. Note that if you've modified your loan, the date you're eligible to cancel PMI may have changed.",
+    "sources": [
+      {
+        "doc_id": "doc_056",
+        "title": "How to request PMI removal with Chase"
+      },
+      {
+        "doc_id": "doc_200",
+        "title": "How to help get rid of PMI (Private Mortgage Insurance)"
+      }
+    ],
+    "notes": "Tests combining general eligibility requirements with specific lender procedures. Requires doc_200 for general PMI removal requirements (80% LTV threshold, payment history, appraisal needs), and doc_056 for Chase-specific request process, forms, and timeline. User has Chase mortgage and needs both general qualification criteria and specific steps.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Specifically used the 2-5 year timeframe and 75% LTV requirement from doc_056, along with the exact contact information and process details. Also included the payment history requirements and BPO/appraisal requirement as stated in the source."
+  },
+  {
+    "id": 40,
+    "query": "trying to build a spreadsheet to see what my actual monthly payment would be on different loan amounts... how do i set up the formula in excel",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To calculate mortgage payments in Excel, use the PMT function with the formula structure: =PMT(rate, nper, pv). The rate is the monthly interest rate (annual rate divided by 12), nper is the total number of payments (loan term in years multiplied by 12), and pv is the loan amount.\n\nFor example, for a $300,000 loan with a 6% fixed annual interest rate for 30 years, the formula would be: =PMT(6%/12,30*12,-300000). The negative sign before the loan amount ensures the result appears as a positive number.\n\nTo set up your spreadsheet:\n1. In column A, label key inputs such as \"Loan Amount,\" \"Annual Interest Rate,\" \"Loan Term (Years)\" and \"Monthly Payment\"\n2. In column B, enter the corresponding values\n3. Use Excel's formatting tools like bold labels, currency formatting for dollar amounts, and color coding to differentiate inputs and outputs\n\nThe PMT formula returns only the principal and interest portion of your monthly payment, excluding taxes and insurance. You can experiment with different loan scenarios to compare affordability—a lower interest rate can significantly reduce your total payment, and shorter loan terms mean higher monthly payments but lower overall interest costs.",
+    "sources": [
+      {
+        "doc_id": "doc_059",
+        "title": "Understanding amortized loans and how to calculate mortgage payments"
+      },
+      {
+        "doc_id": "doc_241",
+        "title": "How to calculate your mortgage payment in Excel"
+      }
+    ],
+    "notes": "Tests understanding loan mechanics before technical implementation. Requires doc_059 to understand amortization concept, what components make up payment (principal, interest, taxes, insurance), and the mathematical relationship, then doc_241 for specific Excel PMT function syntax and spreadsheet setup. User needs conceptual foundation before technical execution.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Formula structure, example values ($300,000, 6%, 30 years), spreadsheet setup steps, and formatting recommendations all directly quoted or paraphrased from doc_241. No external information added."
+  },
+  {
+    "id": 41,
+    "query": "my lender said i can handle property taxes myself instead of them holding it... is that actually a good idea or should i just let them keep doing it",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Whether paying property taxes yourself is a good idea depends on your individual circumstances. Before deciding, confirm with your lender whether this is permitted under your mortgage agreement, as some loans (including FHA loans) require escrow accounts and don't allow waivers.\n\nThe potential benefits include: earning interest on funds in a high-yield savings account, having more control over your payments and financial assets, lower closing costs (since part of closing costs go toward escrow accounts), and avoiding potential lender markup on escrow amounts.\n\nHowever, there are significant risks: you'll be responsible for making timely payments to avoid late penalties and potentially even a tax lien on your property; you'll need to manage cash flow carefully to ensure sufficient funds are available; there's increased risk of missed payments without automation; and managing payments separately adds complexity to your financial planning. Escrow waivers also typically come with a fee expressed as a percentage of your mortgage principal.\n\nKey factors to consider include your ability to make timely payments and avoid late penalties, your financial goals, and your lender's requirements. To manage payments effectively outside escrow, consider setting aside funds in a dedicated savings account, using a tax calendar to track due dates, and reviewing your budget. You may want to consult with a financial advisor, tax advisor, and/or mortgage expert to determine the best approach for your situation.",
+    "sources": [
+      {
+        "doc_id": "doc_057",
+        "title": "The pros and cons of paying property taxes through escrow vs. direct payment"
+      },
+      {
+        "doc_id": "doc_159",
+        "title": "Escrow waiver: What is it, and do you need one?"
+      }
+    ],
+    "notes": "Tests evaluating waiver eligibility and desirability. Requires doc_159 to understand what escrow waiver is, qualification requirements (LTV, loan type), and when lenders allow it, and doc_057 to weigh pros/cons of each approach (cash flow control vs. discipline, interest earnings vs. missed payment risk). User has option available and needs both what it is and whether to choose it.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Information drawn from both doc_057 (pros/cons of paying separately, management tips, factors to consider) and doc_159 (escrow waiver details, fees, eligibility, FHA requirement). No external information added."
+  },
+  {
+    "id": 42,
+    "query": "saved up 25k for a house but my parents want to give me another 30k as a gift... how much total should i put down and can i even use their money for it",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "With your $25,000 saved and your parents' $30,000 gift, you would have $55,000 total available. Yes, you can use gift money from your parents for your down payment. Lenders typically look at the exact amount of the gift, where it came from, and the relationship between you and the donor. You'll need to provide a gift letter from your parents proving the funds are not a loan to be repaid, and you may be asked to provide documentation showing the transfer of the gift into your bank account.\n\nFor how much to put down: A 20% down payment is recommended as the wisest choice, resulting in lower monthly payments and avoiding PMI (Private Mortgage Insurance), which costs about 1% of your outstanding loan balance annually. Using the formula Total Savings / .2 = House Price, your $55,000 could cover a 20% down payment on a house costing $275,000.\n\nHowever, don't empty all your savings. You should set aside an emergency fund of three to six months' worth of average monthly expenses, and account for closing costs, appraisal fees, inspections, title fees, and potential unexpected expenses after moving in. The gift letter must include your parents' names, contact information, relationship to you, the property address, exact gift amount, their bank information, transfer date, and a statement that the money doesn't need to be repaid.",
+    "sources": [
+      {
+        "doc_id": "doc_191",
+        "title": "How to determine your down payment"
+      },
+      {
+        "doc_id": "doc_251",
+        "title": "How to use gift money for a down payment"
+      }
+    ],
+    "notes": "Tests optimal down payment strategy when gift funds are involved. Requires doc_191 to calculate optimal down payment percentage (avoid PMI at 20%, conventional minimums, impact on rate), and doc_251 for gift fund eligibility rules (documentation, gift letter requirements, loan type restrictions). User has specific amounts and needs both strategic guidance and gift fund compliance.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the formula from doc_191 (Total Savings / .2 = House Price) to calculate $55,000 / .2 = $275,000. All gift letter requirements and down payment guidance taken directly from the provided documents."
+  },
+  {
+    "id": 43,
+    "query": "trying to decide between 15 and 30 year but someone mentioned 20 year as an option... how does that compare to both of them",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A 20-year fixed-rate mortgage offers a middle ground between 15-year and 30-year mortgages. Using a $400,000 mortgage example: a 30-year mortgage at 7% has a monthly payment of $2,661 with $558,036 total interest paid; a 15-year mortgage at 6.5% has a monthly payment of $3,484 with $227,197 total interest paid; and a 20-year mortgage at 6.75% has a monthly payment of $3,041 with $329,949 total interest paid.\n\nThe 20-year option provides a monthly payment between the 15-year and 30-year terms, and the total interest paid also falls between these two options. Compared to a 30-year mortgage, you'll pay $380 more monthly but save $228,087 in interest. Compared to a 15-year mortgage, you'll pay $443 less monthly but pay $102,752 more in interest.\n\nA 20-year mortgage may make sense if you're refinancing within the first 10 years of a 30-year mortgage and have sufficient income to cover higher payments, or if you're buying later in life and want to pay off your mortgage before retirement. The qualification requirements are essentially the same as for a 30-year mortgage, and 20-year terms may be available for conventional, jumbo, FHA, and VA loan products.",
+    "sources": [
+      {
+        "doc_id": "doc_289",
+        "title": "15- vs. 30-year mortgages: Understanding the key differences"
+      },
+      {
+        "doc_id": "doc_048",
+        "title": "20-year fixed-rate mortgages explained"
+      }
+    ],
+    "notes": "Tests three-way comparison where middle option splits the difference. Requires doc_289 for baseline comparison (payment amounts, total interest, equity building, qualification) between standard options, and doc_048 to position 20-year as middle ground with specific tradeoffs. User knows two options but needs third evaluated in context of the standard comparison.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. All numbers, percentages, and dollar amounts taken directly from the provided examples in doc_289 and doc_048."
+  },
+  {
+    "id": 44,
+    "query": "me and my girlfriend want to open a joint savings account together and im seeing diff numbers... is apy the same thing as interest rate or which one shows what we actually earn",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "APY and interest rate are not the same thing, and APY is what shows what you'll actually earn. The interest rate is the base percentage that shows how much interest you'll earn on your deposit, usually expressed annually. For example, a $1,000 balance with a 3% interest rate earns $30 per year. However, the interest rate typically doesn't account for compounding.\n\nAPY (annual percentage yield) represents the total interest earned over one year, factoring in compound interest. When you're choosing a savings account, APY is typically the more important figure to consider because it reflects the true annual growth of your account. APY often provides a more accurate picture of how much money a savings account earns in one year.\n\nFor your joint savings account, a high-yield savings account (HYSA) allows multiple people to deposit and withdraw funds. These accounts can have an APY several times higher than a typical savings account. When searching for a high-yield savings account, researching different accounts' APY, which factors in compounding interest, may provide a clearer picture of your return than an interest rate. Joint savings accounts are typically owned by two people and can help simplify money management with a partner.",
+    "sources": [
+      {
+        "doc_id": "doc_017",
+        "title": "APY vs. interest rate: What's the difference?"
+      },
+      {
+        "doc_id": "doc_027",
+        "title": "What is a joint high yield savings account?"
+      }
+    ],
+    "notes": "Tests understanding yield metrics while evaluating joint account options. Requires doc_017 to explain difference between APY and interest rate (compounding effect, which to compare), and doc_027 for joint account features, access rules, and what to look for when comparing joint savings options. User is comparing accounts and needs to understand which metric matters for accurate comparison.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. Used the $1,000 balance with 3% interest rate example from doc_017, and information about joint HYSAs from doc_027. All statements are directly supported by the provided text."
+  },
+  {
+    "id": 45,
+    "query": "im trying to save for a wedding next year and also retirement but not sure how to split my money each month... how do i budget for both timeframes and what should i actually do with the short term money",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "To budget for both your wedding next year and retirement, you can use the 50/30/20 rule as a framework: allocate 50% of your income toward essential expenses (needs), 30% toward discretionary spending (wants), and 20% toward savings and debt repayment (goals). You can adjust this ratio based on your individual circumstances.\n\nYour wedding is a short-term goal (typically three years or less), while retirement is a long-term goal (several years or decades). When prioritizing between these goals, consider factors such as urgency, importance, and financial impact. For example, if you're approaching retirement, you might want to consider contributing the maximum amount you can to a retirement account.\n\nFor your short-term wedding savings, a high-yield savings account (HYSA) may provide a useful way to save. HYSAs are often online, can sync to savings and checking accounts at traditional banks, and may provide a higher-than-average interest rate. Transfers typically take a couple of days. Having a dedicated savings account for your wedding may help you stay motivated and see your progress.\n\nConsider automating your savings by setting up automatic transfers to fund your goals, and review your budget regularly to see if you're on track to meet your financial goals.",
+    "sources": [
+      {
+        "doc_id": "doc_019",
+        "title": "Budgeting for your short- and long-term plans"
+      },
+      {
+        "doc_id": "doc_108",
+        "title": "Saving for your short-term financial goals"
+      }
+    ],
+    "notes": "Tests creating budget framework then implementing specific short-term tactics. Requires doc_019 for budget allocation strategy between competing timeframes (percentage splits, priority ordering, balancing both), and doc_108 for specific short-term savings vehicles and strategies (high-yield savings, timeline matching, accessibility). User has competing goals and needs both allocation framework and tactical implementation.",
+    "multihop": true,
+    "grounding_notes": "All facts verified against source documents. The 50/30/20 rule, prioritization factors, HYSA details, and automation tips are all directly from doc_019 and doc_108."
+  }
+]

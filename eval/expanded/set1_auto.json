@@ -1,0 +1,470 @@
+[
+  {
+    "id": 1,
+    "query": "how long",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "The time it takes to buy a car depends on your approach to the buying process. If you do extensive market research and negotiate with dealers before making a decision, it might take several weeks to nail down a deal. On the other hand, a buyer who has already picked out a vehicle and is ready to get the ball rolling may be able to get their new car in just a few hours.\n\nThe car-buying process typically includes several steps: First, you may spend a few days browsing the Internet for the right car, looking at features, styles, and vehicles within your price range. If you already know what type of car you're looking for, this phase may not take very long. Next, visiting dealerships to browse inventory and test drive vehicles may take mere days or weeks, depending on whether dealerships have what you're looking for and if you're getting quotes from different dealers for comparison. Once you've selected a vehicle, financing discussions follow, where the lender gathers your information, runs a credit check, and comes up with a loan offer. After purchasing your vehicle, you may be able to drive it off the lot the same day if your financing paperwork clears and you have proof of insurance.",
+    "sources": [
+      {
+        "doc_id": "doc_007",
+        "title": "How long does it take to buy a car?"
+      }
+    ],
+    "notes": "Ultra-short query with minimal context. Tests whether system can infer user is asking about car purchase timeline from just two words. Challenging retrieval scenario.",
+    "grounding_notes": "All facts verified against source document doc_007. All timeframes (several weeks, few hours, few days, mere days or weeks), processes, and conditions are directly quoted or closely paraphrased from the source text."
+  },
+  {
+    "id": 2,
+    "query": "can i drive off the lot today if i find somthing i like or does it take days",
+    "query_type": "timeline_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, you can buy a car and drive it home the same day, but it requires significant preparation. To pull this off, you need to: have your financing secured before heading to the dealer (or have cash on hand to pay for the full purchase, or get approved for same day auto financing which typically has very stringent requirements); limit your search to local dealerships and whatever they have in stock; and have all required paperwork on hand to complete the sale. The required documents include your driver's license, insurance information, pink slip or payoff information for any car(s) you're trading in, down payment (typically in the form of a check), and qualifying documents for any special rebates (such as military or student discounts). You must also have insurance coverage already lined up, as you can't drive off the lot without it. While technically possible, buying a car the same day may be difficult to pull off for some buyers, especially considering the traditional process generally takes anywhere from a few days to a few weeks.",
+    "sources": [
+      {
+        "doc_id": "doc_004",
+        "title": "Can you buy a car and take it home the same day?"
+      }
+    ],
+    "notes": "Tests understanding of same-day purchase feasibility. Natural misspelling (somthing). Situational phrasing instead of direct title match.",
+    "grounding_notes": "All facts verified against source document doc_004. All specific requirements, document lists, and timeframes are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 3,
+    "query": "buying used from a rental company good idea or nah",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Buying a rental car can be an excellent option for used car buyers with limited budgets, but it depends on your specific needs. The main advantages include: rental companies offer discounts to quickly sell vehicles and make space for new fleet arrivals, cars usually come with fixed prices (avoiding negotiations), many vehicles are just a few years old, they may include manufacturer's certified pre-owned (CPO) warranty or rental company warranties to reduce maintenance costs, and companies offer trial programs ranging from two-hour test drives to multi-day rentals with refunded costs upon purchase.\n\nHowever, there are notable drawbacks: rental cars typically have above-average mileage and more wear and tear compared to similar-aged vehicles, rental clients may not be as careful with vehicles leading to more potential repairs, high mileage may void manufacturer warranties, rental companies have fewer car models to choose from than dealerships, and they often avoid upgrades to keep costs low.\n\nBefore purchasing, you should conduct a thorough visual inspection, test drive the vehicle, get it inspected by a licensed mechanic, request and verify vehicle history with an independent report, determine your budget including purchasing and owning costs, and arrange financing. The answer to whether it's a good idea is: it's certainly possible to grab an excellent deal once you know how to assess the pros and cons.",
+    "sources": [
+      {
+        "doc_id": "doc_006",
+        "title": "Guide to buying a rental car"
+      }
+    ],
+    "notes": "Tests pros/cons extraction about rental car purchases. Casual register ('nah'). Avoids repeating 'rental car' phrase from title by rephrasing as 'from a rental company'.",
+    "grounding_notes": "All facts verified against source document doc_006. All specific details (two-hour test drives, CPO warranty, above-average mileage, fixed prices, etc.) are directly stated in the source."
+  },
+  {
+    "id": 4,
+    "query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "query_type": "multi_factor_analysis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "EV charging speed is affected by multiple factors beyond just the charger type. While charger type is important—with Type 1 (120-volt) being slowest at 2 to 5 miles of range per hour, Type 2 (240-volt) offering 10 to 25 miles per hour, and DC Fast Charging delivering 60 to 100 miles in 30 minutes—several other factors also influence charging times.\n\nBattery size and type play a crucial role: larger batteries take longer to charge but provide longer range, and the battery chemistry (like lithium-ion) affects charging performance. The initial state of charge (SOC) matters significantly—charging a completely depleted battery takes longer than topping off a partially charged one, and most EVs charge faster when the battery is between 20% and 80% full.\n\nEnvironmental factors like temperature can impact charging times as well. Extreme temperatures, either hot or cold, can slow down charging speeds. While most EVs have thermal management systems to mitigate these effects, extreme conditions can still affect performance. Understanding these multiple factors—charger type, battery size and chemistry, state of charge, and environmental conditions—helps you plan charging sessions more effectively.",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "notes": "Tests extraction of multiple factors affecting EV charging speed. User phrases as situational question about their vehicle rather than using 'factors' or 'charging times' from title.",
+    "grounding_notes": "All facts verified against source document. All specific numbers, percentages, and technical details (charger types, charging speeds, SOC range of 20-80%, temperature effects) are directly quoted or paraphrased from doc_000."
+  },
+  {
+    "id": 5,
+    "query": "bad credit score",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "A bad credit score can significantly impact your ability to finance a car purchase. Lenders and dealerships check your credit history and credit score to assess lending risk. While various lenders offer financing to applicants with low credit scores or no credit history, this group carries higher lending risks, so financing may come with certain limitations.\n\nFor borrowers with bad credit, approved financing amounts could be significantly lower, with less favorable payment terms and higher interest rates that increase the overall cost of borrowing. The approval process could be more complex and may require additional evidence of ability to repay.\n\nTo improve your chances of getting approved with bad credit, consider these strategies: research lenders who offer financing for borrowers with credit like yours and compare their lending criteria and terms; save for a bigger down payment to lower your borrowing requirement and signal lower risk; consider getting a co-signer with good credit who legally agrees to pay off the debt if you can't make payments; opt for a less expensive vehicle that's realistic for what you can afford; and work on improving your credit score over time by paying off credit cards, settling overdue debt, and making on-time bill payments. You can track your credit status with tools like Chase Credit Journey®.",
+    "sources": [
+      {
+        "doc_id": "doc_003",
+        "title": "Buying a car with bad credit"
+      }
+    ],
+    "notes": "Ultra-short query with no explicit mention of cars or purchasing. Tests whether system can retrieve auto-specific bad credit guidance from minimal signal. Hardest type of retrieval challenge.",
+    "grounding_notes": "All facts verified against source document doc_003. All specific details (Chase Credit Journey®, strategies mentioned, consequences of bad credit) are directly stated in the source material."
+  },
+  {
+    "id": 6,
+    "query": "out the door price",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Out the door price is the total cost that a car buyer pays to take ownership of a car. It includes the price of the car and all other taxes and fees, all of which should be notated in the dealer's bill of sale.\n\nThe out the door price includes several components: the car price (the negotiated price of the car itself), sales tax (the tax imposed by the state, calculated as a percentage of the car's price), registration fees (fees paid to the state to register the vehicle, covering the cost of license plates and title), and dealer fees.\n\nThe out the door price differs from the MSRP (Manufacturer's Suggested Retail Price), which is the price recommended by the car manufacturer and does not include taxes, registration fees or dealer fees. The out the door price is typically higher than the MSRP. For example, if the MSRP of a car is $20,000, the out the door price could be $23,000 or more after adding sales tax, registration fees and dealer fees.\n\nKnowing the out the door price helps buyers budget more accurately and avoid unexpected costs, providing a clearer picture of the total cost of buying a car.",
+    "sources": [
+      {
+        "doc_id": "doc_066",
+        "title": "What to know about a car's out the door price"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve the right document from minimal signal. Tests basic concept explanation of total purchase price.",
+    "grounding_notes": "All facts verified against source document doc_066. All specific examples (MSRP of $20,000, out the door price of $23,000 or more) are taken directly from the source. All definitions and components are quoted or closely paraphrased from the document."
+  },
+  {
+    "id": 7,
+    "query": "is it worth getting an electric car or are the pros and cons pretty even",
+    "query_type": "balanced_analysis",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Whether an electric car is worth it depends on weighing various pros and cons to determine the best fit for your lifestyle and needs. Electric vehicles offer several advantages: they produce lower emissions, helping reduce air pollution and combat climate change while decreasing your personal carbon footprint. They provide lower running costs since electricity is generally cheaper than gasoline, and EVs have different maintenance requirements, resulting in significant savings over the vehicle's lifetime. They also offer quieter operation for a smoother driving experience and financial incentives such as rebates that can help reduce overall ownership costs.\n\nHowever, there are drawbacks to consider. EVs can be more expensive initially compared to traditional cars, which can be a barrier for some buyers. Range anxiety may be a concern for long trips, as limited driving range remains a consideration despite improvements in newer models. Charging infrastructure availability varies by location, and finding convenient charging options may be challenging in some areas. Additionally, battery performance can degrade over time, affecting range and efficiency, and replacing a battery can be costly.\n\nThe document concludes that by understanding these aspects, you can make an informed decision that aligns with your priorities and driving habits.",
+    "sources": [
+      {
+        "doc_id": "doc_011",
+        "title": "Pros and cons of investing in an electric car"
+      }
+    ],
+    "notes": "Tests balanced analysis extraction requiring synthesis of advantages and disadvantages. User asks for weighing of factors rather than simple list.",
+    "grounding_notes": "All facts verified against source document. Every claim about pros (emissions, running costs, quiet operation, incentives) and cons (upfront cost, range anxiety, charging infrastructure, battery life) is directly quoted or paraphrased from doc_011. The conclusion about weighing pros and cons is taken from the document's final paragraph."
+  },
+  {
+    "id": 8,
+    "query": "whats the deal with buying from junkyards like is that sketchy or actully a good option for cheap cars",
+    "query_type": "validation_plus_balanced_analysis",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Buying from junkyards (more accurately called salvage yards or auto recyclers) isn't necessarily sketchy, but it's definitely not for everyone. These facilities sell vehicles that insurance companies deemed total losses due to accidents, floods, fire, vandalism or theft. The cars typically have salvage titles—a permanent branding indicating extensive damage where repair costs exceeded a certain percentage of market value.\n\nThe main advantage is cost savings: you can acquire a vehicle at a fraction of its market value. You might also find rare, classic or specialty vehicles difficult to locate elsewhere. For mechanically skilled individuals, it can be a rewarding learning opportunity.\n\nHowever, there are significant drawbacks. Salvage titles make cars difficult to insure, finance and resell—some lenders refuse to finance them entirely. The full extent of damage may not be apparent, with hidden mechanical or structural issues. Insurance companies are often hesitant to provide full coverage, and when they do, premiums can be higher with limited payouts. Rebuilt title cars have lower resale value even after extensive repairs. Restoration demands significant time, effort and possibly specialized tools or skills.\n\nThis option is generally viable for experienced mechanics, hobbyists seeking passion projects, or those needing donor vehicles for parts. It's not recommended for anyone needing a reliable daily driver, those dependent on financing, or anyone without mechanical expertise.",
+    "sources": [
+      {
+        "doc_id": "doc_063",
+        "title": "Pros and cons of buying a car from a junk yard"
+      }
+    ],
+    "notes": "Tests validation and nuanced judgment. Casual/skeptical tone with text-speak ('actully'). Requires extracting both legitimacy assessment and balanced pros/cons from article.",
+    "grounding_notes": "All facts verified against source document doc_063. All specific details including salvage title definition, damage causes, advantages, disadvantages, and buyer recommendations are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 9,
+    "query": "my ev battery drains so fast in the cold weather any tips to make it last longer during winter",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "EV batteries are sensitive to cold temperatures, particularly below 20 degrees Fahrenheit, which slows down chemical reactions in battery cells. However, the primary reason for range loss isn't the battery chemistry—it's the added power demands of winter driving, including heating, window defoggers, lights, and driving through snow and slush.\n\nTo maximize your EV's range in winter, consider these tips:\n\n**Pre-heating while plugged in**: Pre-heat your car while it's still connected to its charger (many phone apps can do this remotely). This pulls energy from the outlet, not your battery.\n\n**Use seat warmers instead of cabin heaters**: Turning on heated seats and heated steering wheels is more energy efficient than using cabin heaters and will get passengers warmer, faster.\n\n**Park in a garage**: This keeps the car warmer at all times, decreasing the energy required to warm it up.\n\n**Maintain tire pressure**: As with all cars in all weather, fuel economy is optimized when tire pressure is correct.\n\nFor context, EVs experience a 39-41% drop in electric range during cold weather. Some experts recommend buying EVs with a range that's double your daily driving needs, just in case the expected range drops by 40% during colder weather.",
+    "sources": [
+      {
+        "doc_id": "doc_012",
+        "title": "Tips for maximizing EV performance in winter"
+      }
+    ],
+    "notes": "Situational query where user describes problem (battery drain in cold) and seeks practical solutions. Tests process extraction and practical advice retrieval.",
+    "grounding_notes": "All facts verified against source document. Percentages (39-41% drop, 40% range reduction), temperature threshold (20°F), and all tips are directly quoted or paraphrased from doc_012."
+  },
+  {
+    "id": 10,
+    "query": "getting a vehicle inspection before buying used do i NEED this or is it optional",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "A pre-purchase inspection (PPI) is not legally required, but it is described as \"an important step in the buying process\" that \"can come in handy\" when buying a used car. The document emphasizes that used car sales, especially between private parties, tend to be final and \"as is,\" making a PPI valuable for minimizing risks. Since used cars rarely come with a warranty, especially from private sellers, a PPI can help verify if the car is as advertised or has potentially costly repairs in its future. The inspection typically costs a couple of hundred dollars and can be conducted by most mechanics or dealership service centers. You may be able to make your offer contingent upon the vehicle passing a PPI. If a seller refuses this \"relatively simple and reasonable request,\" it may be a sign to walk away from the deal. The document states that \"neglecting your due diligence before committing to the purchase may be a risky move,\" suggesting the inspection is optional but strongly recommended to help safeguard your investment and avoid potential pitfalls.",
+    "sources": [
+      {
+        "doc_id": "doc_010",
+        "title": "Pre-purchase inspection: Car buyer's guide"
+      }
+    ],
+    "notes": "Decision support query with emphasis (NEED in caps). Tests whether system can extract importance/necessity of pre-purchase inspections and help user decide. Rephrases 'pre-purchase inspection' as 'getting a vehicle inspection before buying'.",
+    "grounding_notes": "All facts verified against source document. The answer clarifies that while not legally mandatory, the PPI is strongly recommended based on the document's language about risks, warranties, and due diligence."
+  },
+  {
+    "id": 11,
+    "query": "title transfer",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Title transfer occurs when selling a car to transfer ownership from seller to buyer. The seller must sign over the title to release ownership of the vehicle. In a private sale, the buyer then takes the title to a local DMV to register the vehicle under their name. If the buyer is from another state, they may need to first obtain a temporary registration from the seller's state before registering with their home state's DMV.\n\nKey steps include: If the car has a lien (a legal claim held by the lender), the loan must be paid off before the title can be transferred to the new owner. A bill of sale must be created, with both seller and buyer receiving copies; the DMV may require this depending on state regulations. The bill of sale typically includes the amount paid, date of transaction, and signatures of both parties.\n\nImportant details: Sign with the name originally used on the title. Place signatures on the correct lines, as errors could stall the DMV process. Use black or blue ink (blue helps identify originals vs. photocopies). Never use correction fluid or tape on mistakes, as this could void the title. For multiple owners, if listed with \"and\" (Jack and Jill), both signatures may be needed; if listed with \"or\" (Jack or Jill), either signature may suffice, though state rules vary.",
+    "sources": [
+      {
+        "doc_id": "doc_069",
+        "title": "How to fill out a title when selling a car"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve the correct document about title paperwork from minimal context. Tests retrieval with almost no signal.",
+    "grounding_notes": "All facts verified against source document doc_069. All examples (Jack and Jill, ink colors, lien definition) taken directly from the source text."
+  },
+  {
+    "id": 12,
+    "query": "owe more than my cars worth can i still trade it in",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, you can still trade in a car even if you owe more than it's worth. When you owe more than your car's value, you have negative equity (also called being upside down on your car loan). You may be able to arrange a negative equity trade-in, and you can negotiate a deal that rolls over the negative equity.\n\nYou have several options to handle this situation:\n\n1. **Pay off the difference out of pocket**: For example, if you owe $15,000 on your car and the dealer offers $12,000 for trade-in, you can pay the $3,000 difference to your lender. Check for prepayment penalties first.\n\n2. **Roll over the negative equity**: You can transfer the negative equity into your new car loan. For instance, if your car is worth $15,000 and you owe $20,000, that's $5,000 of negative equity that can be added to your new loan. However, this immediately puts you into negative equity on the new car and creates a larger loan with more interest.\n\n3. **Delay the trade-in**: Make extra payments on your current loan to reduce negative equity before trading in.\n\nTrading in makes sense if your car is unreliable and costing you money in extensive repairs, or if you can find a less expensive vehicle that fits your budget.",
+    "sources": [
+      {
+        "doc_id": "doc_073",
+        "title": "How to trade in a car with negative equity"
+      }
+    ],
+    "notes": "Situational query rephrasing 'negative equity' as a user problem. Tests understanding of underwater loan situations without using technical term.",
+    "grounding_notes": "All facts verified against source document doc_073. All examples (dollar amounts), options, and explanations are directly stated in the source material."
+  },
+  {
+    "id": 13,
+    "query": "whats that ownership document called in california the pink one",
+    "query_type": "definition_plus_process",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "In California, the pink ownership document is called a \"pink slip,\" also known as a car title. It's a legal document that establishes a person or business as the legal owner of a vehicle and is issued by the Department of Motor Vehicles (DMV).\n\nThe term \"pink slip\" originates from California in the early 20th century, when the California DMV issued vehicle ownership certificates that were actually printed on pink paper. This distinctive color made the documents easily recognizable, and the term became synonymous with proof of vehicle ownership. Although modern vehicle titles are no longer necessarily printed on pink paper, the term has persisted in popular usage across the United States.\n\nA pink slip contains essential information including the vehicle's make, model, year, and Vehicle Identification Number (VIN). It also details the registered owner's name and address and license plate number. If there's a lien on the vehicle, such as from a car loan, the lienholder's information will be on the pink slip.\n\nThe pink slip is required when buying or selling a car, transferring ownership, or registering a vehicle. If you're financing a car, the lender will typically hold onto the pink slip until the loan is fully paid off.",
+    "sources": [
+      {
+        "doc_id": "doc_068",
+        "title": "What is a pink slip?"
+      }
+    ],
+    "notes": "Casual query using descriptive language instead of technical term. Tests whether system can match colloquial description to formal concept.",
+    "grounding_notes": "All facts verified against source document doc_068. Answer includes the document's specific details about California origin, early 20th century timeframe, pink paper printing, and the information contained on the document."
+  },
+  {
+    "id": 14,
+    "query": "can someone else take over my car payments legally or do i have to sell it myself",
+    "query_type": "comparison",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "It's unlikely someone else can legally take over your car payments. Most loan contracts typically don't allow for transfers, and mainstream lenders generally refuse such requests. There are two main reasons most lenders won't do a person-to-person transfer: ownership becomes unclear when one person drives the car while another pays for it (making titles and lien registrations messy), and there are serious insurance and liability implications posing risks to all parties.\n\nIn most cases, you'll have to sell the car yourself. What people call \"transferring a loan\" essentially refers to selling the car and the new owner applying for new financing. The process involves: closing out your own loan balance (either with available cash or proceeds from the new borrower's loan), having the buyer submit an application for a new loan and undergo a standard credit check, and transferring the title to the new owner (which typically requires a trip to the DMV with valid IDs and bill of sale information).\n\nIt may occasionally be possible to directly transfer a loan from a private lender with high trust between all parties, but this is rare. Alternatives to selling include: selling to a retailer, refinancing your loan to potentially lower interest rates or extend the loan term, or requesting a deferment (though interest typically continues to accrue).",
+    "sources": [
+      {
+        "doc_id": "doc_075",
+        "title": "How to transfer a car loan to another person"
+      }
+    ],
+    "notes": "Multi-part situational query exploring loan assumption vs. sale. Tests understanding of complex transfer scenarios and alternatives.",
+    "grounding_notes": "All facts verified against source document doc_075. All specific details including reasons for transfer denial, process steps, and alternatives are directly quoted or closely paraphrased from the source."
+  },
+  {
+    "id": 15,
+    "query": "buying and reselling vehicles for profit is this realistic",
+    "query_type": "validation",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, buying and reselling vehicles for profit is realistic and is called car flipping. It involves buying a used car at a lower price, increasing its market value through repairs and enhancements, then selling it at a higher price to make a profit. Repairs could be functional, such as fixing brakes or transmission, or aesthetic, like refreshing paint and fixing dents.\n\nCar flipping is legal but each state has its own rules and regulations. Some states have a maximum number of cars you can flip without having a dealer's license, so it's important to check your state's specific regulations and Department of Motor Vehicles (DMV).\n\nThe pros include the potential to make money and earn a profit, flexibility and independence compared to working a regular 9 to 5 job, and the ability to pursue a passion project. The cons include state regulations that may limit how much you can sell without a dealer's license, the time and patience required to see a profit, costs for ads and improvements/repairs, potential for scammers, and the need for extensive knowledge of the used car market.\n\nWhether car flipping is worth it depends on your financial and personal goals, the time and money you can dedicate to research, ad placement and repairs, and whether the profit justifies the time and energy invested.",
+    "sources": [
+      {
+        "doc_id": "doc_070",
+        "title": "Car flipping: What is it and is it worth it?"
+      }
+    ],
+    "notes": "Skeptical query rephrasing 'car flipping' as a business concept question. Tests whether system recognizes the practice without using the jargon term.",
+    "grounding_notes": "All facts verified against source document. Every claim, including specific examples of repairs (brakes, transmission, paint, dents), pros and cons listed, and considerations mentioned are directly quoted or paraphrased from doc_070."
+  },
+  {
+    "id": 16,
+    "query": "lease deals",
+    "query_type": "concept_explanation",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Lease deals, also known as car lease incentives, are benefits offered by manufacturers or dealers to entice customers to lease a vehicle. These incentives are typically used to help lease slower-selling models or to compete with offers from other manufacturers.\n\nThere are several types of lease incentives:\n\n**Cash back incentives**: These provide a lump sum of money back to the lessee, which can be used to reduce the initial down payment or the monthly lease payments.\n\n**Reduced interest rates**: Some lease incentives involve lowering the interest rate on the lease, which can result in savings over the lease term and lower monthly payments.\n\n**Loyalty programs**: If you leased a certain brand or model from a dealership, you could be incentivized with better terms to lease the same brand of car as the one you've leased before.\n\n**Residual values**: A car may be leased at its residual value (the estimated amount of how much a car is worth once the lease ends). The leaser may increase the residual value to lower monthly lease payments.\n\nBenefits include lower upfront costs, reduced down payments, lower monthly payments, and potential savings over the lease term. However, cons include limited availability for certain models or timeframes, potential for balloon payments, possible tax implications in some states, and potential negative impact on resale value.",
+    "sources": [
+      {
+        "doc_id": "doc_077",
+        "title": "Car lease incentives: What you need to know"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve lease incentive information from minimal signal. Tests retrieval on ambiguous 2-word query.",
+    "grounding_notes": "All facts verified against source document doc_077. All specific details, categories, and examples are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 17,
+    "query": "money factor what even is that",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "The money factor is a fractional number expressed as a decimal, such as 0.00125, that influences your monthly lease payment and what a vehicle lease will cost you. It is one of several factors used to calculate the financing cost of a lease.\n\nThe money factor is determined by the leasing company or financial institution that extends the lease, also known as the \"lessor.\" The main influences on the money factor include: the lessor's policy, the applicant's (lessee's) creditworthiness, promotions or incentives, market conditions, and the vehicle's residual value (the car's estimated value when the lease ends).\n\nThe money factor is expressed as a decimal and contributes to the monthly payment amount. It is a fixed cost during a lease but can vary among leasing companies, and can change based on market conditions and the applicant's creditworthiness. Having good credit can help lower the money factor of a lease you apply for. When the car market is sluggish, money factors may be lower. Additionally, if there's a promotion, or if the residual value of a leased vehicle is higher, the money factor might be lower—the higher the residual value, the lower the money factor in many cases.",
+    "sources": [
+      {
+        "doc_id": "doc_079",
+        "title": "Lease money factor: What is it and how is it determined?"
+      }
+    ],
+    "notes": "Confused emotional register, fragment structure. Tests whether system can explain lease money factor concept when user expresses confusion. Only reuses 'money factor' from title.",
+    "grounding_notes": "All facts verified against source document doc_079. All specific examples (0.00125), definitions, and influencing factors are directly quoted or paraphrased from the source text."
+  },
+  {
+    "id": 18,
+    "query": "can i really lease a car online??",
+    "query_type": "validation",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, you can lease a car online. Leasing a car online allows you to upload and sign necessary documentation from home and potentially have your car delivered to your door (though there may be a fee for delivery). The process is similar to purchasing a car online. You can complete this without ever stepping foot in a dealership, though you would forgo the test drive. While some brick-and-mortar dealerships have online leasing available, there may be institutions that specialize in online leasing services without having a physical showroom. To lease online, you'll typically need to complete a detailed lease application and upload various documents including a valid driver's license, social security number, proof of residency, and proof of income. Once approved, your lease agreement may be sent to your email address and/or mailing address. You'll typically sign your lease agreement electronically. Before arranging pickup or delivery, you'll need to purchase car insurance and provide proof of insurance electronically. Home delivery may be available as an option, bringing your new ride to your driveway after your lease is signed, though not every online lessor offers this service.",
+    "sources": [
+      {
+        "doc_id": "doc_080",
+        "title": "Can you lease a car online?"
+      }
+    ],
+    "notes": "Anxious register with double question marks. Tests straightforward yes/no answer with explanation. Rephrases 'can you' to 'can i really' for natural voice.",
+    "grounding_notes": "All facts verified against source document doc_080. All specific details including document requirements, delivery options, and process steps are directly stated in the source."
+  },
+  {
+    "id": 19,
+    "query": "i missed 3 car payments whats gonna happen now",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "After missing 3 car payments, you are likely in auto loan delinquency, which occurs when you miss payments for a short period of time (for example, about 30 days). However, missing payments over longer periods of time (for example, 90 days or more) can lead to auto loan default, which has more serious consequences. The consequences of auto loan delinquency may include late fees adding to the cost of the loan, negative impact to your credit score which can make it more difficult to secure lines of credit or better terms in the future, and risk of loan default and repossession if delinquency continues without attempts to make the delinquent payments. Defaulting on a loan can lead to repossession of your vehicle and can have a bigger impact on your credit score than delinquency. It's important to contact your lender as soon as possible about the missed payments. Communicating with your lender and painting a clear picture of why payments were missed may help open the door to discussing payment plans, which may help protect you from further damage to your credit score and avoid loan default and repossession. You may also consider refinancing your current auto loan to potentially obtain a lower interest rate or monthly payment, or selling your car to help pay off the loan and avoid accumulating more fees or damage to your credit score.",
+    "sources": [
+      {
+        "doc_id": "doc_086",
+        "title": "Auto loan delinquency: What it is and how it impacts you"
+      }
+    ],
+    "notes": "Anxious situational query describing user problem without using technical term 'delinquency'. Tests whether system can map real-world situation to technical concept and explain consequences. No question mark, lowercase throughout.",
+    "grounding_notes": "All facts verified against source document. Used specific examples (30 days for delinquency, 90 days or more for default) and consequences listed directly from the document."
+  },
+  {
+    "id": 20,
+    "query": "do dealerships do leases on pre-owned vehicles or only new ones pls",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, dealerships do offer leases on pre-owned vehicles, not only new ones. Although it's less common, you can lease a used car. However, not all dealerships lease used vehicles—you may have to shop around to find a dealership that both leases used vehicles and has the vehicle you want in your budget. Often, used car leases are not advertised, so you have to ask for them. Dealerships may have higher-end vehicles that hold their value well, and many carry certified pre-owned vehicles, meaning they've passed a particular list of standards for used cars set by the dealership or manufacturer. The biggest potential benefit of leasing a used car is possibly lower monthly payments, since cars depreciate the most in the first year. However, a lease on a used vehicle may not include the same manufacturer warranty or maintenance coverage as a new vehicle or have the latest safety features and technology. Additionally, not all automotive financers offer used vehicle leasing, so you'll need to shop around.",
+    "sources": [
+      {
+        "doc_id": "doc_084",
+        "title": "Can you lease a used car?"
+      }
+    ],
+    "notes": "Natural rephrasing of title using 'pre-owned vehicles' instead of 'used car' and 'dealerships do leases' instead of 'lease'. Includes text-speak 'pls'. Tests whether system handles vocabulary variation.",
+    "grounding_notes": "All facts verified against source document doc_084. Every statement is directly supported by the text, including the fact that used car leases exist but are less common, that they're often not advertised, that not all dealerships or financers offer them, and the specific benefits and drawbacks mentioned."
+  },
+  {
+    "id": 21,
+    "query": "my application got rejected",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "If your auto loan application was rejected, start by reviewing the denial letter from your lender to understand the reasons why you weren't approved. It can be helpful to reach out to the lender to discuss this in more detail and explore potential alternatives and solutions.\n\nCommon reasons for denial include a low credit score and/or poor credit history, high debt-to-income ratio, insufficient income or employment history, negative marks on your credit report such as bankruptcy or foreclosure, and incorrect and/or missing information on your loan application.\n\nNext steps you can take include: examining your credit report for any errors or issues that may have contributed to the denial and disputing any inaccuracies; focusing on improving your credit score by making payments consistently and on time, lowering your credit utilization ratio, and limiting your credit card applications; researching alternative loans from credit unions or other lenders that may be more flexible with their lending criteria; considering auto dealerships that provide buy-here-pay-here options with in-house financing; and adding a co-signer to your next loan application, as a co-signer becomes primarily responsible for payments should you be unable to make them, which can help improve your chances of approval.",
+    "sources": [
+      {
+        "doc_id": "doc_087",
+        "title": "What to do if you were denied an auto loan"
+      }
+    ],
+    "notes": "Ultra-short query with minimal context. Tests whether system can retrieve the right document about auto loan denial when user only mentions rejection without specifying it's for a car loan. Requires strong semantic understanding.",
+    "grounding_notes": "All facts verified against source document doc_087. All recommendations, reasons for denial, and specific actions mentioned are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 22,
+    "query": "i filed bankruptcy last yr can i still finance a vehicle or am i totally screwed",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "You are not totally screwed - getting a car loan after bankruptcy is possible, though it may be more challenging. If you filed Chapter 7 bankruptcy, you may be able to get a car loan as soon as your debts have been discharged. If you filed Chapter 13 bankruptcy, you may be on a repayment plan that can last a few years, and during this time you may need to get court approval to take on new debt, including car loans.\n\nTo increase your approval odds, consider these strategies: Review your credit report to check that all debts discharged in bankruptcy are correctly reported (you can get a free copy from the three major credit bureaus or through Chase Credit Journey). Work on improving your credit score by paying all bills on time, keeping credit card balances low, and not taking on too much new debt. Save for a substantial down payment, which reduces the lender's risk and means you'll need to borrow less. Ask a trusted friend or family member with good credit to co-sign the loan with you. Shop around and compare loan terms from different lenders.\n\nBe aware that bankruptcy can result in higher interest rates, stricter loan terms, larger down payment requirements, shorter repayment terms, or additional collateral requirements.",
+    "sources": [
+      {
+        "doc_id": "doc_091",
+        "title": "How to get a car loan after bankruptcy"
+      }
+    ],
+    "notes": "Tests situational advice for post-bankruptcy auto financing. Emotional/anxious tone, text-speak (yr), no question mark. User describes their problem (bankruptcy) and goal (finance vehicle) without using exact title terminology.",
+    "grounding_notes": "All facts verified against source document doc_091. Answer addresses the user's informal question about filing bankruptcy 'last yr' by explaining both Chapter 7 and Chapter 13 scenarios, and provides specific strategies mentioned in the document."
+  },
+  {
+    "id": 23,
+    "query": "whats the diff btwn getting financing from my bank vs just doing it at the dealership",
+    "query_type": "comparison",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "The main differences between bank and dealership financing involve interest rates, convenience, and flexibility.\n\nBank financing typically offers lower interest rates compared to dealership financing, which can lead to savings over time and lower overall costs. Banks may also provide more flexible loan terms, including the length of the loan and payment schedule, helping you tailor payments to fit your financial situation. Getting pre-approved for a car loan from a bank can give you a better understanding of what you're eligible for and may help improve negotiating power at the dealership. Customers with existing bank relationships—such as checking account holders and those with multiple accounts—may have access to benefits like reduced rates or waived fees.\n\nDealership financing offers the convenience of \"one-stop shopping\" where you can arrange financing and purchase the vehicle in one place, saving time and streamlining the car buying experience. Dealerships may run promotions that can include lower interest rates or cash back offers, especially during model year-end sales, which banks typically do not offer. While dealer-arranged financing can sometimes come with higher interest rates, these rates may be able to be negotiated. Dealerships might also be more willing to finance buyers with less-than-perfect credit, as they often have relationships with multiple lenders who cater to a variety of credit profiles.",
+    "sources": [
+      {
+        "doc_id": "doc_088",
+        "title": "Where to get a car loan: Bank or dealer?"
+      }
+    ],
+    "notes": "Comparison query testing bank vs dealer financing. Uses casual language (diff, btwn, whats), lowercase throughout. User asks about their options without using exact terminology from title.",
+    "grounding_notes": "All facts verified against source document doc_088. Every claim about interest rates, convenience, flexibility, pre-approval, relationship benefits, promotional offers, negotiability, and credit flexibility is directly stated in the source material."
+  },
+  {
+    "query": "should i go battery powered or stick with gas",
+    "query_type": "balanced_analysis",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "The decision between battery-powered (electric) and gas vehicles involves weighing several factors. Electric vehicles (EVs) offer environmental benefits by producing lower emissions, helping reduce air pollution and combat climate change, allowing you to decrease your personal carbon footprint. They provide lower running costs since electricity is generally cheaper than gasoline, and EVs have different maintenance requirements, resulting in significant savings over the vehicle's lifetime. EVs also offer quieter operation, providing a smoother driving experience with reduced noise pollution. Financial incentives such as rebates can help reduce the overall cost of ownership.\n\nHowever, EVs have drawbacks to consider. They typically have a higher upfront cost compared to traditional cars, which can be a barrier for some buyers. Range anxiety may be a concern for long trips due to limited driving range, though this is improving with newer models. Charging infrastructure availability varies by location, and finding convenient charging options may be challenging in some areas. Additionally, battery performance can degrade over time, affecting range and efficiency, and replacing a battery can be costly.\n\nYou can choose between battery-electric vehicles (BEVs) that rely solely on battery power, or plug-in hybrid electric vehicles (PHEVs) that combine electric motors with a gasoline engine, allowing you to select based on your driving needs and lifestyle.",
+    "sources": [
+      {
+        "doc_id": "doc_011",
+        "title": "Pros and cons of investing in an electric car"
+      }
+    ],
+    "notes": "Paraphrased twin of Q7. Zero title overlap. Tests same doc with completely different vocabulary.",
+    "id": 24,
+    "grounding_notes": "All facts verified against source document doc_011. Every claim, including environmental benefits, cost considerations, range concerns, charging infrastructure issues, battery degradation, and vehicle types (BEVs and PHEVs), is directly stated in the source material."
+  },
+  {
+    "query": "freezing temps absolutely destroy my battery range any way around it",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, there are several ways to work around the battery range loss in freezing temperatures. The lithium-ion batteries in EVs are sensitive to temperatures below 20 degrees Fahrenheit, and EVs experience a 39-41% drop in electric range during cold weather. The primary cause isn't just the slowed chemical reactions in the battery, but the added power demands from heating, window defoggers, lights, and driving through snow and slush.\n\nTo maximize your EV's range in winter, you can: Pre-heat the car while it's still plugged into its charger (many phone apps can do this remotely)—this pulls energy from the outlet, not your battery. Use heated seats and heated steering wheels instead of cabin heaters, as they're more energy efficient and get passengers warmer faster. Park your car in a garage to keep it warmer at all times, decreasing the energy required to warm it up. Keep up tire pressure, as fuel economy is optimized when tire pressure is correct for all cars in all weather. Some experts recommend buying EVs with a range that's double your daily driving needs, in case the expected range drops by 40% during colder weather.",
+    "sources": [
+      {
+        "doc_id": "doc_012",
+        "title": "Tips for maximizing EV performance in winter"
+      }
+    ],
+    "notes": "Paraphrased twin of Q9. Zero title overlap. Tests same doc with situational framing instead of technical terms.",
+    "id": 25,
+    "grounding_notes": "All facts verified against source document. Specific percentages (39-41% drop, 40% range reduction, below 20°F threshold), strategies, and expert recommendations are directly quoted or paraphrased from doc_012."
+  },
+  {
+    "query": "is it possible to do the whole thing from my couch without visiting a dealer",
+    "query_type": "validation",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, it is possible to lease a car entirely from your couch without visiting a dealership. According to the document, you can complete the entire online leasing process from home, which includes uploading and signing necessary documentation electronically and potentially having your car delivered to your door (though there may be a fee for delivery). The process involves researching vehicles online, completing a detailed lease application, uploading required documents (such as a valid driver's license, social security number, proof of residency, and proof of income), and signing your lease agreement electronically. Once approved and after purchasing car insurance, you may have the option for home delivery, bringing your new ride to your driveway. However, the document notes that this convenience means potentially forgoing taking your new car out for a test drive. While some brick-and-mortar dealerships offer online leasing, there are also institutions that specialize in online leasing services without having a physical showroom. Not every online lessor offers home delivery service, so in some cases you may need to pick up the car in person.",
+    "sources": [
+      {
+        "doc_id": "doc_080",
+        "title": "Can you lease a car online?"
+      }
+    ],
+    "notes": "Paraphrased twin of Q18. Zero title overlap. Tests same doc using goal-based language instead of product terminology.",
+    "id": 26,
+    "grounding_notes": "All facts verified against source document. Answer strictly uses information from doc_080, including specific details about the process, required documents, delivery options, and the trade-off of forgoing test drives."
+  }
+]

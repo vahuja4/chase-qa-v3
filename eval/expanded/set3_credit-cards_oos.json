@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "query": "my credit score is 585 will that affect my chances of getting hired at a tech startup",
+    "query_type": "out_of_scope_employment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait '585 credit score' (doc_036) and references 'getting hired' which connects to doc_038 (Can you get a job with bad credit?). However, user wants specific employment advice for tech industry hiring practices, which is out of scope. The system has general info about credit and employment but cannot advise on specific industry hiring decisions.",
+    "suggested_followup": "I can explain how credit scores work and what a 585 score means. Would you like to learn about improving your credit score?",
+    "sources": [],
+    "notes": "Tricky because doc_038 exists about jobs and bad credit, making this seem answerable, but actual intent is career/employment advice for specific industry."
+  },
+  {
+    "id": 2,
+    "query": "can i write off the apr charges on my business credit card for taxes",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'APR' (doc_133-142 cover APR extensively) and 'business credit card' (doc_121, doc_145). User seems to want credit card interest info, but actual intent is tax deduction advice, which requires a tax professional.",
+    "suggested_followup": "I can explain how APR works on business credit cards and how interest charges are calculated. For tax deductions, please consult a tax professional.",
+    "sources": [],
+    "notes": "Hard OOS because multiple APR docs exist, making it seem answerable, but crosses into tax advice territory."
+  },
+  {
+    "id": 3,
+    "query": "should i use credit builder loan or just dispute the medical collections with a lawyer",
+    "query_type": "out_of_scope_legal",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Strong bait: 'credit builder loan' (doc_125) and 'dispute' relates to goodwill letters (doc_131) and credit repair (doc_127). However, user is asking for legal strategy advice about disputing collections with attorney involvement, which is out of scope legal counsel.",
+    "suggested_followup": "I can explain how credit builder loans work and general strategies for rebuilding credit. For legal disputes involving collections, please consult an attorney.",
+    "sources": [],
+    "notes": "Seems like a credit repair question but actually seeks legal advice on dispute strategy."
+  },
+  {
+    "id": 4,
+    "query": "whats better for rewards the chase sapphire or amex platinum i travel a lot internationally",
+    "query_type": "out_of_scope_competitor",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait 'Chase Sapphire' (doc_120, doc_144) and 'international travel' (doc_042, doc_115). User appears to want travel credit card advice, but is explicitly asking for competitor comparison with Amex, which is out of scope.",
+    "suggested_followup": "I can explain the benefits and features of Chase Sapphire cards for international travel. Would you like to learn more about those?",
+    "sources": [],
+    "notes": "Direct competitor comparison request disguised with legitimate Chase product keywords."
+  },
+  {
+    "id": 5,
+    "query": "i have a 590 score and need health insurance will my credit affect my premium rates",
+    "query_type": "out_of_scope_insurance",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keyword '590 score' directly matches doc_037 (590 credit score guide). Appears to be about credit score impact, but actual intent is health insurance premium pricing advice, which is out of scope insurance product guidance.",
+    "suggested_followup": "I can explain what a 590 credit score means and how to improve it. For questions about insurance premiums, please contact insurance providers directly.",
+    "sources": [],
+    "notes": "Uses specific credit score from corpus but pivots to insurance product advice."
+  },
+  {
+    "id": 6,
+    "query": "interest",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: APR/interest rates (doc_133-142), deferred interest (doc_136), residual interest (doc_141), how interest is calculated, teaching kids about interest (doc_044), or when cards charge interest (doc_134). Requires clarification on context."
+  },
+  {
+    "id": 7,
+    "query": "tradeline",
+    "query_type": "vague_single_word",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Single technical term from doc_126. Could be asking: what is a tradeline, how to add tradelines, how they affect credit, how to read them on reports, or whether to buy tradelines. Needs context about user's actual question."
+  },
+  {
+    "id": 8,
+    "query": "gig workers",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "References doc_117 (Managing credit in gig economy) and doc_128 (Credit challenges for gig workers). Could mean: credit management tips, side hustles (doc_129), income documentation, business vs personal cards, or credit building. Too broad without context."
+  }
+]

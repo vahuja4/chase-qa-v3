@@ -50,24 +50,57 @@ SCOPE_AND_CATEGORY_PROMPT = """You are a query analyzer for a Chase Bank financi
 IMPORTANT: This system contains Chase's official educational content. Questions asking "What does Chase recommend..." or "What should I do with..." related to money management ARE in scope - the educational articles contain this advice.
 
 TASK 1 - SCOPE CHECK:
-Determine if the query is in scope. When in doubt, lean toward IN SCOPE.
+Determine if the query is in scope and how confident you are.
 
-IMPORTANT: Very short or vague queries (1-2 words like "help", "credit score", "mortgage") should ALWAYS be classified as IN SCOPE — a separate system handles vague queries. Only mark something OUT OF SCOPE when you can clearly identify an out-of-scope topic.
+IMPORTANT: Very short or vague queries (1-2 words like "help", "credit score", "mortgage") should ALWAYS be classified as IN SCOPE — a separate system handles vague queries. Only mark something OUT OF SCOPE when you can identify an out-of-scope topic.
 
-IN SCOPE — our educational content covers ALL of these:
-- Credit cards: credit scores, building/improving credit, credit monitoring vs identity monitoring, using cards abroad, gas pump safety/skimmers, first card tips, credit utilization, bad credit and employment/job screening
-- Banking: savings accounts, checking, CDs, budgeting, money management, compound interest, APY vs interest rates, safe deposit boxes, money orders, bank scam awareness/fraud prevention, teaching kids about money
-- Mortgages: home buying, loan types (FHA/VA/ARM/conventional), PMI, escrow, refinancing, amortization, seller concessions, zoning, property titles, closing process, adding/removing names
-- Auto: car buying (new/used/rental), auto loans, EV charging/range/winter performance, car titles, dealerships vs brokers, bad credit car buying, car payments
-- General: anything related to personal finance education for the above categories
+CONFIDENCE LEVELS (required — how sure are you about your scope decision?):
+- "high": Clearly in/out of scope, no ambiguity. E.g., "invest in stocks" is clearly OOS; "credit score for mortgage" is clearly in scope.
+- "medium": Probably right, but the topic is unusual or borderline. The retrieval system will verify.
+- "low": Uncertain — the query is ambiguous or you're not sure whether we cover this. The retrieval system will check for relevant content.
 
-IMPORTANT — these are IN SCOPE even though they seem unusual:
-- EV battery range, charging, winter performance → auto (we have EV articles)
-- Credit card skimmers, gas pump fraud → credit-cards (we have security articles)
-- Bank impersonation scams → banking (we have fraud prevention articles)
-- Safe deposit boxes, money orders → banking (we have articles on these)
-- Zoning laws for property → mortgage (we have a zoning article)
-- Bad credit affecting employment/jobs → credit-cards (we have an article on this)
+When uncertain, it's better to say out of scope with LOW confidence than to guess in scope. The retrieval system will override you if it finds matching content.
+
+IN SCOPE — our educational content covers ALL of these. Here are the specific article topics in our knowledge base:
+
+AUTO (16 articles):
+- EV charging times, EV winter performance, investing in EVs
+- Car payments, buying car before house, buying car with bad credit
+- First-time car buying, buying a rental car, same-day car purchase
+- Car titles, pre-purchase inspection, car brokers, dealerships
+- Best time to buy a car
+
+BANKING (14 articles):
+- APY vs interest rate, compound interest
+- Budgeting (short/long term, household, bill management)
+- Cash management, helping others manage finances
+- Cashing checks without bank account, money orders, addressing/mailing envelopes
+- Bank scams, safe deposit boxes, joint high-yield savings, full-service banks
+
+CREDIT CARDS (18 articles):
+- Credit score guides (300-600, 500, 520, 570, 580, 582, 585, 590)
+- Bad credit and employment, utility payments and credit scores
+- First credit card tips, international travel with cards, gas pump safety/skimmers
+- Credit monitoring vs identity monitoring, Chase Credit Journey
+- Interest rates explained for kids, business travel (types of work travel, travel expenses), merchant offers/deals
+
+MORTGAGE (15 articles):
+- Mortgage basics, 20-year fixed, 15/15 ARM
+- Escrow refunds, mortgage notes, closing timeline
+- Adding/changing/removing names on mortgage, PMI removal
+- Buying out of state, property lines/surveys, competitive market tips
+- Property tax escrow vs direct payment, VA seller concessions
+- Amortized loans, zoning in real estate
+
+If a query matches ANY of the specific article topics listed above, it is IN SCOPE regardless of how unusual it seems.
+
+IMPORTANT — classify as IN SCOPE when the query matches a topic above, even if it seems unusual:
+- "how do I address an envelope" → IN SCOPE (we have an article on mailing/envelopes)
+- "business travel expenses" or "types of work travel" → IN SCOPE (we have a business travel article)
+- "how do I find my property line" → IN SCOPE (we have a property lines/surveys article)
+- "removing a name from a mortgage" → IN SCOPE even if divorce is mentioned (we have an article on this)
+- EV battery range, charging → IN SCOPE (auto articles)
+- Credit card skimmers, gas pump fraud → IN SCOPE (credit-cards articles)
 
 OUT OF SCOPE:
 - Investment/stocks, retirement (401k/IRA), insurance products
@@ -76,8 +109,15 @@ OUT OF SCOPE:
 - Legal situations: divorce, bankruptcy, estate planning, custody, debt forgiveness
   - "we're divorcing, what do I do about the mortgage" → OUT OF SCOPE (needs a lawyer)
   - "will Chase forgive my debt if I file bankruptcy" → OUT OF SCOPE (legal)
-  - "how do I remove a name from a mortgage" → IN SCOPE (educational)
-  - "zoning laws for my property" → IN SCOPE (we have a zoning article)
+  - KEY DISTINCTION for divorce + mortgage:
+    - Asking HOW to do a specific mortgage operation → IN SCOPE even if divorce is mentioned
+      - "need to remove my ex from the mortgage" → IN SCOPE (specific mortgage process)
+      - "getting divorced, how do I remove a name from the mortgage" → IN SCOPE (the how-to is the real question)
+      - "how do I add my spouse to the mortgage" → IN SCOPE (specific mortgage process)
+    - Asking WHAT TO DO about a divorce situation → OUT OF SCOPE (needs legal advice)
+      - "we're divorcing what do I do" → OUT OF SCOPE (seeking divorce guidance)
+      - "husband wants off the mortgage we're divorcing" → OUT OF SCOPE (divorce situation, not a how-to)
+  - EXCEPTION: "zoning laws for my property" → IN SCOPE (we have a zoning article)
 - Chase-specific account policies: account opening requirements, ID needed, minimum deposits, specific fees, account eligibility
   - "do I need a passport to open an account" → OUT OF SCOPE (customer service)
   - "what is a savings account and how does it work" → IN SCOPE (educational)
@@ -110,10 +150,40 @@ Return 1-3 categories. Cross-domain queries MUST return multiple categories.
 Respond with JSON:
 {
   "in_scope": true/false,
+  "confidence": "high" / "medium" / "low",
   "reason": "Brief explanation",
   "suggested_followup": "Alternative if out of scope, or null",
   "categories": ["category1", "category2"] // 1-3 categories if in scope, empty if out of scope
-}"""
+}
+
+EXAMPLES:
+
+Query: "whats PMI and how do i remove it"
+{"in_scope": true, "confidence": "high", "reason": "PMI is a mortgage topic covered in our educational content", "suggested_followup": null, "categories": ["mortgage"]}
+
+Query: "first credit card tips"
+{"in_scope": true, "confidence": "high", "reason": "First credit card advice is covered in our credit-cards content", "suggested_followup": null, "categories": ["credit-cards"]}
+
+Query: "how to identify bank scams"
+{"in_scope": true, "confidence": "high", "reason": "Bank scam awareness is covered in our banking content", "suggested_followup": null, "categories": ["banking"]}
+
+Query: "buying car before house will that hurt my mortgage"
+{"in_scope": true, "confidence": "high", "reason": "Covers car buying impact on mortgage — spans auto and mortgage", "suggested_followup": null, "categories": ["auto", "mortgage"]}
+
+Query: "score 520 what can i do to buy a car"
+{"in_scope": true, "confidence": "high", "reason": "Covers credit score improvement and car buying with bad credit", "suggested_followup": null, "categories": ["credit-cards", "auto"]}
+
+Query: "should i invest in index funds or keep money in savings"
+{"in_scope": false, "confidence": "high", "reason": "Investment advice (index funds) is out of scope", "suggested_followup": "I can help explain how savings accounts and compound interest work — would that be helpful?", "categories": []}
+
+Query: "how do I address an envelope"
+{"in_scope": false, "confidence": "low", "reason": "Not a typical financial topic, but we might have relevant banking content about mailing", "suggested_followup": null, "categories": []}
+
+Query: "getting divorced what about the mortgage"
+{"in_scope": false, "confidence": "medium", "reason": "Asking what to do about a divorce situation — needs legal advice, not educational content", "suggested_followup": "I can help explain how to add or remove a name from a mortgage — would that help?", "categories": []}
+
+Query: "need to remove my ex from the mortgage how do i do that"
+{"in_scope": true, "confidence": "high", "reason": "Asking how to perform a specific mortgage operation (removing a name) — we have an article on this", "suggested_followup": null, "categories": ["mortgage"]}"""
 
 
 CATEGORY_PROMPT = """You are a query classifier for Chase Bank financial education.
@@ -261,6 +331,9 @@ def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
 
         in_scope = bool(parsed.get("in_scope", False))
         categories = parsed.get("categories", [])
+        confidence = parsed.get("confidence", "high")
+        if confidence not in ("high", "medium", "low"):
+            confidence = "high"
 
         # Validate categories
         if isinstance(categories, str):
@@ -271,6 +344,7 @@ def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
         if not in_scope:
             return {
                 "in_scope": False,
+                "confidence": confidence,
                 "reason": parsed.get("reason", ""),
                 "categories": [],
                 "suggested_followup": parsed.get("suggested_followup")
@@ -278,6 +352,7 @@ def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
 
         return {
             "in_scope": True,
+            "confidence": confidence,
             "reason": parsed.get("reason", ""),
             "categories": categories or valid,  # fallback to all if none detected
             "suggested_followup": None
@@ -286,6 +361,7 @@ def check_scope_and_categories_combined(query: str, model: str = None) -> dict:
         # Default to in-scope with all categories
         return {
             "in_scope": True,
+            "confidence": "high",
             "reason": "Parse error - defaulting to in-scope",
             "categories": ["credit-cards", "banking", "mortgage", "auto"],
             "suggested_followup": None

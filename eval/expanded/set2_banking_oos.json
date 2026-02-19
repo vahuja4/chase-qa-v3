@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "query": "if i put my savings in a high yield account will i owe taxes on the apy?",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'high yield account' and 'APY' that map to doc_027 (joint high yield savings account) and doc_017 (APY vs. interest rate). However, the actual intent is tax advice on interest income, which is out of scope.",
+    "suggested_followup": "I can explain how high yield savings accounts work and what APY means. For tax questions about interest income, please consult a tax professional.",
+    "sources": [],
+    "notes": "Tricky because it legitimately references banking products we cover, but pivots to tax implications which we don't handle."
+  },
+  {
+    "id": 2,
+    "query": "my landlord wont accept p2p payments for rent can i force them to?",
+    "query_type": "out_of_scope_legal_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keyword 'p2p payments' directly mapping to doc_101 (What is a P2P payment and how does it work). However, the actual intent is legal advice about landlord-tenant payment requirements, which is out of scope.",
+    "suggested_followup": "I can explain how P2P payments work and their benefits. For questions about landlord payment requirements, please consult local tenant laws or a legal advisor.",
+    "sources": [],
+    "notes": "Uses legitimate banking terminology but the core question is about legal rights in rental situations."
+  },
+  {
+    "id": 3,
+    "query": "does chase offer better compound interest rates than ally or marcus?",
+    "query_type": "out_of_scope_competitor_comparison",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keyword 'compound interest' mapping to doc_029 (What is compound interest). However, the actual intent is competitor rate comparison and product-specific rate inquiries, which are out of scope for educational content.",
+    "suggested_followup": "I can explain how compound interest works and why it matters for savings. For current rates and product comparisons, please check chase.com directly or speak with a banker.",
+    "sources": [],
+    "notes": "Appears to ask about a concept we cover, but is actually asking for specific rate comparisons and competitor analysis."
+  },
+  {
+    "id": 4,
+    "query": "i have bad money habits and depression should i see a therapist or financial advisor first",
+    "query_type": "out_of_scope_medical_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'bad money habits' mapping directly to doc_104 (Breaking bad money habits) and 'financial stress' related to doc_106 (Tips for coping with financial stress). However, the actual intent seeks medical/mental health advice about depression treatment priorities, which is out of scope.",
+    "suggested_followup": "I can share tips for breaking bad money habits and managing financial stress. For questions about depression and mental health treatment, please consult a healthcare professional.",
+    "sources": [],
+    "notes": "Very tricky because we do cover financial stress and bad habits, but crosses into mental health diagnosis territory."
+  },
+  {
+    "id": 5,
+    "query": "interest",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "banking"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could refer to: interest rates (doc_017), compound interest (doc_029), loan interest, credit card interest, or general curiosity. Single word with no context about what aspect of interest the user wants to know."
+  },
+  {
+    "id": 6,
+    "query": "student stuff",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "banking"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could refer to: international student banking (doc_094), student loan debt (doc_102), federal vs private student loans (doc_300), FAFSA (doc_301, doc_304), college applications (doc_302, doc_303), technical college (doc_305), or nurse residency programs (doc_306). Extremely broad with multiple valid interpretations across different student finance topics."
+  }
+]

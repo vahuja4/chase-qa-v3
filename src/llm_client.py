@@ -44,6 +44,11 @@ AVAILABLE_MODELS = {
         "id": "claude-haiku-4-5-20251001",
         "name": "Claude Haiku",
         "provider": "anthropic"
+    },
+    "claude-sonnet": {
+        "id": "claude-sonnet-4-5-20250929",
+        "name": "Claude Sonnet",
+        "provider": "anthropic"
     }
 }
 

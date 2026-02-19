@@ -1,0 +1,1782 @@
+{
+  "held_out_Q1": {
+    "query": "how fast can you charge an ev at home vs a charging station?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Identifies Type 1 / Level 1 chargers as using a standard 120-volt household outlet and being the slowest, providing approximately 2 to 5 miles of range per hour",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Identifies Type 2 / Level 2 chargers as operating at 240 volts and providing approximately 10 to 25 miles of range per hour",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Identifies DC Fast Charging as the quickest option, delivering approximately 60 to 100 miles of range in about 30 minutes",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that Type 2 chargers can be installed at home or found at public stations (e.g., shopping centers), while DC Fast Charging is typically found at dedicated EV stations",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that battery size affects charging time (larger batteries take longer but provide more range)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that EVs charge faster between 20% and 80% state of charge",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that extreme temperatures (hot or cold) can slow charging",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Includes the tip to charge during off-peak hours for lower electricity rates",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions planning charging sessions in advance for long trips, such as using apps to locate stations along a route",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q2": {
+    "query": "average monthly car paymentt how much should i be paying?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Identifies loan principal (amount borrowed) as a key factor affecting monthly car payments",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Identifies interest rate as a factor affecting monthly car payments, linked to credit history, credit score, or debt-to-income ratio",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that loan term length affects payments: longer term lowers monthly payment but increases total interest paid",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that a higher credit score generally leads to a lower interest rate",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that additional fees and taxes from the purchase agreement are typically folded into the loan",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Suggests at least two strategies to reduce payments (e.g., choosing a less expensive/used car, trading in current vehicle, larger down payment, negotiating price, or refinancing)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions refinancing the loan later (e.g., if credit score improves) as a way to reduce payments",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "References the Chase Auto Payment Calculator or a similar tool for estimating payments",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "held_out_Q3": {
+    "query": "need a car asap can i buy one and drive it home today?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Confirms that yes, it is technically possible to buy a car and take it home the same day",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that same-day purchase requires preparation or advance planning",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that insurance coverage must be in place before driving off the lot",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Discusses financing options: having cash, securing financing beforehand, or getting same-day financing approval",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions required paperwork such as driver's license, insurance information, pink slip/payoff info for trade-ins, down payment check, or qualifying documents for rebates",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Notes that the traditional car buying process generally takes a few days to a few weeks",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Advises limiting search to local dealerships and their in-stock inventory for same-day purchase",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that good credit helps the financing process go more smoothly",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Suggests using a prequalification tool or applying for financing before shopping as a time-saving strategy",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q4": {
+    "query": "how long does buying a car take anyway",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that the time to buy a car varies depending on approach, ranging from a few hours (for someone who has already picked a vehicle) to several weeks (for someone doing extensive research/negotiating)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions researching online as a step, including browsing for features, styles, and/or price ranges (taking a few days)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C3",
+        "description": "Mentions visiting dealerships to browse inventory, test drive, and/or compare prices (taking days to weeks)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Describes the financing step, including that a lender gathers information, runs a credit check, and makes a loan offer",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that delivery/completion can happen the same day if financing paperwork clears and you have proof of insurance",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Suggests applying for financing online ahead of time as a way to speed up the process",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C7",
+        "description": "Mentions online car shopping as a more convenient alternative to visiting dealerships",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Lists documents/items to bring to avoid delays, such as driver's license, proof of insurance, payment method/loan documents, and/or old vehicle's plates and title",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C9",
+        "description": "Mentions calling the dealership beforehand as a tip to avoid delays",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q5": {
+    "query": "bought a car last week when do i get the tittle?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a car title is the official document establishing legal ownership of a vehicle",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that the title must be processed by the DMV, so you won't get it the same day you buy the car",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that for a new car purchased with cash, the dealership forwards title paperwork to the DMV, which then mails the title certificate to the buyer",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains that if the car was financed, the title goes to the lienholder/lender and is transferred to the buyer only after the loan is fully paid off and the lien is released",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Explains that for used cars from a private seller, the buyer and seller must handle the paperwork themselves and file a title transfer application with the DMV",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that the dealership will normally help obtain temporary registration and/or tags so the buyer can legally drive in the meantime",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that processing times vary by DMV and suggests contacting the local DMV to check on status if there is a longer delay than expected",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that a duplicate title can be obtained by filing an application through the local DMV if the title is lost or damaged",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "held_out_Q6": {
+    "query": "why should i buy from a dealership and not just craigslist?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that dealerships offer financing options/can locate financing, whereas private sales are typically cash-only or lenders are unwilling to finance private purchases",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that dealerships provide a wide variety/selection of vehicles (both new and used) available to examine and/or test drive",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that dealerships offer warranties and/or certified pre-owned vehicles for additional assurance",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that dealerships handle post-sale paperwork such as filing sales taxes and/or registering the vehicle with the DMV",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that dealerships have experienced sales personnel who can help find vehicles within budget and/or navigate financing",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that dealerships offer maintenance/service departments with qualified technicians or service add-on contracts",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that dealerships can accept trade-ins of your old car toward a new vehicle purchase",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Explains that lenders are unwilling to finance private purchases due to risk (e.g., car may be in worse shape than disclosed or inaccurately valued)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that dealerships offer promotional incentives and/or accessories",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q7": {
+    "query": "car broker sounds like a scamm tbh",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that car brokers are legitimate intermediaries (not scams) who help connect buyers and sellers or streamline the car buying process",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that car brokers often have extensive networks of car sellers (generally dealerships, sometimes private sellers) and/or that many are former car dealers",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C3",
+        "description": "Identifies at least two of the three types of auto brokering services: traditional car brokers, car buying services (offered by consumer clubs or financial institutions), and car-buying concierges",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Describes what car brokers can help with, such as finding deals, price negotiation, and/or paperwork",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions the fee structures available (hourly, flat fee, or commission-based) and/or that flat-rate fees are generally considered preferable for buyers",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C6",
+        "description": "States that a broker's services typically cost a few hundred dollars or more",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Provides tips for finding a reliable broker, such as checking licensing, asking about fees, inquiring about dealership affiliations, checking background/experience, or looking at references/testimonials",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Distinguishes car-buying concierges as working exclusively for buyers with no potential conflicts of interest",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Notes that traditional car brokers may work for the buyer, dealer, or both and may receive commissions (potential conflict of interest)",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q8": {
+    "query": "is there any point to having a regular bank if everything is online now wich is better?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that full-service banks have extensive networks of ATMs and branches, whereas digital-only banks may require searching for in-network ATMs or paying third-party fees",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that full-service banks offer a broader range of services (e.g., credit cards, business banking, personal loans, financial advisors, estate planning) compared to digital-only banks which typically offer simpler services like checking and savings accounts",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that full-service banks provide in-person help and personal relationships, with more support options including the ability to speak to a real person (e.g., 24/7 helpline), while digital-only banks may be limited to automated chat",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that full-service banks also offer comprehensive mobile apps with features such as paying bills, sending/requesting payments, depositing checks, tracking spending, or monitoring credit scores",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that full-service banks grow with you through different life stages, from student accounts to mortgages, car loans, and small business loans",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that full-service banks offer robust security backed by FDIC protection and/or reimbursement for unauthorized transactions",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that full-service banks are physically rooted in local communities through sponsorships, financial education, or supporting local businesses",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions rewards programs or special offers as a benefit of full-service banks",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "held_out_Q9": {
+    "query": "i keep forgeting to pay my bills on time pls help?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Recommends setting up automatic payments (through bank or directly with service providers) to ensure timely payments and reduce risk of forgetting",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Recommends creating a monthly budget that accounts for common bills (e.g., rent/mortgage, phone, internet, subscriptions, loan payments)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Suggests setting up reminders (such as calendar alerts, smartphone notifications, or email reminders) for bills that don't have auto-pay",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Recommends creating a bill checklist that includes details like bill type, due date, amount, and payment method, organized by due date",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Suggests aligning bill payments with income schedule or setting aside specific days (ideally around payday) to handle payments",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises prioritizing essential bills (like housing and utilities) and credit-affecting payments (like credit cards and loans) over less crucial services",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions budgeting apps as a tool to track expenses and send payment alerts",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Suggests contacting providers about grace periods, flexible payment options, or reduced rates if struggling",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Warns to ensure sufficient funds are available for auto-payments to avoid incurring fees",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q10": {
+    "query": "explain the 50 30 20 budget rule",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that 50% of income should go toward essential expenses (needs)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that 30% of income should go toward discretionary spending (wants)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that 20% of income should go toward savings and/or debt repayment (goals)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that the ratio can be adjusted based on individual circumstances",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Provides examples of short-term financial goals such as saving for a vacation, paying off debt, or building an emergency fund",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Provides examples of long-term financial goals such as saving for retirement, buying a house, or funding children's education",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions tips for staying on track, such as reviewing the budget regularly, automating savings, or avoiding lifestyle inflation",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Suggests considering factors like urgency, importance, and financial impact when prioritizing goals",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that a financial planner can help create a comprehensive plan or provide personalized guidance",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q11": {
+    "query": "my dad is getting older and i think hes gettin scammed what do i do?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Identifies specific warning signs of financial exploitation, including at least two of: unopened/piling mail, past due bills, memory issues, sudden changes in spending habits, missing money, or new suspicious relationships",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Recommends approaching the conversation with empathy or sensitivity rather than being confrontational",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Advises gathering financial paperwork such as bank statements, tax returns, insurance policies, or pension information to assess the financial situation",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions addressing legal matters such as power of attorney, conservatorship, or guardianship, and/or consulting an attorney",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Provides specific scam-protection advice such as: legitimate organizations won't pressure for personal info, beware unsolicited calls/emails, verify before acting, or don't send upfront payments",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Suggests practical financial management steps such as automating payments, simplifying finances, or reducing nonessential spending",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Recommends seeking professional help from financial advisors, elder law attorneys, or accountants",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions updating beneficiary designations on accounts and assets",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Addresses caregiver self-care, such as setting boundaries, enlisting support from others, taking breaks, or considering therapy",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q12": {
+    "query": "how do u address an envelope i literally never learned lol?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that the sender's (return) address goes in the top left corner of the envelope",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that the recipient's address goes in the lower center (or center) of the envelope",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Describes the address format lines: full name, street address or P.O. Box, and city/state abbreviation/ZIP code",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that the stamp goes in the top right corner",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions USPS recommendations such as printing in capital letters, using pen or permanent marker, avoiding commas/periods, or including the full nine-digit ZIP code",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Provides a concrete example of a properly formatted address (e.g., BRANDON SANDERS, 123 MAIN ST APT 101, ANYTOWN NY 12345-1234 or similar)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Explains how to address military mail, including use of military city codes (APO, FPO, or DPO) and state codes (AA, AE, or AP)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Explains that international mail follows the same format but with the country name added on the last line",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions additional tips such as using certified mail for sensitive documents, placing apartment numbers at the end of the street address line, or considering automatic bill pay as an alternative",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q13": {
+    "query": "what exactly is cash management for regular people not businesses?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains that cash management is commonly associated with the corporate/business world but also applies to personal finance",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Defines or explains cash flow as the movement of money in and out of accounts, including the concepts of positive cash flow (more in than out) and negative cash flow (more out than in)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Describes cash management as strategies to monitor, analyze, and optimize cash flow",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions budgeting (planning income and expenses, routinely reviewing) as a key cash management practice",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions automating savings transfers (treating savings as a fixed line item) as a key practice",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions maintaining an emergency fund, specifically 3 to 6 months of living expenses",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions reducing debt and/or eliminating recurring expenses to free up income as a key practice",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions having a plan for excess cash so surplus goes toward savings, debt payoff, or investments rather than impulse purchases",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "States that the overall goal is to be cash positive (more coming in than going out) and focused on financial future",
+        "type": "important",
+        "points": 2
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q14": {
+    "query": "score is 580 am i basicaly screwed?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a 580 credit score is considered fair by FICO (or falls in the 580-669 range)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Communicates that a 580 score is not ideal but can be improved (i.e., the person is not 'screwed' or stuck)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that lenders may view a 580 score as higher risk, leading to less favorable terms such as higher interest rates or stricter approval requirements",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Advises making all payments on time as a way to improve the score, noting payment history is an important factor",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Recommends reviewing credit reports for errors and disputing any inaccuracies",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises lowering credit utilization ratio by paying down debts (mentioning aiming for 30% or below)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that VantageScore considers 580 as subprime (in the 300-600 range)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Advises avoiding unnecessary new credit applications since hard inquiries can temporarily lower the score",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Suggests monitoring credit using a free tool such as Chase Credit Journey or mentions keeping old credit accounts open to lengthen average account age",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q15": {
+    "query": "traveling to japan next month can i use my chase card there?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Confirms that you can generally use your Chase credit card while traveling abroad (including Japan)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that Chase no longer requires cardmembers to set up travel notifications before traveling",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions the potential for foreign transaction fees depending on the card",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that not every retailer or merchant abroad accepts credit cards (e.g., small towns may be cash-only)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions the possibility of earning cash back or points on overseas purchases depending on the card",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Suggests considering a card that doesn't charge foreign transaction fees if you travel often",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Advises having a backup payment method since credit cards won't be accepted everywhere",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that some merchants may only accept cards from local banks or may not accept your card type",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that some travel credit cards allow earning points at an accelerated rate for airline, hotel, and/or dining purchases",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q16": {
+    "query": "how do i explain intrest rates to my 10 year old?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Provides a simple, kid-friendly definition of interest as money earned or paid for saving or borrowing money",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Uses a relatable borrowing example for a child (e.g., borrowing $10 and paying back $11, where the extra $1 is interest)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains simple interest as being based only on the starting/original amount, with the formula Principal x Rate x Time",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains compound interest as earning interest on both the original amount and previously earned interest, with the formula Principal x (1 + Rate)^Time",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Provides a simple interest numerical example (e.g., $100 at 5% for 2 years = $10 interest, total $110)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Provides a compound interest numerical example (e.g., $100 at 5% for 2 years = $110.25, with the extra $0.25 from interest on interest)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Explains credit card interest with an example (e.g., carrying a $50 balance at ~20% annual/1.67% monthly rate results in owing ~$50.84, and it keeps growing)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Suggests practical activities such as playing 'banker' at home, opening a kids' savings account, using educational apps, or reviewing bank statements together",
+        "type": "important",
+        "points": 2
+      }
+    ],
+    "max_score": 20,
+    "num_criteria": 8
+  },
+  "held_out_Q17": {
+    "query": "types of work travel for business purposes",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Identifies trade shows and exhibitions as a type of business travel, mentioning purposes such as building visibility, connecting with potential clients, launching products, or researching competition",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Identifies meetings and conferences as a type of business travel, mentioning aspects like learning from experts, sharing insights, building professional networks, or training sessions",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Identifies team travel as a type of business travel, noting it brings employees from multiple locations together to build rapport/camaraderie, especially valuable for remote workforces",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Identifies incentive travel as a type of business travel, explaining it is focused on recognition/motivation and awarded to employees who achieve high-level business goals",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Identifies site visits and client trips as a type of business travel, mentioning sectors like construction, consulting, technology, or healthcare where in-person attendance is needed",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Includes planning advice about defining objectives and setting a realistic budget before booking",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions reviewing the organization's travel policies regarding bookings, expenses, or approvals as part of planning",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Includes post-trip advice such as submitting expense reports promptly and following up with contacts after returning",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions practical travel tips such as packing efficiently, keeping receipts organized, or building buffer time between meetings",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 20,
+    "num_criteria": 9
+  },
+  "held_out_Q18": {
+    "query": "whats chase credit journey and do i have to be a chase customer?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that Chase Credit Journey is a free online tool for checking/monitoring credit score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explicitly states that Chase Credit Journey is available to anyone, not just Chase customers/cardmembers",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that using Chase Credit Journey does not impact your credit score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that it uses the VantageScore 3.0 model and/or provides an Experian credit report",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions credit monitoring features that cover all accounts (not just Chase), including alerts for new activity, missed payments, collections, or changes to credit limits/usage/balances",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions identity monitoring services such as dark web surveillance, data breach monitoring, or Social Security number activity tracking",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions the score refresh frequency (eligible once every 7 days, with at least one refresh per month)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions ID Restoration services and/or coverage of up to $1 million for identity theft restoration expenses",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions the credit score improvement tool (personalized action plan from Experian) or Credit Insider educational materials",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "held_out_Q19": {
+    "query": "gettin divorced need to remove my ex from the morgage how",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that removing someone from a mortgage without refinancing is possible but can be challenging or difficult, typically requiring lender approval",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions mortgage assumption (taking over full loan obligations) as a method for removing someone from the mortgage",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Advises contacting the lender to discuss available options and required documents as a key step",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that reasons a lender may approve removal include a divorce decree, a quitclaim deed (voluntarily giving up rights), or a borrower declaring bankruptcy with discharged debt",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that removing someone means the remaining borrower becomes solely responsible for the mortgage payments",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Explains that if a co-signer is involved, refinancing may be needed, which typically requires a strong credit score and healthy debt-to-income ratio",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions the need to file a quitclaim deed to remove the other person's name from the deed and transfer the house after refinancing",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Recommends working with both the lender and a lawyer to navigate the process",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Advises reviewing the loan terms and assessing one's own financial situation to determine the best course of action",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q20": {
+    "query": "neighbr says my fence is on his property how do i find the actual lines?",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that physical markers like fences, walls, or pavement are NOT always official markers and may not match legal property lines",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that the property deed contains a legal description of boundaries, including measurements and/or angles that define the land's perimeter",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that a professional survey provides the most accurate or official information about property lines",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains that a plat map is a detailed subdivision map showing individual property lines, and can be obtained from the county assessor or recorder's office if not included in the deed",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Suggests discussing with neighbors as they may have recently conducted surveys",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that property lines matter for determining exact size of a property being sold and/or that construction within property lines helps avoid issues",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Lists at least three ways property lines can change, such as subdivisions, consolidation, disputes, easements, or natural events",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Defines property lines as the legal boundaries that make up the perimeter of one's land",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "held_out_Q21": {
+    "query": "590 credit score trying to buy a car whats my situation look like",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that buying a car with a 590 credit score is possible but may come with challenges or difficulties",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Identifies that a 590 score falls in the 'fair' range for FICO (580-669) or the 'subprime' range for VantageScore (300-600)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that a 590 score may result in higher interest rates, larger down payment requirements, or stricter loan terms",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains that monthly car payments depend on factors such as loan principal, interest rate, fees/taxes, and loan term",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Suggests adding a co-signer to help share financial responsibility and improve loan approval chances",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Provides strategies to get a better deal, such as choosing a less expensive/used vehicle, putting more money down, trading in a current car, negotiating price, or refinancing later",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Offers credit score improvement tips such as making payments on time, reviewing credit reports for errors, lowering credit utilization below 30%, avoiding unnecessary new credit applications, or keeping old accounts open",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Notes that different dealerships or lenders may use different scoring models, which could impact loan terms or approval odds",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that longer loan terms lower monthly payments but cost more in total interest",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q22": {
+    "query": "do i realy need weeks to buy a car or can i do it in a day?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that it is possible to buy a car and take it home the same day if you plan ahead / are prepared",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that the traditional/full car buying process can take several weeks (involving research, dealership visits, financing, delivery)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that having financing pre-arranged or pre-approved before going to the dealer is key to buying in one day",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that you must have insurance coverage lined up since you can't drive off the lot without it",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions bringing required paperwork such as driver's license, insurance info, pink slip/payoff info for trade-ins, down payment, or rebate-qualifying documents",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises knowing exactly what you want or limiting your search to local dealerships / whatever is in stock to speed up the process",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that even with pre-approval, you may need to wait for formal approval before leaving with the car",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Suggests applying for financing online ahead of time and taking the approval to the dealership as an efficient approach",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "held_out_Q23": {
+    "query": "budgeting and cash management same thing or different?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that budgeting and cash management are related but different (not the same thing)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that budgeting is a component or subset of the broader concept of cash management",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Defines budgeting as creating a plan that outlines expected income and expenses over a specific period",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Defines cash management as involving strategies and practices to monitor, analyze, and optimize overall cash flow (movement of money in and out of accounts)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions the 50/30/20 rule as a budgeting framework (50% needs, 30% wants, 20% savings and debt repayment)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that cash management includes automating savings transfers and/or reducing debt or eliminating recurring expenses as components beyond budgeting",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions maintaining an emergency fund (generally 3 to 6 months of living expenses) as part of cash management",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "States that the goal of cash management is to be cash positive \u2014 having more money coming in than going out",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C9",
+        "description": "Mentions having a plan for excess cash so surplus funds go toward savings, debt payoff, or investments rather than impulse purchases",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 21,
+    "num_criteria": 9
+  },
+  "held_out_Q24": {
+    "query": "going on a business trip to europe what should i know about using my credit card abroad?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that credit cards can generally be used for purchases overseas/abroad",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that a foreign transaction fee may be charged depending on the card",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Advises having a backup payment method since credit cards won't work everywhere",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that some merchants in Europe may require photo ID for credit card purchases",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that not every retailer accepts credit cards (e.g., small towns may be cash-only) or some merchants only accept cards from local banks",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that Chase no longer requires travel notifications before traveling abroad",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Suggests considering a card without foreign transaction fees for frequent business travelers",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that some travel credit cards can earn cash back, points, or accelerated rewards on airline, hotel, or dining purchases",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Provides business trip planning advice such as defining objectives/budget, reviewing company travel policies, staying organized with receipts, or submitting expense reports",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q25": {
+    "query": "i have a 580 credit score can i get a morgage?",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that getting a conventional mortgage with a 580 credit score is difficult or challenging, as most conventional loans require at least a 620 credit score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Identifies that a 580 score falls in the fair range according to FICO (580-669) or is considered subprime by VantageScore (300-600)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that lenders may offer less favorable terms such as higher interest rates or stricter requirements for borrowers with a 580 score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that the best mortgage rates typically go to those with scores of 740 or higher",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that some programs may allow as low as 3.5% down payment, but lower down payments may require private mortgage insurance (PMI)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that approval depends on factors beyond credit score, such as credit utilization ratio, debt-to-income ratio, and/or payment history",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Provides actionable tips to improve credit score, such as making payments on time, reviewing credit reports for errors, lowering credit utilization to 30% or below, avoiding unnecessary new credit applications, or keeping old accounts open",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that even a minor difference in interest rates can mean thousands of dollars saved over the life of the loan, emphasizing the value of improving score before applying",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 8
+  },
+  "held_out_Q26": {
+    "query": "helping my elderly mom with her bills shes been missing payments",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Recommends setting up automatic payments for recurring bills to help ensure they're paid on time",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Advises approaching the conversation with sensitivity/empathy rather than accusations, and keeping the parent involved as an active participant",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Suggests gathering financial paperwork (e.g., bank statements, tax returns, insurance policies, pension info) to assess income, expenses, and liabilities",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Recommends creating a bill checklist or organized list of bills with details such as due dates, amounts, and payment methods",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Suggests setting up reminders (calendar alerts, smartphone notifications, or email) and/or using budgeting apps to track expenses and payment due dates",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises prioritizing essential bills (housing, utilities, credit-affecting payments) over less crucial services",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions warning signs to watch for, such as piling/unopened mail, overdue notices, memory issues, sudden spending changes, or new relationships with financial implications",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions considering power of attorney and/or consulting an attorney, financial advisor, or elder law attorney for deeper help",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C9",
+        "description": "Suggests aligning bill payment dates with her income schedule",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q27": {
+    "query": "is chase credit journey worth it if my score is only 580?",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that Chase Credit Journey is free and does not require being a Chase customer",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that checking your score through Credit Journey does not impact your credit (soft inquiry / no hard pull)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Affirms that Credit Journey is useful or worth it for someone with a 580 score looking to improve their credit",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions the credit score improvement tool that provides a personalized action plan (from Experian) based on a goal and timeframe",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions credit monitoring features that alert users to new activity, positive/negative changes, or changes to credit limits/usage/balances across all accounts (not just Chase)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that Credit Journey provides a VantageScore 3.0 score from Experian, eligible for refresh every 7 days",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Provides specific tips for improving a 580 score, including at least two of: making payments on time, disputing errors, lowering utilization below 30%, avoiding unnecessary new applications, keeping old accounts open",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions identity monitoring features (e.g., dark web surveillance, data breach monitoring, SSN tracking, or up to $1M in ID restoration services)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Characterizes a 580 score as fair (FICO) or subprime (VantageScore), indicating it needs improvement",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "held_out_Q28": {
+    "query": "just got married want to add my wife to the mortage what do i need to know?",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that adding someone to a mortgage means the new person becomes responsible for making payments and agrees to the loan's terms and conditions",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that adding someone to a mortgage requires lender approval or involves a formal process through the lender",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that the lender will assess the new borrower's creditworthiness and/or income",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Advises contacting the lender to discuss the process and required documentation",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions reviewing the loan terms to understand potential impact on interest rate or repayment schedule",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Explains that mortgage payments typically consist of principal, interest, property taxes, and insurance",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that mortgage insurance may apply if the down payment was less than 20%",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Advises ensuring the new borrower (wife) understands the financial obligations and responsibilities involved",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C9",
+        "description": "Recommends working closely with the lender throughout the process to determine the best course of action",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  }
+}

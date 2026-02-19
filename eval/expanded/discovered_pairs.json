@@ -1,0 +1,343 @@
+[
+  {
+    "docs": [
+      "doc_001",
+      "doc_189"
+    ],
+    "titles": [
+      "Average monthly car payments in 2024",
+      "How much money do you need to buy a house?"
+    ],
+    "connection": "A user planning to buy both a car and house needs to budget for average car payments while calculating total funds needed for homeownership."
+  },
+  {
+    "docs": [
+      "doc_065",
+      "doc_090"
+    ],
+    "titles": [
+      "Cost to own an electric vehicle",
+      "Green auto loans: What are they and what you need to know"
+    ],
+    "connection": "A user interested in buying an electric vehicle needs to understand both the total ownership costs and the specialized financing options available for green vehicles."
+  },
+  {
+    "docs": [
+      "doc_085",
+      "doc_237"
+    ],
+    "titles": [
+      "How commuting can affect your finances",
+      "Relocating for a job"
+    ],
+    "connection": "A user deciding whether to relocate for a job or commute needs to compare the financial impacts of both options on their overall budget."
+  },
+  {
+    "docs": [
+      "doc_073",
+      "doc_167"
+    ],
+    "titles": [
+      "How to trade in a car with negative equity",
+      "Buying a home while selling another"
+    ],
+    "connection": "A user managing negative equity on a car trade-in while simultaneously buying a new home needs to understand how to handle overlapping financial obligations in both transactions."
+  },
+  {
+    "docs": [
+      "doc_003",
+      "doc_030"
+    ],
+    "titles": [
+      "Buying a car with bad credit",
+      "300 to 600: Poor credit score and what it means"
+    ],
+    "connection": "A user with poor credit needs to understand what their credit score range means and how it specifically affects their ability to buy a car."
+  },
+  {
+    "docs": [
+      "doc_002",
+      "doc_283"
+    ],
+    "titles": [
+      "Buying a car before buying a house: What to know",
+      "What is debt to income ratio and why is it important?"
+    ],
+    "connection": "A user considering buying a car before a house needs to understand how the car payment will affect their debt-to-income ratio for the future mortgage application."
+  },
+  {
+    "docs": [
+      "doc_089",
+      "doc_127"
+    ],
+    "titles": [
+      "Pros and cons of having a co-signer on a car loan",
+      "How to rebuild credit"
+    ],
+    "connection": "A user with damaged credit exploring whether to use a co-signer for a car loan needs to understand both the co-signer option and how the loan itself could help rebuild their credit."
+  },
+  {
+    "docs": [
+      "doc_001",
+      "doc_133"
+    ],
+    "titles": [
+      "Average monthly car payments in 2024",
+      "What is APR?"
+    ],
+    "connection": "A user evaluating whether they can afford average car payments needs to understand how APR affects the monthly payment amount they're comparing against."
+  },
+  {
+    "docs": [
+      "doc_102",
+      "doc_300"
+    ],
+    "titles": [
+      "Tips for managing and paying off student loan debt",
+      "What are the differences between private and federal student loans?"
+    ],
+    "connection": "A user managing student loan debt would need to understand the differences between their private and federal loans to create an effective repayment strategy, as the two loan types have different repayment options and forgiveness programs."
+  },
+  {
+    "docs": [
+      "doc_201",
+      "doc_266"
+    ],
+    "titles": [
+      "Mortgage preapproval: What is it and how do you get one?",
+      "Whose credit score is used on a joint mortgage and how is it calculated?"
+    ],
+    "connection": "A couple seeking mortgage preapproval together would need to understand both the preapproval process and how their combined credit scores will be evaluated when applying jointly."
+  },
+  {
+    "docs": [
+      "doc_267",
+      "doc_191"
+    ],
+    "titles": [
+      "What is debt-to-income ratio (DTI) and how does it affect your mortgage?",
+      "How to determine your down payment"
+    ],
+    "connection": "A homebuyer needs to understand both their DTI ratio (which determines how much they can borrow) and down payment requirements (which affects their total loan amount) to determine what home price they can afford."
+  },
+  {
+    "docs": [
+      "doc_057",
+      "doc_280"
+    ],
+    "titles": [
+      "The pros and cons of paying property taxes through escrow vs. direct payment",
+      "Property tax exemptions, explained"
+    ],
+    "connection": "A homeowner deciding whether to pay property taxes through escrow or directly would benefit from first understanding available property tax exemptions that could reduce their tax burden and influence their payment method choice."
+  },
+  {
+    "docs": [
+      "doc_017",
+      "doc_133"
+    ],
+    "titles": [
+      "APY vs. interest rate: What's the difference?",
+      "What is APR?"
+    ],
+    "connection": "A user comparing savings accounts and credit cards would need to understand both APY (for deposits earning interest) and APR (for credit cards charging interest) to make informed financial decisions."
+  },
+  {
+    "docs": [
+      "doc_105",
+      "doc_130"
+    ],
+    "titles": [
+      "How to get out of debt and start saving",
+      "How debt consolidation loans can impact your credit"
+    ],
+    "connection": "A user trying to get out of debt would need strategies for debt reduction and saving while also understanding how debt consolidation affects their credit score as a potential solution."
+  },
+  {
+    "docs": [
+      "doc_041",
+      "doc_138"
+    ],
+    "titles": [
+      "Getting started with your first credit card",
+      "How does credit card interest work?"
+    ],
+    "connection": "A first-time credit card user needs to understand both the basics of getting and using a credit card and how interest charges accumulate to avoid costly mistakes."
+  },
+  {
+    "docs": [
+      "doc_127",
+      "doc_283"
+    ],
+    "titles": [
+      "How to rebuild credit",
+      "What is debt to income ratio and why is it important?"
+    ],
+    "connection": "A user rebuilding credit after financial hardship would need to understand both how to improve their credit score and how to manage their debt-to-income ratio to qualify for future loans."
+  },
+  {
+    "docs": [
+      "doc_041",
+      "doc_115"
+    ],
+    "titles": [
+      "Getting started with your first credit card",
+      "Using your starter credit card abroad: What you should know"
+    ],
+    "connection": "A first-time credit card holder planning international travel needs both foundational guidance on credit card basics and specific information about using their new card overseas."
+  },
+  {
+    "docs": [
+      "doc_202",
+      "doc_267"
+    ],
+    "titles": [
+      "What's the minimum credit score needed to buy a house?",
+      "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+    ],
+    "connection": "A prospective homebuyer needs to understand both the minimum credit score requirements and DTI ratio requirements since lenders evaluate both factors when approving mortgages."
+  },
+  {
+    "docs": [
+      "doc_138",
+      "doc_130"
+    ],
+    "titles": [
+      "How does credit card interest work?",
+      "How debt consolidation loans can impact your credit"
+    ],
+    "connection": "Someone considering debt consolidation to manage high-interest credit card debt needs to understand how credit card interest accumulates and how consolidation will affect their credit score."
+  },
+  {
+    "docs": [
+      "doc_191",
+      "doc_189"
+    ],
+    "titles": [
+      "How to determine your down payment",
+      "How much money do you need to buy a house?"
+    ],
+    "connection": "A first-time homebuyer needs to understand both the total upfront costs of buying a house and specifically how to calculate and save for the down payment portion."
+  },
+  {
+    "docs": [
+      "doc_002",
+      "doc_001"
+    ],
+    "titles": [
+      "Buying a car before buying a house: What to know",
+      "Average monthly car payments in 2024"
+    ],
+    "connection": "A user planning to buy both a car and house needs to understand how car purchase timing affects mortgage approval AND what monthly payment they should budget for to minimize impact on their home loan qualification."
+  },
+  {
+    "docs": [
+      "doc_011",
+      "doc_065"
+    ],
+    "titles": [
+      "Pros and cons of investing in an electric car",
+      "Cost to own an electric vehicle"
+    ],
+    "connection": "A user deciding whether to buy an electric vehicle needs both the comprehensive pros/cons analysis AND the detailed ownership cost breakdown to make a fully informed financial decision."
+  },
+  {
+    "docs": [
+      "doc_073",
+      "doc_071"
+    ],
+    "titles": [
+      "How to trade in a car with negative equity",
+      "How to sell a car with a lien"
+    ],
+    "connection": "A user with an underwater car loan needs to understand both how to handle negative equity in a trade-in scenario AND the process of selling a car that still has a lien, since they may need to choose between trading in versus selling privately."
+  },
+  {
+    "docs": [
+      "doc_056",
+      "doc_200"
+    ],
+    "titles": [
+      "How to request PMI removal with Chase",
+      "How to help get rid of PMI (Private Mortgage Insurance)"
+    ],
+    "connection": "A user wanting to remove PMI would need the general strategies and requirements from doc_200 and the specific Chase process from doc_056 to complete the actual removal."
+  },
+  {
+    "docs": [
+      "doc_059",
+      "doc_241"
+    ],
+    "titles": [
+      "Understanding amortized loans and how to calculate mortgage payments",
+      "How to calculate your mortgage payment in Excel"
+    ],
+    "connection": "A user learning to calculate mortgage payments would need doc_059 to understand the amortization concept and formula, then doc_241 for step-by-step Excel implementation."
+  },
+  {
+    "docs": [
+      "doc_057",
+      "doc_159"
+    ],
+    "titles": [
+      "The pros and cons of paying property taxes through escrow vs. direct payment",
+      "Escrow waiver: What is it, and do you need one?"
+    ],
+    "connection": "A homeowner deciding whether to waive escrow needs doc_159 to understand what an escrow waiver is and doc_057 to evaluate the pros and cons of direct payment versus escrow."
+  },
+  {
+    "docs": [
+      "doc_191",
+      "doc_251"
+    ],
+    "titles": [
+      "How to determine your down payment",
+      "How to use gift money for a down payment"
+    ],
+    "connection": "A homebuyer determining their down payment amount needs doc_191 for calculating requirements and doc_251 for understanding how gift money can supplement their savings."
+  },
+  {
+    "docs": [
+      "doc_289",
+      "doc_048"
+    ],
+    "titles": [
+      "15- vs. 30-year mortgages: Understanding the key differences",
+      "20-year fixed-rate mortgages explained"
+    ],
+    "connection": "A buyer comparing mortgage term options would need doc_289 to understand the standard 15 vs 30-year comparison and doc_048 to evaluate the 20-year option as a middle-ground alternative."
+  },
+  {
+    "docs": [
+      "doc_017",
+      "doc_027"
+    ],
+    "titles": [
+      "APY vs. interest rate: What's the difference?",
+      "What is a joint high yield savings account?"
+    ],
+    "connection": "A user comparing joint high yield savings accounts would need to understand APY vs. interest rate to evaluate which account offers the best actual returns."
+  },
+  {
+    "docs": [
+      "doc_102",
+      "doc_300"
+    ],
+    "titles": [
+      "Tips for managing and paying off student loan debt",
+      "What are the differences between private and federal student loans?"
+    ],
+    "connection": "A user developing a student loan repayment strategy needs to understand the differences between their private and federal loans to apply the appropriate management and payoff techniques for each type."
+  },
+  {
+    "docs": [
+      "doc_019",
+      "doc_108"
+    ],
+    "titles": [
+      "Budgeting for your short- and long-term plans",
+      "Saving for your short-term financial goals"
+    ],
+    "connection": "A user creating a financial plan needs to understand how to budget for both timeframes and then implement specific saving strategies for their short-term goals within that budget framework."
+  }
+]

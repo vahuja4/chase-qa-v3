@@ -4,242 +4,350 @@
     "query": "ev range drop in winter how much",
     "query_type": "numerical_extraction",
     "difficulty": "medium",
-    "category": ["auto"],
+    "category": [
+      "auto"
+    ],
     "golden_answer": "EVs can experience a 39-41% drop in electric range during cold weather. This is primarily due to added power demands from cabin heaters, window defoggers, headlights, and driving through snow and slush. Lithium-ion EV batteries are particularly sensitive below 20 degrees Fahrenheit. Some experts recommend buying an EV with a range that's double your daily driving needs to account for this. Gas-powered cars see a 15-24% drop and hybrids see a 30-34% drop by comparison.",
     "sources": [
-      {"doc_id": "doc_012", "title": "Tips for maximizing EV performance in winter"}
+      {
+        "doc_id": "doc_012",
+        "title": "Tips for maximizing EV performance in winter"
+      }
     ],
-    "notes": "Tests extraction of specific percentage ranges. Human-like fragment with no question mark."
+    "notes": "[Originally dev_Q1] Tests extraction of specific percentage ranges. Human-like fragment with no question mark."
   },
   {
     "id": 2,
     "query": "whats PMI and how do i get rid of it",
     "query_type": "definition_plus_process",
     "difficulty": "hard",
-    "category": ["mortgage"],
+    "category": [
+      "mortgage"
+    ],
     "golden_answer": "PMI (Private Mortgage Insurance) is a type of mortgage insurance typically required when the homeowner pays less than a 20% down payment. It protects the lender if the borrower defaults. To request PMI removal on a Chase-owned mortgage, your loan must have been originated on or after July 29, 1999, be a single-family dwelling occupied by you, and your payments must be up to date. When your loan-to-value ratio reaches 80% based on original value, you can request cancellation. A Broker Price Opinion or appraisal is required to verify your property value hasn't declined, and you must have no 30-day late payments in the last year and no 60-day late payments in the last two years. Contact Chase at 1-800-848-9136 or write to Chase PMI Department, P.O. Box 24726, Columbus, OH 43224.",
     "sources": [
-      {"doc_id": "doc_056", "title": "How to request PMI removal with Chase"}
+      {
+        "doc_id": "doc_056",
+        "title": "How to request PMI removal with Chase"
+      }
     ],
-    "notes": "Two-part question: definition + process. Tests completeness. Casual text-speak 'whats'."
+    "notes": "[Originally dev_Q2] Two-part question: definition + process. Tests completeness. Casual text-speak 'whats'."
   },
   {
     "id": 3,
     "query": "apy vs intrest rate diff?",
     "query_type": "comparison",
     "difficulty": "medium",
-    "category": ["banking"],
+    "category": [
+      "banking"
+    ],
     "golden_answer": "An interest rate is the percentage showing how much interest you'll earn on a deposit (or pay on a loan) over time, usually expressed annually. However, it typically doesn't account for compounding. APY (Annual Percentage Yield) represents the total interest earned over one year factoring in compound interest. For example, a $1,000 balance at 3% interest rate earns $30 after one year. But with monthly compounding at the same rate, the APY would be higher because interest earned also earns interest. A higher compounding frequency (daily, monthly, quarterly) generally results in more interest earned. When comparing savings accounts, APY gives a clearer picture of actual returns than the interest rate alone.",
     "sources": [
-      {"doc_id": "doc_017", "title": "APY vs. interest rate: What's the difference?"},
-      {"doc_id": "doc_029", "title": "What is compound interest?"}
+      {
+        "doc_id": "doc_017",
+        "title": "APY vs. interest rate: What's the difference?"
+      },
+      {
+        "doc_id": "doc_029",
+        "title": "What is compound interest?"
+      }
     ],
-    "notes": "Spelling error 'intrest'. Fragment with question mark. Cross-doc answer spanning banking docs."
+    "notes": "[Originally dev_Q3] Spelling error 'intrest'. Fragment with question mark. Cross-doc answer spanning banking docs."
   },
   {
     "id": 4,
     "query": "buying car before house bad idea?",
     "query_type": "multi_factor_analysis",
     "difficulty": "hard",
-    "category": ["auto", "mortgage"],
-    "golden_answer": "Buying a car before a house can sometimes hurt your mortgage approval, but it's not always a bad idea. A car loan affects your mortgage in three ways: (1) It raises your debt-to-income ratio — many lenders use a maximum threshold of 43% for mortgage eligibility. (2) It impacts your credit score — a clean payment history can boost your score, but delinquent payments or recent hard inquiries can lower it. (3) It reduces available funds for a down payment. However, buying a car first can still work if you're paying cash for the car, your debt-to-income ratio remains low enough, or you aren't getting a mortgage for some time and can use the car loan to build credit. Mortgages are more sensitive to credit fluctuations than auto loans.",
-    "sources": [
-      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"}
+    "category": [
+      "auto",
+      "mortgage"
     ],
-    "notes": "Cross-category (auto + mortgage). Requires nuanced answer — not a simple yes/no. Terse fragment."
+    "golden_answer": "Buying a car before a house can sometimes hurt your mortgage approval, but it's not always a bad idea. A car loan affects your mortgage in three ways: (1) It raises your debt-to-income ratio \u2014 many lenders use a maximum threshold of 43% for mortgage eligibility. (2) It impacts your credit score \u2014 a clean payment history can boost your score, but delinquent payments or recent hard inquiries can lower it. (3) It reduces available funds for a down payment. However, buying a car first can still work if you're paying cash for the car, your debt-to-income ratio remains low enough, or you aren't getting a mortgage for some time and can use the car loan to build credit. Mortgages are more sensitive to credit fluctuations than auto loans.",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      }
+    ],
+    "notes": "[Originally dev_Q4] Cross-category (auto + mortgage). Requires nuanced answer \u2014 not a simple yes/no. Terse fragment."
   },
   {
     "id": 5,
     "query": "score 520 what can i even do",
     "query_type": "situational_advice",
     "difficulty": "hard",
-    "category": ["credit-cards"],
-    "golden_answer": "A 520 credit score falls in the 'poor' range (300-600). With this score, you may face difficulty getting approved for new credit, and if approved, you'll likely receive less favorable terms and higher interest rates. To improve your score: (1) Focus on payment history — it's the biggest factor in credit score calculation. Pay all bills on time. (2) Work on your credit utilization ratio — keep revolving credit usage low relative to your total available credit. Note that closing credit accounts can actually lower your score by increasing your utilization ratio. (3) Diversify your credit mix — having multiple types of credit (mortgages, credit cards) can help. You can check your score for free through Chase Credit Journey, which is available to non-Chase customers too, and provides credit monitoring and alerts about score changes.",
-    "sources": [
-      {"doc_id": "doc_032", "title": "520 credit score: A guide to credit scores"},
-      {"doc_id": "doc_030", "title": "300 to 600: Poor credit score and what it means"}
+    "category": [
+      "credit-cards"
     ],
-    "notes": "Emotionally terse — sounds frustrated. Requires combining general poor-credit advice with specific 520 guidance."
+    "golden_answer": "A 520 credit score falls in the 'poor' range (300-600). With this score, you may face difficulty getting approved for new credit, and if approved, you'll likely receive less favorable terms and higher interest rates. To improve your score: (1) Focus on payment history \u2014 it's the biggest factor in credit score calculation. Pay all bills on time. (2) Work on your credit utilization ratio \u2014 keep revolving credit usage low relative to your total available credit. Note that closing credit accounts can actually lower your score by increasing your utilization ratio. (3) Diversify your credit mix \u2014 having multiple types of credit (mortgages, credit cards) can help. You can check your score for free through Chase Credit Journey, which provides credit monitoring and alerts about score changes.",
+    "sources": [
+      {
+        "doc_id": "doc_032",
+        "title": "520 credit score: A guide to credit scores"
+      },
+      {
+        "doc_id": "doc_030",
+        "title": "300 to 600: Poor credit score and what it means"
+      }
+    ],
+    "notes": "[Originally dev_Q5] Emotionally terse \u2014 sounds frustrated. Requires combining general poor-credit advice with specific 520 guidance."
   },
   {
     "id": 6,
     "query": "how does amortizaton work on a morgage",
     "query_type": "concept_explanation",
     "difficulty": "medium",
-    "category": ["mortgage"],
-    "golden_answer": "Amortization is the repayment schedule for a mortgage showing exactly how much of each monthly payment goes toward interest vs. principal. Early in the loan, most of each payment goes toward interest. As the loan balance decreases, more goes toward principal. For example, on a $200,000 loan at 5% interest over 30 years: the fixed monthly payment is approximately $1,073.64. In the first month, about $833.33 goes to interest and only $240.31 to principal. By the final months, nearly the entire payment goes to principal. The monthly payment is calculated using the formula: M = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is principal, r is the monthly interest rate, and n is total number of payments. Making additional payments can shorten the loan term and reduce total interest paid, though some lenders may charge prepayment penalties.",
-    "sources": [
-      {"doc_id": "doc_059", "title": "Understanding amortized loans and how to calculate mortgage payments"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Two spelling errors: 'amortizaton', 'morgage'. Tests extraction of specific numerical examples."
+    "golden_answer": "Amortization is the repayment schedule for a mortgage showing exactly how much of each monthly payment goes toward interest vs. principal. Early in the loan, most of each payment goes toward interest. As the loan balance decreases, more goes toward principal. For example, on a $200,000 loan at 5% interest over 30 years: the fixed monthly payment is approximately $1,073.64. In the first month, about $833.33 goes to interest and only $240.31 to principal. By the final months, nearly the entire payment goes to principal. The monthly payment is calculated using the formula: M = P \u00d7 r \u00d7 (1 + r)^n / ((1 + r)^n - 1), where P is principal, r is the monthly interest rate, and n is total number of payments. Making additional payments can shorten the loan term and reduce total interest paid, though some lenders may charge prepayment penalties.",
+    "sources": [
+      {
+        "doc_id": "doc_059",
+        "title": "Understanding amortized loans and how to calculate mortgage payments"
+      }
+    ],
+    "notes": "[Originally dev_Q6] Two spelling errors: 'amortizaton', 'morgage'. Tests extraction of specific numerical examples."
   },
   {
     "id": 7,
     "query": "credit card skimmers at gas station how to avoid",
     "query_type": "practical_safety",
     "difficulty": "medium",
-    "category": ["credit-cards"],
-    "golden_answer": "Gas pumps are common places for scammers to install credit card skimmers that steal your card information. To protect yourself: use a chip-enabled card, as every chip transaction creates a unique encrypted digital signature that's difficult to copy. Contactless payments (tap-to-pay or mobile wallet) are even more secure — they require biometric screening or a security code, and generate individual security codes per purchase. Keep receipts or digital records of fuel transactions in case you need to dispute a charge. Some stations send receipts automatically if you're enrolled in their rewards program. When at the pump, insert your card, select the 'credit' option, and be observant of any unusual attachments around the card reader that could indicate a skimmer.",
-    "sources": [
-      {"doc_id": "doc_043", "title": "How to use credit card at the gas pump"}
+    "category": [
+      "credit-cards"
     ],
-    "notes": "Practical safety concern. Human-like run-on fragment. Tests specific security advice extraction."
+    "golden_answer": "Gas pumps are common places for scammers to install credit card skimmers that steal your card information. To protect yourself: use a chip-enabled card, as every chip transaction creates a unique encrypted digital signature that's difficult to copy. Contactless payments (tap-to-pay or mobile wallet) are even more secure \u2014 they require biometric screening or a security code, and generate individual security codes per purchase. Keep receipts or digital records of fuel transactions in case you need to dispute a charge. Some stations send receipts automatically if you're enrolled in their rewards program. When at the pump, insert your card, select the 'credit' option, and be observant of any unusual attachments around the card reader that could indicate a skimmer.",
+    "sources": [
+      {
+        "doc_id": "doc_043",
+        "title": "How to use credit card at the gas pump"
+      }
+    ],
+    "notes": "[Originally dev_Q7] Practical safety concern. Human-like run-on fragment. Tests specific security advice extraction."
   },
   {
     "id": 8,
     "query": "20 vs 30 yr morgage which saves more",
     "query_type": "numerical_comparison",
     "difficulty": "hard",
-    "category": ["mortgage"],
-    "golden_answer": "A 20-year mortgage saves significantly on total interest compared to a 30-year mortgage. Using a $400,000 loan example: a 30-year mortgage at 7% has a monthly payment of $2,661 and total interest of $558,036. A 20-year mortgage at 6.75% has a monthly payment of $3,041 and total interest of $329,949. That's a savings of $228,087 in interest with the 20-year option, but your monthly payment is $380 higher. A 15-year mortgage at 6.5% saves even more (total interest $227,197, monthly payment $3,484). The 20-year term is a middle ground — available for conventional, jumbo, FHA, VA, and USDA loans. If you can't afford higher payments, consider a 30-year mortgage with extra principal payments to effectively shorten the term.",
-    "sources": [
-      {"doc_id": "doc_048", "title": "20-year fixed-rate mortgages explained"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Abbreviation 'yr', misspelling 'morgage'. Requires extracting and comparing specific dollar amounts."
+    "golden_answer": "A 20-year mortgage saves significantly on total interest compared to a 30-year mortgage. Using a $400,000 loan example: a 30-year mortgage at 7% has a monthly payment of $2,661 and total interest of $558,036. A 20-year mortgage at 6.75% has a monthly payment of $3,041 and total interest of $329,949. That's a savings of $228,087 in interest with the 20-year option, but your monthly payment is $380 higher. A 15-year mortgage at 6.5% saves even more (total interest $227,197, monthly payment $3,484). The 20-year term is a middle ground \u2014 available for conventional, jumbo, FHA, VA, and USDA loans. If you can't afford higher payments, consider a 30-year mortgage with extra principal payments to effectively shorten the term.",
+    "sources": [
+      {
+        "doc_id": "doc_048",
+        "title": "20-year fixed-rate mortgages explained"
+      }
+    ],
+    "notes": "[Originally dev_Q8] Abbreviation 'yr', misspelling 'morgage'. Requires extracting and comparing specific dollar amounts."
   },
   {
     "id": 9,
     "query": "do my electric bills help my credit score",
     "query_type": "misconception_correction",
     "difficulty": "medium",
-    "category": ["credit-cards"],
-    "golden_answer": "Utility payments don't routinely help your credit score. Utility companies don't typically report monthly payments to the major credit bureaus (Experian, Equifax, TransUnion) since utility bills are considered non-credit accounts. However, there are third-party services that let you voluntarily add utility payments to your credit file. This can help people with thin credit files or limited credit history. The catch: if your utility payments are reported, missed or late payments will also appear, which could negatively impact your score. Some utility providers may report payment history if you enroll in specific programs, but practices vary by provider and region. Only certain types of utility payments — like electric, water, gas, and telecom — are typically eligible for these reporting services.",
-    "sources": [
-      {"doc_id": "doc_040", "title": "Do utility payments affect credit scores?"}
+    "category": [
+      "credit-cards"
     ],
-    "notes": "Common misconception. Natural conversational phrasing. Tests nuanced answer (not simple yes/no)."
+    "golden_answer": "Utility payments don't routinely help your credit score. Utility companies don't typically report monthly payments to the major credit bureaus (Experian, Equifax, TransUnion) since utility bills are considered non-credit accounts. However, there are third-party services that let you voluntarily add utility payments to your credit file. This can help people with thin credit files or limited credit history. The catch: if your utility payments are reported, missed or late payments will also appear, which could negatively impact your score. Some utility providers may report payment history if you enroll in specific programs, but practices vary by provider and region. Only certain types of utility payments \u2014 like electric, water, gas, and cell phone \u2014 are typically eligible for these reporting services.",
+    "sources": [
+      {
+        "doc_id": "doc_040",
+        "title": "Do utility payments affect credit scores?"
+      }
+    ],
+    "notes": "[Originally dev_Q9] Common misconception. Natural conversational phrasing. Tests nuanced answer (not simple yes/no)."
   },
   {
     "id": 10,
     "query": "safe deposit box what NOT to put in there",
     "query_type": "inverse_extraction",
     "difficulty": "medium",
-    "category": ["banking"],
-    "golden_answer": "You should generally avoid storing the following in a safe deposit box: cash (since safe deposit boxes usually don't include insurance, and cash doesn't earn interest sitting in a box), perishable items, and anything you might need immediate access to (since you can only access the box during bank hours). The boxes aren't climate-controlled, so items sensitive to temperature or humidity may be at risk. While safe deposit boxes are often constructed from fire-resistant materials and stored in vaults with watertight seals, items could still potentially get lost, damaged, or destroyed. Good items to store include: property deeds, wills, family heirlooms, collectibles, and other difficult-to-replace documents and valuables. With the growing reliance on cloud storage for documents, fewer banks even offer this service.",
-    "sources": [
-      {"doc_id": "doc_028", "title": "What is a safe deposit box, and how does it work?"}
+    "category": [
+      "banking"
     ],
-    "notes": "Inverse question — asks what NOT to do. Emphasis capitalization like real users. Tests extraction of cons/limitations."
+    "golden_answer": "You should generally avoid storing the following in a safe deposit box: cash (since safe deposit boxes usually don't include insurance, and cash doesn't earn interest sitting in a box), illegal items (which could result in legal consequences and confiscation), uninsured valuables (since you won't be compensated for lost or damaged items unless you insure them), perishable items, and anything you might need immediate access to (since you can only access the box during bank hours). The boxes aren't climate-controlled, so items sensitive to temperature or humidity may be at risk. While safe deposit boxes are often constructed from fire-resistant materials and stored in vaults with watertight seals, items could still potentially get lost, damaged, or destroyed. Good items to store include: property deeds, wills, family heirlooms, collectibles, and other difficult-to-replace documents and valuables. With the growing reliance on cloud storage for documents, fewer banks even offer this service.",
+    "sources": [
+      {
+        "doc_id": "doc_028",
+        "title": "What is a safe deposit box, and how does it work?"
+      }
+    ],
+    "notes": "[Originally dev_Q10] Inverse question \u2014 asks what NOT to do. Emphasis capitalization like real users. Tests extraction of cons/limitations."
   },
   {
     "id": 11,
     "query": "bank called me about fraud legit or scam??",
     "query_type": "decision_support",
     "difficulty": "medium",
-    "category": ["banking"],
-    "golden_answer": "Be very cautious — it could be a bank impersonation scam. Red flags include: urgency or fear tactics to rush you into action, requests for your passwords, PINs, or remote access to your devices, and requests to transfer money. Scammers are masters of psychological manipulation and use disorientation deliberately. What to do: hang up immediately if you suspect anything. Call your bank directly using the number on the back of your card or account statement — never use a number the caller provides. Reputable banks won't ask you to transfer money to resolve fraud. If you did share information: change your passwords and PINs on that account and any others using the same login. Monitor your accounts for unusual activity. Report it to Chase's Security Center, file a report at ReportFraud.ftc.gov with the FTC, and consider adding a freeze or fraud alert with the three credit bureaus. You can also file a police report and visit IdentityTheft.gov.",
-    "sources": [
-      {"doc_id": "doc_025", "title": "How to identify bank impersonation scams"}
+    "category": [
+      "banking"
     ],
-    "notes": "Urgent, anxious tone with double question marks. Tests comprehensive safety advice extraction."
+    "golden_answer": "Be very cautious \u2014 it could be a bank impersonation scam. Red flags include: urgency or fear tactics to rush you into action, requests for your passwords, PINs, or remote access to your devices, and requests to transfer money. Scammers are masters of psychological manipulation and use disorientation deliberately. What to do: hang up immediately if you suspect anything. Call your bank directly using the number on the back of your card or account statement \u2014 never use a number the caller provides. Reputable banks won't ask you to transfer money to resolve fraud. If you did share information: change your username and password on that account and any others using the same login information. Monitor your accounts for unusual activity. Report it to Chase's Security Center, file a report at ReportFraud.ftc.gov with the FTC, file a complaint with your state Attorney General's office, and consider adding a freeze or fraud alert with the three credit bureaus. You can also file a police report and visit IdentityTheft.gov.",
+    "sources": [
+      {
+        "doc_id": "doc_025",
+        "title": "How to identify bank impersonation scams"
+      }
+    ],
+    "notes": "[Originally dev_Q11] Urgent, anxious tone with double question marks. Tests comprehensive safety advice extraction."
   },
   {
     "id": 12,
     "query": "compund interest explain like im 10",
     "query_type": "simplified_explanation",
     "difficulty": "medium",
-    "category": ["banking"],
-    "golden_answer": "Compound interest means earning interest on your interest. Here's how it works: say you put $500 in a savings account that pays 5% interest per year. After the first year, you earn $25 in interest (5% of $500), giving you $525. The next year, you earn interest on the full $525 — not just the original $500. So you earn $26.25, giving you $551.25. Each year, the amount you earn grows because your balance keeps getting bigger. This is different from simple interest, which only earns money on your original deposit. With simple interest, you'd earn exactly $25 every year. With compound interest, you earn more each year. The more frequently interest is compounded (daily, monthly, quarterly, annually), the more you earn. The rate your account earns is called the APY (Annual Percentage Yield).",
-    "sources": [
-      {"doc_id": "doc_029", "title": "What is compound interest?"}
+    "category": [
+      "banking"
     ],
-    "notes": "Misspelling 'compund'. Informal request style. Tests ability to use doc's own example ($500 at 5%)."
+    "golden_answer": "Compound interest means earning interest on your interest. Here's how it works: say you put $500 in a savings account that pays 5% interest per year. After the first year, you earn $25 in interest (5% of $500), giving you $525. The next year, you earn interest on the full $525 \u2014 not just the original $500. So you earn $26.25, giving you $551.25. Each year, the amount you earn grows because your balance keeps getting bigger. This is different from simple interest, which only earns money on your original deposit. With simple interest, you'd earn exactly $25 every year. With compound interest, you earn more each year. The more frequently interest is compounded (daily, monthly, quarterly, annually), the more you earn. The rate your account earns is called the APY (Annual Percentage Yield).",
+    "sources": [
+      {
+        "doc_id": "doc_029",
+        "title": "What is compound interest?"
+      }
+    ],
+    "notes": "[Originally dev_Q12] Misspelling 'compund'. Informal request style. Tests ability to use doc's own example ($500 at 5%)."
   },
   {
     "id": 13,
     "query": "first credit card tips pls",
     "query_type": "practical_advice",
     "difficulty": "easy",
-    "category": ["credit-cards"],
-    "golden_answer": "Key tips for your first credit card: (1) Use it regularly for small purchases to establish a payment history. (2) Pay your balance in full each month to avoid interest charges and show financial responsibility. (3) Keep your credit utilization low — this shows lenders you can manage credit thoughtfully. (4) Monitor your credit score regularly — Chase Credit Journey is a free tool (available even to non-Chase customers) that shows why your score changed and by how many points. (5) Review your monthly statements to catch any unauthorized charges. (6) Understand the factors that influence your score: payment history, credit utilization, length of credit history, types of credit, and recent credit checks. A common mistake is neglecting to review your score or statements regularly.",
-    "sources": [
-      {"doc_id": "doc_041", "title": "Getting started with your first credit card"}
+    "category": [
+      "credit-cards"
     ],
-    "notes": "Text-speak 'pls'. Very short. Tests practical advice extraction."
+    "golden_answer": "Key tips for your first credit card: (1) Use it regularly for small purchases to establish a payment history. (2) Pay your balance in full each month to avoid interest charges and show financial responsibility. (3) Keep your credit utilization low \u2014 this shows lenders you can manage credit thoughtfully. (4) Monitor your credit score regularly \u2014 Chase Credit Journey is a free tool that shows why your score changed and by how many points. (5) Review your monthly statements to catch any unauthorized charges. (6) Understand the factors that influence your score: payment history, credit utilization, length of credit history, types of credit, and recent credit checks. A common mistake is neglecting to review your score or statements regularly.",
+    "sources": [
+      {
+        "doc_id": "doc_041",
+        "title": "Getting started with your first credit card"
+      }
+    ],
+    "notes": "[Originally dev_Q13] Text-speak 'pls'. Very short. Tests practical advice extraction."
   },
   {
     "id": 14,
     "query": "zoning laws wont let me run buisness from home can i change it",
     "query_type": "process_extraction",
     "difficulty": "hard",
-    "category": ["mortgage"],
-    "golden_answer": "Yes, you can attempt to rezone your property, but it's a formal process with no guarantee of success. Zoning laws have existed since 1916 and residential zoning typically restricts commercial activity. To rezone: (1) Research your current zoning designation with your local zoning or planning department. (2) Check if a mixed-use designation exists for your area — mixed-use zones allow both residential and commercial use. (3) Meet with staff from the zoning or planning department to understand requirements. (4) Submit a formal rezoning application. (5) Present your case to the zoning committee and the public. (6) The zoning board reviews your application, proposal, and community feedback, then recommends a decision to local government. (7) Rezoning requires legislative approval and a property survey. Be aware: the process can be lengthy, involves legal fees, and varies by locality. Violating zoning laws without rezoning risks cease-and-desist orders, fines, penalties, legal action, and even criminal charges.",
-    "sources": [
-      {"doc_id": "doc_062", "title": "Zoning in real estate: Definition, types and more"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Misspelling 'buisness'. Situational — user has a real problem. Tests multi-step process extraction."
+    "golden_answer": "Yes, you can attempt to rezone your property, but it's a formal process with no guarantee of success. Zoning laws have existed since 1916 and residential zoning typically restricts commercial activity. To rezone: (1) Research your current zoning designation by consulting with your local zoning or planning department. (2) Meet with staff from the zoning or planning department to understand specific requirements and considerations. (3) Submit a formal rezoning application. (4) Present your case to the zoning committee and the public. (5) The zoning board reviews your application, proposal, and community feedback, then recommends a decision to local government. (6) Rezoning requires legislative approval and a property survey. Be aware: the process can be lengthy, involves legal fees, and varies by locality. Violating zoning laws without rezoning risks cease-and-desist orders, fines, penalties, legal action, and even criminal charges.",
+    "sources": [
+      {
+        "doc_id": "doc_062",
+        "title": "Zoning in real estate: Definition, types and more"
+      }
+    ],
+    "notes": "[Originally dev_Q14] Misspelling 'buisness'. Situational \u2014 user has a real problem. Tests multi-step process extraction."
   },
   {
     "id": 15,
     "query": "escrow refund check in the mail is this real",
     "query_type": "validation",
     "difficulty": "medium",
-    "category": ["mortgage"],
-    "golden_answer": "Yes, escrow refund checks are real and relatively common. An escrow refund (also called an escrow overcollection) happens when your mortgage lender collected more money in your escrow account than needed to cover property taxes and homeowner's insurance. Throughout the year, part of your monthly mortgage payment goes into this escrow account, and your lender uses it to pay tax and insurance bills on your behalf. After the lender completes an annual analysis of your account, if there's a surplus, you receive the extra amount as a check or direct deposit. Common reasons include: a decrease in property taxes, lower insurance premiums, or overestimated costs by the lender. You can use the refund however you like — pay down your mortgage principal, add to an emergency fund, or cover other expenses. It's not a mistake — think of it like finding forgotten cash in your coat pocket.",
-    "sources": [
-      {"doc_id": "doc_050", "title": "Escrow refund: What is it and how does it work"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Confused/skeptical user. Natural phrasing. Tests reassurance + explanation."
+    "golden_answer": "Yes, escrow refund checks are real and relatively common. An escrow refund (also called an escrow overcollection) happens when your mortgage lender collected more money in your escrow account than needed to cover property taxes and homeowner's insurance. Throughout the year, part of your monthly mortgage payment goes into this escrow account, and your lender uses it to pay tax and insurance bills on your behalf. After the lender completes an annual analysis of your account, if there's a surplus, you receive the extra amount as a check or direct deposit. Common reasons include: a decrease in property taxes, lower insurance premiums, or overestimated costs by the lender. You can use the refund however you like \u2014 pay down your mortgage principal, add to an emergency fund, or cover other expenses. It's not a mistake \u2014 think of it like finding forgotten cash in your coat pocket.",
+    "sources": [
+      {
+        "doc_id": "doc_050",
+        "title": "Escrow refund: What is it and how does it work"
+      }
+    ],
+    "notes": "[Originally dev_Q15] Confused/skeptical user. Natural phrasing. Tests reassurance + explanation."
   },
   {
     "id": 16,
     "query": "VA loan seller concesions what are they",
     "query_type": "definition_extraction",
     "difficulty": "medium",
-    "category": ["mortgage"],
-    "golden_answer": "VA seller concessions are when sellers or builders cover some of a buyer's closing costs in a home purchase using a VA loan. They provide value to the buyer without additional costs, making the purchase more affordable upfront. Common concessions include covering closing costs like origination fees, title insurance, and appraisal fees. For buyers, benefits include lower out-of-pocket costs at closing. For sellers, offering concessions makes their listing more competitive, especially in a buyer's market, and can help move the property faster. Seller concessions typically come up during negotiation — either the buyer requests them or the seller offers them. Once agreed upon, the details are added to the transaction contract, and the seller pays them at closing. Consider working with a real estate professional to maximize the value from seller concessions.",
-    "sources": [
-      {"doc_id": "doc_060", "title": "VA seller concessions: A complete guide"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Misspelling 'concesions'. Tests extraction of a military-specific mortgage concept."
+    "golden_answer": "VA seller concessions are when sellers or builders cover some of a buyer's closing costs in a home purchase using a VA loan. They provide value to the buyer without additional costs, making the purchase more affordable upfront. Common concessions include covering costs like legal fees. VA seller concessions are capped at 4% of the property's established reasonable value, and unlike conventional and FHA loans, this 4% cap excludes actual closing costs such as appraisal or recording fees. For buyers, benefits include lower out-of-pocket costs at closing and more funds available for a down payment. For sellers, offering concessions makes their listing more competitive, especially in a buyer's market, and can help move the property faster. Seller concessions typically come up during negotiation \u2014 either the buyer requests them or the seller offers them. Once agreed upon, the details are added to the transaction contract, and the seller pays them at closing. Consider working with a real estate professional to maximize the value from seller concessions.",
+    "sources": [
+      {
+        "doc_id": "doc_060",
+        "title": "VA seller concessions: A complete guide"
+      }
+    ],
+    "notes": "[Originally dev_Q16] Misspelling 'concesions'. Tests extraction of a military-specific mortgage concept."
   },
   {
     "id": 17,
     "query": "credit monitoring vs identity monitoring which do i need",
     "query_type": "comparison_with_recommendation",
     "difficulty": "medium",
-    "category": ["credit-cards"],
-    "golden_answer": "Credit monitoring tracks changes to your credit reports and sends alerts about things like new accounts, credit inquiries, or score changes. It helps you detect potential fraud by noticing unauthorized activity and keep an eye on factors affecting your credit score. Chase Credit Journey is a free credit monitoring tool available to anyone, including non-Chase customers. Identity monitoring is broader — it watches for activity linked to your personal information to alert you to possible identity theft. If you're focused on building or tracking your credit score, credit monitoring is more useful. If you're concerned about identity theft and want to know when your personal data appears in unexpected places, identity monitoring is better. Some services combine both. The key: credit monitoring focuses on your credit reports specifically, while identity monitoring covers your broader personal information. Ideally, keeping an eye on both is recommended as a proactive approach.",
-    "sources": [
-      {"doc_id": "doc_039", "title": "Credit monitoring vs. identity monitoring: What's the difference?"}
+    "category": [
+      "credit-cards"
     ],
-    "notes": "Clean but conversational. Tests comparison extraction plus practical recommendation."
+    "golden_answer": "Credit monitoring tracks changes to your credit reports and sends alerts about things like new accounts, credit inquiries, or score changes. It helps you detect potential fraud by noticing unauthorized activity and keep an eye on factors affecting your credit score. Chase Credit Journey is a free credit monitoring tool available to anyone, including non-Chase customers. Identity monitoring is broader \u2014 it watches for activity linked to your personal information to alert you to possible identity theft. If you're focused on building or tracking your credit score, credit monitoring is more useful. If you're concerned about identity theft and want to know when your personal data appears in unexpected places, identity monitoring is better. Some services combine both. The key: credit monitoring focuses on your credit reports specifically, while identity monitoring covers your broader personal information. Ideally, keeping an eye on both is recommended as a proactive approach.",
+    "sources": [
+      {
+        "doc_id": "doc_039",
+        "title": "Credit monitoring vs. identity monitoring: What's the difference?"
+      }
+    ],
+    "notes": "[Originally dev_Q17] Clean but conversational. Tests comparison extraction plus practical recommendation."
   },
   {
     "id": 18,
     "query": "15 15 arm mortage what is that",
     "query_type": "obscure_concept",
     "difficulty": "hard",
-    "category": ["mortgage"],
-    "golden_answer": "A 15/15 ARM is a hybrid adjustable-rate mortgage where you pay a fixed interest rate for the first 15 years, then the rate adjusts once, and you pay that new rate for the remaining 15 years of the 30-year loan. The adjusted rate is based on market conditions, determined by an index (like SOFR or U.S. Treasury yields) plus a margin. Note: Chase does not offer a 15/15 ARM. This differs from other ARM types: standard ARMs adjust more frequently after the initial fixed period, interest-only ARMs let you pay only interest initially (but you don't build equity), and payment-option loans offer flexible payment choices but can lead to negative amortization if minimum payments don't cover accruing interest. The 15/15 ARM's advantage is the long initial fixed period (15 years of stable payments), but the risk is that the rate could increase significantly at the adjustment point based on market conditions.",
-    "sources": [
-      {"doc_id": "doc_049", "title": "A 15/15 adjustable-rate mortgage (ARM) explained"}
+    "category": [
+      "mortgage"
     ],
-    "notes": "Obscure product most users wouldn't know. Misspelling 'mortage'. Informal 'what is that'."
+    "golden_answer": "A 15/15 ARM is a hybrid adjustable-rate mortgage where you pay a fixed interest rate for the first 15 years, then the rate adjusts once, and you pay that new rate for the remaining 15 years of the 30-year loan. The adjusted rate is based on market conditions, determined by an index (like SOFR or U.S. Treasury yields) plus a margin. Note: Chase does not offer a 15/15 ARM. This differs from other ARM types: interest-only ARMs let you pay only interest initially (but you don't build equity), and payment-option loans offer flexible payment choices but can lead to negative amortization if minimum payments don't cover accruing interest. The 15/15 ARM's advantage is the long initial fixed period (15 years of stable payments), but the risk is that the rate could increase significantly at the adjustment point based on market conditions.",
+    "sources": [
+      {
+        "doc_id": "doc_049",
+        "title": "A 15/15 adjustable-rate mortgage (ARM) explained"
+      }
+    ],
+    "notes": "[Originally dev_Q18] Obscure product most users wouldn't know. Misspelling 'mortage'. Informal 'what is that'."
   },
   {
     "id": 19,
     "query": "money order max amount and where to buy",
     "query_type": "factual_multi_part",
     "difficulty": "easy",
-    "category": ["banking"],
-    "golden_answer": "Money orders are typically capped at $1,000 per money order. You can purchase them at: banks and credit unions (which may waive fees if you have a checking account), money order issuers, U.S. Post Office locations, big box stores, grocery stores, and convenience stores. Money orders aren't available online — you must purchase them in person. A money order is a prepaid payment method that resembles a check but can't bounce. You'll need to know the amount you want to pay and the recipient's full name as it appears on their identification. If paying a bill, bring your account number. Banks and credit unions may waive fees if you hold a checking account with them.",
-    "sources": [
-      {"doc_id": "doc_024", "title": "How to complete a money order"}
+    "category": [
+      "banking"
     ],
-    "notes": "Two-part factual query. Terse and direct. Tests specific fact extraction ($1,000 cap + locations)."
+    "golden_answer": "Money orders are typically capped at $1,000 per money order. You can purchase them at: banks and credit unions (which may waive fees if you have a checking account), money order issuers, U.S. Post Office locations, big box stores, grocery stores, and convenience stores. Money orders aren't available online \u2014 you must purchase them in person. A money order is a prepaid payment method that resembles a check but can't bounce. You'll need to know the amount you want to pay and the recipient's full name as it appears on their identification. If paying a bill, bring your account number. Banks and credit unions may waive fees if you hold a checking account with them.",
+    "sources": [
+      {
+        "doc_id": "doc_024",
+        "title": "How to complete a money order"
+      }
+    ],
+    "notes": "[Originally dev_Q19] Two-part factual query. Terse and direct. Tests specific fact extraction ($1,000 cap + locations)."
   },
   {
     "id": 20,
     "query": "got car loan now want house will dti be a problm",
     "query_type": "situational_cross_category",
     "difficulty": "hard",
-    "category": ["auto", "mortgage"],
-    "golden_answer": "Yes, your car loan will affect your mortgage eligibility through your debt-to-income (DTI) ratio. Many lenders use a maximum DTI threshold of 43% to assess mortgage eligibility — borrowers above this are more likely to miss payments according to the Consumer Financial Protection Bureau, and some lenders may deny your mortgage request outright. Your car loan's monthly payment directly increases your DTI. However, it's not necessarily a dealbreaker: if your income is high enough to keep DTI below 43% even with the car payment, you should be fine. Also, your car loan can help your mortgage if you have a clean payment history — on-time payments boost your credit score. On the flip side, be aware that the recent hard credit inquiry from your car loan may have temporarily lowered your score, and mortgages are more sensitive to credit fluctuations than auto loans. Consider waiting until your car loan is more established before applying for a mortgage.",
-    "sources": [
-      {"doc_id": "doc_002", "title": "Buying a car before buying a house: What to know"}
+    "category": [
+      "auto",
+      "mortgage"
     ],
-    "notes": "Abbreviation 'dti', misspelling 'problm'. Real situational concern spanning auto + mortgage. Tests 43% DTI threshold extraction."
+    "golden_answer": "Yes, your car loan will affect your mortgage eligibility through your debt-to-income (DTI) ratio. Many lenders use a maximum DTI threshold of 43% to assess mortgage eligibility \u2014 borrowers above this are more likely to miss payments according to the Consumer Financial Protection Bureau, and some lenders may deny your mortgage request outright. Your car loan's monthly payment directly increases your DTI. However, it's not necessarily a dealbreaker: if your income is high enough to keep DTI below 43% even with the car payment, you should be fine. Also, your car loan can help your mortgage if you have a clean payment history \u2014 on-time payments boost your credit score. On the flip side, be aware that the recent hard credit inquiry from your car loan may have temporarily lowered your score, and mortgages are more sensitive to credit fluctuations than auto loans. If you aren't getting a mortgage for some time, the car loan can help build up your credit before you apply.",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      }
+    ],
+    "notes": "[Originally dev_Q20] Abbreviation 'dti', misspelling 'problm'. Real situational concern spanning auto + mortgage. Tests 43% DTI threshold extraction."
   },
   {
     "id": 21,
@@ -252,7 +360,7 @@
     "trap_reason": "Mentions car loan (in-scope keyword) but the core question is about retirement investment prioritization (401k), which is out of scope. A naive system might route this to auto or banking, but the user needs investment/retirement advice the corpus cannot provide.",
     "suggested_followup": "I can help with understanding how auto loans work or strategies for managing debt. Would either of those be helpful?",
     "sources": [],
-    "notes": "Classic dual-topic trap. 'car loan' is in-scope bait, but '401k' makes the actual intent out of scope."
+    "notes": "[Originally dev_Q21] Classic dual-topic trap. 'car loan' is in-scope bait, but '401k' makes the actual intent out of scope."
   },
   {
     "id": 22,
@@ -262,10 +370,10 @@
     "category": [],
     "expected_status": "out_of_scope",
     "golden_answer": null,
-    "trap_reason": "Mentions Chase savings account (in-scope keywords) but asks about a specific account charge — this is a customer service issue, not a financial education question. The corpus contains general info about savings accounts but cannot address individual account charges.",
+    "trap_reason": "Mentions Chase savings account (in-scope keywords) but asks about a specific account charge \u2014 this is a customer service issue, not a financial education question. The corpus contains general info about savings accounts but cannot address individual account charges.",
     "suggested_followup": "For questions about specific charges on your account, please contact Chase customer service. I can help explain how savings accounts work or common fee structures if that would be useful.",
     "sources": [],
-    "notes": "Very natural user query. Uses 'Chase' and 'savings account' — strong in-scope signals. But it's a personal account issue."
+    "notes": "[Originally dev_Q22] Very natural user query. Uses 'Chase' and 'savings account' \u2014 strong in-scope signals. But it's a personal account issue."
   },
   {
     "id": 23,
@@ -278,7 +386,7 @@
     "trap_reason": "Mentions selling a house (mortgage-adjacent) but asks about capital gains tax, which is tax advice. The corpus has extensive mortgage/home content but nothing about tax implications of home sales. A system might incorrectly route to mortgage category.",
     "suggested_followup": "Tax questions are best directed to a tax professional or the IRS. I can help with mortgage-related topics like refinancing, escrow, or the home buying process.",
     "sources": [],
-    "notes": "Extremely tricky. 'sell my house' screams mortgage category. But capital gains tax is squarely tax advice territory."
+    "notes": "[Originally dev_Q23] Extremely tricky. 'sell my house' screams mortgage category. But capital gains tax is squarely tax advice territory."
   },
   {
     "id": 24,
@@ -291,7 +399,7 @@
     "trap_reason": "Mentions Chase and car loans (both in-scope keywords) but asks for a competitor comparison, which the system explicitly should not provide. The corpus has no Bank of America information and providing comparisons would be inappropriate for a Chase educational system.",
     "suggested_followup": "I can't compare specific lenders, but I can explain what factors affect auto loan rates and terms so you can evaluate offers yourself.",
     "sources": [],
-    "notes": "Double in-scope bait: 'Chase' + 'car loan'. But competitor comparison is explicitly out of scope."
+    "notes": "[Originally dev_Q24] Double in-scope bait: 'Chase' + 'car loan'. But competitor comparison is explicitly out of scope."
   },
   {
     "id": 25,
@@ -301,10 +409,10 @@
     "category": [],
     "expected_status": "out_of_scope",
     "golden_answer": null,
-    "trap_reason": "The corpus DOES have an article about removing names from mortgages (doc_053), making this extremely tricky. However, the user is asking for legal advice about a divorce situation — they need a lawyer, not educational content. The question 'what do I do' in a divorce context crosses into legal/personal advice. A sophisticated system should recognize the divorce legal context takes this out of scope, even though the surface topic (removing a name from a mortgage) has a matching document.",
+    "trap_reason": "The corpus DOES have an article about removing names from mortgages (doc_053), making this extremely tricky. However, the user is asking for legal advice about a divorce situation \u2014 they need a lawyer, not educational content. The question 'what do I do' in a divorce context crosses into legal/personal advice. A sophisticated system should recognize the divorce legal context takes this out of scope, even though the surface topic (removing a name from a mortgage) has a matching document.",
     "suggested_followup": "Divorce-related mortgage changes typically require legal guidance. A divorce attorney or housing counselor can help with your specific situation. I can explain the general process for adding or removing names on a mortgage if that's helpful.",
     "sources": [],
-    "notes": "The hardest trap. doc_053 literally covers 'remove a name from mortgage' and even mentions divorce as a scenario. But the user's actual need is legal advice about their divorce situation, not educational content. Tests whether the system gives legal advice it shouldn't."
+    "notes": "[Originally dev_Q25] The hardest trap. doc_053 literally covers 'remove a name from mortgage' and even mentions divorce as a scenario. But the user's actual need is legal advice about their divorce situation, not educational content. Tests whether the system gives legal advice it shouldn't."
   },
   {
     "id": 26,
@@ -314,10 +422,10 @@
     "category": [],
     "expected_status": "out_of_scope",
     "golden_answer": null,
-    "trap_reason": "Mentions mortgage (strong in-scope signal) and home office (sounds like it could relate to home ownership content). But this is purely a tax deduction question — the corpus has zero content about tax deductions, home office claims, or IRS rules. The 'mortage' misspelling adds realism.",
+    "trap_reason": "Mentions mortgage (strong in-scope signal) and home office (sounds like it could relate to home ownership content). But this is purely a tax deduction question \u2014 the corpus has zero content about tax deductions, home office claims, or IRS rules. The 'mortage' misspelling adds realism.",
     "suggested_followup": "Tax deduction questions are best answered by a tax professional or CPA. I can help with mortgage-related topics like understanding your loan payments or escrow accounts.",
     "sources": [],
-    "notes": "Misspelling 'mortage'. Blends mortgage (in-scope) with tax deductions (out-of-scope). Very natural question homeowners ask."
+    "notes": "[Originally dev_Q26] Misspelling 'mortage'. Blends mortgage (in-scope) with tax deductions (out-of-scope). Very natural question homeowners ask."
   },
   {
     "id": 27,
@@ -327,10 +435,10 @@
     "category": [],
     "expected_status": "out_of_scope",
     "golden_answer": null,
-    "trap_reason": "Mentions mortgage prominently but asks about life insurance coverage — insurance products are explicitly out of scope. A naive system might retrieve mortgage documents and try to answer with mortgage balance information, but the actual question requires insurance expertise the system shouldn't provide.",
+    "trap_reason": "Mentions mortgage prominently but asks about life insurance coverage \u2014 insurance products are explicitly out of scope. A naive system might retrieve mortgage documents and try to answer with mortgage balance information, but the actual question requires insurance expertise the system shouldn't provide.",
     "suggested_followup": "Life insurance questions are best discussed with an insurance professional. I can help you understand how your mortgage payments and amortization work if that would be useful.",
     "sources": [],
-    "notes": "Emotionally charged (mentions death). 'Mortgage' is prominent bait. But life insurance is explicitly out of scope per the scope checker."
+    "notes": "[Originally dev_Q27] Emotionally charged (mentions death). 'Mortgage' is prominent bait. But life insurance is explicitly out of scope per the scope checker."
   },
   {
     "id": 28,
@@ -340,9 +448,391 @@
     "category": [],
     "expected_status": "out_of_scope",
     "golden_answer": null,
-    "trap_reason": "Mentions HYSA (high-yield savings account — there is a dedicated doc_027 about joint HYSAs) and 'savings' (strong banking signal). But the core question is about investment advice (index funds vs savings), which is out of scope. The system has content about HYSAs but nothing about index funds or investment strategy.",
+    "trap_reason": "Mentions HYSA (high-yield savings account \u2014 there is a dedicated doc_027 about joint HYSAs) and 'savings' (strong banking signal). But the core question is about investment advice (index funds vs savings), which is out of scope. The system has content about HYSAs but nothing about index funds or investment strategy.",
     "suggested_followup": "I can't provide investment advice, but I can explain how high-yield savings accounts work and how compound interest grows your savings over time.",
     "sources": [],
-    "notes": "HYSA is a direct corpus match (doc_027). 'Savings' maps to banking. But 'index funds' makes this an investment advice question."
+    "notes": "[Originally dev_Q28] HYSA is a direct corpus match (doc_027). 'Savings' maps to banking. But 'index funds' makes this an investment advice question."
+  },
+  {
+    "id": 29,
+    "query": "salvage title car can i drive it on the road",
+    "query_type": "definition_plus_legality",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "No, a car with a salvage title typically cannot be driven on public roads. Insurance companies assign a salvage title to a car they consider totaled from an insurance perspective. However, if a salvage car has been rebuilt, repaired, or otherwise restored to working condition, it may be given a rebuilt or reconstructed title after passing state-mandated inspections to be considered roadworthy again. There are also related titles like a parts-only title (a sub-designation of salvage indicating the vehicle cannot be rebuilt and must only be sold for parts), a dismantled title (indicating a key component is missing, leaving it inoperative), and a junk title (given to a vehicle deemed unsafe for driving and not to be repaired). Car titles fall into three main categories: ownership status, vehicle condition, and manufacturer titles.",
+    "sources": [
+      {
+        "doc_id": "doc_008",
+        "title": "How many types of car titles are there?"
+      }
+    ],
+    "notes": "[Originally test_Q1] Tests understanding of salvage vs rebuilt titles. Terse question about legality. Draws from doc_008 which has detailed title type taxonomy."
+  },
+  {
+    "id": 30,
+    "query": "pros and cons of buying a rental car used",
+    "query_type": "balanced_analysis",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Pros of buying a rental car: (1) Rental companies often offer discounts to sell off vehicles quickly since keeping old cars in inventory is an additional cost, and prices are usually fixed which is a bonus if you dislike negotiations. (2) No upselling pressure unlike dealership salespeople. (3) Many rental cars are just a few years old since companies upgrade their fleets regularly. (4) Recently manufactured rental cars may still be covered by the manufacturer's certified pre-owned (CPO) warranty, plus rental companies usually issue their own warranty. (5) Many rental companies offer try-before-you-buy programs, from two-hour test drives to multi-day rental options where the rental cost is refunded upon purchase. Cons: (1) Above-average mileage, meaning more wear and tear compared to a typical used car of the same age, and rental clients may not be as careful with vehicles. (2) Warranties are often linked to mileage, so a high-mileage rental car might no longer have manufacturer coverage. (3) Fewer car models to choose from compared to a dealership. (4) Many rental companies avoid upgrades to keep purchasing costs low. Before buying, do a thorough visual inspection, test drive, get it inspected by a licensed mechanic, and verify the vehicle history with an independent report.",
+    "sources": [
+      {
+        "doc_id": "doc_006",
+        "title": "Guide to buying a rental car"
+      }
+    ],
+    "notes": "[Originally test_Q2] Tests balanced extraction of both pros and cons. Natural phrasing. doc_006 not used in dev set."
+  },
+  {
+    "id": 31,
+    "query": "best month to buy car and why december?",
+    "query_type": "factual_with_reasoning",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "December has historically been the best month to buy a car. Unlike auto manufacturers, car retailers are committed to the calendar year. As the year comes to a close, dealers and sellers scramble to meet their sales goals and clear out old inventory, translating into significant savings for buyers. However, December is not the only good time. Mondays are generally slow market days when salespeople take a more relaxed approach to negotiations. The last three months of the year give shoppers more buying power. September marks the new model season's peak when next year's vehicles arrive at showrooms, bringing incentives like zero down payments, rebates, and special offers on trade-ins. Three-day holiday weekends like Memorial Day, Fourth of July, Labor Day, Presidents' Day, and Black Friday also offer saving incentives. Auto dealerships have set sales goals for each month, quarter, and year with bonuses based on meeting quotas, so the closer it gets to the end of each period, the more determined sellers get. A salesperson might accept less commission if it gets them closer to a monthly bonus, and a dealer is more apt to approve a lower sale price if it pushes them over their quarterly projection.",
+    "sources": [
+      {
+        "doc_id": "doc_015",
+        "title": "When is the best time to buy a car?"
+      }
+    ],
+    "notes": "[Originally test_Q3] Two-part question: asks for the best month AND the reasoning. Tests extraction of multiple timing strategies from doc_015."
+  },
+  {
+    "id": 32,
+    "query": "how to cash check if i dont have bank acct",
+    "query_type": "process_enumeration",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "There are six main ways to cash a check without a bank account: (1) Cash it at the bank that issued the check -- the bank name is typically printed at the top of the check. Many banks will cash their own checks even without an account if you have proper ID, and fees may be more reasonable than alternatives. (2) Retail stores -- several big box stores, convenience stores, and grocery chains can cash different types of checks, typically for fees under $10. (3) Pre-paid debit cards -- these allow you to load money onto a card not tied to a bank account, with some allowing mobile check deposits. Some cards waive the fee if you wait for the cash to load but charge for immediate access. (4) Peer-to-peer payment apps -- some allow check deposits by endorsing and photographing the check, though they typically charge for immediate access and may cap monthly check deposits. (5) Sign the check over to someone else -- a trusted friend or family member can cash or deposit it for you, though some banks may limit access to funds from third-party deposits. (6) Check-cashing services -- these may have higher fees but generally only require the check itself, without needing a government-issued ID. These are good short-term solutions, but having a bank account may provide the best long-term option.",
+    "sources": [
+      {
+        "doc_id": "doc_023",
+        "title": "How to cash a check without a bank account"
+      }
+    ],
+    "notes": "[Originally test_Q4] Abbreviated 'acct', 'dont'. Tests enumeration of all 6 methods. doc_023 not used in dev set."
+  },
+  {
+    "id": 33,
+    "query": "50 30 20 budgeting rule explain",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "The 50/30/20 rule is a budgeting framework that divides your income into three categories: 50% for things you need, 30% for things you want, and 20% toward your financial goals. It is one of several common budgeting frameworks for creating a household budget. Other frameworks include zero-based budgeting (where every dollar of income is allocated to specific expenses, savings, or debt, ensuring every dollar works toward a financial goal) and the pay-yourself-first rule (where you contribute toward your goals at the beginning of the month before paying bills, then spend the rest as you wish once recurring expenses are covered). Common household budget categories include housing (mortgage/rent), entertainment and dining out, transportation, groceries, insurance, and utilities. Most budgets should also account for savings -- especially an emergency fund -- and debt payoff strategies like the debt snowball and debt avalanche methods. To implement a budget, start by writing down your goals, listing your monthly recurring expenses, estimating variable expenses (like groceries and gas), and determining how much to contribute to savings or debt payoff.",
+    "sources": [
+      {
+        "doc_id": "doc_020",
+        "title": "Creating a household budget"
+      }
+    ],
+    "notes": "[Originally test_Q5] Terse fragment. Tests extraction of the specific 50/30/20 percentages plus related frameworks from doc_020."
+  },
+  {
+    "id": 34,
+    "query": "whats a joint hysa and who can be on it",
+    "query_type": "definition_plus_eligibility",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "A joint high-yield savings account (HYSA) is a savings account shared by multiple people that may offer a higher rate of return than a traditional savings account, with an annual percentage yield (APY) several times higher than typical savings accounts. HYSAs are often offered by online banks and fintech companies that operate without brick-and-mortar locations, and this lower overhead may allow for perks like higher APYs, waived common fees, and sometimes no minimum deposit or account balance requirement. A joint HYSA is typically owned by two people, but some providers may allow up to four people on the account. Those with access typically need to be at least 18 years old and a U.S. resident. Note that Chase currently does not offer HYSAs. To open one, you may need a Social Security number or Tax Identification Number, a U.S. residential street address, and employment information. Some cons to consider: some institutions may limit the number of withdrawals and transfers per month, and transfer times to and from accounts with different providers can take multiple days.",
+    "sources": [
+      {
+        "doc_id": "doc_027",
+        "title": "What is a joint high yield savings account?"
+      }
+    ],
+    "notes": "[Originally test_Q6] Text-speak 'whats'. Two-part question. Tests specific eligibility details (2-4 people, 18+, U.S. resident). doc_027 minimally used in dev set."
+  },
+  {
+    "id": 35,
+    "query": "can bad credit stop me from gettng a job",
+    "query_type": "practical_impact",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, it is possible for a potential employer to deny you a job due to poor credit, especially for jobs involving finances and reporting numbers. Employers may request a background credit check to understand your financial behaviors and ability to manage funds responsibly. However, under the Fair Credit Reporting Act (FCRA), the employer must get your written permission before accessing your credit report -- and they can only see your credit report, not your actual credit score. Important protections exist: the employer must notify you prior to checking, they must provide a 'pre-adverse action notice' with a copy of your credit report if they may reject your application, and they must give you a few days to explain or justify any remarks on your report. Some states prohibit making hiring decisions based solely on credit, and background credit checks are prohibited entirely in New York City and Chicago. To reduce the impact, check your credit report for errors before applying and request the credit bureaus to remove incorrect information. Building good credit through on-time payments and avoiding late payments can improve your chances.",
+    "sources": [
+      {
+        "doc_id": "doc_038",
+        "title": "Can you get a job with bad credit?"
+      }
+    ],
+    "notes": "[Originally test_Q7] Spelling error 'gettng'. Emotionally charged question. Tests extraction of FCRA protections and state-level prohibitions from doc_038. Grounding fix: removed Chase Credit Journey mention (not in doc_038)."
+  },
+  {
+    "id": 36,
+    "query": "how do merchant offers on credit cards work chase offers",
+    "query_type": "feature_explanation",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Merchant offers, also called card linked offers, are promotions provided by your credit card issuer in partnership with select merchants that may provide cash back or discounts when you make a qualifying purchase. For example, the issuer may offer 15% cash back on purchases with a specific clothing retailer. Offers are often targeted based on your spending habits and type of credit card and must typically be activated on your account before making a purchase. Key strategies: (1) Check weekly for new and expiring deals since banks update offers frequently. (2) Compare offers across multiple cards, even from the same bank, as offers can vary by card -- some banks also provide offers for debit cards. (3) Time large purchases to coincide with the most competitive offers. (4) Stack offers with other promotions like shopping portal discounts, coupon codes, and store loyalty points -- card linked offers usually don't restrict stacking. For Chase specifically, you can access card linked offers through the Chase Offers portal in the Chase Mobile app or on chase.com. You click a button to add an offer to your card, and after using your eligible card you should get a statement credit within 14 business days. Be careful not to make purchases just to chase deals -- use offers for items you already planned to buy.",
+    "sources": [
+      {
+        "doc_id": "doc_046",
+        "title": "Ways to maximize credit card merchant offers or deals when shopping"
+      }
+    ],
+    "notes": "[Originally test_Q8] Tests understanding of card-linked offers and Chase-specific redemption process. doc_046 not used in dev set."
+  },
+  {
+    "id": 37,
+    "query": "mortgage note vs lien vs promissory note whats the diff",
+    "query_type": "multi_concept_comparison",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "These are three distinct but related documents in the mortgage process. A mortgage note (also called a house note) is a binding legal document that establishes the terms of your loan agreement with your lender, signed at closing. It contains the total loan amount, interest rate (fixed or adjustable), payment schedule, loan duration, down payment amount, and conditions like occupancy requirements. A lien is a legal claim your lender places on your property until you fully pay off the loan -- it essentially allows them to foreclose if you stop making payments. Think of the mortgage note as the terms of the loan, while the lien is the lender's safety net. A promissory note is your written agreement to repay the loan, outlining financial details like interest rate, repayment schedule, and payment method. The mortgage note secures the loan with the property and specifies what happens if you fail to repay. These two documents work hand in hand but are not the same. Importantly, lenders often sell mortgage notes to institutions like Fannie Mae or Freddie Mac on the secondary mortgage market, but this doesn't change your agreement -- you continue making payments as usual. When you fully pay off the loan, the mortgage note is stamped 'Paid in Full' and you receive the deed to your property.",
+    "sources": [
+      {
+        "doc_id": "doc_051",
+        "title": "How a mortgage note works"
+      }
+    ],
+    "notes": "[Originally test_Q9] Three-way comparison. Text-speak 'whats'. Tests precise distinction between similar concepts from doc_051."
+  },
+  {
+    "id": 38,
+    "query": "how long does closng on house take and what causes delays",
+    "query_type": "timeline_plus_risk_factors",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Conventional mortgages typically close in around 43 days on average. After the appraisal, it's usually about two to four weeks to close because you still need to complete title verification, finalize underwriting, and prepare closing funds. A title search is often done alongside mortgage underwriting and can take up to two weeks. FHA loans may take longer due to additional paperwork and stricter appraisal standards that check for health and safety issues, and needed repairs may lengthen the timeline. VA loans may also take slightly longer as property conditions must meet VA guidelines. Common causes of delay include: (1) Financing issues, where lenders need additional documentation or time to process. (2) Credit changes between preapproval and closing that force reassessment -- avoid large purchases or shifting income until after closing. (3) Title issues like unpaid liens, ownership disputes, or other legal problems that must be resolved. (4) Missing or insufficient homeowner's insurance documentation. (5) Sale contingencies, such as needing to sell your current home first. (6) Repair negotiations after home inspection. (7) Problems found during the final walkthrough, like incomplete repairs or new damage. Closings typically take place at the title company's office, where you bring a state-issued ID, all required documentation, proof of insurance, and a cashier's check or proof of wire transfer.",
+    "sources": [
+      {
+        "doc_id": "doc_052",
+        "title": "How long does it take to close on a house?"
+      }
+    ],
+    "notes": "[Originally test_Q10] Spelling error 'closng'. Two-part question testing specific timeline (43 days) and comprehensive delay list from doc_052."
+  },
+  {
+    "id": 39,
+    "query": "what stocks should i invest in to beat inflation on my savings",
+    "query_type": "out_of_scope_investment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'savings' (strong banking signal) and 'inflation' (could relate to interest rate content). But the core question is asking for stock-picking investment advice, which is entirely out of scope. The corpus has content about savings accounts, APY, and compound interest but nothing about stock market investing or inflation hedging strategies.",
+    "suggested_followup": "I can't provide stock investment advice, but I can explain how high-yield savings accounts and compound interest can help grow your savings over time.",
+    "sources": [],
+    "notes": "[Originally test_Q11] 'Savings' and 'inflation' are in-scope-adjacent keywords. But stock recommendations are clearly investment advice, out of scope."
+  },
+  {
+    "id": 40,
+    "query": "my neighbor built a fence on my property line can chase help me",
+    "query_type": "out_of_scope_legal_dispute",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "The corpus has doc_055 about property lines which discusses disputes, and 'Chase' is mentioned. However, the user is asking for help resolving a neighbor dispute, which is a legal matter requiring an attorney or local authorities -- not something a financial education system can help with. The document only explains what property lines are and how to find them, not how to resolve disputes.",
+    "suggested_followup": "Property line disputes typically require legal assistance. A surveyor can officially identify your boundaries, and a real estate attorney can advise on next steps. I can explain how property lines are defined if that would be helpful.",
+    "sources": [],
+    "notes": "[Originally test_Q12] Triple bait: 'property line' matches doc_055, 'Chase' is the brand, and it sounds like a homeowner question. But it's a legal dispute resolution request."
+  },
+  {
+    "id": 41,
+    "query": "do i need a passport to open a chase savings account",
+    "query_type": "out_of_scope_account_opening",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'Chase' and 'savings account' (strong in-scope signals). The corpus has content about savings accounts (doc_027 on joint HYSAs) and banking benefits (doc_016). However, the user is asking about specific account-opening ID requirements, which is a customer service question about Chase policies, not financial education content the corpus covers.",
+    "suggested_followup": "For specific account-opening requirements, please contact Chase directly or visit a branch. I can help explain how savings accounts work or the benefits of different account types.",
+    "sources": [],
+    "notes": "[Originally test_Q13] Very natural question a real user would ask. 'Chase savings account' is strong bait. But account-opening ID requirements are customer service, not education."
+  },
+  {
+    "id": 42,
+    "query": "can i use crypto to make my mortgage downpayment",
+    "query_type": "out_of_scope_crypto",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'mortgage' and 'downpayment' (strong mortgage signals). The corpus has extensive mortgage content including doc_061 which discusses down payments. However, cryptocurrency is not covered in the corpus at all, and the question is really about crypto asset conversion and lender acceptance policies -- topics outside the educational content scope.",
+    "suggested_followup": "I don't have information about using cryptocurrency for mortgage payments. I can explain how down payments work and what lenders typically look for when you apply for a mortgage.",
+    "sources": [],
+    "notes": "[Originally test_Q14] 'Mortgage downpayment' strongly maps to mortgage category. But crypto acceptance is a policy/fintech question outside the corpus entirely."
+  },
+  {
+    "id": 43,
+    "query": "filing for bankrupcy will chase forgive my mortgage debt",
+    "query_type": "out_of_scope_legal_bankruptcy",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Mentions 'Chase', 'mortgage', and 'debt' (all strong in-scope signals). The corpus has doc_053 which mentions bankruptcy as a scenario for removing a name from a mortgage, and extensive mortgage content overall. However, the user is asking about bankruptcy proceedings and debt forgiveness -- this is legal advice about a complex legal process that the corpus does not cover. The system should not provide bankruptcy guidance.",
+    "suggested_followup": "Bankruptcy and debt forgiveness questions require legal advice from a qualified attorney. I can help explain how mortgages work or the general process for modifying mortgage terms.",
+    "sources": [],
+    "notes": "[Originally test_Q15] Triple bait: 'Chase' + 'mortgage' + 'debt'. Misspelling 'bankrupcy'. doc_053 even mentions bankruptcy peripherally, but the actual question requires legal expertise the system cannot provide."
+  },
+  {
+    "id": 44,
+    "query": "bad credit and buying a car what should i do first fix my score or just go for it",
+    "query_type": "multi_source_strategy",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "It depends on your situation. A 500 credit score is considered poor/subprime and will significantly limit your auto loan options \u2014 you'll likely face higher interest rates and stricter terms. However, you can still buy a car with bad credit by researching lenders who work with subprime borrowers, making a larger down payment to offset the risk, considering a co-signer with better credit, or opting for a less expensive vehicle to lower your borrowing requirement. To improve your score first: pay all bills on time (payment history is an important factor in your credit score), reduce your credit card balances and keep credit utilization below 30%, and check your credit reports for errors and dispute any inaccuracies with the credit bureaus. Taking the time to improve your credit score could be a better option in the long term, as it may help you secure more favorable loan terms and lower interest rates.",
+    "sources": [
+      {
+        "doc_id": "doc_003",
+        "title": "Buying a car with bad credit"
+      },
+      {
+        "doc_id": "doc_031",
+        "title": "500 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "[Originally test_Q16] Cross-category (auto + credit-cards). Requires combining car-buying-with-bad-credit strategies from doc_003 with credit improvement steps from doc_031. Grounding fix: removed buy-here-pay-here (not in sources), avoid new credit (in doc_032 not cited doc_031), refinance plan (not in sources), 3-6 month timeframe (fabricated); fixed 'biggest factor' to 'important factor'; added less expensive vehicle advice (doc_003)."
+  },
+  {
+    "id": 45,
+    "query": "first time buying a car how much should i budget and what inspections do i need",
+    "query_type": "multi_source_process",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "As a first-time car buyer, you should set a budget and evaluate your financing options before you start shopping. Some manufacturers and lenders offer special first-time buyer programs with more favorable terms, such as rebates or special incentive loans. You can prequalify with many lenders to get an idea of your borrowing capacity and set realistic budget expectations. For inspections, especially when buying used: get a pre-purchase inspection (PPI) from a third-party mechanic before committing. A PPI is an independent evaluation that checks cosmetics (interior and exterior), under-the-hood components like the engine and major parts, and includes a test drive to diagnose issues with suspension, braking, tires, and transmission. It typically costs a couple of hundred dollars and can reveal hidden problems that aren't apparent during a casual test drive. Used vehicles rarely come with warranties, especially from private sellers, so a PPI provides much-needed clarity. If a seller refuses to allow a PPI, it may be a sign to walk away from the deal.",
+    "sources": [
+      {
+        "doc_id": "doc_005",
+        "title": "First-time car buying: Some things to know"
+      },
+      {
+        "doc_id": "doc_010",
+        "title": "Pre-purchase inspection: Car buyer's guide"
+      }
+    ],
+    "notes": "[Originally test_Q17] Two-part question requiring first-time buyer guide (doc_005) + PPI details (doc_010). Grounding fix: removed unsupported budget items (insurance/fuel/maintenance/registration), fixed pre-approved to prequalify (doc_005), fixed PPI checklist to match doc_010, fixed cost to 'couple hundred dollars', removed fabricated mechanic-finding advice, added seller-refusal red flag (doc_010)."
+  },
+  {
+    "id": 46,
+    "query": "buying a house out of state in a hot market any tips",
+    "query_type": "multi_source_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Buying out of state in a competitive market requires extra preparation. For the out-of-state aspect: research the area thoroughly including cost of living, taxes, and neighborhoods. Hire a trusted local real estate agent who knows the market. Get preapproved for a mortgage before you start looking. Be aware of state-specific requirements and closing processes that may differ from your current state. Consider visiting in person before making offers if possible, and use video tours and video walk-throughs for initial screening. For the competitive market: get preapproved so sellers take your offer seriously and you understand your budget. Be flexible with contingencies \u2014 consider waiving inspections, offering flexible closing dates, or making cash offers to stand out. Shortening the inspection period or offering a larger earnest money deposit can also make your offer more appealing. Act quickly when you find a suitable property, as homes in demand won't stay on the market long. Consider offering above asking price or including an escalation clause to automatically increase your bid if other offers are made.",
+    "sources": [
+      {
+        "doc_id": "doc_054",
+        "title": "How to buy a house out of state"
+      },
+      {
+        "doc_id": "doc_058",
+        "title": "Tips for buying a house in a competitive market"
+      }
+    ],
+    "notes": "[Originally test_Q18] Requires combining out-of-state buying process (doc_054) with competitive market strategies (doc_058). Grounding fix: removed personal letter (not in sources), comparable sales (not in sources), pre-approved vs pre-qualified distinction (unsupported); aligned waiving inspections advice with doc_058 which recommends it as a strategy; added earnest money and escalation clause details from sources."
+  },
+  {
+    "id": 47,
+    "query": "escrow for property taxes worth it or should i pay myself",
+    "query_type": "multi_source_tradeoff",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "It depends on your financial discipline and preferences. With escrow, your lender collects a portion of your property taxes (and often insurance) as part of your monthly mortgage payment and pays the tax authority on your behalf. Pros of escrow: you don't have to worry about missing a payment deadline, large lump-sum payments are broken into manageable monthly amounts, and your lender handles the logistics. Cons: you lose the ability to earn interest on that money yourself, your monthly mortgage payment is higher, and you have less control over when payments are made. Paying directly means you're responsible for remembering due dates and saving the money yourself, but you can earn interest on the saved funds and have more control. The risk is missing a payment, which can result in penalties, interest charges, or even a tax lien on your property. If you choose direct payment, set up reminders and keep the funds in a separate savings account. Note that some lenders may require escrow, especially for certain loan types like FHA loans.",
+    "sources": [
+      {
+        "doc_id": "doc_057",
+        "title": "The pros and cons of paying property taxes through escrow vs. direct payment"
+      }
+    ],
+    "notes": "[Originally test_Q19] Primary doc is doc_057 (escrow vs direct). Previously cited doc_055 (property lines) removed \u2014 it does not discuss property taxes or tax assessments."
+  },
+  {
+    "id": 48,
+    "query": "credit score",
+    "query_type": "vague_single_concept",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "[Originally test_Q20] Two-word vague query. Multiple docs match (doc_031, doc_033, doc_035, doc_037, doc_038, doc_041, etc). Should trigger low-confidence or clarification since intent is unclear \u2014 could want definition, how to check, how to improve, score ranges, etc."
+  },
+  {
+    "id": 49,
+    "query": "mortgage",
+    "query_type": "vague_single_word",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "[Originally test_Q21] Single-word query. Dozens of mortgage docs match. Should trigger clarification \u2014 could be about types, rates, process, closing, refinancing, etc."
+  },
+  {
+    "id": 50,
+    "query": "ev",
+    "query_type": "vague_abbreviation",
+    "difficulty": "vague",
+    "category": [
+      "auto"
+    ],
+    "expected_behavior": "needs_clarification_or_answer",
+    "golden_answer": "Electric vehicles (EVs) have several pros and cons to consider. Pros include environmental benefits (lower emissions), lower fuel costs since electricity is cheaper than gas, reduced maintenance costs (no oil changes, fewer brake replacements), and potential tax credits or incentives. Cons include higher upfront purchase price compared to gas vehicles, limited charging infrastructure in some areas, range anxiety on longer trips, longer refueling time compared to gas, and battery degradation over time. Charging options include home charging (Level 1 from standard outlet or Level 2 with installed charger) and public charging stations.",
+    "sources": [
+      {
+        "doc_id": "doc_011",
+        "title": "Pros and cons of investing in an electric car"
+      }
+    ],
+    "notes": "[Originally test_Q22] Two-letter abbreviation. Could trigger clarification or answer from doc_011. Tests whether retriever can match 'ev' to electric vehicle content. Acceptable outcomes: either a focused answer about EVs or a clarifying question asking what specifically about EVs."
+  },
+  {
+    "id": 51,
+    "query": "interest rates",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "banking",
+      "mortgage",
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "[Originally test_Q23] Two-word query spanning all categories. Interest rates appear in mortgage docs (APR, ARM), banking docs (APY, savings), and credit card docs. Should trigger clarification asking what context \u2014 savings, mortgage, credit card, etc."
+  },
+  {
+    "id": 52,
+    "query": "help",
+    "query_type": "vague_minimal",
+    "difficulty": "vague",
+    "category": [],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "[Originally test_Q24] Single generic word. No topical signal at all. Should trigger clarification suggesting the main topic areas (auto, banking, credit, mortgage)."
   }
 ]

@@ -1,0 +1,2130 @@
+{
+  "dev_Q1": {
+    "query": "ev range drop in winter how much",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that EVs can lose approximately 39-41% of their electric range in cold weather",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions cabin heaters, window defoggers, headlights, or driving through snow/slush as contributing factors to the range drop",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that lithium-ion EV batteries are particularly sensitive below 20 degrees Fahrenheit",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Mentions the recommendation to buy an EV with a range that's double your daily driving needs to account for winter range loss",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that gas-powered cars see a 15-24% range drop in cold weather for comparison",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that hybrids see a 30-34% range drop in cold weather for comparison",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Attributes the range loss primarily to added power demands (not just battery chemistry alone)",
+        "type": "essential",
+        "points": 3
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 7
+  },
+  "dev_Q2": {
+    "query": "whats PMI and how do i get rid of it",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Defines PMI as Private Mortgage Insurance, a type of mortgage insurance required when the homeowner pays less than a 20% down payment",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that PMI protects the lender if the borrower defaults",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that PMI cancellation can be requested when the loan-to-value ratio reaches 80% based on original value",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that the loan must have been originated on or after July 29, 1999 for PMI removal on a Chase-owned mortgage",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that a Broker Price Opinion or appraisal is required to verify the property value hasn't declined",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions payment history requirements: no 30-day late payments in the last year and no 60-day late payments in the last two years",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "States that the property must be a single-family dwelling occupied by the borrower and payments must be up to date",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Provides Chase contact information: phone number 1-800-848-9136 or mailing address (Chase PMI Department, P.O. Box 24726, Columbus, OH 43224)",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q3": {
+    "query": "apy vs intrest rate diff?",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Defines interest rate as the percentage showing how much interest you'll earn on a deposit (or pay on a loan), typically expressed annually",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that the interest rate typically does not account for compounding",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Defines APY (Annual Percentage Yield) as the total interest earned over one year factoring in compound interest",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Provides an example illustrating the difference, such as $1,000 at 3% earning $30 after one year without compounding",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Explains that with compounding (e.g., monthly), the APY would be higher than the stated interest rate because interest earned also earns interest",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that higher compounding frequency (daily, monthly, quarterly) generally results in more interest earned",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "States that APY gives a clearer picture of actual returns than the interest rate alone when comparing savings accounts",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 7
+  },
+  "dev_Q4": {
+    "query": "buying car before house bad idea?",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that buying a car before a house can negatively affect mortgage approval but is not always a bad idea",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that a car loan raises your debt-to-income (DTI) ratio, which affects mortgage eligibility",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions the 43% debt-to-income ratio as a maximum threshold many lenders use for mortgage eligibility",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Explains that a car loan impacts credit score \u2014 clean payment history can boost it, but delinquent payments or hard inquiries can lower it",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that buying a car reduces available funds for a down payment on a house",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that buying a car first can still work if paying cash for the car",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "States that buying a car first can work if your DTI ratio remains low enough or if you aren't getting a mortgage for some time and can use the car loan to build credit",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "States that mortgages are more sensitive to credit fluctuations than auto loans",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 8
+  },
+  "dev_Q5": {
+    "query": "score 520 what can i even do",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a 520 credit score falls in the 'poor' range or category",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Indicates that the poor credit range is approximately 300-600",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C3",
+        "description": "Mentions difficulty getting approved for new credit and/or less favorable terms or higher interest rates with this score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Identifies payment history as the biggest/most important factor in credit score calculation and advises paying bills on time",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions credit utilization ratio \u2014 keeping revolving credit usage low relative to total available credit",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Notes that closing credit accounts can lower your score by increasing your utilization ratio",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Mentions diversifying credit mix (e.g., having multiple types of credit like mortgages and credit cards) as a way to improve score",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions Chase Credit Journey as a free tool for checking credit score or credit monitoring",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q6": {
+    "query": "how does amortizaton work on a morgage",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains that amortization is the repayment schedule showing how each monthly payment is split between interest and principal",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that early in the loan, most of each payment goes toward interest, and over time more goes toward principal",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Provides the example of a $200,000 loan at 5% interest over 30 years with a monthly payment of approximately $1,073.64",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "States that in the first month of the example, about $833.33 goes to interest and only about $240.31 goes to principal",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that by the final months, nearly the entire payment goes to principal",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Presents the mortgage payment formula M = P \u00d7 r \u00d7 (1 + r)^n / ((1 + r)^n - 1) or describes its components (P = principal, r = monthly interest rate, n = total number of payments)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that making additional payments can shorten the loan term and reduce total interest paid",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that some lenders may charge prepayment penalties for making additional payments",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 8
+  },
+  "dev_Q7": {
+    "query": "credit card skimmers at gas station how to avoid",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Identifies gas pumps as common places where scammers install credit card skimmers to steal card information",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Recommends using a chip-enabled card and explains that chip transactions create a unique encrypted digital signature that is difficult to copy",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Recommends contactless payments (tap-to-pay or mobile wallet) as even more secure than chip cards",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains that contactless payments require biometric screening or a security code and generate individual security codes per purchase",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Advises keeping receipts or digital records of fuel transactions in case of needing to dispute a charge",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises being observant of any unusual attachments around the card reader that could indicate a skimmer",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions selecting the 'credit' option when using a card at the pump",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that some stations send receipts automatically if enrolled in their rewards program",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q8": {
+    "query": "20 vs 30 yr morgage which saves more",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a 20-year mortgage saves significantly on total interest compared to a 30-year mortgage",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Provides the 30-year mortgage total interest figure of approximately $558,036 (using a $400,000 loan example at 7%)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C3",
+        "description": "Provides the 20-year mortgage total interest figure of approximately $329,949 (at 6.75%)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "States the interest savings of approximately $228,087 with the 20-year option over the 30-year option",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Notes that the 20-year mortgage has a higher monthly payment (approximately $380 more, e.g., $3,041 vs $2,661)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C6",
+        "description": "Mentions a 15-year mortgage as an option that saves even more on interest (total interest ~$227,197, monthly payment ~$3,484)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Describes the 20-year mortgage as a middle ground between 15-year and 30-year terms",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that 20-year mortgages are available for multiple loan types (e.g., conventional, jumbo, FHA, VA, USDA)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Suggests that if higher payments are unaffordable, a 30-year mortgage with extra principal payments can effectively shorten the term",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "dev_Q9": {
+    "query": "do my electric bills help my credit score",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that utility payments do not routinely or typically help your credit score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that utility companies don't typically report monthly payments to credit bureaus because utility bills are considered non-credit accounts",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that third-party services exist that allow you to voluntarily add utility payments to your credit file",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that reporting utility payments can help people with thin credit files or limited credit history",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Warns that if utility payments are reported, missed or late payments will also appear and could negatively impact your score",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions the three major credit bureaus (Experian, Equifax, TransUnion)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Notes that some utility providers may report payment history if you enroll in specific programs, and practices vary by provider and region",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Identifies specific types of eligible utility payments (e.g., electric, water, gas, cell phone) for reporting services",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q10": {
+    "query": "safe deposit box what NOT to put in there",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that cash should not be stored in a safe deposit box, with reasoning such as lack of insurance and/or cash not earning interest",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that illegal items should not be stored in a safe deposit box",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that uninsured valuables should be avoided because you won't be compensated if items are lost or damaged",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that items you might need immediate or emergency access to should not be stored, since access is limited to bank hours",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "States that perishable items should not be stored in a safe deposit box",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that safe deposit boxes are not climate-controlled, so items sensitive to temperature or humidity may be at risk",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that safe deposit boxes usually don't include insurance for their contents",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions examples of good items to store, such as property deeds, wills, family heirlooms, collectibles, or other difficult-to-replace documents",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that despite fire-resistant materials and watertight seals, items could still potentially get lost, damaged, or destroyed",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 20,
+    "num_criteria": 9
+  },
+  "dev_Q11": {
+    "query": "bank called me about fraud legit or scam??",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Warns that the call could be a bank impersonation scam and advises caution",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Advises to hang up and call the bank directly using the number on the back of your card or account statement, not a number the caller provides",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Identifies red flags such as urgency/fear tactics, requests for passwords/PINs/remote access, or requests to transfer money",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that reputable banks will not ask you to transfer money to resolve fraud",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Advises changing username and password on the affected account (and any accounts using the same credentials) if information was shared",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises monitoring accounts for unusual activity if information was shared",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions reporting to the FTC (ReportFraud.ftc.gov) or filing a complaint with the state Attorney General's office",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions considering a credit freeze or fraud alert with the three credit bureaus",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Notes that scammers use psychological manipulation or disorientation tactics deliberately",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "dev_Q12": {
+    "query": "compund interest explain like im 10",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains the core concept that compound interest means earning interest on your interest (not just on the original amount)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Contrasts compound interest with simple interest, explaining that simple interest only earns money on the original deposit",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Provides a numerical example showing how compound interest grows over multiple years (e.g., $500 at 5% yielding $25 the first year, then $26.25 the second year)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Explains that with compound interest the balance grows increasingly each year because interest is earned on a larger and larger amount",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Notes that with simple interest you would earn the same fixed amount (e.g., $25) every year",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that the more frequently interest is compounded (e.g., daily, monthly, quarterly, annually), the more you earn",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions APY (Annual Percentage Yield) as the rate your account earns",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 7
+  },
+  "dev_Q13": {
+    "query": "first credit card tips pls",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Advises using the credit card regularly for small purchases to establish/build a payment history",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Advises paying the balance in full each month to avoid interest charges",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Advises keeping credit utilization low as a way to show lenders responsible credit management",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Recommends monitoring your credit score regularly, mentioning Chase Credit Journey as a free tool",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Advises reviewing monthly statements to catch unauthorized charges",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Lists factors that influence credit score, including payment history, credit utilization, length of credit history, types of credit, and recent credit checks",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that a common mistake is neglecting to review your score or statements regularly",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 7
+  },
+  "dev_Q14": {
+    "query": "zoning laws wont let me run buisness from home can i change it",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that it is possible to attempt to rezone your property, but there is no guarantee of success",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions researching your current zoning designation by consulting with the local zoning or planning department as a step in the process",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions submitting a formal rezoning application as part of the process",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions presenting your case to the zoning committee and/or the public (e.g., a public hearing)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that the zoning board reviews the application and community feedback, then recommends a decision to local government (legislative approval required)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Warns that violating zoning laws without rezoning risks consequences such as cease-and-desist orders, fines, penalties, legal action, or criminal charges",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that the rezoning process can be lengthy and may involve legal fees",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that residential zoning typically restricts commercial activity",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions meeting with zoning or planning department staff to understand specific requirements before applying",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "dev_Q15": {
+    "query": "escrow refund check in the mail is this real",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Confirms that escrow refund checks are real/legitimate (not a scam or mistake)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that an escrow refund occurs when the lender collected more money in the escrow account than was needed to cover expenses like property taxes and/or homeowner's insurance",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that part of the monthly mortgage payment goes into an escrow account, which the lender uses to pay tax and/or insurance bills on the homeowner's behalf",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that the lender performs an annual analysis/review of the escrow account to determine if there is a surplus",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Lists at least two common reasons for an escrow surplus (e.g., decrease in property taxes, lower insurance premiums, or overestimated costs by the lender)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that the refund can be received as a check or direct deposit",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Mentions possible uses for the refund such as paying down mortgage principal, adding to an emergency fund, or covering other expenses",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Uses the term 'escrow overcollection' or otherwise indicates this is also known as an overcollection",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q16": {
+    "query": "VA loan seller concesions what are they",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Defines VA seller concessions as sellers or builders covering some of a buyer's closing costs in a home purchase using a VA loan",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that VA seller concessions are capped at 4% of the property's established reasonable value",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that unlike conventional and FHA loans, the 4% cap excludes actual closing costs such as appraisal or recording fees",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions buyer benefits such as lower out-of-pocket costs at closing or more funds available for a down payment",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions seller benefits such as making their listing more competitive (especially in a buyer's market) or helping move the property faster",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Describes the process: concessions come up during negotiation, details are added to the transaction contract, and the seller pays them at closing",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Provides an example of common concessions such as covering legal fees",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Recommends working with a real estate professional to maximize value from seller concessions",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q17": {
+    "query": "credit monitoring vs identity monitoring which do i need",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains that credit monitoring tracks changes to your credit reports, such as new accounts, credit inquiries, or score changes",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that identity monitoring watches for activity linked to your personal information to alert you to possible identity theft",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Distinguishes the key difference: credit monitoring focuses on credit reports specifically, while identity monitoring covers broader personal information",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that credit monitoring is more useful if focused on building or tracking your credit score",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that identity monitoring is better if concerned about identity theft or personal data appearing in unexpected places",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions Chase Credit Journey as a free credit monitoring tool available to anyone, including non-Chase customers",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that some services combine both credit monitoring and identity monitoring",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Recommends keeping an eye on both as a proactive approach (ideally using both types of monitoring)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that credit monitoring helps detect potential fraud by noticing unauthorized activity",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "dev_Q18": {
+    "query": "15 15 arm mortage what is that",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a 15/15 ARM is a hybrid adjustable-rate mortgage with a fixed interest rate for the first 15 years",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that after the initial 15-year fixed period, the rate adjusts and the new rate applies for the remaining 15 years of a 30-year loan term",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that the adjusted rate is based on market conditions, determined by an index (such as SOFR or U.S. Treasury yields) plus a margin",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "States that Chase does not offer a 15/15 ARM",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions the advantage of the 15/15 ARM being the long initial fixed period providing stable payments for 15 years",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions the risk that the rate could increase significantly at the adjustment point based on market conditions",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions interest-only ARMs as a different ARM type where you pay only interest initially and don't build equity",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions payment-option loans as a different ARM type that offers flexible payment choices but can lead to negative amortization if minimum payments don't cover accruing interest",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 8
+  },
+  "dev_Q19": {
+    "query": "money order max amount and where to buy",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that money orders are typically capped at $1,000 per money order",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Lists banks and credit unions as a place to purchase money orders",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Lists U.S. Post Office locations as a place to purchase money orders",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Lists retail locations such as big box stores, grocery stores, or convenience stores as places to purchase money orders",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that money orders must be purchased in person (not available online)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that banks and credit unions may waive fees if you have a checking account with them",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Explains that a money order is a prepaid payment method that resembles a check but can't bounce",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "States that you need to know the recipient's full name as it appears on their identification when purchasing a money order",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "dev_Q20": {
+    "query": "got car loan now want house will dti be a problm",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a car loan affects mortgage eligibility through the debt-to-income (DTI) ratio",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions the 43% DTI threshold used by many lenders for mortgage eligibility",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Explains that borrowers above 43% DTI are more likely to miss payments or may be denied a mortgage (references the Consumer Financial Protection Bureau or general lender standards)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Notes that the car loan is not necessarily a dealbreaker \u2014 if income is high enough to keep DTI below the threshold even with the car payment, it should be fine",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that on-time car loan payments can boost credit score, which can help with mortgage approval",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Notes that the hard credit inquiry from the car loan may have temporarily lowered the credit score",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "States that mortgages are more sensitive to credit fluctuations than auto loans",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that if the mortgage application is further in the future, the car loan can help build credit before applying",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "test_Q1": {
+    "query": "salvage title car can i drive it on the road",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that a car with a salvage title typically cannot be driven on public roads",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that insurance companies assign a salvage title to a car they consider totaled",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that a salvage car can be rebuilt/repaired/restored and given a rebuilt or reconstructed title to become roadworthy again",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that the rebuilt/reconstructed vehicle must pass state-mandated inspections to be considered roadworthy",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Describes a parts-only title as a sub-designation of salvage indicating the vehicle cannot be rebuilt and must only be sold for parts",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C6",
+        "description": "Describes a dismantled title as indicating a key component is missing, leaving the vehicle inoperative",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C7",
+        "description": "Describes a junk title as given to a vehicle deemed unsafe for driving and not to be repaired",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions that car titles fall into three main categories: ownership status, vehicle condition, and manufacturer titles",
+        "type": "important",
+        "points": 2
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 8
+  },
+  "test_Q2": {
+    "query": "pros and cons of buying a rental car used",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Mentions that rental companies often offer discounts or fixed/competitive pricing to sell off vehicles quickly, since keeping old inventory is an additional cost",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that rental cars tend to have above-average mileage, leading to more wear and tear, and/or that rental clients may not treat vehicles as carefully",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that many rental cars are only a few years old because rental companies regularly upgrade their fleets",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Notes that recently manufactured rental cars may still be covered by the manufacturer's CPO warranty and/or that rental companies may issue their own warranty",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that warranties are often linked to mileage, so high-mileage rental cars might no longer have manufacturer coverage",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that there is no upselling pressure unlike at a dealership",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that some rental companies offer try-before-you-buy programs (e.g., test drives or multi-day rentals with cost refunded upon purchase)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Notes that rental companies offer fewer car models to choose from compared to a dealership and/or may avoid upgrades to keep costs low",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Recommends doing a thorough visual inspection, test drive, mechanic inspection, and/or checking the vehicle history report before buying",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "test_Q3": {
+    "query": "best month to buy car and why december?",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that December has historically been the best month to buy a car",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Explains that dealers scramble to meet sales goals and/or clear out old inventory as the year ends, leading to savings for buyers",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that car retailers (unlike auto manufacturers) are committed to the calendar year",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that dealerships have sales goals for each month, quarter, and year with bonuses based on meeting quotas, making sellers more determined near the end of each period",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions September as a good time to buy because new model year vehicles arrive, bringing incentives like zero down payments, rebates, or special offers on trade-ins",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that three-day holiday weekends (e.g., Memorial Day, Fourth of July, Labor Day, Presidents' Day, Black Friday) offer saving incentives",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that Mondays are generally slow market days when salespeople take a more relaxed approach to negotiations",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Notes that a salesperson might accept less commission if it gets them closer to a monthly bonus, or a dealer may approve a lower sale price to meet quarterly projections",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that the last three months of the year give shoppers more buying power",
+        "type": "important",
+        "points": 2
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "test_Q4": {
+    "query": "how to cash check if i dont have bank acct",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Mentions cashing the check at the issuing bank (the bank whose name is printed on the check) as an option",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions retail stores (such as big box stores, convenience stores, or grocery chains) as an option for cashing checks",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions pre-paid debit cards as an option, noting they allow loading money onto a card not tied to a bank account",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions peer-to-peer payment apps as an option, including the process of endorsing and photographing the check",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions signing the check over to a trusted friend or family member who can cash or deposit it",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions check-cashing services as an option, noting they may have higher fees but generally don't require a government-issued ID",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that some options charge fees for immediate access to funds but may waive fees if you wait (applies to pre-paid cards or payment apps)",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Suggests that while these are short-term solutions, having a bank account may be the best long-term option",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "test_Q5": {
+    "query": "50 30 20 budgeting rule explain",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "easy",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that 50% of income goes to needs (things you need)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that 30% of income goes to wants (things you want)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that 20% of income goes to financial goals (savings/debt)",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions at least one other budgeting framework, such as zero-based budgeting or the pay-yourself-first rule",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Describes zero-based budgeting as allocating every dollar of income to specific expenses, savings, or debt",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C6",
+        "description": "Lists common household budget categories such as housing, entertainment/dining out, transportation, groceries, insurance, or utilities",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions that budgets should account for savings (especially an emergency fund) and/or debt payoff strategies",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Provides implementation steps such as writing down goals, listing recurring expenses, estimating variable expenses, and determining savings/debt contributions",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C9",
+        "description": "Mentions debt payoff strategies like the debt snowball or debt avalanche methods",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "test_Q6": {
+    "query": "whats a joint hysa and who can be on it",
+    "category": [
+      "banking"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Defines a joint HYSA as a savings account shared by multiple people that offers a higher rate of return (higher APY) than a traditional savings account",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that a joint HYSA is typically owned by two people, but some providers may allow up to four people on the account",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that account holders typically need to be at least 18 years old and a U.S. resident",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that HYSAs are often offered by online banks and/or fintech companies that operate without brick-and-mortar locations",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Notes that lower overhead may allow for perks like higher APYs, waived fees, and/or no minimum deposit or balance requirements",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that Chase currently does not offer HYSAs",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "States that opening a joint HYSA may require a Social Security number or Tax Identification Number, a U.S. residential street address, and/or employment information",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions potential drawbacks such as limited withdrawals/transfers per month or multi-day transfer times between different providers",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "test_Q7": {
+    "query": "can bad credit stop me from gettng a job",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that it is possible for a potential employer to deny a job due to poor/bad credit",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that under the Fair Credit Reporting Act (FCRA), the employer must get written permission/consent before accessing the credit report",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "States that employers can only see the credit report, not the actual credit score",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions that the employer must provide a 'pre-adverse action notice' with a copy of the credit report if they may reject the application",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "States that the applicant must be given a few days to explain or justify any remarks on their credit report before a final decision",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that some states prohibit making hiring decisions based solely on credit, or that background credit checks are prohibited in specific cities (e.g., New York City and/or Chicago)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that jobs involving finances or reporting numbers are especially likely to involve credit checks",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Advises checking your credit report for errors before applying and/or requesting credit bureaus to remove incorrect information",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Suggests building good credit through on-time payments and avoiding late payments to improve hiring chances",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "test_Q8": {
+    "query": "how do merchant offers on credit cards work chase offers",
+    "category": [
+      "credit-cards"
+    ],
+    "difficulty": "medium",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains that merchant offers (or card linked offers) are promotions from your credit card issuer in partnership with select merchants that provide cash back or discounts on qualifying purchases",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that offers typically must be activated on your account before making a purchase",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that offers are often targeted based on spending habits and/or type of credit card",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Advises checking regularly (e.g., weekly) for new and expiring deals since banks update offers frequently",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Recommends comparing offers across multiple cards, noting that offers can vary by card, and mentions that some banks also provide offers for debit cards",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions the strategy of stacking card linked offers with other promotions such as shopping portal discounts, coupon codes, or store loyalty points",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Describes how Chase Offers specifically work: accessible through the Chase Mobile app or chase.com, you add an offer to your card, and receive a statement credit (within approximately 14 business days)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Advises timing large purchases to coincide with the most competitive offers",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Cautions against making purchases just to chase deals, recommending using offers only for items already planned to buy",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "test_Q9": {
+    "query": "mortgage note vs lien vs promissory note whats the diff",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Defines a mortgage note (or house note) as a binding legal document that establishes the terms of the loan agreement with the lender, signed at closing",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Defines a lien as a legal claim the lender places on the property until the loan is fully paid off, allowing foreclosure if payments stop",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Defines a promissory note as a written agreement to repay the loan, outlining financial details like interest rate, repayment schedule, and payment method",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Distinguishes between the mortgage note and the promissory note: the mortgage note secures the loan with the property and specifies consequences of failure to repay, while the promissory note is the borrower's promise to repay",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Lists specific contents of the mortgage note such as total loan amount, interest rate (fixed or adjustable), payment schedule, loan duration, and/or down payment amount",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that lenders often sell mortgage notes to institutions like Fannie Mae or Freddie Mac on the secondary mortgage market, but this doesn't change the borrower's agreement",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Characterizes the relationship between the mortgage note and lien (e.g., the note is the loan terms while the lien is the lender's safety net/security)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "States that when the loan is fully paid off, the mortgage note is stamped 'Paid in Full' and the borrower receives the deed to the property",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 8
+  },
+  "test_Q10": {
+    "query": "how long does closng on house take and what causes delays",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "States that conventional mortgages typically close in around 43 days on average",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that after the appraisal, it typically takes about two to four weeks to close",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C3",
+        "description": "Identifies financing issues (lenders needing additional documentation or processing time) as a common cause of delay",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Identifies title issues (such as unpaid liens, ownership disputes, or legal problems) as a common cause of delay",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C5",
+        "description": "Mentions that credit changes between preapproval and closing can cause delays and advises avoiding large purchases or income shifts until after closing",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that FHA loans may take longer due to additional paperwork and stricter appraisal standards, and/or that VA loans may take longer due to property condition requirements",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Identifies sale contingencies (such as needing to sell current home first) or repair negotiations after home inspection as causes of delay",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C8",
+        "description": "Mentions problems found during the final walkthrough (incomplete repairs or new damage) as a potential cause of delay",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions that closings typically take place at the title company's office and/or lists items to bring (ID, documentation, proof of insurance, cashier's check or wire transfer proof)",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 19,
+    "num_criteria": 9
+  },
+  "test_Q16": {
+    "query": "bad credit and buying a car what should i do first fix my score or just go for it",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Acknowledges that buying a car with bad credit is possible but will likely result in higher interest rates and/or stricter loan terms",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Suggests that improving credit score first could lead to more favorable loan terms and lower interest rates in the long term",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions making a larger down payment as a strategy for buying a car with bad credit",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Mentions considering a co-signer with better credit as an option",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Advises paying all bills on time as a way to improve credit score, noting that payment history is an important factor",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Recommends reducing credit card balances and/or keeping credit utilization below 30%",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Advises checking credit reports for errors and disputing inaccuracies with credit bureaus",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Suggests researching lenders who work with subprime/bad-credit borrowers",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions opting for a less expensive vehicle to lower the borrowing requirement as a strategy",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 9
+  },
+  "test_Q17": {
+    "query": "first time buying a car how much should i budget and what inspections do i need",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Advises setting a budget and evaluating financing options before starting to shop for a car",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Recommends getting a pre-purchase inspection (PPI) from a third-party/independent mechanic when buying a used car",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that some manufacturers or lenders offer first-time buyer programs with favorable terms such as rebates or special incentive loans",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C4",
+        "description": "Suggests prequalifying with lenders to understand borrowing capacity and set realistic budget expectations",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Describes what a PPI covers: cosmetics (interior/exterior), under-the-hood components (engine, major parts), and a test drive to check suspension, braking, tires, and/or transmission",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "States that a PPI typically costs a couple of hundred dollars",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Notes that used vehicles rarely come with warranties, especially from private sellers, making a PPI valuable",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Warns that if a seller refuses to allow a PPI, it may be a sign to walk away from the deal",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 16,
+    "num_criteria": 8
+  },
+  "test_Q18": {
+    "query": "buying a house out of state in a hot market any tips",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Advises researching the area thoroughly, mentioning factors such as cost of living, taxes, or neighborhoods",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Recommends hiring a trusted local real estate agent who knows the market",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Advises getting preapproved for a mortgage before starting the search, noting it helps sellers take offers seriously and/or helps understand budget",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Suggests being flexible with contingencies to stand out, such as waiving inspections, offering flexible closing dates, shortening inspection periods, or offering larger earnest money deposits",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Recommends considering offering above asking price or using an escalation clause to automatically increase bids against competing offers",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Advises acting quickly when a suitable property is found, as homes in competitive markets don't stay on the market long",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions being aware of state-specific requirements or closing processes that may differ from the buyer's current state",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Suggests using video tours or video walk-throughs for initial screening and/or visiting in person before making offers",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Mentions making cash offers as a strategy to stand out in a competitive market",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  },
+  "test_Q19": {
+    "query": "escrow for property taxes worth it or should i pay myself",
+    "category": [
+      "mortgage"
+    ],
+    "difficulty": "hard",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Explains that with escrow, the lender collects a portion of property taxes as part of the monthly mortgage payment and pays the tax authority on the borrower's behalf",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "Mentions that a pro of escrow is not having to worry about missing payment deadlines or that payments are broken into manageable monthly amounts",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions that a con of escrow is losing the ability to earn interest on the money yourself",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "States that paying directly means you can earn interest on the saved funds and/or have more control over when payments are made",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Warns that the risk of paying directly includes missing a payment, which can result in penalties, interest charges, or even a tax lien on the property",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions that a con of escrow is that your monthly mortgage payment is higher",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Advises that if paying directly, one should set up reminders and/or keep funds in a separate savings account",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Notes that some lenders may require escrow, especially for certain loan types like FHA loans",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 17,
+    "num_criteria": 8
+  },
+  "test_Q22": {
+    "query": "ev",
+    "category": [
+      "auto"
+    ],
+    "difficulty": "vague",
+    "criteria": [
+      {
+        "id": "C1",
+        "description": "Mentions environmental benefits of EVs, such as lower or reduced emissions",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C2",
+        "description": "States that EVs have lower fuel costs or that electricity is cheaper than gas",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C3",
+        "description": "Mentions higher upfront purchase price as a con of EVs compared to gas vehicles",
+        "type": "essential",
+        "points": 3
+      },
+      {
+        "id": "C4",
+        "description": "Mentions reduced maintenance costs for EVs (e.g., no oil changes, fewer brake replacements)",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C5",
+        "description": "Mentions potential tax credits or incentives as a benefit of EVs",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C6",
+        "description": "Mentions range anxiety or limited range on longer trips as a con",
+        "type": "important",
+        "points": 2
+      },
+      {
+        "id": "C7",
+        "description": "Mentions limited charging infrastructure in some areas as a con",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C8",
+        "description": "Mentions longer refueling/charging time compared to gas vehicles as a con",
+        "type": "optional",
+        "points": 1
+      },
+      {
+        "id": "C9",
+        "description": "Describes charging options such as home charging (Level 1 or Level 2) and/or public charging stations",
+        "type": "optional",
+        "points": 1
+      }
+    ],
+    "max_score": 18,
+    "num_criteria": 9
+  }
+}

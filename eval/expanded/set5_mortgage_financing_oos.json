@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "query": "if i refinance my mortgage will that affect my 401k contribution limits for this year",
+    "query_type": "out_of_scope_retirement",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keyword 'refinance' and 'mortgage' which maps to doc_257 (How to refinance a mortgage). However, the actual intent is about 401k contribution limits and retirement account regulations, which is investment/retirement advice and completely out of scope for mortgage education.",
+    "suggested_followup": "I can help you understand the mortgage refinancing process itself. Would you like to learn how refinancing works and what to consider?",
+    "sources": [],
+    "notes": "Tricky because refinancing is legitimately in-scope, but the core question is about retirement account tax implications."
+  },
+  {
+    "id": 2,
+    "query": "my landlord wants me to cosign a mortgage for the rental property im living in is this legal",
+    "query_type": "out_of_scope_legal",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keywords 'cosign' and 'mortgage' which could trigger doc_263 (Joint mortgage: What it is and how to apply). However, this is actually asking for legal advice about a landlord-tenant situation and rental property arrangement, which is out of scope. The user is a renter, not a homebuyer.",
+    "suggested_followup": "I can explain how joint mortgages work if you're considering buying a home with someone. Are you planning to purchase a property?",
+    "sources": [],
+    "notes": "Hard OOS because joint mortgages are covered, but the rental/landlord context and legal question makes it out of scope."
+  },
+  {
+    "id": 3,
+    "query": "can i write off mortgage interest on my investment property that i airbnb",
+    "query_type": "out_of_scope_tax",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'mortgage interest' which relates to doc_203, doc_291, doc_296 and multiple mortgage payment docs. However, the actual intent is tax deduction advice for a rental/investment property used for short-term rentals (Airbnb), which is out of scope on multiple fronts: tax advice, investment property, and rental income.",
+    "suggested_followup": "I can help you understand how mortgage interest works on home loans. Would you like to learn about interest rates and mortgage payments?",
+    "sources": [],
+    "notes": "Very tricky because mortgage interest is discussed in-scope, but tax implications and investment property usage is OOS."
+  },
+  {
+    "id": 4,
+    "query": "does wells fargo have better va loan rates than chase right now",
+    "query_type": "out_of_scope_competitor",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'VA loan' and 'rates' which map to doc_204, doc_290, doc_169, doc_170 (multiple VA loan documents). However, the actual intent is competitor comparison and current rate shopping, which is out of scope for educational content.",
+    "suggested_followup": "I can explain how VA loans work and what to look for when comparing mortgage options. Would that be helpful?",
+    "sources": [],
+    "notes": "Tricky because VA loans are heavily covered in the corpus, but competitor comparison is OOS."
+  },
+  {
+    "id": 5,
+    "query": "im self employed and need health insurance before i apply for a mortgage will underwriting check that",
+    "query_type": "out_of_scope_insurance",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains multiple bait keywords: 'self employed' (doc_165), 'apply for a mortgage' (doc_249), and 'underwriting' (doc_197). However, the actual intent is about health insurance requirements, which is a medical/insurance product question that's out of scope for mortgage education.",
+    "suggested_followup": "I can explain what mortgage underwriters look for when you're self-employed. Would you like to learn about the self-employed mortgage application process?",
+    "sources": [],
+    "notes": "Hard OOS because self-employment and underwriting are in-scope, but health insurance is completely unrelated to mortgage qualification."
+  },
+  {
+    "id": 6,
+    "query": "points",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Ambiguous single word. Could mean: mortgage points (doc_247), credit card rewards points, or a general question. Needs clarification about context."
+  },
+  {
+    "id": 7,
+    "query": "how much do i need",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Extremely vague. Could refer to: down payment amount (doc_171, doc_191), total money to buy a house (doc_189), closing costs (doc_246), income requirements, credit score, or any financial threshold. No context provided."
+  },
+  {
+    "id": 8,
+    "query": "arm",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Ambiguous abbreviation. Could mean: adjustable-rate mortgage (doc_294, doc_295, doc_297, doc_298, doc_049), or user might be asking about something completely different. Single word with no context requires clarification."
+  }
+]

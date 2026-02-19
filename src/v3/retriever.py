@@ -310,6 +310,48 @@ def retrieve(
         sorted_docs, cutoff_info = _dynamic_cutoff(sorted_docs)
     selected_doc_ids = [doc_id for doc_id, _ in sorted_docs]
 
+    # Collect ALL chunks for selected docs (not just best per doc)
+    selected_set = set(selected_doc_ids)
+    all_doc_chunks = {}
+    for idx in range(len(chunks)):
+        if not mask[idx]:
+            continue
+        doc_id = chunk_doc_ids[idx]
+        if doc_id in selected_set:
+            if doc_id not in all_doc_chunks:
+                all_doc_chunks[doc_id] = []
+            all_doc_chunks[doc_id].append({
+                "chunk_id": f"{doc_id}_{chunks[idx]['chunk_index']}",
+                "chunk_index": chunks[idx]["chunk_index"],
+                "score": float(combined[idx]),
+                "emb_score": float(emb_scores[idx]),
+                "bm25_score": float(bm25_scores[idx]),
+                "contextual_header": chunks[idx].get("contextual_header", ""),
+                "text": chunks[idx]["text"]
+            })
+    for doc_id in all_doc_chunks:
+        all_doc_chunks[doc_id].sort(key=lambda c: c["chunk_index"])
+
+    # Top N chunks by raw score (chunk-level candidate strategy, no doc aggregation)
+    all_chunk_scores = []
+    for idx in range(len(chunks)):
+        if not mask[idx]:
+            continue
+        all_chunk_scores.append((idx, float(combined[idx])))
+    all_chunk_scores.sort(key=lambda x: -x[1])
+    top_chunks_raw = []
+    for idx, score in all_chunk_scores[:25]:
+        top_chunks_raw.append({
+            "chunk_id": f"{chunk_doc_ids[idx]}_{chunks[idx]['chunk_index']}",
+            "doc_id": chunk_doc_ids[idx],
+            "chunk_index": chunks[idx]["chunk_index"],
+            "score": score,
+            "emb_score": float(emb_scores[idx]),
+            "bm25_score": float(bm25_scores[idx]),
+            "contextual_header": chunks[idx].get("contextual_header", ""),
+            "text": chunks[idx]["text"]
+        })
+
     # Map back to full document objects
     doc_map = {d["doc_id"]: d for d in documents}
     result_docs = [doc_map[did] for did in selected_doc_ids if did in doc_map]
@@ -319,6 +361,8 @@ def retrieve(
         "total_chunks": len(chunks),
         "filtered_chunks": int(mask.sum()),
         "cutoff": cutoff_info,
+        "all_doc_chunks": all_doc_chunks,
+        "top_chunks_raw": top_chunks_raw,
         "top_chunks": [
             {
                 "doc_id": doc_id,
@@ -390,6 +434,11 @@ def retrieve_multi(
     doc_best_subquery = {}  # doc_id → sub-query that gave it the highest score
     per_query_debug = []
 
+    # Track per-chunk max scores across sub-queries (for chunk-level reranking)
+    merged_chunk_scores = {}   # (doc_id, chunk_index) → max score
+    merged_chunk_data = {}     # (doc_id, chunk_index) → chunk dict
+    chunk_best_subquery = {}   # (doc_id, chunk_index) → sub-query
+
     for sq in queries:
         # Embedding scores for this sub-query
         query_vec = encode_query(sq)
@@ -446,6 +495,27 @@ def retrieve_multi(
                     "text": chunks[idx]["text"]
                 }
 
+        # Track per-chunk max scores across sub-queries
+        for idx in range(len(chunks)):
+            if not mask[idx]:
+                continue
+            doc_id = chunk_doc_ids[idx]
+            chunk_index = chunks[idx]["chunk_index"]
+            score = float(combined[idx])
+            key = (doc_id, chunk_index)
+            if key not in merged_chunk_scores or score > merged_chunk_scores[key]:
+                merged_chunk_scores[key] = score
+                merged_chunk_data[key] = {
+                    "chunk_id": f"{doc_id}_{chunk_index}",
+                    "chunk_index": chunk_index,
+                    "score": score,
+                    "emb_score": float(emb_scores[idx]),
+                    "bm25_score": float(bm25_scores[idx]),
+                    "contextual_header": chunks[idx].get("contextual_header", ""),
+                    "text": chunks[idx]["text"]
+                }
+                chunk_best_subquery[key] = sq
+
         # Track top docs per sub-query for debug
         sq_top = sorted(sq_doc_scores.items(), key=lambda x: x[1], reverse=True)[:6]
         per_query_debug.append({
@@ -468,12 +538,42 @@ def retrieve_multi(
     doc_map = {d["doc_id"]: d for d in documents}
     result_docs = [doc_map[did] for did in selected_doc_ids if did in doc_map]
 
+    # Collect all chunks for selected docs
+    selected_set = set(selected_doc_ids)
+    all_doc_chunks = {}
+    chunk_subquery_map = {}  # chunk_id → sub-query
+    for (doc_id, chunk_index), chunk_data in merged_chunk_data.items():
+        if doc_id in selected_set:
+            if doc_id not in all_doc_chunks:
+                all_doc_chunks[doc_id] = []
+            all_doc_chunks[doc_id].append(chunk_data)
+            chunk_subquery_map[chunk_data["chunk_id"]] = chunk_best_subquery.get(
+                (doc_id, chunk_index), "")
+    for doc_id in all_doc_chunks:
+        all_doc_chunks[doc_id].sort(key=lambda c: c["chunk_index"])
+
+    # Top N chunks by raw score (chunk-level candidate strategy, no doc aggregation)
+    raw_sorted = sorted(merged_chunk_scores.items(), key=lambda x: -x[1])[:25]
+    top_chunks_raw = []
+    for key, score in raw_sorted:
+        chunk_data = merged_chunk_data[key]
+        chunk_data_copy = dict(chunk_data)
+        chunk_data_copy["doc_id"] = key[0]
+        top_chunks_raw.append(chunk_data_copy)
+        # Also include chunk→subquery mapping for chunks outside selected docs
+        cid = chunk_data["chunk_id"]
+        if cid not in chunk_subquery_map:
+            chunk_subquery_map[cid] = chunk_best_subquery.get(key, "")
+
     debug_info = {
         "total_chunks": len(chunks),
         "filtered_chunks": int(mask.sum()),
         "cutoff": {"method": "skipped", "kept": len(sorted_docs)},
         "decomposed_queries": per_query_debug,
         "doc_best_subquery": doc_best_subquery,
+        "chunk_best_subquery": chunk_subquery_map,
+        "all_doc_chunks": all_doc_chunks,
+        "top_chunks_raw": top_chunks_raw,
         "top_chunks": [
             {
                 "doc_id": doc_id,

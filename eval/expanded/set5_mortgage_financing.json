@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1,
+    "query": "paperwork needed",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When securing a mortgage to buy your first home, you'll encounter a significant amount of paperwork. Among the most important documents is the mortgage note (sometimes called a house note), which is a binding legal document signed at closing that establishes the terms of your loan agreement with your lender. This note contains critical details including: the loan amount borrowed, whether the loan has a fixed or adjustable interest rate, your payment schedule (how much you need to pay each month and whether payments are due monthly or bi-weekly), the loan duration (most commonly 15 or 30 years), the down payment amount, and any occupancy requirements or property restrictions. The mortgage note will be handed to you at closing or included with the loan paperwork your lender provides. If you lose your mortgage note, you can contact your lender or loan servicer, who typically keep an additional copy on file and can provide you with one upon request. Note that in deed of trust states (such as California or Texas), you won't receive a mortgage note, as these states rely on different legal mechanisms.",
+    "sources": [
+      {
+        "doc_id": "doc_051",
+        "title": "How a mortgage note works"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. User doesn't specify 'mortgage paperwork' — system must infer from available docs. Tests doc_051 which covers mortgage application paperwork.",
+    "grounding_notes": "All facts verified against source document doc_051. Answer strictly uses information, examples, and specific details (15/30 years, California/Texas, monthly/bi-weekly payments) directly stated in the source."
+  },
+  {
+    "id": 2,
+    "query": "ugh i owe more on my house than its worth now what are my options",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The provided document does not address options for homeowners who owe more on their house than it's worth (being underwater on a mortgage). The document focuses exclusively on understanding amortized loans and how mortgage payments work. It explains that amortization refers to a repayment schedule showing how each monthly payment is split between interest and principal, with early payments going more toward interest and later payments going more toward principal. The document provides an example of a $200,000 loan at 5% interest with a fixed monthly payment of approximately $1,073.64 over a 30-year term (360 payments). It notes that additional payments can change the loan term and lower total interest paid, though lenders may charge early repayment penalties. The document suggests reviewing your loan agreement and contacting your lender for information about early repayment, and recommends reaching out to a Chase Home Lending Advisor to discuss mortgage options if buying a home. However, it does not provide guidance on underwater mortgages, refinancing options, loan modifications, short sales, or other strategies for situations where the home value is less than the mortgage balance.",
+    "sources": [
+      {
+        "doc_id": "doc_059",
+        "title": "Understanding amortized loans and how to calculate mortgage payments"
+      }
+    ],
+    "notes": "Frustrated emotional register. User describes underwater mortgage situation using everyday language ('owe more than worth') rather than technical term 'negative equity'. Tests amortization concepts and loan balance understanding from doc_059.",
+    "grounding_notes": "All facts verified against source. The document does not contain information relevant to the query about owing more than the home's worth, so the answer accurately states this limitation while summarizing what the document does cover."
+  },
+  {
+    "id": 3,
+    "query": "can i get more than one morgage at the same time or is there a limit",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, you can have more than one mortgage at the same time. The total number of mortgages a single individual can have isn't technically limited by any law or regulation. However, lenders do tend to impose certain restrictions, and many lenders will likely be reluctant to lend beyond 10 mortgages at any given time to most individuals, as Fannie Mae typically caps their support for mortgages at 10 per person.\n\nHow many mortgages you can qualify for depends on your individual financial circumstances. When financing more than one mortgage, lenders will likely take an especially hard look at your income and debt-to-income (DTI) ratio, which is your monthly debt payments as a percentage of your total monthly income. Generally, the higher your income and lower your DTI ratio, the better your chances of qualifying for multiple mortgages.\n\nYour credit score is a major factor, and when you're looking to take on multiple mortgages at a time, lenders will likely seek out top-tier credit scores to begin consideration. As you seek financing for additional mortgages, some lenders may impose more stringent requirements, including higher standards for your credit score, DTI ratio, and required cash reserves you'll need on hand after closing.",
+    "sources": [
+      {
+        "doc_id": "doc_162",
+        "title": "How many mortgages can you have?"
+      }
+    ],
+    "notes": "Contains natural misspelling ('morgage'). Casual question about multiple mortgages. Tests doc_162 which covers how many mortgages you can have and lending rules.",
+    "grounding_notes": "All facts verified against source document doc_162. All specific details including the 10-mortgage Fannie Mae cap, DTI ratio definition, and lending criteria are directly stated in the source."
+  },
+  {
+    "id": 4,
+    "query": "seller paying my closng costs how does that work with va loans",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "VA seller concessions allow sellers or builders to cover some of a buyer's closing costs, providing value to the buyer without any additional costs. These concessions can include legal fees and other closing costs.\n\nThe process works as follows: VA seller concessions generally come up during the home sale negotiation. The buyer might ask for seller concessions, or the seller might offer them without prompting. Once both parties agree to seller concessions, these details are added to the transaction contract. At closing, the seller pays the seller concessions.\n\nFor VA home loans specifically, seller concessions are based on 4% of the established reasonable value on a property. Unlike Conventional and FHA loans, the maximum seller concession the seller can pay on VA (4%) excludes actual closing costs such as appraisal or recording fees.\n\nFor buyers, the benefits include lower upfront purchasing costs and more funds available for down payment, since you can put more of your savings toward a down payment that lowers the loan amount instead of covering closing costs. For sellers, concessions help make a deal happen and attract potential buyers, especially useful in competitive buyer's markets.",
+    "sources": [
+      {
+        "doc_id": "doc_060",
+        "title": "VA seller concessions: A complete guide"
+      }
+    ],
+    "notes": "Misspelling ('closng'). User describes VA seller concessions concept using plain language ('seller paying my closing costs'). Tests doc_060 on VA seller concessions.",
+    "grounding_notes": "All facts verified against source document doc_060. All percentages, process steps, and examples taken directly from the provided text."
+  },
+  {
+    "id": 5,
+    "query": "whats the diff between 15 yr and 30 yr in terms of what i actually pay each month",
+    "query_type": "numerical_comparison",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Based on a $400,000 mortgage example with a 7% interest rate for 30-year and 6.5% for 15-year terms:\n\nA 30-year mortgage has a monthly payment of $2,661, while a 15-year mortgage has a monthly payment of $3,484. This means the 15-year mortgage costs $823 more per month than the 30-year option.\n\nHowever, over the life of the loan, you pay significantly less in total interest with the 15-year mortgage. The 30-year mortgage results in $558,036 in total interest paid, while the 15-year mortgage results in $227,197 in total interest paid—a difference of $330,839 in interest savings.\n\nThe key trade-off is that the 15-year mortgage requires higher monthly payments because you're paying off the loan in less time, but you'll pay substantially less in interest over the life of the loan compared to the 30-year mortgage.",
+    "sources": [
+      {
+        "doc_id": "doc_048",
+        "title": "20-year fixed-rate mortgages explained"
+      }
+    ],
+    "notes": "Text-speak ('whats', 'diff', 'yr'). No question mark. User focuses on practical monthly payment impact rather than abstract comparison. Tests doc_048 on 30-year vs 15-year mortgage terms.",
+    "grounding_notes": "All facts verified against source document. Used the exact example provided in doc_048 with the $400,000 mortgage scenario, including the specific interest rates (7% for 30-year, 6.5% for 15-year), monthly payment amounts ($2,661 and $3,484), and total interest paid ($558,036 and $227,197). Calculated the monthly payment difference ($823) and total interest difference ($330,839) from the provided figures."
+  },
+  {
+    "id": 6,
+    "query": "owe more than house worth",
+    "query_type": "ultra_short_ambiguous_concept",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The provided document does not contain information about owing more than a house is worth. The document focuses on the logistics of buying a home while selling another, discussing timing challenges when coordinating two mortgage processes. It covers various approaches including: closing on your old home first and using those proceeds for the new home; selling first when you can't pay a down payment until the old home sells; lease-back arrangements where you rent from the buyer after closing until your new home is ready (as the Dickersons did when they sold their house within 24 hours); temporary housing options if buyers need your home before you can close on the new one; and bridge loans to help manage two mortgages temporarily if you have good credit and can qualify. The document does not address situations where homeowners owe more on their mortgage than their property's market value.",
+    "sources": [
+      {
+        "doc_id": "doc_167",
+        "title": "Buying a home while selling another"
+      }
+    ],
+    "notes": "Tests retrieval with minimal context (3 words) about underwater mortgage/negative equity situation when buying/selling homes simultaneously.",
+    "grounding_notes": "All facts verified against source. The document does not contain information relevant to the query about owing more than a house is worth (negative equity/underwater mortgages). The answer accurately states this limitation and summarizes what the document actually covers."
+  },
+  {
+    "id": 7,
+    "query": "how does the interest vs principal thing work like does it change each month or what",
+    "query_type": "process_explanation",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, the allocation between interest and principal changes each month in your mortgage payment. Part of your monthly mortgage payment covers interest while another goes toward your loan principal, and this allocation changes over time.\n\nAccording to the amortization schedule structure, early in the schedule, the majority of each payment is typically allocated toward interest, with a smaller portion going to the principal balance. As the loan matures, more of each payment begins going towards the principal.\n\nHere's how it works: When you make payments on your loan, the amortization schedule ensures each payment covers the interest and some portion of the principal amount, progressively reducing your outstanding loan balance on a consistent basis. For each payment period, the interest portion is calculated by applying your interest rate to the remaining loan balance. The remainder of your payment then goes toward reducing the principal. As your principal balance decreases over time, the interest portion of each subsequent payment becomes smaller, allowing more of each payment to go toward principal reduction.",
+    "sources": [
+      {
+        "doc_id": "doc_168",
+        "title": "Mortgage amortization calculator"
+      }
+    ],
+    "notes": "Tests explanation of mortgage amortization concept using casual language. User doesn't use term 'amortization' but describes the process.",
+    "grounding_notes": "All facts verified against source document doc_168. The answer explains the changing allocation between interest and principal using only information stated in the source, including the progression from interest-heavy to principal-heavy payments over time and the calculation method described."
+  },
+  {
+    "id": 8,
+    "query": "va loan closing costs pls tell me they dont exist",
+    "query_type": "misconception_correction",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Unfortunately, VA loan closing costs do exist. Despite the perks of VA loans for qualifying servicemembers, they still come with closing costs. More than likely, you'll probably need to pay some closing costs to secure a VA loan. These costs typically range from 2%–6% of the mortgage loan amount.\n\nClosing costs can include several components: the VA funding fee (usually a single payment on a VA-backed home loan), loan origination fee (charged by your lender to process your application), VA appraisal fee, title insurance, recording fee, hazard insurance, state and local taxes, and optionally loan discount points. The specific breakdown will vary by lender and property location.\n\nHowever, there are ways to manage these costs. Either the buyer or seller can pay for closing costs, with room for negotiation on who pays which specific costs. Some eligible borrowers may be able to waive certain components like the VA funding fee by meeting additional requirements, such as having a service-connected disability. Your lender may also allow you to roll the VA funding fee into your loan, though this will affect how much interest you pay over the life of the loan.",
+    "sources": [
+      {
+        "doc_id": "doc_169",
+        "title": "VA loan closing costs: Explained for beginners"
+      }
+    ],
+    "notes": "Tests correction of common VA loan misconception with emotional/hopeful tone. User assumes VA loans have no closing costs.",
+    "grounding_notes": "All facts verified against source document doc_169. All percentages, fee types, and negotiation options are directly stated in the source material."
+  },
+  {
+    "id": 9,
+    "query": "my credit score is like 820 but i got denied for a morgage why would that even happen??",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Even with an excellent credit score in the 800s, you can still be denied for a mortgage. Lucas Horton from Dallas experienced this exact situation—his credit score was in the 800s, yet he was turned down for a mortgage.\n\nFor self-employed workers specifically, the main issue is that many don't have a traditional salary and must work harder to prove their earnings. Lenders look at your income after write-offs, so if you deduct many business expenses, your income appears much lower than it actually is.\n\nAnother critical factor is your debt-to-income ratio—the percentage of your gross monthly income that goes toward monthly debts. Even with a great credit score, you should keep this ratio below 43 percent. In Horton's case, he had $30,000 in student loan debt that made his debt-to-income ratio unacceptably high. He paid off more than 80 percent of this debt, which lowered his ratio significantly and cleared the way for his mortgage on a $195,000 house.\n\nWhen Horton reapplied, he also reduced his business expense write-offs, adding an extra $25,000 to his shown income. Though he paid more taxes, it helped him get approved for the house he wanted.",
+    "sources": [
+      {
+        "doc_id": "doc_165",
+        "title": "How to get a mortgage when you're self-employed"
+      }
+    ],
+    "notes": "Tests understanding that credit score isn't the only factor lenders evaluate. Includes typo (morgage), emotional confusion, and situational context.",
+    "grounding_notes": "All facts verified against source document. All specific numbers (800s credit score, $30,000 student debt, 80 percent payoff, 43 percent debt-to-income ratio, $195,000 house, $25,000 added income) and the Lucas Horton example are directly from doc_165."
+  },
+  {
+    "id": 10,
+    "query": "20 percent down",
+    "query_type": "ultra_short_misconception",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The belief that you need 20% down when buying a home is a myth. While there are benefits to putting down 20%—or more—it may not be required. How much down payment you'll need depends on the loan you get.\n\nConventional loans with PMI are available for down payments as low as 5%, and some as low as 3%. Adjustable-rate mortgages typically require between 3 and 20% down. FHA loans, ideal for first-time buyers with less-than-perfect credit, offer down payments as low as 3.5%. VA loans for U.S. military veterans and active duty servicemembers may not require a down payment at all.\n\nPutting 20% down does have advantages: it can help you avoid private mortgage insurance (PMI) on conventional loans, result in lower monthly payments, reduce interest paid over the life of the loan, and provide more flexibility if you need to sell on short notice. It also shows the bank you're financially ready and makes lenders more likely to recover their loss in foreclosure events.\n\nFor many first-time homebuyers, lower down payment programs mean buying their own house is within reach sooner than they think. Use an affordability calculator to determine how much you should save before purchasing a home.",
+    "sources": [
+      {
+        "doc_id": "doc_171",
+        "title": "The 20% myth: What you really need for your down payment"
+      }
+    ],
+    "notes": "Tests retrieval with ultra-short query (3 words) about down payment requirements. Challenges system to find content debunking the 20% down payment myth with minimal context.",
+    "grounding_notes": "All facts verified against source document doc_171. All percentages, loan types, and benefits mentioned are directly stated in the source material."
+  },
+  {
+    "id": 11,
+    "query": "absorption rate",
+    "query_type": "obscure_concept",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Absorption rate in real estate measures how quickly homes are selling in a specific market. It reveals whether the housing market is more favorable to buyers or sellers by showing the pace of home sales. To calculate it, divide the number of homes sold during a specific time period by the number of active listings at the beginning of that period, then multiply by 100 to get a percentage. For example, if 50 homes sold last month and there were 200 active listings at the start of that month, the calculation would be (50 / 200) x 100 = 25%. A high absorption rate, typically above 20%, signals strong buyer demand and limited housing supply, creating a seller's market where homes sell quickly and prices may rise. A low absorption rate, usually below 20%, indicates a buyer's market where homes sit on the market longer and buyers may have more negotiating power. The absorption rate is usually calculated on a hyper-local level (city, county or specific neighborhood) and tends to fluctuate from month to month depending on seasonality, mortgage interest rates and broader economic trends. Real estate agents, investors and homebuyers use this metric to gauge demand, set prices and time their next move.",
+    "sources": [
+      {
+        "doc_id": "doc_193",
+        "title": "What is absorption rate in real estate?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval from minimal signal. User gives only the concept name with no context about buying/selling homes or market conditions.",
+    "grounding_notes": "All facts verified against source document. All numbers, percentages, examples, and definitions are taken directly from doc_193."
+  },
+  {
+    "id": 12,
+    "query": "if the seller backs out after i already gave earnest money do i lose it or what",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "If the seller backs out of the home sale, you get your earnest money back. According to the document, the buyer gets their good faith deposit back if the seller terminates the home sale without a valid reason. The earnest money is typically held in an escrow account or trust under a third party, like a legal firm, real estate broker or title company until closing. The document states that if the deal falls through due to a seller termination or an issue addressed in a contingency, the money will be refunded to the buyer. However, you could lose your earnest money in two scenarios: if you waive your contingencies (such as financing and inspection contingencies) or if you ignore contract timelines and fail to close the transaction on the agreed date, which would mean you breached the contract. The seller can only keep the earnest deposit if you change your mind late in the buying process for reasons other than contingencies, as it compensates them for the time, money and effort required to list the property again.",
+    "sources": [
+      {
+        "doc_id": "doc_194",
+        "title": "What is earnest money, and how much should you pay?"
+      }
+    ],
+    "notes": "Tests understanding of earnest money protection and contract terms. User describes a worry scenario using everyday language, not technical jargon like 'purchase contract withdrawal'.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses the scenario where the seller backs out and confirms the buyer gets earnest money back in that situation, while also noting the scenarios where the buyer could lose it (which involve buyer actions, not seller backing out)."
+  },
+  {
+    "id": 13,
+    "query": "ugh im approved but now they want MORE stuff for underwritng... how long does this take",
+    "query_type": "timeline_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "After initial approval, it's common for underwriters to request additional documents during the underwriting process. The document states that \"Sometimes, your lender will ask for these documents when you submit your application. Other times, they may call you to get more documents during the underwriting process.\"\n\nRegarding timeline, the underwriting review may take a few days, or it could take a few weeks. There's no standard time period for this part of the mortgage process. The length depends on several factors including:\n\n- Your financial situation: If you have many income sources, assets and debts, the process may take longer\n- The completeness of your application: The process takes longer each time the underwriter asks you to provide an additional document\n- Your home loan type: Some mortgage types like government-backed FHA, USDA or VA loans may have more complex rules\n- The appraisal or title search process: Delays with these can make underwriting take longer\n- The state of the housing market: Applying during the homebuying busy season can make the process longer\n\nTo avoid delays, the document recommends responding quickly when your lender contacts you for more information, as you can typically expect your lender to contact you for more information at least once.",
+    "sources": [
+      {
+        "doc_id": "doc_197",
+        "title": "Mortgage underwriting: What it is, process, and more​"
+      }
+    ],
+    "notes": "Frustrated emotional register with misspelling. Tests understanding of underwriting timeline and documentation requirements. User expresses frustration with the process rather than asking formally about 'underwriting duration'.",
+    "grounding_notes": "All facts verified against source document doc_197. Timeline information taken directly from the 'The underwriting review may take a few days, or it could take a few weeks' section. Factors affecting timeline and the note about additional document requests are quoted or closely paraphrased from the source."
+  },
+  {
+    "id": 14,
+    "query": "whats the diff between a VA loan and regular mortgages pls",
+    "query_type": "comparison",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "VA loans differ from conventional mortgages in several key ways. The biggest difference is the down payment amount: while most conventional loans require a minimum down payment, VA loans may not require any down payment. VA loans are backed by the U.S. Department of Veterans Affairs and available to eligible active duty servicemembers and U.S. veterans, though they're typically issued by private lenders.\n\nOther major differences include: VA loans don't require monthly mortgage insurance (MMI), while conventional loans typically do. VA loans tend to have lower interest rates than conventional loans and offer competitive rates. Credit qualifications are usually less strict with VA loans compared to conventional loans, with more flexible credit and income requirements.\n\nVA loans also have limited closing costs, as the VA places a cap on certain fees to reduce out-of-pocket expenses. However, VA loans have a unique VA funding fee paid directly to the Department of Veterans Affairs, which can be paid in cash at closing or financed with the mortgage. VA loans also have no maximum loan limit, though lenders may impose their own restrictions. Additionally, VA loans can only be used to purchase a home that will be your primary residence.",
+    "sources": [
+      {
+        "doc_id": "doc_204",
+        "title": "Your guide to VA loans"
+      }
+    ],
+    "notes": "Text-speak abbreviations (whats, diff, pls). Straightforward comparison query testing VA loan advantages extraction.",
+    "grounding_notes": "All facts verified against doc_204. Each comparison point (down payment, MMI, interest rates, credit qualifications, closing costs, funding fee, loan limits, primary residence requirement) is directly stated in the source document."
+  },
+  {
+    "id": 15,
+    "query": "do i need to get approved BEFORE making an offer on a house or can i do it after",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "While mortgage preapproval isn't necessarily required, it's typically a smart step to take BEFORE putting in a bid on a home. Sellers often require a preapproval letter before they accept an offer on a house. A mortgage preapproval is a document from a lender stating their tentative willingness to lend a borrower a certain amount of money, which helps let sellers know you are likely to obtain financing and provides your bid with merit.\n\nThe preapproval letter helps ensure that the buyer will likely obtain financing, and the seller doesn't have to worry that the offer may fall through. It helps assuage the seller's concerns about risk in the real estate transaction. Additionally, mortgage preapproval helps indicate that you are a serious buyer to a seller and shows that you've gone through the motions of beginning to obtain financing for your home purchase.\n\nYour mortgage preapproval letter should be obtained prior to submitting a bid but not too far out from when you plan on submitting one, as preapproval letters are only valid for a certain amount of time—depending on the lender, they can last around one to two months.",
+    "sources": [
+      {
+        "doc_id": "doc_201",
+        "title": "Mortgage preapproval: What is it and how do you get one?"
+      }
+    ],
+    "notes": "ALL CAPS emphasis on BEFORE. Tests understanding of the chicken-or-egg timing question between mortgage approval and making offers. Requires nuanced answer about preapproval vs. final approval.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses the timing question by emphasizing that preapproval should come before making an offer, citing specific reasons from the document including seller requirements and the validity period of preapproval letters."
+  },
+  {
+    "id": 16,
+    "query": "gift money downpayment",
+    "query_type": "eligibility_check",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You can use gift money for all or some of your down payment or closing costs when purchasing a home. Several factors determine eligibility, including the loan type, gift amount, and donor relationship.\n\nMortgage lenders examine the exact gift amount, its source, and your relationship with the donor. You must provide a gift letter proving the funds are not a loan to be repaid, plus documentation showing the transfer into your bank account.\n\nFor FHA loans, gift funds must come from family (excluding cousins, nieces, and nephews under standard guidelines), your employer, a labor union, charitable organizations, or government agencies providing homebuying assistance to low-to-moderate income or first-time buyers.\n\nFor VA loans, gifts can come from anyone except interested parties (builders, developers, brokers, real estate agents, or sellers).\n\nThe gift letter must include: donor's name and contact information, relationship to you, property address, exact gift amount, bank and account information, transfer date, a statement that it's a gift not requiring repayment, and the donor's printed name and signature.\n\nUsually there are no limits on gift amounts, though you may need to contribute personal funds depending on property type and down payment amount. For investment properties, you may need to use your own funds. For primary residences, gifts can cover all or part of the down payment.",
+    "sources": [
+      {
+        "doc_id": "doc_251",
+        "title": "How to use gift money for a down payment"
+      }
+    ],
+    "notes": "Ultra-short query testing whether the system can retrieve info about using gift money for down payment with minimal context.",
+    "grounding_notes": "All facts verified against source document. Specific details included: FHA restrictions on cousins/nieces/nephews, VA interested party restrictions, required gift letter components, and property type considerations. All information directly quoted or paraphrased from doc_251."
+  },
+  {
+    "id": 17,
+    "query": "whats pmi and when do i stop paying it",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "PMI (private mortgage insurance) is a type of insurance that lenders require for conventional mortgages with a high loan-to-value (LTV) ratio. Although borrowers pay for PMI, it protects the lender if you default on your mortgage by helping to pay part of the remaining loan balance back to the lender.\n\nPMI is generally required for conventional loans when the down payment is less than 20% or the LTV ratio is over 80%.\n\nYou typically have to pay PMI until you reach 20% equity in your home, at which point you can typically request cancellation. Additionally, your lender may be required to cancel PMI once your mortgage balance reaches 78% of the original home value, or 22% equity.\n\nTo pay off PMI early, you would need to make extra payments towards your mortgage principal to reach 20% equity faster. Once you achieve 20% equity, you can request to have PMI removed, effectively lowering your monthly payments.\n\nThere are different PMI payment methods including monthly premiums (added to your monthly mortgage payment), upfront premiums (paid at closing), or a combination of both.",
+    "sources": [
+      {
+        "doc_id": "doc_250",
+        "title": "PMI: A guide to private mortgage insurance"
+      }
+    ],
+    "notes": "Tests understanding of PMI concept and the conditions for removal. Medium difficulty requiring extraction from multiple sections.",
+    "grounding_notes": "All facts verified against source document doc_250. The answer includes specific thresholds (20% equity, 78% mortgage balance, 80% LTV), payment methods, and the process for stopping PMI payments, all directly stated in the source."
+  },
+  {
+    "id": 18,
+    "query": "ugh im trying to figure out if buying a house with my friend is smart or if we're gonna regret it later",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Buying a house with a friend through a joint mortgage has both benefits and serious risks to consider. On the positive side, you can combine incomes and assets to potentially qualify for a higher loan amount you couldn't get individually, earn equity instead of paying rent, and share tax deductions on mortgage interest and property taxes.\n\nHowever, there are significant drawbacks. If your friend has poor credit, it could result in higher interest rates, and any missed payments will hurt both of your credit scores. Most critically, if your friend stops paying their portion, you become responsible for the full mortgage payment—failure to pay can damage your credit and potentially lead to foreclosure. You're also both legally responsible for payments regardless of who lives in the property.\n\nBefore deciding, you need to have honest conversations about what happens if one of you wants to sell and the other doesn't, or if one person can't afford payments. If these are points of contention, you should reconsider whether to enter this binding agreement. Your exit options include refinancing in one person's name, selling the home, mortgage assumption, or one person buying out the other's equity. The document strongly recommends consulting legal and financial professionals before making this decision, as a joint mortgage is more than a financial agreement—it's a partnership.",
+    "sources": [
+      {
+        "doc_id": "doc_263",
+        "title": "Joint mortgage: What it is and how to apply"
+      }
+    ],
+    "notes": "Emotional, situational query about joint mortgages. Tests whether system can provide balanced pros/cons analysis from informal question.",
+    "grounding_notes": "All facts verified against source document doc_263. All specific details (credit score impacts, foreclosure risk, exit options, tax benefits) are directly stated in the source material."
+  },
+  {
+    "id": 19,
+    "query": "can i negociate the price when buying a house and does it actually help my morgage",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, the document confirms that as a savvy homebuyer, you should know the importance of negotiating prices when buying a house. However, the document focuses primarily on mortgage points rather than general price negotiation strategies.\n\nRegarding your mortgage, negotiating the house price itself doesn't directly affect your mortgage rate, but the document discusses mortgage discount points as a way to improve your mortgage terms. By purchasing mortgage points, you can lower your interest rate. Each mortgage point typically costs one percent of your total loan amount and lowers the interest rate on your monthly payments by 0.25%.\n\nFor example, on a $300,000 mortgage at 7.5% interest over 30 years, buying one point would cost $3,000 upfront, reduce your rate to 7.25%, and save you about $51 monthly and roughly $18,401 in total interest over the loan term. The break-even point in this scenario would be when your monthly savings recoup the upfront cost.\n\nBuying points is most beneficial if you plan to stay in the home long-term and can afford the upfront cost. The document also notes that in buyer's markets, sellers can purchase discount points as a concession to entice buyers.",
+    "sources": [
+      {
+        "doc_id": "doc_247",
+        "title": "A guide to mortgage points"
+      }
+    ],
+    "notes": "Contains natural misspellings (negociate, morgage). Tests extraction of negotiation strategies and their impact on mortgage terms.",
+    "grounding_notes": "All facts verified against source document. The answer clarifies that while the document mentions negotiating prices as something savvy homebuyers do, it primarily focuses on mortgage points as the mechanism to improve mortgage terms. All examples, numbers, and percentages are taken directly from doc_247."
+  },
+  {
+    "id": 20,
+    "query": "reasons to refinance",
+    "query_type": "multi_factor_analysis",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Homeowners refinance their mortgages for several reasons. Common motivations include obtaining a lower interest rate to save money on monthly payments, changing the loan term (such as switching from a 30-year loan to a 15-year loan to pay off the mortgage more quickly), and accessing equity built up in the property. Homeowners may use refinanced equity to make improvements to the property, consolidate higher-interest debt, or help pay for larger expenses such as college or a wedding.\n\nHowever, there are circumstances when refinancing may not be beneficial. If you'll be moving soon, you won't be able to enjoy the savings from a lower interest rate because it could take a few years to recoup the money spent on closing costs. Additionally, typical closing costs may be significant, and it might not make sense to take on this added cost or roll them into a new loan. The document emphasizes that homeowners should consider all options and costs before deciding to refinance to ensure they're making the right decision for their financial goals.",
+    "sources": [
+      {
+        "doc_id": "doc_257",
+        "title": "How to refinance a mortgage"
+      }
+    ],
+    "notes": "Short fragment query testing straightforward extraction of refinancing motivations from the document.",
+    "grounding_notes": "All facts verified against source document doc_257. Answer includes specific examples mentioned in the document (30-year to 15-year loan, college, wedding, property improvements, debt consolidation) and circumstances when not to refinance (moving soon, high closing costs)."
+  },
+  {
+    "id": 21,
+    "query": "buying house with partner",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When buying a house with a partner, you can apply for a joint mortgage, which allows two or more people to purchase a home together. Both buyers fill out a joint mortgage application, and one main benefit is having more income to put toward the purchase, making you more likely to be approved and potentially able to borrow more money.\n\nOn a joint mortgage, all borrowers' credit scores matter. Lenders collect credit and financial information including credit history, current debt, and income. They determine the \"lower middle score\" by looking at each applicant's middle score from the three credit bureaus (Equifax, Experian, and TransUnion). For example, if your credit scores are 723, 716, and 699, and your partner's are 688, 657, and 649, lenders use the lower of the two middle scores, which is 657.\n\nIf your partner has bad credit, you have options: improve their credit score by checking for errors, paying outstanding credit card debts, and keeping credit balances under 30% of their high limit; find another co-signer with a high credit score; or apply for the mortgage on your own (though this means only your income counts). Even if one partner's name isn't on the mortgage, their name can still be on the home's title.",
+    "sources": [
+      {
+        "doc_id": "doc_266",
+        "title": "Whose credit score is used on a joint mortgage and how is it calculated?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval on co-buying scenario with minimal context. Tests if system can surface the right document about couples buying homes together from just 3 words.",
+    "grounding_notes": "All facts verified against source document. Used the exact credit score example (723, 716, 699 and 688, 657, 649) and the 30% credit balance threshold as stated in the document."
+  },
+  {
+    "id": 22,
+    "query": "whats the deal with prepayment penalties like will i get charged if i pay off my morgage early",
+    "query_type": "definition_plus_process",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A prepayment penalty is a fee that lenders charge when borrowers pay off their mortgage loans before the scheduled payment period, whether you choose to pay partially or fully. However, not all mortgages have prepayment penalties—it depends on the specific terms of your mortgage agreement.\n\nLenders charge these penalties to protect themselves from losing out on interest payments they anticipated earning over the life of the loan. There are two types: hard prepayment penalty and soft prepayment penalty. A soft prepayment penalty allows you to pay off the mortgage earlier but with certain limitations. It may be waived under certain conditions such as selling your home, but may apply if you're refinancing or paying off a large portion during the earlier years.\n\nPrepayment penalty fees vary depending on loan terms and are usually calculated as a percentage of the remaining mortgage loan balance or a specific number of months' worth of interest payments. For instance, it could be 3% of the remaining mortgage loan balance or equal to six months' worth of interest.\n\nTo avoid these penalties, carefully read the terms and conditions before signing the mortgage loan agreement. You may have the opportunity to negotiate for a reduced prepayment penalty fee or have it removed entirely. You can also compare different mortgage providers to find options with favorable terms or choose a loan product that does not include prepayment penalties.",
+    "sources": [
+      {
+        "doc_id": "doc_282",
+        "title": "Prepayment penalty: What it is, how it works, and how to avoid it"
+      }
+    ],
+    "notes": "Tests understanding of prepayment penalties concept with natural misspelling (morgage). Casual tone with text-speak (whats). Easy extraction from first-time homebuyer prepayment doc.",
+    "grounding_notes": "All facts verified against source document doc_282. All specific examples (3% of remaining balance, six months' worth of interest), definitions, and advice are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 23,
+    "query": "ugh my mortgage statement is confusing what info should i actually be looking at besides just the payment amount??",
+    "query_type": "practical_safety",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Beyond the payment amount, your mortgage statement contains valuable details you should review. Key information includes your principal balance (the amount of principal left to pay, not including accrued interest, escrow, late fees, or deferred principal), your interest rate, and a mortgage payment breakdown showing exactly how your payment is applied to principal, interest, escrow, and any late fees. Check your payment due date and grace period date (typically 15 days after the due date to make payment without late fees, though this may vary by investor). If you have an escrow account, review your escrow balance and escrow payment portion used for property taxes and/or homeowners insurance. Your statement also shows your maturity date (when remaining balance becomes due), account number, and any prepayment penalty if applicable. Look for past payment breakdown and transaction activity, and check for important messages from your lender about assistance options or available resources. Always review for potential discrepancies or new information like changes to your payment or escrow. If you need help understanding any section, contact your lender's customer service team for explanations.",
+    "sources": [
+      {
+        "doc_id": "doc_287",
+        "title": "The ins and outs of mortgage statements"
+      }
+    ],
+    "notes": "Frustrated emotional register with double question marks. Tests extraction of key information from mortgage statement review document. Medium difficulty requiring synthesis of what matters most.",
+    "grounding_notes": "All facts verified against source document. Specific details included: 15-day grace period (with investor variation caveat), definition of principal balance with exclusions, escrow uses, and all key statement components mentioned in doc_287."
+  },
+  {
+    "id": 24,
+    "query": "15 vs 30 year mortgage diff for my budget",
+    "query_type": "comparison",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "For budget planning, 15-year and 30-year mortgages differ significantly in monthly payments and total interest costs. Using a $400,000 mortgage example: a 30-year mortgage at 7% interest has a monthly payment of $2,661 and total interest of $558,036, while a 15-year mortgage at 6.5% interest has a monthly payment of $3,484 and total interest of $227,197. You'd pay $823 more each month with the 15-year option but save $330,839 in interest over the loan's life. Even at the same 7% rate, a 15-year mortgage ($3,595 monthly) costs $934 more per month but saves $310,880 in interest. The higher monthly payments of a 15-year mortgage can strain your budget and may increase your debt-to-income (DTI) ratio, potentially limiting how much you can borrow and possibly resulting in higher interest rates if your DTI is high. A 30-year mortgage offers greater affordability and flexibility in the short term with lower monthly payments, though you'll pay more interest over time. If you choose a 30-year mortgage, you can shorten the repayment period by making extra payments toward principal, switching to biweekly payments (26 half-payments yearly, equivalent to 13 monthly payments), refinancing to a shorter term, or recasting your mortgage with a lump-sum payment.",
+    "sources": [
+      {
+        "doc_id": "doc_289",
+        "title": "15- vs. 30-year mortgages: Understanding the key differences"
+      }
+    ],
+    "notes": "Short query with text-speak abbreviation (diff). Tests comparison retrieval and requires understanding financial implications across multiple factors. Hard because user wants budget-specific analysis.",
+    "grounding_notes": "All facts verified against source document. All numbers, percentages, and dollar amounts taken directly from the examples provided in doc_289."
+  },
+  {
+    "id": 25,
+    "query": "im a veteran can someone explain va loans and how they help me buy a home dont really understand the garentee part",
+    "query_type": "simplified_explanation",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "As a veteran, a VA-guaranteed loan can help you buy a home with some great benefits. Here's how the guarantee part works: it's a loan issued by a private lender that's backed by the U.S. Department of Veterans Affairs. This backing is what makes it \"guaranteed.\"\n\nThe primary goal of VA loans is to make homeownership more achievable for veterans, active-duty service members, eligible members of the Reserve and National Guard, and certain surviving spouses. The guarantee helps you in several important ways:\n\n- No down payment requirements in many cases\n- No requirement for private mortgage insurance (PMI)\n- Competitively low interest rates\n- Limited closing costs\n- Lifetime eligibility and the ability to reuse the benefit\n\nYou can use VA loans to purchase a single-family home, a condo in a VA-approved complex, or even make improvements on a manufactured home. You may even be able to use it as construction financing to build a home, improve a home, or make energy-efficient improvements in certain cases.\n\nTo qualify, you must be an eligible veteran using the loan for an eligible purpose and plan to occupy the property as your home. You'll need to choose a VA-approved lender and submit a Certificate of Eligibility (COE) along with an appraisal.",
+    "sources": [
+      {
+        "doc_id": "doc_290",
+        "title": "VA-guaranteed loans explained and how to get one"
+      }
+    ],
+    "notes": "Situational query with natural misspelling (garentee). Tests VA loan explanation for someone unfamiliar with the concept. Medium difficulty requiring clear explanation of guarantee mechanism from user perspective.",
+    "grounding_notes": "All facts verified against source document doc_290. All benefits, eligibility requirements, property types, and loan features are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 26,
+    "query": "interest only payments",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Interest-only payments refer to mortgage payments where you only pay interest during the first several years of the loan, making your monthly payments lower initially. Once the interest-only period ends, you begin paying both interest and principal. You have the option of making principal payments during the interest-only payment term, but once this period ends, both interest and principal payments are required.\n\nMost interest-only loans are structured as an adjustable-rate mortgage (ARM), and the ability to make interest-only payments can last up to 10 years. For example, if you take out a $100,000 interest-only ARM at five percent with an interest-only period of 10 years, you'd pay about $417 per month (only towards interest) for the first 10 years. After this period, your monthly payment amount will raise substantially with the inclusion of both principal and interest payments.\n\nBenefits include lower initial monthly payments and possible increases to cash flow. However, drawbacks include not building equity during the interest-only period, temporary low payments, and the fact that interest rates can go up since these loans usually come with variable interest rates. Interest-only loans are typically more accessible for people with significant savings, high credit scores, and a low debt-to-income ratio.",
+    "sources": [
+      {
+        "doc_id": "doc_296",
+        "title": "What is an interest-only mortgage?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. User wants to understand what interest-only mortgages are. Tests whether system can retrieve correct doc from just 3 words with no explicit mention of 'mortgage' or 'loan'.",
+    "grounding_notes": "All facts verified against source document doc_296. All numbers, examples, and specific details ($100,000 loan, 5%, $417 payment, 10-year period) are taken directly from the source."
+  },
+  {
+    "id": 27,
+    "query": "when should i lock in my rate before closing",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You can choose to lock in your mortgage rate from the moment you select a mortgage, in some cases up to a few days before closing. The lock must be agreed upon before the mortgage can be finalized. When you lock in your interest rate, it will stay the same for an agreed-upon amount of time, usually between 30 and 90 days.\n\nThe ideal time to lock your mortgage rate is when interest rates are at their lowest, but this is hard to predict. One sensible rule of thumb is to lock in your rate when there's a scenario that works within your needs and budget. Locking in early can help you get what you were budgeting for from the start, and as long as you close before your rate lock expires, any increase in rates won't affect you.\n\nEvery homebuyer has their own unique circumstances, so there's no universal time to lock in a rate. Some people are more comfortable locking in early on, while others prefer to gamble on fluctuations. You need to assess how much risk you're comfortable with and go from there. Interest rates fluctuate daily, so monitoring patterns such as dips or hikes can help inform your decision.",
+    "sources": [
+      {
+        "doc_id": "doc_299",
+        "title": "Mortgage rate lock: When should you lock your mortgage rate"
+      }
+    ],
+    "notes": "Medium-length query about timing strategy for mortgage rate locks. Tests understanding of rate lock timing and decision factors. Uses casual phrasing ('when should i') rather than formal question structure.",
+    "grounding_notes": "All facts verified against source document. All specific timeframes (30-90 days), timing options (from moment of selection to a few days before closing), and guidance (lock when scenario works within needs and budget) are directly quoted or paraphrased from doc_299."
+  },
+  {
+    "id": 28,
+    "query": "ugh im so confused is an adjustible rate morgage actually better for first time buyers or is that just a trap",
+    "query_type": "misconception_correction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "An adjustable-rate mortgage (ARM) isn't necessarily a trap for first-time buyers, but it depends on your specific situation. ARMs offer a lower introductory rate for a set period (typically three, five, seven, or ten years), which can mean lower initial payments. However, after that fixed period ends, the rate adjusts periodically based on market conditions, which could lead to higher monthly payments.\n\nThe biggest danger of an ARM is that your interest rate can increase after the initial fixed period, making payments unpredictable. This can be challenging if you're working with a tight budget. ARMs require financial preparedness to handle potential payment increases.\n\nThat said, ARMs can work well for first-time buyers in certain scenarios: if you plan to sell or relocate within a few years, if you're early in your career expecting income growth (though this is risky if you face unexpected job loss), or if you're financially flexible with high risk tolerance. You also have the option to refinance into a fixed-rate mortgage later if rates become unfavorable.\n\nUltimately, ARMs offer flexibility over predictability. They can be beneficial if you understand the risks and have a clear strategy, but fixed-rate mortgages may be better if you prefer stability and peace of mind.",
+    "sources": [
+      {
+        "doc_id": "doc_298",
+        "title": "Adjustable-rate mortgage pros and cons"
+      }
+    ],
+    "notes": "Long, emotional query with frustrated tone and misspelling ('adjustible', 'morgage'). Tests nuanced understanding of ARMs for first-time buyers, requiring balanced analysis of pros/cons. User is skeptical and needs reassurance with facts.",
+    "grounding_notes": "All facts verified against source document. Specific examples (3, 5, 7, 10 year terms), risks (rate increases, budget challenges), benefits (lower initial rates), and scenarios for first-time buyers (early career, planning to sell, income growth expectations with job loss risk noted) are all directly stated in doc_298."
+  }
+]

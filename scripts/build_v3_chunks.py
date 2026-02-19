@@ -268,4 +268,13 @@ def build_chunks(documents_path: str = "data/documents_with_metadata.json", outp
 
 
 if __name__ == "__main__":
-    build_chunks()
+    import argparse
+    parser = argparse.ArgumentParser(description="Build V3 chunks with contextual headers")
+    parser.add_argument("--docs", default="data/documents_with_metadata.json",
+                        help="Path to documents JSON (default: data/documents_with_metadata.json)")
+    parser.add_argument("--output", "-o", default="data/v3_chunks.json",
+                        help="Output path (default: data/v3_chunks.json)")
+    parser.add_argument("--workers", "-w", type=int, default=8,
+                        help="Max parallel workers (default: 8)")
+    args = parser.parse_args()
+    build_chunks(documents_path=args.docs, output_path=args.output, max_workers=args.workers)

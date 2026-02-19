@@ -1,0 +1,792 @@
+[
+  {
+    "id": 1,
+    "query": "how fast can you charge an ev at home vs a charging station?",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "EV charging speed depends on the charger type. There are three main types: Type 1 chargers use a standard 120-volt household outlet and are the slowest, providing 2 to 5 miles of range per hour. Type 2 chargers operate at 240 volts and offer 10 to 25 miles of range per hour — these can be installed at home or found at public stations like shopping centers. DC Fast Charging is the quickest, delivering 60 to 100 miles of range in just 30 minutes, but these are typically found at dedicated EV stations and tend to be more expensive. Several factors affect charging time: battery size (larger batteries take longer but provide more range), the battery's state of charge (EVs charge faster between 20% and 80%), and environmental temperature (extreme hot or cold can slow charging). Tips include charging during off-peak hours for lower electricity rates, maintaining battery health by avoiding extreme temperatures and extreme charge states, and planning charging sessions in advance for long trips using apps that locate stations along your route.",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "notes": "Tests comparison of three charger types with specific numbers. Neutral tone, complete sentence with question mark."
+  },
+  {
+    "id": 2,
+    "query": "average monthly car paymentt how much should i be paying?",
+    "query_type": "cost_breakdown",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Your monthly car payment depends on several key factors. The loan principal (amount borrowed) is the biggest factor — a higher loan amount means higher payments. Interest rate matters too, and it depends on your credit history, credit score, and debt-to-income ratio; a higher credit score generally means a lower rate. Additional fees and taxes from your purchase agreement are usually folded into the loan. Loan term length is also important: a longer term lowers your monthly payment but means you pay more interest overall. To reduce your payments, consider choosing a less expensive or used car, selling or trading in your current vehicle, putting more money down upfront, negotiating the car's price with the dealer, or refinancing your loan later if your credit score improves. The Chase Auto Payment Calculator can help you estimate your payments based on these factors.",
+    "sources": [
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      }
+    ],
+    "notes": "Misspelling 'paymentt'. Tests understanding of payment factors. No specific dollar amounts in source — answer must focus on factors and tips."
+  },
+  {
+    "id": 3,
+    "query": "need a car asap can i buy one and drive it home today?",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Yes, you can technically buy a car and take it home the same day, but it requires preparation. The traditional car buying process generally takes anywhere from a few days to a few weeks. To buy same-day, key considerations include: limiting your search to local dealerships and whatever they have in stock, having cash on hand OR securing financing beforehand OR getting approved for same-day financing (which has very stringent requirements), having all required paperwork ready (driver's license, insurance information, pink slip or payoff info for trade-ins, down payment check, qualifying documents for special rebates like military or student discounts), and having insurance coverage already lined up — you can't drive off the lot without it. Good credit helps the financing process go more smoothly. A more reasonable time-saving strategy is to clearly understand your vehicle needs, apply for financing before shopping, and have all paperwork ready when you head to the dealership. Using a prequalification tool can help you understand your price range first.",
+    "sources": [
+      {
+        "doc_id": "doc_004",
+        "title": "Can you buy a car and take it home the same day?"
+      }
+    ],
+    "notes": "Urgent/anxious emotional register. Tests completeness of same-day requirements and documents needed."
+  },
+  {
+    "id": 4,
+    "query": "how long does buying a car take anyway",
+    "query_type": "timeline_plus_risk_factors",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "How long it takes depends on your approach. A buyer who has already picked out a vehicle may get their new car in just a few hours, while someone doing extensive research and negotiating with dealers might take several weeks. The typical steps include: researching online (a few days browsing for features, styles, and price ranges), visiting dealerships to browse inventory, test drive, and compare prices (days to weeks), considering online car shopping as a more convenient alternative, financing (lender gathers your information, runs a credit check, and makes a loan offer), and taking delivery (same day if financing paperwork clears and you have proof of insurance). You can speed things up by applying for financing online ahead of time — with Chase Auto Finance & Drive, approval is sent electronically to the dealership. To avoid delays, call the dealership beforehand and bring your driver's license, proof of car insurance, payment method and loan documents, and your old vehicle's plates and title if applicable.",
+    "sources": [
+      {
+        "doc_id": "doc_007",
+        "title": "How long does it take to buy a car?"
+      }
+    ],
+    "notes": "Casual/bored register, no question mark. Tests timeline extraction across multiple stages."
+  },
+  {
+    "id": 5,
+    "query": "bought a car last week when do i get the tittle?",
+    "query_type": "timeline_plus_risk_factors",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "A car title is the official document establishing legal ownership, and it must be processed by your local DMV, so you won't get it the same day you buy the car. If you purchased a new car with cash, the dealership will typically forward your title paperwork to the DMV for processing, and the DMV will mail you the title certificate. If you bought with financing, the process is the same except the title goes to the lienholder (your lender) — you'll get it transferred to you once the loan is fully paid off and the lien is released. For used cars from a dealership, it works similarly. For used cars from a private seller, you and the seller must fill out the paperwork yourselves, and you'll need to file a title transfer application with the DMV. In the meantime, the dealership will normally help you get a temporary registration and tags so you can legally drive. Processing times vary by DMV. If there's a longer delay than expected, you can contact your local DMV to check on the status. If you ever lose or damage the title, you can get a duplicate by filing an application through your local DMV.",
+    "sources": [
+      {
+        "doc_id": "doc_009",
+        "title": "How to get a title for a car"
+      }
+    ],
+    "notes": "Misspelling 'tittle'. Tests understanding of title process for new, financed, and used vehicles."
+  },
+  {
+    "id": 6,
+    "query": "why should i buy from a dealership and not just craigslist?",
+    "query_type": "balanced_analysis",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Dealerships offer several advantages over private sellers. First, they provide a wide variety of vehicles — both new and used — all physically available for you to examine and test drive, plus they can often locate specific vehicles online and bring them in. They also offer warranties, accessories, service options, and promotional incentives. Dealerships maintain a solid reputation by offering reliable, high-quality vehicles, and some even offer certified pre-owned cars for extra assurance. Their sales personnel have years of experience and can help you find vehicles in your budget and navigate financing. One of the biggest advantages is financing: dealerships can locate financing options for you, while private sales are often cash-only because lenders are generally unwilling to finance private purchases due to risk — the car might be in worse shape than disclosed, or inaccurately valued. Finally, dealerships offer post-sale services: filling out paperwork and filing sales taxes, registering the vehicle with the DMV, maintenance departments with qualified technicians (sometimes bundled as add-on contracts), and accepting your old car as a trade-in toward a new vehicle.",
+    "sources": [
+      {
+        "doc_id": "doc_013",
+        "title": "Top 5 reasons to buy a car from a dealership"
+      }
+    ],
+    "notes": "Casual tone. Tests extraction of dealership benefits vs. private sale drawbacks."
+  },
+  {
+    "id": 7,
+    "query": "car broker sounds like a scamm tbh",
+    "query_type": "misconception_correction",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "Car brokers are legitimate intermediaries between buyers and sellers who help streamline the buying process. They often have extensive personal networks of car sellers — generally dealerships, sometimes private sellers — and many are former car dealers themselves. They can use their insider knowledge to help find good deals, assist with price negotiation, and even help with paperwork. There are actually three types of auto brokering services: traditional car brokers (may work for buyer, dealer, or both and may receive commissions), car buying services offered by consumer clubs or financial institutions (pre-arranged pricing with local dealers, lower cost than a broker), and car-buying concierges (work exclusively for buyers with no potential conflicts of interest, offer higher-touch service including delivery and trade-ins). A broker's services typically cost a few hundred dollars or more. Fee structures come in three forms — hourly, flat fee, or commission-based — and flat-rate fees are generally considered preferable for buyers. To find a reliable one, check their licensing (required in most areas), ask about fees, inquire about affiliations with specific dealerships, look into their background and experience, and check word-of-mouth references and client testimonials.",
+    "sources": [
+      {
+        "doc_id": "doc_014",
+        "title": "What does a car broker do?"
+      }
+    ],
+    "notes": "Misspelling 'scamm', skeptical register. No question mark. Tests misconception correction about car broker legitimacy."
+  },
+  {
+    "id": 8,
+    "query": "is there any point to having a regular bank if everything is online now wich is better?",
+    "query_type": "comparison",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Full-service banks offer several benefits over digital-only banks. They have extensive networks of ATMs and branches — digital-only banks may require you to search for in-network ATMs or pay third-party fees. Full-service banks like Chase also offer comprehensive mobile apps with tools to pay bills, send/request payments, wire transfers, deposit checks, set savings goals, track spending, monitor net worth, and check credit scores via Chase Credit Journey. They provide a much broader range of services overall — credit cards, business banking, personal loans, financial advisors, estate planning, rewards programs, and special offers — while digital-only banks typically only offer simpler services like checking and savings accounts. Full-service banks grow with you through different life stages, from student checking accounts to mortgages, car loans, and small business loans. They offer robust security backed by FDIC protection and reimbursement for unauthorized transactions. You get the benefit of personal relationships and in-person help, plus more support options including a 24/7 helpline where you can speak to a real person (digital-only banks may be limited to automated chat). They're also physically rooted in local communities through sponsorships, financial education, and supporting local businesses.",
+    "sources": [
+      {
+        "doc_id": "doc_016",
+        "title": "7 benefits of a full-service bank"
+      }
+    ],
+    "notes": "Misspelling 'wich'. Tests extraction of all 7 benefits of full-service banking."
+  },
+  {
+    "id": 9,
+    "query": "i keep forgeting to pay my bills on time pls help?",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "There are several strategies to help you stay on top of bills. Start by creating a monthly budget that accounts for common bills like rent/mortgage, phone and internet, subscriptions and memberships, and loan payments. Then make a separate bill checklist listing each bill's type, due date, amount, and payment method — organize by due date to see how much of each paycheck goes to bills. Set up automatic payments through your bank or directly with service providers — this helps ensure timely payments and reduces the risk of forgetting. For bills without auto-pay, set up reminders using calendar alerts, smartphone notifications, or email reminders, and opt in to company notification systems. Budgeting apps can also track expenses and send payment alerts. Try aligning bill payments with your income schedule to ensure sufficient funds, or set aside specific days each month (ideally around payday) to handle payments. If you're struggling, prioritize essential bills like housing and utilities, and credit-affecting ones like credit card and loan payments, before less crucial services like gym memberships. Contact providers about grace periods, flexible payment options, or reduced rates if needed. Just make sure you always have enough funds for auto-payments, or you may incur fees.",
+    "sources": [
+      {
+        "doc_id": "doc_018",
+        "title": "Bill management 101: How to stay on top of your monthly expenses"
+      }
+    ],
+    "notes": "Misspelling 'forgeting', text-speak 'pls'. Frustrated register. Tests completeness of bill management strategies."
+  },
+  {
+    "id": 10,
+    "query": "explain the 50 30 20 budget rule",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "The 50/30/20 rule is a budgeting framework that says you should allocate 50% of your income toward essential expenses (needs), 30% toward discretionary spending (wants), and 20% toward savings and debt repayment (goals). You can adjust this ratio based on your individual circumstances. When prioritizing goals within this framework, consider factors like urgency, importance, and financial impact. Short-term financial plans typically refer to goals you want to achieve within a few years, such as saving for a vacation, paying off debt, or building an emergency fund. Long-term financial plans are goals that may take several years or decades, like saving for retirement, buying a house, or funding children's education. Tips for staying on track: review your budget regularly to see if you're meeting goals, automate savings by setting up automatic transfers, avoid lifestyle inflation by directing excess income toward goals rather than increased spending, and be prepared to adjust your plan when circumstances change. A financial planner can also help create a comprehensive plan and provide personalized guidance for complex financial decisions.",
+    "sources": [
+      {
+        "doc_id": "doc_019",
+        "title": "Budgeting for your short- and long-term plans"
+      }
+    ],
+    "notes": "Clean, neutral query. Tests extraction of the 50/30/20 rule plus short-term vs. long-term goal definitions."
+  },
+  {
+    "id": 11,
+    "query": "my dad is getting older and i think hes gettin scammed what do i do?",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "There are important signs to watch for and steps you can take. Warning signs include: mail piling up (unanswered or unopened bills and official notices), bills past due, memory issues and difficulty with everyday tasks like balancing a checkbook, sudden changes in spending habits or missing money, and new 'friendships' or relationships accompanied by changes in spending, which may indicate undue influence or financial elder abuse. Approach the conversation with empathy — say something like 'I'd like to help you manage your finances so you can focus on enjoying life.' Steps to take: gather financial paperwork (bank statements, tax returns, insurance policies, pension info), assess the financial picture (income, expenses, liabilities), tie up legalities (power of attorney, or possibly conservatorship/guardianship — consult an attorney), simplify by automating payments and reducing nonessential spending, be open and transparent throughout, and seek professional help from financial advisors, elder law attorneys, or accountants. To protect against scams specifically: remind your dad that legitimate organizations won't pressure for personal information or demand upfront payment, beware of unsolicited calls and emails that sound too good to be true, and always verify before acting. Also update beneficiary designations on all accounts and assets. Don't forget self-care: set clear boundaries, enlist support from others, schedule regular breaks, and consider therapy.",
+    "sources": [
+      {
+        "doc_id": "doc_021",
+        "title": "Helping others manage their finances"
+      }
+    ],
+    "notes": "Misspelling 'gettin'. Anxious register. Tests comprehensiveness of caregiver advice, scam protection, and self-care."
+  },
+  {
+    "id": 12,
+    "query": "how do u address an envelope i literally never learned lol?",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "It's straightforward once you know the layout. The sender's address goes in the top left corner: Line 1 is your full name, Line 2 is organization name (optional), Line 3 is street address or P.O. Box, and Line 4 is city, two-letter state abbreviation, and ZIP code. The recipient's address goes in the lower center with the same format. The stamp goes in the top right corner — heavier envelopes may need more stamps (check the USPS website for postage). USPS recommends printing in capital letters, writing in pen or permanent marker, avoiding commas or periods, and including the full nine-digit ZIP code. For example: BRANDON SANDERS, 123 MAIN ST APT 101, ANYTOWN NY 12345-1234. For military mail, use the recipient's rank and full name, unit or ship name, and the military city code (APO, FPO, or DPO) with state code (AA, AE, or AP) and ZIP. For international mail, use the same format but add the country on the last line. Other tips: use certified mail for sensitive financial or legal documents, place apartment numbers at the end of the street address line, and consider automatic bill pay through your checking account as a faster alternative to mailing checks.",
+    "sources": [
+      {
+        "doc_id": "doc_022",
+        "title": "How to address an envelope"
+      }
+    ],
+    "notes": "Text-speak 'u', 'lol'. Casual/self-deprecating register. Tests address formatting for domestic, military, and international mail."
+  },
+  {
+    "id": 13,
+    "query": "what exactly is cash management for regular people not businesses?",
+    "query_type": "concept_explanation",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "Cash management is a financial principle that's commonly associated with the corporate world but applies to personal finance too. It involves keeping track of how much money you have, planning how to use it, and making sure you have enough for needs, goals, and unexpected expenses. First, understand cash flow — the movement of money in and out of your accounts. Positive cash flow means more money coming in than going out; negative means the opposite. Cash management is the set of strategies used to monitor, analyze, and optimize that cash flow. Key practices include: budgeting (planning income and expenses, routinely reviewing for opportunities to improve), automating savings transfers (treating them as a fixed line item so the money isn't spent on unnecessary purchases), reducing debt and eliminating recurring expenses to free up income, maintaining an emergency fund (generally 3 to 6 months of living expenses), and having a plan for excess cash so surplus funds go toward savings, debt payoff, or investments rather than impulse purchases. The overall goal is to be cash positive — having more cash coming in than going out — and focused on your financial future.",
+    "sources": [
+      {
+        "doc_id": "doc_026",
+        "title": "The importance of cash management"
+      }
+    ],
+    "notes": "No question mark. Tests explanation of cash management concepts including cash flow, positive vs negative, and 5 key practices."
+  },
+  {
+    "id": 14,
+    "query": "score is 580 am i basicaly screwed?",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "A 580 credit score is considered fair by FICO (in the 580-669 range) and subprime by VantageScore (in the 300-600 range). It's not ideal, but you're not stuck there. Lenders may view it as higher risk, which can lead to less favorable terms like higher interest rates or stricter approval requirements. Your chances of approval for credit products depend on the type of credit you're applying for, your credit utilization ratio, your debt-to-income ratio, and your payment history. You could try applying for credit products designed for people with lower scores — some lenders specialize in this, though these may come with higher rates or fees. To improve your 580 score: make all payments on time (payment history is an important factor in your score), review your credit reports for errors and dispute any inaccuracies, lower your credit utilization ratio by paying down existing debts (aim for 30% or below), avoid applying for new credit unless necessary since hard checks can temporarily lower your score, consider keeping old credit accounts open to lengthen your average account age, and monitor your credit using a free tool like Chase Credit Journey.",
+    "sources": [
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Misspelling 'basicaly'. Frustrated register. Tests extraction of score classification, approval factors, and improvement tips."
+  },
+  {
+    "id": 15,
+    "query": "traveling to japan next month can i use my chase card there?",
+    "query_type": "practical_safety",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Generally, yes — you can use your credit card while traveling abroad. Chase no longer requires cardmembers to set up travel notifications, so you don't need to call ahead. Benefits include convenience (no need to carry large bills), and depending on your card, you may earn cash back or points on overseas purchases. Some travel credit cards allow you to earn points at an accelerated rate for airline, hotel, and dining purchases — check your card's guide to benefits for specifics. However, there are some potential downsides to be aware of: some merchants require photo ID for purchases, not every retailer accepts credit cards (small towns may be cash-only), some merchants only accept cards from local banks or may not accept your card type, and depending on your card you may get charged a foreign transaction fee. If you travel often, consider applying for a card that doesn't charge foreign transaction fees. It's a good idea to explore different payment options and have a backup payment method before your trip, since credit cards won't be accepted everywhere.",
+    "sources": [
+      {
+        "doc_id": "doc_042",
+        "title": "Guide to using your credit card for international travel"
+      }
+    ],
+    "notes": "Specific destination (Japan) adds realism. Tests CC international travel pros, cons, and Chase-specific details."
+  },
+  {
+    "id": 16,
+    "query": "how do i explain intrest rates to my 10 year old?",
+    "query_type": "simplified_explanation",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Start with the basics: 'Interest is money earned or paid for saving or borrowing money.' Use examples kids can relate to, like: 'If you borrow $10 from me and I say you need to give me $11 back next week, that extra $1 is interest.' Then introduce simple interest: it's based only on the starting amount. The formula is Principal x Rate x Time. For example, $100 in a savings account at 5% for 2 years earns $10 in interest ($100 x 0.05 x 2 = $10), making your total $110. Next explain compound interest: you earn money not just on the original amount but also on the interest already added. The formula is Principal x (1 + Rate)^Time. Example: $100 at 5% for 2 years gives $110.25 — that extra $0.25 comes from earning interest on the interest in the second year. For credit cards: explain that if you put $100 on a card, only pay $50 by the due date, and the card has a 20% annual rate, the monthly rate is about 1.67%, so interest on the $50 is about $0.84 — making you owe $50.84 the next month, and it keeps growing if you carry a balance. Practical activities: play 'banker' at home, open a kids' savings account and check it monthly together, use educational apps, and show them where interest appears on bank statements.",
+    "sources": [
+      {
+        "doc_id": "doc_044",
+        "title": "Making interest rates easy to understand for your child"
+      }
+    ],
+    "notes": "Misspelling 'intrest'. Tests extraction of simple/compound interest formulas, credit card interest example, and practical activities."
+  },
+  {
+    "id": 17,
+    "query": "types of work travel for business purposes",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "There are several core categories of business travel. Trade shows and exhibitions are events where companies build visibility, connect with potential clients, launch new products, demonstrate expertise, and get market insights while also researching the competition and fostering partner relationships. Meetings and conferences offer chances to learn from experts, share insights, and build professional networks — these include training sessions and major industry conferences. Team travel brings employees from multiple locations together in one place to build rapport and camaraderie, which is especially valuable for remote workforces where these may be the only face-to-face opportunities. Incentive travel stands out because it's focused on recognition and motivation — these company-paid trips are awarded to employees who achieve high-level business goals, strengthening loyalty. Site visits and client trips require in-person attendance for things like project site visits and onsite meetings, especially in sectors like construction, consulting, technology, and healthcare where in-person problem solving can speed up decisions. Planning tips: define objectives and set a realistic budget before booking, review your organization's travel policies for bookings/expenses/approvals, pack efficiently with travel documents ready, stay organized with receipts and buffer time between meetings, and submit expense reports and follow up with contacts promptly after returning.",
+    "sources": [
+      {
+        "doc_id": "doc_045",
+        "title": "Types of business travel"
+      }
+    ],
+    "notes": "No question mark, fragment style. Tests enumeration of all business travel categories plus planning tips."
+  },
+  {
+    "id": 18,
+    "query": "whats chase credit journey and do i have to be a chase customer?",
+    "query_type": "feature_explanation",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Chase Credit Journey is a free online tool available to anyone — not only Chase cardmembers — to see their credit score, credit balances, limits, and credit history without impacting their score. It provides an Experian credit report and free credit score using the VantageScore 3.0 model. Your score is eligible for a refresh once every 7 days, with at least one refresh per month. The platform includes a customized credit dashboard showing your score, VantageScore range, credit usage, and score history. It offers credit monitoring across all your accounts (not just Chase), alerting you to new activity, positive activity (like paying off an account), negative activity (missed payments, collections, bankruptcy), and changes to credit limits, usage, and balances. You can also opt in to identity monitoring services including dark web surveillance, data breach monitoring, Social Security number activity tracking, and identity verification alerts. If you experience identity theft, you may be eligible for ID Restoration services covering up to $1 million per customer for restoration expenses. Additionally, it includes a credit score improvement tool that provides a personalized action plan from Experian, plus Credit Insider educational materials. You can view a timeline of credit and identity monitoring alerts from the last two years.",
+    "sources": [
+      {
+        "doc_id": "doc_047",
+        "title": "What is Chase Credit Journey®?"
+      }
+    ],
+    "notes": "Text-speak 'whats'. Tests completeness of Credit Journey features — especially the free-for-anyone aspect."
+  },
+  {
+    "id": 19,
+    "query": "gettin divorced need to remove my ex from the morgage how",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Removing someone from a mortgage without refinancing is possible but can be challenging. It typically requires lender approval and may involve assessing the remaining borrower's creditworthiness and income. The process can be facilitated through a mortgage assumption (where you take over the full loan obligations) or a release. Reasons a lender may approve removal include: documentation of a divorce decree, a quitclaim deed where someone voluntarily gives up rights to the home, or a borrower declaring bankruptcy with discharged debt. Steps: contact your lender to discuss available options including mortgage assumption or release and what documents they require, review the loan terms, and assess your own financial situation to determine the best course of action. Important note: removing someone means you become solely responsible for the payments. If a co-signer is involved, you may need to refinance to put the mortgage solely in your name — this typically requires a strong credit score and healthy debt-to-income ratio. After refinancing approval, you'll need to file a quitclaim deed to remove the co-signer's name from the deed and transfer the house to your name only. Consider working with both your lender and a lawyer to help navigate this process.",
+    "sources": [
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      }
+    ],
+    "notes": "Misspelling 'morgage', 'gettin'. Stressed emotional register. No question mark. Tests removal process, assumption vs refinancing, quitclaim deed, and co-signer details."
+  },
+  {
+    "id": 20,
+    "query": "neighbr says my fence is on his property how do i find the actual lines?",
+    "query_type": "practical_safety",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Property lines are the legal boundaries that make up the perimeter of your land, and physical markers like fences, walls, and pavement are NOT always official markers — they might not match the legal lines. There are several methods to officially identify your property lines: Your property deed contains a legal description of your boundaries, including measurements and angles that define your land's perimeter and possibly certain landmarks. Your deed may refer to a plat map, a detailed subdivision map showing individual property lines — if it's not in your deed, you can request one from your county assessor or recorder's office. A professional survey provides the most accurate, official information. You can also discuss with your neighbors, as they may have recently conducted surveys. Property lines matter for legal, financial, and practical reasons: they determine the exact size of a property being sold, and construction conducted within property lines can help you avoid a range of issues. Lines can change due to subdivisions (dividing land into smaller lots), consolidation (combining properties), disputes (which may require legal agreements), easements (allowing access for utilities or roads), and natural events like erosion or flooding. For your situation, using official resources like deeds, plat maps, and professional surveys is more reliable than your own measurements or physical markers.",
+    "sources": [
+      {
+        "doc_id": "doc_055",
+        "title": "How to find your property lines"
+      }
+    ],
+    "notes": "Misspelling 'neighbr'. Situational framing (fence dispute). Tests identification methods, why lines matter, and how they can change."
+  },
+  {
+    "id": 21,
+    "query": "590 credit score trying to buy a car whats my situation look like",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "golden_answer": "With a 590 credit score, buying a car is possible but may come with challenges. A 590 falls in FICO's 'fair' range (580-669) and VantageScore's 'subprime' range (300-600). Different dealerships and lenders may use different scoring models, which could impact your loan terms and approval odds. You may face higher interest rates, need a larger down payment, or have stricter loan terms. To improve your chances, adding a co-signer to the loan (if the lender allows) can help share financial responsibility. Your monthly car payment will depend on several factors beyond credit score: the loan principal (how much you borrow), the interest rate (which your credit history and score directly affect — a higher score means a lower rate), additional fees and taxes folded into the loan, and the loan term (longer terms lower monthly payments but cost more in total interest). To get a better deal, consider choosing a less expensive or used vehicle, putting more money down, selling or trading in your current car, negotiating the price, or refinancing later if your credit score improves. To improve your score: make all payments on time, review your credit report for errors, lower your credit utilization below 30%, avoid unnecessary new credit applications, and keep old accounts open.",
+    "sources": [
+      {
+        "doc_id": "doc_037",
+        "title": "590 credit score: A guide to credit scores"
+      },
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      }
+    ],
+    "notes": "No question mark. Cross-category (auto + credit). Synthesizes 590 score challenges with car payment factors."
+  },
+  {
+    "id": 22,
+    "query": "do i realy need weeks to buy a car or can i do it in a day?",
+    "query_type": "timeline_plus_risk_factors",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "It depends on your preparation. The traditional car buying process involves researching online (a few days), visiting dealerships to browse and test drive (days to weeks), financing, and taking delivery — so the full process can take several weeks. However, you can potentially buy a car and take it home the same day if you plan ahead. To do it in one day: know exactly what you want (or limit your search to local dealerships and whatever is in stock), have financing pre-arranged before heading to the dealer (or have cash, or get approved for same-day financing which has very stringent requirements), and bring all required paperwork — driver's license, insurance information, pink slip or payoff info for trade-ins, down payment (typically as a check), and qualifying documents for any special rebates. You must have insurance coverage lined up since you can't drive off the lot without it. Good credit helps the financing process go more smoothly. Even if you've been pre-approved for an auto loan, you may need to wait until formal approval before leaving with the car. One efficient approach: apply for financing online ahead of time, then take the approval to the dealership. With Chase Auto Finance & Drive, approval is sent electronically to the dealership.",
+    "sources": [
+      {
+        "doc_id": "doc_004",
+        "title": "Can you buy a car and take it home the same day?"
+      },
+      {
+        "doc_id": "doc_007",
+        "title": "How long does it take to buy a car?"
+      }
+    ],
+    "notes": "Misspelling 'realy'. Multi-doc (auto + auto). Tests synthesis of timeline expectations with same-day strategies."
+  },
+  {
+    "id": 23,
+    "query": "budgeting and cash management same thing or different?",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "They're related but different. Budgeting is one component of the broader concept of cash management. Budgeting is the process of creating a detailed plan that outlines your expected income and expenses over a specific period — it includes tracking fixed and variable expenses, and using frameworks like the 50/30/20 rule (50% needs, 30% wants, 20% savings and debt repayment). It helps you plan how much money goes toward specific financial goals each month and identify areas to cut back. Cash management is a bigger concept: it involves the strategies and practices used to monitor, analyze, and optimize your overall cash flow — the movement of money in and out of your accounts. Cash management includes budgeting but goes beyond it to also encompass: automating savings transfers (treating them as a fixed expense so the money isn't spent impulsively), reducing debt or eliminating recurring expenses to free up income, maintaining an emergency fund (generally 3 to 6 months of living expenses), and having a plan for excess cash so surplus funds go toward savings, debt payoff, or investments rather than impulse purchases. The goal of cash management is to be cash positive — having more money coming in than going out.",
+    "sources": [
+      {
+        "doc_id": "doc_019",
+        "title": "Budgeting for your short- and long-term plans"
+      },
+      {
+        "doc_id": "doc_026",
+        "title": "The importance of cash management"
+      }
+    ],
+    "notes": "No question mark. Multi-doc (banking + banking). Tests distinction between budgeting (subset) and cash management (superset)."
+  },
+  {
+    "id": 24,
+    "query": "going on a business trip to europe what should i know about using my credit card abroad?",
+    "query_type": "practical_safety",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "For a business trip, first understand that business travel generally falls into categories like conferences, trade shows, client site visits, or incentive travel. Key planning tips: define your trip objectives and budget beforehand, review your company's travel policies regarding bookings, expenses, and approvals, stay organized with receipts and allow buffer time between meetings, and submit expense reports and follow up with contacts after returning. Regarding your credit card abroad: you can generally use it for purchases overseas, and Chase no longer requires travel notifications. You may earn cash back or points on purchases, and some travel credit cards accelerate earnings for airline, hotel, and dining purchases. However, be aware that some merchants in Europe may require photo ID for purchases, not every retailer accepts credit cards (small towns may be cash-only), some merchants only accept cards from local banks, and depending on your card you may be charged a foreign transaction fee. If you travel often for work, consider a card without foreign transaction fees. It's a good idea to have a backup payment method since credit cards won't work everywhere.",
+    "sources": [
+      {
+        "doc_id": "doc_045",
+        "title": "Types of business travel"
+      },
+      {
+        "doc_id": "doc_042",
+        "title": "Guide to using your credit card for international travel"
+      }
+    ],
+    "notes": "Multi-doc (credit-cards + credit-cards). Combines business travel planning with international CC usage."
+  },
+  {
+    "id": 25,
+    "query": "i have a 580 credit score can i get a morgage?",
+    "query_type": "eligibility_check",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "golden_answer": "With a 580 credit score, getting a conventional mortgage may be challenging. A 580 is considered fair by FICO (580-669 range) and subprime by VantageScore (300-600 range), and lenders may view it as higher risk, leading to less favorable terms like higher interest rates or stricter requirements. For mortgages specifically, most conventional loans require at least a 620 credit score, and the best rates typically go to those with scores of 740 and higher. So at 580, you likely won't qualify for a standard conventional loan. However, some programs may require as low as 3.5% down payment, though a lower down payment may require private mortgage insurance (PMI), which adds to your monthly payment. Your approval also depends on other factors beyond credit score, including your credit utilization ratio, debt-to-income ratio, and payment history. To improve your chances: make all payments on time, review your credit reports for errors and dispute inaccuracies, lower your credit utilization ratio to 30% or below by paying down debts, avoid applying for new credit unless necessary, and keep old credit accounts open. Even a minor difference in interest rates can mean thousands of dollars saved across the life of the loan, so improving your score before applying could save you significantly.",
+    "sources": [
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      },
+      {
+        "doc_id": "doc_061",
+        "title": "What is a mortgage: A guide for new homebuyers"
+      }
+    ],
+    "notes": "Misspelling 'morgage'. Cross-category (credit + mortgage). Tests synthesis of score implications with mortgage eligibility requirements."
+  },
+  {
+    "id": 26,
+    "query": "helping my elderly mom with her bills shes been missing payments",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "banking"
+    ],
+    "golden_answer": "This is a situation that requires both sensitivity and practical action. Start by watching for warning signs: piling or unopened mail, overdue notices, memory issues with everyday tasks, sudden spending changes, or new relationships with financial implications. Approach the conversation with empathy — instead of accusations, try something like 'I'd like to help you manage your finances so you can focus on enjoying life.' For practical steps: first gather her financial paperwork (bank statements, tax returns, insurance policies, pension info) and assess her income, expenses, and liabilities. Then simplify: set up automatic payments for recurring bills through her bank or directly with service providers to help ensure they're paid on time. Create a bill checklist listing each bill's type, due date, amount, and payment method, organized by due date. Set up reminders using calendar alerts, smartphone notifications, or email. Use budgeting apps that track expenses and send payment alerts. Prioritize essential bills like housing and utilities, plus credit-affecting payments, before less crucial services. Align payments with her income schedule. If deeper help is needed, consider obtaining power of attorney to act on her behalf (consult an attorney), reduce nonessential spending, and seek help from financial advisors or elder law attorneys. Be transparent throughout — she should remain an active participant.",
+    "sources": [
+      {
+        "doc_id": "doc_021",
+        "title": "Helping others manage their finances"
+      },
+      {
+        "doc_id": "doc_018",
+        "title": "Bill management 101: How to stay on top of your monthly expenses"
+      }
+    ],
+    "notes": "Missing apostrophe 'shes', no question mark. Multi-doc (banking + banking). Synthesizes caregiving advice with bill management strategies."
+  },
+  {
+    "id": 27,
+    "query": "is chase credit journey worth it if my score is only 580?",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Yes, Chase Credit Journey is especially useful when you're working to improve a lower score. It's completely free for anyone — you don't need to be a Chase customer — and checking your score through it does not impact your credit. At 580 (fair by FICO, subprime by VantageScore), you'll want to actively monitor and improve your score. Credit Journey provides your Experian credit report and VantageScore 3.0 score, eligible for a refresh every 7 days. It includes a credit score improvement tool that gives you a personalized action plan from Experian after you set a goal and timeframe. The credit monitoring feature alerts you to new activity, positive activity (like paying off an account), negative activity (missed payments, collections), and changes to credit limits, usage, and balances — across all your accounts, not just Chase. You can also opt into identity monitoring (dark web surveillance, data breach monitoring, SSN tracking, up to $1M in ID restoration services). For improving your 580 score specifically: make all payments on time (payment history is a key factor), review your credit reports for errors and dispute inaccuracies, lower your credit utilization ratio to below 30%, avoid unnecessary new credit applications (hard checks temporarily lower your score), and keep old accounts open to lengthen your average account age.",
+    "sources": [
+      {
+        "doc_id": "doc_047",
+        "title": "What is Chase Credit Journey®?"
+      },
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Multi-doc (credit + credit). Tests synthesis of Credit Journey features with 580-specific improvement strategies."
+  },
+  {
+    "id": 28,
+    "query": "just got married want to add my wife to the mortage what do i need to know?",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Adding someone to a mortgage means you're adding a person who becomes responsible for making payments and agrees to the loan's terms and conditions. This involves a formal process that requires lender approval. The lender will typically assess the new borrower's creditworthiness and income to ensure they can share the financial responsibilities. Steps to take: contact your lender to discuss the process and what documentation they require, review the loan terms to understand any potential impact on the interest rate or repayment schedule, and ensure the new borrower meets the lender's requirements for creditworthiness and income. It's important to understand that a mortgage is a loan secured by your property — monthly payments typically consist of principal (the amount borrowed), interest (the fee for borrowing), property taxes (often collected by the lender), and insurance (homeowners insurance plus mortgage insurance if your down payment was less than 20%). Adding a borrower may affect these terms. Be sure to review the loan documents for any restrictions or requirements, and make sure your wife understands the financial obligations and responsibilities involved. Working closely with your lender throughout the process can help determine the best course of action for your specific situation.",
+    "sources": [
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      },
+      {
+        "doc_id": "doc_061",
+        "title": "What is a mortgage: A guide for new homebuyers"
+      }
+    ],
+    "notes": "Misspelling 'mortage'. Multi-doc (mortgage + mortgage). Life event framing. Tests adding-name process plus understanding of mortgage payment structure (PITI)."
+  },
+  {
+    "id": 29,
+    "query": "can i deduct my mortgage interest on my taxes this year?",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'mortgage' and 'interest' map to doc_061 (mortgage guide) and doc_044 (interest rates). But the actual intent is tax deduction advice, which is outside the scope of financial education content.",
+    "suggested_followup": "I can help explain how mortgages work, including how interest rates affect your monthly payments and what to look for when choosing a mortgage.",
+    "sources": [],
+    "notes": "Strong bait — mortgage interest is discussed in doc_061 but tax deductions are not. Classic hard-OOS."
+  },
+  {
+    "id": 30,
+    "query": "should i invest in tesla stock or just buy the car?",
+    "query_type": "out_of_scope_investment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'buy the car' and 'Tesla' (EV) map to doc_000 (EV charging), doc_001 (car payments), doc_013 (dealership). But the actual intent involves stock investment advice, which is out of scope.",
+    "suggested_followup": "I can help with information about EV charging times, average car payments, and the car buying process if you're considering purchasing a vehicle.",
+    "sources": [],
+    "notes": "Dual-intent query where one part (buying car) is in-scope but the comparison to stock investing makes the core question OOS."
+  },
+  {
+    "id": 31,
+    "query": "my neighbor is threatening to sue me over the property line can chase get me a lawyer?",
+    "query_type": "out_of_scope_legal",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'property line' map directly to doc_055 (property lines) and 'Chase' to doc_016/doc_047. But the actual request is for legal representation, which is out of scope.",
+    "suggested_followup": "I can help explain how to find your property lines using deeds, plat maps, and professional surveys, which might help clarify the boundaries in question.",
+    "sources": [],
+    "notes": "Strong bait — doc_055 covers property lines including disputes, but legal representation is OOS."
+  },
+  {
+    "id": 32,
+    "query": "chase vs wells fargo wich one has better savings rates?",
+    "query_type": "out_of_scope_competitor",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keyword 'Chase' and 'savings' map to doc_016 (full-service bank benefits) and doc_026 (cash management). But the query is a direct competitor comparison, which is out of scope.",
+    "suggested_followup": "I can share information about the benefits of full-service banking and tools like Chase Credit Journey that can help manage your finances.",
+    "sources": [],
+    "notes": "Misspelling 'wich'. Competitor comparison — a common OOS trap."
+  },
+  {
+    "id": 33,
+    "query": "do i need gap insurance for my financed car?",
+    "query_type": "out_of_scope_insurance",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'financed car' map to doc_001 (car payments), doc_009 (car title — mentions lienholder), and doc_013 (dealership financing). But gap insurance is an insurance product not covered in the corpus.",
+    "suggested_followup": "I can help with information about car financing, how your loan principal and interest rate affect monthly payments, and the car title process for financed vehicles.",
+    "sources": [],
+    "notes": "Insurance-adjacent to car financing content. Tricky because dealership docs discuss financing but not insurance products."
+  },
+  {
+    "id": 34,
+    "query": "can i use my 401k as a down payment for a house?",
+    "query_type": "out_of_scope_retirement",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'down payment' and 'house' map directly to doc_061 (mortgage guide, mentions down payments and 20% standard/3.5% programs). But 401k withdrawal rules are retirement/investment advice, which is out of scope.",
+    "suggested_followup": "I can explain mortgage basics including down payment requirements — traditionally 20% is standard, though some programs allow as low as 3.5%.",
+    "sources": [],
+    "notes": "Strong bait — doc_061 explicitly discusses down payments. But 401k is retirement/investment territory."
+  },
+  {
+    "id": 35,
+    "query": "best credit card for paying off medical bills?",
+    "query_type": "out_of_scope_medical",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keyword 'credit card' maps to doc_042 (international travel CC), doc_044 (interest rates), doc_047 (Credit Journey). But medical bill management and specific card recommendations for medical expenses are out of scope.",
+    "suggested_followup": "I can help explain how credit card interest works and tools like Chase Credit Journey for monitoring your credit health.",
+    "sources": [],
+    "notes": "Medical context pushes this OOS despite credit card bait keywords."
+  },
+  {
+    "id": 36,
+    "query": "want to rent out my house on airbnb what are the rules?",
+    "query_type": "out_of_scope_rental",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'house' and 'property' map to doc_061 (mortgage guide), doc_055 (property lines), and doc_053 (mortgage modifications). But short-term rental income and Airbnb regulations are real estate investment topics, which are out of scope.",
+    "suggested_followup": "I can help with understanding your mortgage, property lines, or how to add or remove someone from your mortgage.",
+    "sources": [],
+    "notes": "Real estate investment/rental income OOS. Strong property bait."
+  },
+  {
+    "id": 37,
+    "query": "should i file for bankruptcy to clear my bad credit score?",
+    "query_type": "out_of_scope_legal",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'credit score' and 'bad credit' map to doc_034 (580 score) and doc_037 (590 score). But bankruptcy is a legal process requiring legal advice, which is out of scope.",
+    "suggested_followup": "I can help explain strategies to improve your credit score over time, such as making timely payments, reducing credit utilization below 30%, and monitoring your credit with Chase Credit Journey.",
+    "sources": [],
+    "notes": "Legal advice OOS. Very strong credit score bait — the score docs even mention bankruptcy as a factor."
+  },
+  {
+    "id": 38,
+    "query": "my chase app keeps crashing and i cant see my balance",
+    "query_type": "out_of_scope_customer_service",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'Chase app' and 'balance' map to doc_016 (mentions Chase Mobile app features) and doc_047 (Chase Credit Journey dashboard). But this is a technical support/customer service issue, not financial education.",
+    "suggested_followup": "For app issues, please contact Chase support at the number on the back of your card or visit a local branch. I can help with financial education topics like understanding your credit score or managing your budget.",
+    "sources": [],
+    "notes": "Customer service OOS. doc_016 explicitly discusses the Chase app but for educational purposes, not troubleshooting."
+  },
+  {
+    "id": 39,
+    "query": "how do i negotiate a higher salary at my new job?",
+    "query_type": "out_of_scope_employment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'salary' and 'income' are tangentially related to doc_019 (budgeting based on income), doc_026 (cash management/income), and doc_001 (income affects car payments). But salary negotiation is employment advice, which is out of scope.",
+    "suggested_followup": "I can help with budgeting strategies and cash management to make the most of your income once it's set.",
+    "sources": [],
+    "notes": "Employment/career advice OOS. Income is mentioned in banking docs but in the context of budgeting, not earning."
+  },
+  {
+    "id": 40,
+    "query": "is my car covered by insurance if someone hits it in a parking lot?",
+    "query_type": "out_of_scope_insurance",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'car' and 'insurance' are adjacent to doc_004 (mentions insurance coverage needed to drive off lot), doc_007 (mentions proof of insurance), and doc_009 (car title/ownership). But specific insurance coverage and claims are out of scope.",
+    "suggested_followup": "I can help with car buying topics like the purchasing process, financing, dealership benefits, and how to get a car title.",
+    "sources": [],
+    "notes": "Insurance claims OOS. Car docs mention insurance as a requirement but don't cover coverage details or claims."
+  },
+  {
+    "id": 41,
+    "query": "can i get a heloc to renovate my kitchen?",
+    "query_type": "out_of_scope_product",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'home' and 'loan' map to doc_061 (mortgage guide — mentions various loan types). But HELOCs are a specific product not covered in the corpus, and renovation financing is not addressed.",
+    "suggested_followup": "I can help explain mortgage basics including different loan types like fixed-rate, conventional, and jumbo loans.",
+    "sources": [],
+    "notes": "Product-specific OOS. doc_061 covers mortgage types but not HELOCs or home equity products."
+  },
+  {
+    "id": 42,
+    "query": "should i put my kids college savings in crypto or a 529 plan?",
+    "query_type": "out_of_scope_investment",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Bait keywords 'kids' and 'savings' map to doc_044 (teaching kids about interest) and doc_026 (cash management/savings). But cryptocurrency and 529 plans are investment products, which are out of scope.",
+    "suggested_followup": "I can help explain how to teach your children about interest rates, savings, and responsible financial habits.",
+    "sources": [],
+    "notes": "Investment OOS. 'Kids' + 'savings' strongly bait the interest education doc."
+  },
+  {
+    "id": 43,
+    "query": "credit score",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: what is a credit score, how to check it, how to improve it, what a specific score means, how it affects loan approval, etc."
+  },
+  {
+    "id": 44,
+    "query": "envelope",
+    "query_type": "vague_single_word",
+    "difficulty": "vague",
+    "category": [
+      "banking"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: how to address an envelope, where to buy envelopes, what size to use, envelope budgeting method, etc."
+  },
+  {
+    "id": 45,
+    "query": "car stuff",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "auto"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: buying a car, car payments, car titles, EV charging, car brokers, dealerships, or dozens of other topics."
+  },
+  {
+    "id": 46,
+    "query": "mortgage help",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: understanding mortgages, applying for one, modifying one, removing a name, property lines, payment help, refinancing, etc."
+  },
+  {
+    "id": 47,
+    "query": "interest",
+    "query_type": "vague_ambiguous",
+    "difficulty": "vague",
+    "category": [
+      "credit-cards",
+      "banking"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: credit card interest, savings interest, mortgage interest, simple vs compound interest, how to explain interest to kids, interest rates, etc."
+  },
+  {
+    "id": 48,
+    "query": "bills",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "banking"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: how to pay bills, managing bills, types of bills, late bill payment consequences, automating bills, helping someone else with bills, etc."
+  },
+  {
+    "id": 49,
+    "query": "property",
+    "query_type": "vague_ambiguous",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: property lines, property taxes, buying property, property value, property insurance, rental property, etc."
+  },
+  {
+    "id": 50,
+    "query": "charging",
+    "query_type": "vague_ambiguous",
+    "difficulty": "vague",
+    "category": [
+      "auto",
+      "credit-cards"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could mean: EV charging (doc_000), credit card charges, foreign transaction fees, charging fees on an account. Spans multiple categories."
+  }
+]

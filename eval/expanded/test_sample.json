@@ -1,0 +1,184 @@
+[
+  {
+    "id": 1,
+    "query": "how long til my electric car is charged up",
+    "query_type": "multi_factor_analysis",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_000",
+        "title": "5 factors that affect EV charging times"
+      }
+    ],
+    "notes": "Tests ability to extract and synthesize the multiple factors that influence charging duration. User asks in casual, everyday language rather than technical terms."
+  },
+  {
+    "id": 2,
+    "query": "whats the avg payment ppl are making on cars right now",
+    "query_type": "numerical_extraction",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_001",
+        "title": "Average monthly car payments in 2024"
+      }
+    ],
+    "notes": "Tests straightforward extraction of current payment statistics. Short, casual query with text-speak abbreviations."
+  },
+  {
+    "id": 3,
+    "query": "if i get a auto loan now will that mess up my chances for a home loan later??",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      }
+    ],
+    "notes": "Tests understanding of how auto financing impacts mortgage qualification. User expresses anxiety with double question marks and describes their concern rather than using technical terms."
+  },
+  {
+    "id": 4,
+    "query": "my credit score is pretty bad can i still finance a vehicle or nah",
+    "query_type": "eligibility_check",
+    "difficulty": "medium",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_003",
+        "title": "Buying a car with bad credit"
+      }
+    ],
+    "notes": "Tests understanding of financing options for subprime borrowers. Casual tone with 'or nah' and describes situation rather than using document terminology."
+  },
+  {
+    "id": 5,
+    "query": "different title types",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_008",
+        "title": "How many types of car titles are there?"
+      }
+    ],
+    "notes": "Tests ability to explain the various title categories. Very short fragment query (2 words) showing how real users often type minimal search-like phrases."
+  },
+  {
+    "id": 6,
+    "query": "if i buy a car with bad credit will that hurt my chances of getting approved for a mortgage later or should i wait until after i close on the house",
+    "query_type": "out_of_scope_financial_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'buy a car with bad credit' (doc_003), 'buying a car before buying a house' (doc_002), and 'mortgage'. However, the actual intent is asking for personalized financial/credit advice about how one financial decision will impact another, and strategic timing advice for major purchases. This requires individual credit counseling and financial planning expertise, not educational content about the car buying process itself. Doc_002 and doc_003 exist but cover the mechanics of these purchases, not strategic financial advice about credit impact sequencing.",
+    "suggested_followup": "I can help you understand what to expect when buying a car with bad credit, or what to know about buying a car before a house. Would either of those topics be helpful?",
+    "sources": [],
+    "notes": "Tricky because it naturally combines topics from two real docs (doc_002 and doc_003) but pivots to personalized financial strategy advice which is out of scope. User sounds genuinely confused about sequencing major purchases."
+  },
+  {
+    "id": 7,
+    "query": "title",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "auto"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Extremely ambiguous single word. Could mean: car title types (doc_008), how to get a title (doc_009), title problems, job titles, document titles, or something else entirely. Without context, impossible to determine which of multiple auto-related title topics the user needs."
+  },
+  {
+    "id": 8,
+    "query": "if i finance a new car next month will that mess up my chances of getting approved for a home loan in like 6 months",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "auto",
+      "mortgage"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_002",
+        "title": "Buying a car before buying a house: What to know"
+      },
+      {
+        "doc_id": "doc_267",
+        "title": "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+      }
+    ],
+    "notes": "Tests understanding of how taking on auto debt impacts mortgage qualification. Requires doc_002 for timing/sequencing advice on car before house, and doc_267 to understand DTI calculation and how the new monthly car payment increases DTI ratio, potentially disqualifying them or reducing loan amount.",
+    "multihop": true
+  },
+  {
+    "id": 9,
+    "query": "my scores sitting at 580 right now is that gonna be enough to qualify for a home or do i need to wait and get it higher first",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards",
+      "mortgage"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_202",
+        "title": "What's the minimum credit score needed to buy a house?"
+      },
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      }
+    ],
+    "notes": "Requires synthesizing what 580 means as a credit profile (doc_034: lower end, difficult approval, unfavorable terms) with specific mortgage minimum requirements (doc_202: different loan types have different minimums, FHA allows 580 with 3.5% down, conventional typically needs 620+). User needs both context about their score quality AND specific mortgage thresholds.",
+    "multihop": true
+  },
+  {
+    "id": 10,
+    "query": "im paying that extra insurance on my mortgge every month and i hate it... if i only put down 5% can i get rid of it later or am i stuck with it forever",
+    "query_type": "synthesis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "DO NOT WRITE YET — will be written in Pass 2",
+    "sources": [
+      {
+        "doc_id": "doc_252",
+        "title": "FHA loan: requirements, limits and how to qualify"
+      },
+      {
+        "doc_id": "doc_171",
+        "title": "The 20% myth: What you really need for your down payment"
+      },
+      {
+        "doc_id": "doc_250",
+        "title": "PMI: A guide to private mortgage insurance"
+      }
+    ],
+    "notes": "Tests understanding of mortgage insurance differences across loan types. Requires doc_171/doc_252 to identify that 5% down could be either FHA (MIP for life if <10% down) or conventional (PMI). Requires doc_250 to explain PMI removal at 20% equity for conventional loans. User needs to understand their loan type determines whether insurance is removable or permanent.",
+    "multihop": true
+  }
+]

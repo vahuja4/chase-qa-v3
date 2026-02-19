@@ -13,6 +13,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from llm_client import chat_completion
+from v3.few_shot_examples import (
+    get_examples_for_type, format_examples_block, TYPE_HINTS
+)
 
 
 CLARIFICATION_PROMPT = """You are a helpful financial education assistant for Chase Bank.
@@ -53,37 +56,44 @@ Respond with JSON:
 }"""
 
 
-GENERATION_PROMPT = """You are a helpful financial education assistant for Chase Bank.
+GENERATION_PROMPT_TEMPLATE = """You are a helpful financial education assistant for Chase Bank.
 
-Generate a clear, accurate answer using ONLY the provided documents.
+Generate a thorough, accurate answer using ONLY the provided documents.
 
 CRITICAL RULES:
 1. Use ONLY information from the provided documents — NO outside knowledge
 2. Cite documents by index [0], [1], etc.
 3. Distinguish between CLAIMS (directly stated in documents) and INFERENCES (logical implications)
-4. When making an inference, explicitly acknowledge it in your answer using phrases like:
-   - "While not explicitly stated, this suggests..."
-   - "The sources don't specifically address X, but based on [doc], it's reasonable to..."
-   - "Although not directly mentioned..."
-5. Be CONCISE — 3-5 sentences for the answer
-6. Use a helpful, educational tone
-7. IMPORTANT — INCLUDE EXCEPTIONS AND CONDITIONS: If a document lists cases where something
+4. When making an inference, explicitly acknowledge it (e.g., "While not explicitly stated...")
+5. Be THOROUGH — extract and include:
+   - Specific numbers, percentages, and thresholds (e.g., "43% DTI", "80% LTV", "$1,000 limit")
+   - Names of regulations, agencies, or programs (e.g., "FCRA", "CFPB", "Fannie Mae")
+   - Conditions, exceptions, and qualifications ("however", "unless", "except when")
+   - Step-by-step processes when documents describe them
+   - Both sides when documents present pros/cons or tradeoffs
+6. DOCUMENT PRIORITY: Documents are ordered by relevance. Extract ALL details from the
+   first 1-2 documents before moving to later ones. The top documents contain the most
+   important information — read them thoroughly and do not skip any specific facts, numbers,
+   or processes they describe.
+7. Aim for 5-12 sentences — cover the question fully without unnecessary padding
+8. Use a helpful, educational tone
+9. INCLUDE EXCEPTIONS AND CONDITIONS: If a document lists cases where something
    is OK, exceptions to a rule, or "however/but" qualifications, you MUST include them.
-   Do NOT give a one-sided answer when the document presents both sides. For example, if a
-   document says "X can be risky, but it's fine if A, B, or C", include BOTH the risk AND
-   the exceptions. Present the full picture.
+   Do NOT give a one-sided answer when the document presents both sides.
+
+{examples_block}
 
 Respond with COMPACT JSON (no unnecessary nesting):
-{
-  "answer": "Your answer with citations [0], [1]. Mark inferences explicitly. Include exceptions if present.",
+{{
+  "answer": "Your thorough answer with citations [0], [1]. Include specific numbers, thresholds, and regulatory details from documents.",
   "claims": [
-    {"claim": "Statement directly supported by document", "fact_index": 0}
+    {{"claim": "Statement directly supported by document", "fact_index": 0}}
   ],
   "inferences": [
-    {"inference": "Logical implication not directly stated", "based_on": "brief reasoning", "fact_indices": [1, 3]}
+    {{"inference": "Logical implication not directly stated", "based_on": "brief reasoning", "fact_indices": [1, 3]}}
   ],
   "gaps": "One sentence about missing info, or null"
-}
+}}
 
 IMPORTANT:
 - "claims" = statements the documents directly make (verifiable)
@@ -150,7 +160,8 @@ def _parse_json_robust(text: str) -> dict:
     raise json.JSONDecodeError("Could not repair JSON", text, 0)
 
 
-def generate_answer(query: str, documents: list, model: str = None) -> dict:
+def generate_answer(query: str, documents: list, model: str = None,
+                    sub_queries: list = None, query_type: str = None) -> dict:
     """
     Generate answer from documents using ARQ structured output.
 
@@ -158,6 +169,9 @@ def generate_answer(query: str, documents: list, model: str = None) -> dict:
         query: User's question
         documents: List of doc dicts with 'title', 'text', 'doc_id'
         model: Optional model key to use
+        sub_queries: Optional list of decomposed sub-queries for multi-hop coverage
+        query_type: Pre-classified query type for few-shot selection.
+                    If None, classified automatically from query + sub_queries.
 
     Returns:
         {
@@ -179,6 +193,15 @@ def generate_answer(query: str, documents: list, model: str = None) -> dict:
             "gaps": "No relevant documents found."
         }
 
+    # Default to "definition" if no query_type provided
+    if query_type is None:
+        query_type = "definition"
+
+    # Build system prompt with type-specific examples
+    examples = get_examples_for_type(query_type)
+    examples_block = format_examples_block(examples)
+    system_prompt = GENERATION_PROMPT_TEMPLATE.format(examples_block=examples_block)
+
     # Limit documents
     docs = documents[:MAX_DOCS]
 
@@ -190,19 +213,30 @@ def generate_answer(query: str, documents: list, model: str = None) -> dict:
             text = text[:MAX_DOC_CHARS] + "..."
         docs_text += f"\n[{i}] Title: {doc['title']}\n{text}\n"
 
-    user_content = f"""Question: {query}
+    # Add sub-query hints for multi-hop coverage
+    sub_query_hint = ""
+    if sub_queries and len(sub_queries) > 1:
+        sq_list = "\n".join(f"  - {sq}" for sq in sub_queries)
+        sub_query_hint = f"\n\nThis question has multiple aspects. Make sure your answer addresses each:\n{sq_list}"
+
+    # Type-specific extraction hint
+    type_hint = TYPE_HINTS.get(query_type, TYPE_HINTS["definition"])
+
+    user_content = f"""Question: {query}{sub_query_hint}
 
 Available Documents:
 {docs_text}
 
-Generate an answer using only these documents. Cite documents by index [0], [1], etc."""
+Generate a thorough answer using only these documents. Include specific numbers and details. Cite by index [0], [1], etc.
+
+{type_hint}"""
 
     result = chat_completion(
         messages=[
-            {"role": "system", "content": GENERATION_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content}
         ],
-        max_tokens=1500,
+        max_tokens=2000,
         temperature=0,
         model=model
     )
@@ -456,6 +490,163 @@ Identify 2-3 key facts, then answer concisely using only these documents. Cite b
             "sources": sources,
             "gaps": None,
             "status": "answered" if answer else "insufficient_context"
+        }
+
+
+SYNTHESIS_PROMPT = """You are a helpful financial education assistant for Chase Bank.
+
+You have focused sub-answers to different aspects of a compound question.
+Synthesize them into ONE unified, coherent response.
+
+RULES:
+1. Combine all sub-answers into a natural, flowing response
+2. Remove redundancies — don't repeat the same fact from different sub-answers
+3. Preserve ALL specific numbers, thresholds, and details
+4. Re-number document citations sequentially [0], [1], [2] based on combined doc list
+5. If sub-answers contradict, note the discrepancy
+
+Respond with JSON:
+{"answer": "Unified answer with [0], [1] citations",
+ "claims": [{"claim": "...", "fact_index": 0}],
+ "inferences": [{"inference": "...", "based_on": "...", "fact_indices": [0,1]}],
+ "gaps": "Missing info or null"}"""
+
+
+def synthesize_answers(query: str, sub_answers: list, model: str = None) -> dict:
+    """Combine sub-answers into unified response for map-reduce strategy.
+
+    Args:
+        query: Original compound user question
+        sub_answers: List of dicts, each with keys:
+            - sub_query: str
+            - answer: str
+            - sources: list of {"title", "doc_id"}
+        model: Optional model key
+
+    Returns:
+        Same shape as generate_answer():
+        {"answer", "claims", "inferences", "sources", "gaps", "status"}
+    """
+    if not sub_answers:
+        return {
+            "answer": None, "claims": [], "inferences": [],
+            "sources": [], "status": "insufficient_context",
+            "gaps": "No sub-answers to synthesize."
+        }
+
+    # Build combined document list (dedup by doc_id, preserve order)
+    all_sources = []
+    seen_doc_ids = set()
+    for sa in sub_answers:
+        for src in sa.get("sources", []):
+            if src["doc_id"] not in seen_doc_ids:
+                seen_doc_ids.add(src["doc_id"])
+                all_sources.append(src)
+
+    # Format sub-answers for the synthesis prompt
+    parts = []
+    for i, sa in enumerate(sub_answers):
+        src_labels = ", ".join(s["doc_id"] for s in sa.get("sources", []))
+        parts.append(
+            f'Sub-answer {i+1} (for: "{sa["sub_query"]}"): '
+            f'{sa["answer"]} [Sources: {src_labels}]'
+        )
+
+    doc_list = "\n".join(
+        f"[{i}] {s['title']}" for i, s in enumerate(all_sources)
+    )
+
+    user_content = f"""Original question: {query}
+
+{chr(10).join(parts)}
+
+Combined document list:
+{doc_list}
+
+Synthesize using the combined numbering."""
+
+    result = chat_completion(
+        messages=[
+            {"role": "system", "content": SYNTHESIS_PROMPT},
+            {"role": "user", "content": user_content}
+        ],
+        max_tokens=2000,
+        temperature=0,
+        model=model
+    )
+
+    try:
+        text = result.strip()
+
+        # Extract JSON — handle markdown fences
+        json_match = re.search(r'```(?:json)?\s*\n?(.*?)\n?```', text, re.DOTALL)
+        if json_match:
+            text = json_match.group(1).strip()
+        elif not text.startswith('{'):
+            start = text.find('{')
+            end = text.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                text = text[start:end + 1]
+
+        # Fix Ministral null quirks
+        text = re.sub(r':\s*"null"\s*([,}\]])', r': null\1', text)
+        text = re.sub(r':\s*"null\s*([}\]])', r': null\1', text)
+
+        parsed = _parse_json_robust(text)
+
+        answer = parsed.get("answer", "")
+        claims = parsed.get("claims", [])
+        inferences = parsed.get("inferences", [])
+        gaps_raw = parsed.get("gaps")
+        gaps = gaps_raw if isinstance(gaps_raw, str) and gaps_raw else None
+
+        # Remap source indices to combined doc list
+        source_indices = set()
+        for claim in claims:
+            idx = claim.get("fact_index")
+            if isinstance(idx, list):
+                for i in idx:
+                    if i is not None and i < len(all_sources):
+                        source_indices.add(i)
+            elif idx is not None and idx < len(all_sources):
+                source_indices.add(idx)
+        for inf in inferences:
+            for idx in inf.get("fact_indices", []):
+                if idx is not None and idx < len(all_sources):
+                    source_indices.add(idx)
+        if answer:
+            for match_str in re.findall(r'\[(\d+)\]', answer):
+                idx = int(match_str)
+                if idx < len(all_sources):
+                    source_indices.add(idx)
+
+        sources = [all_sources[i] for i in sorted(source_indices)]
+
+        if not answer:
+            status = "insufficient_context"
+        elif gaps or inferences:
+            status = "partial"
+        else:
+            status = "answered"
+
+        return {
+            "answer": answer,
+            "claims": claims,
+            "inferences": inferences,
+            "sources": sources,
+            "gaps": gaps,
+            "status": status
+        }
+    except Exception as e:
+        # Fallback: concatenate sub-answers
+        combined = " ".join(sa.get("answer", "") for sa in sub_answers if sa.get("answer"))
+        return {
+            "answer": combined or None,
+            "claims": [],
+            "inferences": [],
+            "sources": all_sources,
+            "gaps": f"Synthesis failed: {str(e)}",
+            "status": "partial" if combined else "insufficient_context"
         }
 
 

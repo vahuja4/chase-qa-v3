@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "query": "if i refinance my arm can i write off the closing costs on my taxes this year?",
+    "query_type": "out_of_scope_tax_advice",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keywords 'refinance' and 'ARM' that map directly to doc_188 (What to know about refinancing an ARM loan). User's actual intent is tax deduction advice for closing costs, which requires professional tax guidance and is out of scope for educational content.",
+    "suggested_followup": "I can help you understand the refinancing process for ARM loans. Would you like to learn about what to consider when refinancing an adjustable-rate mortgage?",
+    "sources": [],
+    "notes": "Cleverly combines in-scope refinancing topic with tax advice request. Natural user voice with lowercase and conversational tone."
+  },
+  {
+    "id": 2,
+    "query": "my hoa is suing me over tree branches can chase recommend a real estate attorney in my area",
+    "query_type": "out_of_scope_legal_services",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains multiple bait keywords: 'HOA' (doc_177, doc_258), 'tree' (doc_261: Tree law: What homeowners need to know). User's actual intent is requesting legal representation and attorney referrals, which is a customer service/legal service request outside educational scope.",
+    "suggested_followup": "I can provide educational information about HOA rules and tree law basics for homeowners. Would that be helpful?",
+    "sources": [],
+    "notes": "Highly realistic scenario that references multiple real docs but seeks professional legal services rather than education."
+  },
+  {
+    "id": 3,
+    "query": "whats the best way to use my paid off house to generate rental income for retirement",
+    "query_type": "out_of_scope_investment_rental",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains bait keyword 'paid off' that maps to doc_186 (A look at life after your mortgage is paid off). User's actual intent is about becoming a landlord, generating rental income, and retirement planning - all out of scope topics involving real estate investment strategy.",
+    "suggested_followup": "I can share information about what life looks like after paying off your mortgage. Would you like to explore that topic?",
+    "sources": [],
+    "notes": "Natural query mixing legitimate doc topic (paid off mortgage) with rental income generation which is explicitly OOS."
+  },
+  {
+    "id": 4,
+    "query": "does chase flood insurance cover mold damage or do i need a separate policy",
+    "query_type": "out_of_scope_insurance_product",
+    "difficulty": "tricky_oos",
+    "category": [],
+    "expected_status": "out_of_scope",
+    "golden_answer": null,
+    "trap_reason": "Contains strong bait keyword 'flood insurance' mapping to doc_278 (The basics guide to flood insurance). User's actual intent is requesting specific insurance product coverage details and policy recommendations from Chase, which is out of scope - the docs provide educational content, not product-specific coverage details.",
+    "suggested_followup": "I can help you understand the basics of flood insurance in general. Would you like to learn about what flood insurance typically covers?",
+    "sources": [],
+    "notes": "Tricky because it sounds educational but is actually seeking specific product coverage advice and policy comparison."
+  },
+  {
+    "id": 5,
+    "query": "escrow",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Single word with multiple valid interpretations: escrow refunds (doc_050), paying property taxes through escrow (doc_057), general escrow account questions, or escrow in the home buying process. Requires clarification about user's specific need."
+  },
+  {
+    "id": 6,
+    "query": "property lines",
+    "query_type": "vague_broad_topic",
+    "difficulty": "vague",
+    "category": [
+      "mortgage"
+    ],
+    "expected_behavior": "needs_clarification",
+    "golden_answer": null,
+    "notes": "Could refer to: how to find property lines (doc_055), property line disputes with neighbors, tree law and property boundaries (doc_261), zoning boundaries (doc_062), or restrictive covenants (doc_259). Too ambiguous without additional context."
+  }
+]

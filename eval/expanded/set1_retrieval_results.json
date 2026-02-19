@@ -1,0 +1,975 @@
+[
+  {
+    "query_id": "exp_Q1",
+    "query": "how long",
+    "effective_query": "how long",
+    "golden_docs": [
+      "doc_007"
+    ],
+    "sub_queries": [
+      "how long"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_007"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 19,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_007"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q2",
+    "query": "can i drive off the lot today if i find somthing i like or does it take days",
+    "effective_query": "can i drive off the lot today if i find somthing i like or does it take days",
+    "golden_docs": [
+      "doc_004"
+    ],
+    "sub_queries": [
+      "how long does it typically take to drive off the lot with a car purchase",
+      "what are the immediate steps to buy a car and drive it home today"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_004"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_004"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q3",
+    "query": "buying used from a rental company good idea or nah",
+    "effective_query": "buying used from a rental company good idea or nah",
+    "golden_docs": [
+      "doc_006"
+    ],
+    "sub_queries": [
+      "what are the pros and cons of buying a used car from a rental company",
+      "how does buying a used car from a rental company compare to other used car sources (e.g., private sellers, dealerships)"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_006"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 16,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_006"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q4",
+    "query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "effective_query": "what slows down charging my electric vehicle battery is it just the charger type or other stuff too",
+    "golden_docs": [
+      "doc_000"
+    ],
+    "sub_queries": [
+      "what slows down charging my electric vehicle battery"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 22,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_000"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_000"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q5",
+    "query": "bad credit score",
+    "effective_query": "bad credit score",
+    "golden_docs": [
+      "doc_003"
+    ],
+    "sub_queries": [
+      "what is a bad credit score and how does it impact my financial life"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 0.0,
+      "pool_found": [],
+      "pool_missing": [
+        "doc_003"
+      ],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 14,
+      "pool_recall": 0.0,
+      "pool_found": [],
+      "pool_missing": [
+        "doc_003"
+      ],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q6",
+    "query": "out the door price",
+    "effective_query": "out the door price",
+    "golden_docs": [
+      "doc_066"
+    ],
+    "sub_queries": [
+      "what is the out the door price of a car"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_066"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_066"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q7",
+    "query": "is it worth getting an electric car or are the pros and cons pretty even",
+    "effective_query": "is it worth getting an electric car or are the pros and cons pretty even",
+    "golden_docs": [
+      "doc_011"
+    ],
+    "sub_queries": [
+      "what are the advantages of buying an electric car",
+      "what are the disadvantages of buying an electric car"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 23,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_011"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_011"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q8",
+    "query": "whats the deal with buying from junkyards like is that sketchy or actully a good option for cheap cars",
+    "effective_query": "whats the deal with buying from junkyards like is that sketchy or actully a good option for cheap cars",
+    "golden_docs": [
+      "doc_063"
+    ],
+    "sub_queries": [
+      "what are the pros and cons of buying a car from a junkyard",
+      "how do I determine if a car from a junkyard is actually worth buying"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_063"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_063"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q9",
+    "query": "my ev battery drains so fast in the cold weather any tips to make it last longer during winter",
+    "effective_query": "my Electric Vehicle battery drains so fast in the cold weather any tips to make it last longer during winter",
+    "golden_docs": [
+      "doc_012"
+    ],
+    "sub_queries": [
+      "my Electric Vehicle battery drains so fast in the cold weather any tips to make it last longer during winter"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_012"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 17,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_012"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q10",
+    "query": "getting a vehicle inspection before buying used do i NEED this or is it optional",
+    "effective_query": "getting a vehicle inspection before buying used do i NEED this or is it optional",
+    "golden_docs": [
+      "doc_010"
+    ],
+    "sub_queries": [
+      "getting a vehicle inspection before buying used: do I need this or is it optional"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 28,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_010"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 14,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_010"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q11",
+    "query": "title transfer",
+    "effective_query": "title transfer",
+    "golden_docs": [
+      "doc_069"
+    ],
+    "sub_queries": [
+      "what is title transfer and how does it work"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 27,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_069"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_069"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q12",
+    "query": "owe more than my cars worth can i still trade it in",
+    "effective_query": "owe more than my cars worth can i still trade it in",
+    "golden_docs": [
+      "doc_073"
+    ],
+    "sub_queries": [
+      "can I trade in a car if I owe more than its worth"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_073"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 17,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_073"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q13",
+    "query": "whats that ownership document called in california the pink one",
+    "effective_query": "whats that ownership document called in california the pink one",
+    "golden_docs": [
+      "doc_068"
+    ],
+    "sub_queries": [
+      "what is the pink ownership document called in California"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_068"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_068"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q14",
+    "query": "can someone else take over my car payments legally or do i have to sell it myself",
+    "effective_query": "can someone else take over my car payments legally or do i have to sell it myself",
+    "golden_docs": [
+      "doc_075"
+    ],
+    "sub_queries": [
+      "how can I legally transfer my car payments to someone else",
+      "what are the requirements for assigning or taking over a car loan"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 23,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_075"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_075"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q15",
+    "query": "buying and reselling vehicles for profit is this realistic",
+    "effective_query": "buying and reselling vehicles for profit is this realistic",
+    "golden_docs": [
+      "doc_070"
+    ],
+    "sub_queries": [
+      "buying and reselling vehicles for profit is this realistic"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 26,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_070"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_070"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q16",
+    "query": "lease deals",
+    "effective_query": "lease deals",
+    "golden_docs": [
+      "doc_077"
+    ],
+    "sub_queries": [
+      "lease deals"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_077"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 11,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_077"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q17",
+    "query": "money factor what even is that",
+    "effective_query": "money factor what even is that",
+    "golden_docs": [
+      "doc_079"
+    ],
+    "sub_queries": [
+      "what is the money factor in auto loans and how does it work"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 29,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_079"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 19,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_079"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q18",
+    "query": "can i really lease a car online??",
+    "effective_query": "can i really lease a car online??",
+    "golden_docs": [
+      "doc_080"
+    ],
+    "sub_queries": [
+      "can I really lease a car online"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_080"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 13,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_080"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q19",
+    "query": "i missed 3 car payments whats gonna happen now",
+    "effective_query": "i missed 3 car payments whats gonna happen now",
+    "golden_docs": [
+      "doc_086"
+    ],
+    "sub_queries": [
+      "i missed 3 car payments whats gonna happen now"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 22,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_086"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 18,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_086"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q20",
+    "query": "do dealerships do leases on pre-owned vehicles or only new ones pls",
+    "effective_query": "do dealerships do leases on pre-owned vehicles or only new ones pls",
+    "golden_docs": [
+      "doc_084"
+    ],
+    "sub_queries": [
+      "do dealerships offer leases on pre-owned vehicles or only new ones"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_084"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 11,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_084"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q21",
+    "query": "my application got rejected",
+    "effective_query": "my application got rejected",
+    "golden_docs": [
+      "doc_087"
+    ],
+    "sub_queries": [
+      "my application got rejected"
+    ],
+    "is_decomposed": false,
+    "doc": {
+      "num_chunks": 25,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_087"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 15,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_087"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q22",
+    "query": "i filed bankruptcy last yr can i still finance a vehicle or am i totally screwed",
+    "effective_query": "i filed bankruptcy last yr can i still finance a vehicle or am i totally screwed",
+    "golden_docs": [
+      "doc_091"
+    ],
+    "sub_queries": [
+      "what are the vehicle financing options available after bankruptcy discharge",
+      "how does bankruptcy affect my ability to get a car loan or lease"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 23,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_091"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 17,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_091"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  },
+  {
+    "query_id": "exp_Q23",
+    "query": "whats the diff btwn getting financing from my bank vs just doing it at the dealership",
+    "effective_query": "whats the diff btwn getting financing from my bank vs just doing it at the dealership",
+    "golden_docs": [
+      "doc_088"
+    ],
+    "sub_queries": [
+      "what are the pros and cons of getting a car loan from my bank vs a dealership",
+      "how does pre-approval from my bank compare to dealer financing in terms of interest rates and terms"
+    ],
+    "is_decomposed": true,
+    "doc": {
+      "num_chunks": 24,
+      "num_unique_docs": 10,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_088"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    },
+    "chunk": {
+      "num_chunks": 25,
+      "num_unique_docs": 19,
+      "pool_recall": 1.0,
+      "pool_found": [
+        "doc_088"
+      ],
+      "pool_missing": [],
+      "final_recall": null,
+      "final_found": [],
+      "final_missing": [],
+      "recall_delta": null,
+      "mrr": null,
+      "rerank_details": []
+    }
+  }
+]

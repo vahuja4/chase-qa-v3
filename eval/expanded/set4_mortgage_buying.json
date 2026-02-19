@@ -1,0 +1,596 @@
+[
+  {
+    "id": 1,
+    "query": "cash needed upfront",
+    "query_type": "cost_breakdown",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Before securing a mortgage loan for a $200,000 home, you can expect to pay upfront costs that go beyond the home's purchase price. These expenses include:\n\n**Down payment:** Generally 3-20% of the home's price, depending on the loan type and lender requirements. A higher down payment reduces monthly mortgage payments and may eliminate private mortgage insurance (PMI) on conventional loans. For example, a 20% down payment on a $200,000 home would be $40,000.\n\n**Closing costs:** These can vary depending on the mortgage provider but usually cover lender fees, title insurance, appraisal and other administrative costs.\n\n**Home inspection:** Homebuyers should budget for a home inspection to assess the property's condition and identify any potential issues before closing.\n\n**Appraisal fee:** Appraisals are required by loan providers to determine the home's value and ensure it meets loan requirements.\n\nThese upfront expenses can add up quickly and should be factored into the overall budget to avoid surprises. The document notes that PMI would not be required on a conventional mortgage if at least 20% is put down.",
+    "sources": [
+      {
+        "doc_id": "doc_153",
+        "title": "The total mortgage cost and monthly payment for a $200K home"
+      }
+    ],
+    "notes": "Ultra-short query testing if system can identify user asking about upfront costs of homeownership from minimal context. Tests retrieval with ambiguous phrasing.",
+    "grounding_notes": "All facts verified against source document doc_153. The $40,000 down payment figure is calculated from the 20% down payment mentioned in the examples throughout the document applied to the $200,000 home price."
+  },
+  {
+    "id": 2,
+    "query": "buying out of state how does it even work",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Buying a house out of state involves several key steps. First, research the area by reviewing neighborhoods, considering factors like crime rates, walkability, school districts, and whether you prefer city life or suburbs. Visit the area in person if possible to explore local businesses, traffic, and amenities.\n\nFind a trusted local real estate agent with local experience who understands the market and can guide you to appropriate properties. Interview multiple agents, ask about commission structure, and check references.\n\nDeep dive into your financial situation to determine affordability. Plan for typical fees including homeowners insurance, mortgage insurance, potential HOA fees, and potential repairs. Mortgage lenders will assess your income, employment history, credit score, outstanding debt, and assets to determine loan eligibility.\n\nResearch the local housing market, property taxes (contact the local county assessor's office), and closing costs. Homeowners insurance rates vary by region due to weather patterns, and some states may require additional coverage like flood or fire damage.\n\nIf you can't see the property in person, have a trusted representative view it, use virtual tours and video walk-throughs, or research the property's history and request seller disclosures.\n\nResearch mortgage lenders licensed in your target state to evaluate loan terms. Once you find a home, make an offer including earnest money (typically 1–3% of purchase price), contingencies, and expiration date. Schedule a home inspection before closing. The closing process typically takes 30–60 days, and remote closings may be available.",
+    "sources": [
+      {
+        "doc_id": "doc_054",
+        "title": "How to buy a house out of state"
+      }
+    ],
+    "notes": "Tests ability to extract process information about remote home buying. Casual tone with fragment structure. No question mark.",
+    "grounding_notes": "All facts verified against source document doc_054. All specific percentages, timeframes, and processes are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 3,
+    "query": "do i NEED to get preapproved before i start looking at houses or can i skip that",
+    "query_type": "decision_support",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You don't NEED to get preapproved before looking at houses—preapproval isn't required. You can tour homes and attend open houses without it. However, skipping preapproval may not be the most efficient approach. Without a preapproval letter, you won't have a clear understanding of your purchasing budget, which could waste your time looking at homes outside your price range. Additionally, some real estate agents and sellers may require proof of preapproval before scheduling a showing, meaning you could miss out on certain showings.\n\nA preapproval letter is a document from a loan provider stating how much they are willing to lend you based on a review of your financial information. While not mandatory, getting preapproved offers significant benefits: it helps you focus on homes within your financial reach, gives you a competitive edge, and makes your offer more appealing to sellers. In a fast-moving market where multiple buyers show interest in the same home, sellers might prefer preapproved offers over others because preapproval indicates you have secured financing with a higher chance the deal will go through. Preapprovals are typically valid for 60 to 90 days.",
+    "sources": [
+      {
+        "doc_id": "doc_151",
+        "title": "Can you tour a house without preapproval?"
+      }
+    ],
+    "notes": "Tests extraction of advice on mortgage preapproval timing. Uses ALL CAPS emphasis and conversational phrasing. Longer query with situational context.",
+    "grounding_notes": "All facts verified against source document. Answer includes specific details about preapproval validity (60-90 days), the definition of preapproval letter, and the distinction between 'not required' vs. 'beneficial' as stated in the document."
+  },
+  {
+    "id": 4,
+    "query": "ugh sellers market what can i do to actually compete for a house",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "In a seller's market, you need to be strategic and prepared to act quickly. Start by getting your finances in order: check your credit score (which impacts the interest rate you'll qualify for), get preapproved for a mortgage (this helps you understand your budget and makes you more attractive to sellers), and save for a down payment. You may want to use online tools or consult with a financial advisor to create a homebuying budget.\n\nTo compete effectively, make competitive offers by pricing close to or above the asking price. Consider including an escalation clause to automatically increase your bid if other offers are made. Be flexible with contingencies—this could mean shortening the inspection period, offering a larger earnest money deposit, waiving inspections, offering flexible closing dates, or making cash offers. Work with an experienced real estate agent who understands the local market and can guide you through negotiations.\n\nBe prepared to act fast when you find a suitable property, as homes in demand won't stay on the market for long. Don't be discouraged by initial offer rejections—they're part of the process. Keep your budget in view and consider seeking advice from advisors or mortgage experts.",
+    "sources": [
+      {
+        "doc_id": "doc_058",
+        "title": "Tips for buying a house in a competitive market"
+      }
+    ],
+    "notes": "Tests extraction of competitive strategies in seller's market. Frustrated emotional register. Uses everyday language (compete) rather than technical terms.",
+    "grounding_notes": "All facts verified against source document doc_058. Every strategy, tip, and detail mentioned appears directly in the source text."
+  },
+  {
+    "id": 5,
+    "query": "whats the diff between counteroffer and just saying no to an offer",
+    "query_type": "concept_explanation",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "In a real estate context, a counteroffer is a formal response made by a buyer or seller during property sale negotiation that proposes adjustments to the agreement to make the terms more palatable. When a seller receives an initial offer, they can choose to issue a counteroffer with their own adjustments. In contrast, simply rejecting an offer means stopping negotiations at that point.\n\nA counteroffer typically includes specific proposed changes such as the purchase price, closing date, contingencies, included or excluded personal property, and closing costs. It is usually issued with a formal letter containing pertinent information. For example, if a buyer requests a reduced purchase price to account for necessary roof repairs, the seller might counteroffer by agreeing to pay for repairs using their own contractor while keeping the purchase price as-is.\n\nAfter receiving a counteroffer, the other party has three options: accept, reject, or create their own counteroffer. There's no legal limit to the number of counteroffers that can be exchanged, though after a certain amount of back-and-forth, one or both parties may withdraw from negotiation. Either party has the right to stop negotiations at their discretion.",
+    "sources": [
+      {
+        "doc_id": "doc_150",
+        "title": "Counteroffers: A guide for homebuyers and sellers"
+      }
+    ],
+    "notes": "Tests understanding of counteroffer concept in real estate negotiation. Uses text-speak (whats, diff) and casual phrasing. Tests comparison understanding.",
+    "grounding_notes": "All facts verified against source document. All specific examples (roof repair scenario), terminology (formal responses, adjustments), and details about the counteroffer process are directly from doc_150."
+  },
+  {
+    "id": 6,
+    "query": "closing day money",
+    "query_type": "cost_breakdown",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Cash to close is the total sum of money you'll need to bring to the closing table to finalize your home purchase. It includes your down payment, closing costs, prepaid expenses, and credits or deposits such as earnest money and per diem mortgage interest.\n\nClosing costs are just one component and may include appraisal fees, title insurance, attorney fees, loan origination fees, government taxes, tax service provider fees, prepaid expenses (property taxes, homeowners insurance, and interest until your first payment is due), and USDA, FHA or VA fees.\n\nPrepaid expenses are costs you pay in advance at closing, including homeowners insurance premiums, property taxes, and HOA fees, typically held in an escrow account. Your lender may also request per diem (daily) interest for the remaining days of the month, bridging the gap between your closing date and the start of monthly payments.\n\nTo calculate cash to close, use this formula: (Down Payment + Closing Costs) − (Deposits and Credits) = Total Cash-to-Close Amount.\n\nAccepted payment methods include cashier's checks, certified checks, or wire transfers. Your total amount due should be included in your Closing Disclosure document. Seller credits are concessions offered by the seller to cover part of closing costs, which are deducted from your total, lowering your cash to close.",
+    "sources": [
+      {
+        "doc_id": "doc_158",
+        "title": "Cash to close meaning and how it affects your homebuying journey"
+      }
+    ],
+    "notes": "Ultra-short query (3 words) testing retrieval of cash-to-close information. No explicit mention of mortgage, closing costs, or homebuying process.",
+    "grounding_notes": "All facts verified against source document doc_158. All specific details including the formula, payment methods, fee types, and definitions are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 7,
+    "query": "whats an escrow acct and do i NEED one or can i skip it",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "An escrow account is a bank account reserved for part of your monthly mortgage payments, like insurance and other relevant expenses. It's meant to protect both the borrower and lender by helping ensure payments are made on time. When you take out a mortgage, your lender will likely require an escrow account.\n\nHowever, you may be able to skip it through an escrow waiver, where the lender waives the requirement of establishing an escrow account. With an escrow waiver, you make direct payments to relevant parties (insurance payments directly to your insurer, taxes directly to tax authorities) rather than the lender collecting money and making payments on your behalf.\n\nNot all borrowers are eligible for an escrow waiver, and eligibility criteria vary by lender and location. For conventional loans, you may be able to get an escrow waiver depending on your loan-to-value ratio, your lender's policies, and other criteria like your history of on-time payments. FHA loans require an escrow account. Escrow waivers typically come with a fee expressed as a percentage of your mortgage principal.\n\nTo request an escrow waiver, there's typically a formal request process with your lender. It's best practice to inquire about this prior to your closing. Consider contacting a home lending advisor to confirm whether your loan product is eligible and learn about individual criteria.",
+    "sources": [
+      {
+        "doc_id": "doc_159",
+        "title": "Escrow waiver: What is it, and do you need one?"
+      }
+    ],
+    "notes": "Tests understanding of escrow accounts and whether they're required. Uses text-speak (acct, whats) and ALL CAPS for emphasis. Medium difficulty requires extracting both definition and optionality.",
+    "grounding_notes": "All facts verified against source document doc_159. Every statement is directly supported by the text, including the definition of escrow accounts, the waiver process, eligibility criteria, FHA loan requirements, fees, and the recommendation to contact a home lending advisor."
+  },
+  {
+    "id": 8,
+    "query": "im a first time buyer with not great credit can i still get a morgage or am i screwed",
+    "query_type": "eligibility_check",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You're not screwed—FHA loans are specifically designed for first-time homebuyers and those with lower credit scores. The Federal Housing Administration insures mortgages through FHA-approved lenders, making homeownership more accessible.\n\nFHA loans require a minimum down payment of 3.5 percent (though you can put down more) and have flexible credit score requirements that may vary by lender. Unlike conventional loans that typically require higher credit scores and greater savings, FHA loans are made for people in a less flexible financial situation.\n\nTo qualify, you'll need steady income (though no specific income amount is required), and lenders will look for a debt-to-income ratio of 43 percent or less. If you've had financial hardships like foreclosures, you must be at least three years removed from them, and the lender must see improvement in your financial habits.\n\nKeep in mind that FHA loans require both an up-front mortgage insurance premium (UFMIP), which may be financed or paid at closing, and monthly Mortgage Insurance Premium (MIP) regardless of your down payment amount. The property must be your primary residence.\n\nTo apply, find an FHA-approved lender (most big banks and mortgage companies offer them), submit an application online, and compare offers before deciding.",
+    "sources": [
+      {
+        "doc_id": "doc_192",
+        "title": "What to know about FHA loans"
+      }
+    ],
+    "notes": "Situational query with emotional register (anxious/worried). Tests knowledge of FHA loans for first-time buyers with credit challenges. Includes natural misspelling (morgage). Easy extraction from FHA loan content.",
+    "grounding_notes": "All facts verified against source document doc_192. All percentages, requirements, and qualifications are directly stated in the source material."
+  },
+  {
+    "id": 9,
+    "query": "underwriter role",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A mortgage underwriter is an individual employed by the lender who takes a detailed look into your finances before making a credit decision on your loan. The underwriter takes an in-depth look at your credit and financial background to determine your eligibility. During this analysis, the bank, credit union or mortgage lender assesses whether you qualify for the loan and evaluates the risk.\n\nUnderwriters examine four major criteria: income (reviewing W-2s, pay stubs, Leave and Earnings Statement, and bank statements), assets (checking and savings accounts, stocks, bonds, and retirement funds), property appraisal (ensuring it meets Uniform Standards of Professional Appraisal Practice standards), and credit history including your credit score (FICO). They verify that sufficient funds are available for closing and reserves, which measure the number of months you could make your mortgage payment if there were a loss to your income.\n\nUnderwriters watch for red flags including overdrafts or NSF charges, irregular or large deposits, low FICO scores, delinquent credit history, employment gaps or frequent job changes, and bankruptcy or foreclosure history. A loan can be denied for reasons including low FICO score, unstable income, high debt-to-income ratio, or insufficient funds to close.",
+    "sources": [
+      {
+        "doc_id": "doc_207",
+        "title": "What is a mortgage underwriter?"
+      }
+    ],
+    "notes": "Ultra-short query (2 words) testing basic concept retrieval. Real user doesn't know full technical term, just wants to understand what an underwriter does. Easy difficulty for straightforward definition.",
+    "grounding_notes": "All facts verified against source document doc_207. All specific details including the four major criteria, types of documentation, red flags, and denial reasons are directly stated in the source."
+  },
+  {
+    "id": 10,
+    "query": "buying a house with all cash no loan is that even possible and what r the steps diff from getting a mortage",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, it's possible to buy a house with cash if you have the funds available. This allows you to become a homeowner without taking out a traditional mortgage. The process differs from getting a mortgage in several key ways:\n\n**Key differences:**\n- **Simplified closing process**: Without the need for mortgage approval, the closing process can be quicker and less complicated\n- **Immediate ownership**: Paying cash results in immediate ownership after the deal closes, whereas with a mortgage, the lender has a lien on the property until the loan is paid in full\n- **No financing steps**: You skip the entire mortgage financing process\n\n**Steps for buying with cash:**\n1. Assess your finances to ensure the purchase won't significantly limit your financial flexibility or stability\n2. Conduct property research to find a property that suits your needs and price range\n3. Make the offer based on market analysis and the home's appraised value\n4. Schedule a home inspection to uncover potential issues\n5. Verify the appraised value to avoid overpaying\n6. Check for existing liens through a title search\n7. Close the transaction by transferring funds (typically via wire transfer or cashier's check, not literal cash)\n\nCash offers can be appealing to sellers due to speed and certainty, and may provide stronger negotiating position.",
+    "sources": [
+      {
+        "doc_id": "doc_157",
+        "title": "Buying a house with cash: The pros, cons and considerations"
+      }
+    ],
+    "notes": "Long situational query testing cash home purchase process. Uses text-speak (r, diff) and misspelling (mortage). Hard difficulty requires understanding both feasibility and process differences. Tests whether user can get comprehensive answer about alternative to traditional mortgage.",
+    "grounding_notes": "All facts verified against source document doc_157. All steps, processes, and differences are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 11,
+    "query": "waiving inspection",
+    "query_type": "risk_analysis",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Waiving a home inspection means prospective buyers choose not to get a professional inspection before closing, though this step is optional, not mandatory. The primary risks include: missing safety issues that inspectors with special equipment and training can detect (such as carbon monoxide leaks, improper ventilation, electrical hazards, safety code violations, and potential structural failures); losing the ability to renegotiate the purchase price or request repairs if issues are discovered; and potential insurance complications, as homeowner's insurance may still require an inspection even if the buyer waives it, possibly resulting in higher premiums or denied coverage that could jeopardize financing.\n\nPotential advantages include: strengthening your offer in a competitive market, potentially reducing time to close, avoiding deal complications over seller repairs, and saving on upfront inspection costs.\n\nAlternatives to fully waiving inspection include: getting an \"informational inspection\" (waiving the contingency but still obtaining inspection results for your knowledge without negotiation leverage), offering cash, making an offer above asking price, offering an aggressive closing timeline, or getting preapproved for financing. Home inspections differ from appraisals, which assess market value rather than scrutinize for defects and are typically required by lenders.",
+    "sources": [
+      {
+        "doc_id": "doc_213",
+        "title": "What to know about waiving the home inspection"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve info about waiving home inspections from minimal signal. Tests retrieval on fragment query.",
+    "grounding_notes": "All facts verified against source document doc_213. All specific examples (safety issues list, advantages, alternatives) are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 12,
+    "query": "found issues after i already agreed to buy the house what happens now",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The document provided focuses on pre-inspections that occur before listing a home or before making an offer, not on issues discovered after you've already agreed to buy. It explains that a full buyer's inspection typically occurs after an offer is accepted and serves as a contingency that can affect the final sale terms. The document mentions that buyers are often encouraged to get their own inspection to ensure an unbiased evaluation of the property, and that the lender may also require this. However, the specific document does not address what happens when issues are found after you've already agreed to purchase the house, or how to handle problems discovered during the traditional inspection period following an accepted offer. The document's focus is on the benefits of conducting inspections earlier in the process—either before listing (for sellers) or before making an offer (for buyers)—to avoid surprises during important negotiation periods.",
+    "sources": [
+      {
+        "doc_id": "doc_212",
+        "title": "The role of pre-inspections in real estate"
+      }
+    ],
+    "notes": "Tests situational understanding when buyer discovers problems post-agreement. Requires understanding of inspection timing and buyer options.",
+    "grounding_notes": "All facts verified against source. The document does not contain information directly answering the query about what happens when issues are found after agreeing to buy. The answer acknowledges this limitation while providing the relevant context the document does contain about inspection timing and contingencies."
+  },
+  {
+    "id": 13,
+    "query": "buyers market vs sellers market whats the diff",
+    "query_type": "comparison",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A buyer's market and seller's market represent opposite conditions in real estate. A buyer's market occurs when the supply of properties for sale exceeds demand—meaning more homes are available than there are people looking to buy. This oversupply can result from economic trends, interest rates, or even the time of year. In a buyer's market, there's typically high inventory with homes staying on the market longer than usual, and home prices are gradually decreasing. Buyers have more negotiating power and can take more time researching options, negotiate for lower prices, or request concessions like repairs or seller-paid closing costs.\n\nA seller's market happens when demand for homes exceeds available supply, often benefiting sellers instead of buyers. This can be triggered by robust economic growth, low mortgage rates, or a shortage of desirable properties in a location. In a seller's market, there's low inventory where homes sell quickly, prices are rising, and properties may sell at or above asking price. Multiple offers are common, and sellers are less inclined to agree to concessions, knowing other eager buyers are waiting. Understanding which market you're in helps guide strategies around offer timing, pricing, contingencies, and negotiating flexibility.",
+    "sources": [
+      {
+        "doc_id": "doc_216",
+        "title": "Buyer’s market vs. seller’s market in real estate, explained"
+      }
+    ],
+    "notes": "Straightforward comparison query with text-speak abbreviation. Tests basic concept extraction.",
+    "grounding_notes": "All facts verified against source document. Answer includes specific market conditions, causes, indicators (inventory levels, pricing trends, economic factors), and characteristics of each market type as stated in doc_216."
+  },
+  {
+    "id": 14,
+    "query": "ugh multiple offers on the same house how do i make mine stand out without overpaying",
+    "query_type": "decision_support",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When facing multiple offers on the same house, there are several ways to make your offer stand out without overpaying. First, consider increasing your offer cautiously, ensuring it's a number you're comfortable with that doesn't jeopardize your financial health or mortgage approval. If you offer more than the home is worth, a lender may perceive this as risky and potentially amend your mortgage preapproval.\n\nBeyond price, you can make an all-cash offer, which is often more desirable because the seller doesn't have to worry about financing falling through. However, this ties down liquid cash into the home.\n\nYou can also write a personal letter to the seller attached to your offer, adding a unique and personal touch—especially if you can't afford to increase your offer. Some buyers mention why they're not able to increase their offer but why they'd still be a good candidate for the home. Consider speaking to a real estate professional for guidance before taking this step.\n\nHaving your documents in order, particularly a mortgage preapproval letter, helps show the seller your offer is serious. Additionally, you might consider dropping certain contingencies from your offer, though consulting a real estate professional before waiving any contingencies is best practice to help ensure you're making a safe purchase.",
+    "sources": [
+      {
+        "doc_id": "doc_217",
+        "title": "How to navigate bidding wars as a homebuyer"
+      }
+    ],
+    "notes": "Emotional query (frustrated) about competitive offers. Tests multi-factor advice extraction and strategy recommendations.",
+    "grounding_notes": "All facts verified against source document. All strategies, warnings, and specific details (mortgage preapproval amendment risk, cash offer benefits/downsides, personal letter approach, contingency considerations) are directly stated in doc_217."
+  },
+  {
+    "id": 15,
+    "query": "do i need a seperate pest inspecton or is that part of the regular one",
+    "query_type": "misconception_correction",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You need a separate pest inspection. Although a home inspection is normally conducted before closing on a home, this doesn't mean a pest inspection has also been completed. A pest inspection is a specialized service that is typically requested separately when buying a house. Most lenders require a home inspection if you're taking out a mortgage, but not all home inspections include a pest inspection. If a pest inspection isn't required for your mortgage, it may still be worth considering, especially if you live in an area vulnerable to infestations. The South, Southeast, West and Southwest areas of the United States are the most vulnerable to infestations, particularly in warm, humid climates that attract termites. If you're a buyer, the seller may cover the price of the pest inspection with the price of the home inspection, or it may be included in the price of the home. However, if your pest inspection isn't included in the home inspection, you may be responsible for covering the costs.",
+    "sources": [
+      {
+        "doc_id": "doc_215",
+        "title": "Pest inspection for homebuyers"
+      }
+    ],
+    "notes": "Tests common misconception about inspection types. Includes natural misspelling (seperate, inspecton). Requires clarifying distinction between home and pest inspections.",
+    "grounding_notes": "All facts verified against source document. Answer directly addresses the misconception that pest inspections are automatically included in regular home inspections, using exact language from the document."
+  },
+  {
+    "id": 16,
+    "query": "multiple offers",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Multiple offers in real estate occur when more than one buyer wants the same property and makes an offer on it. This situation often happens because there aren't many properties for sale, or due to low inventory and unique home features, particularly in desirable locations. Multiple offers are more common in a seller's market, where demand exceeds supply.\n\nFor buyers, multiple offers mean increased competition. To stand out, buyers should get preapproved for a mortgage, which demonstrates financial readiness, shows seriousness about purchasing, and gives negotiating power. Other strategies include being prepared to offer above asking price in highly competitive markets, including an escalation clause to automatically increase offers if there are multiple bidders, minimizing contingencies when possible, proposing flexible closing dates, being transparent about mortgage financing, providing an earnest money deposit, and including a personal letter explaining why they love the property.\n\nFor sellers, multiple offers can result in a higher sale price. Sellers should determine what's most important to them, such as highest price, quick closing, or minimal contingencies. When evaluating offers, sellers should consider factors beyond price, including financing terms, contingencies, and closing costs. Sellers have several options: making counteroffers to negotiate better terms, requesting final offers where buyers submit their highest offer, or considering as-is offers to simplify the process.",
+    "sources": [
+      {
+        "doc_id": "doc_222",
+        "title": "Navigating multiple offers on a home: A guide for buyers and sellers"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. User wants to understand what happens when multiple people want the same house.",
+    "grounding_notes": "All facts verified against source document doc_222. All strategies, examples, and details are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 17,
+    "query": "how do i even know if an agent is any good like what should i be looking for",
+    "query_type": "decision_support",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To evaluate if a real estate agent is good, look for several key factors. Check their recent activity—ideally they should have been involved with home purchases or sales within the last six months, since market trends can change very quickly. Ask about their sale-to-list ratio for their last 10 transactions and how many sales they've closed in the last year. Experience matters: agents with less than five years are likely still learning, so consider their experience level. Read online reviews from other buyers or sellers to see their track record. Get referrals from friends or family members who have recently purchased or sold homes, as word of mouth is one of the best forms of advertising. Look for specialized credentials shown by acronyms following their name on business cards or websites. Meet with them to assess their communication skills, values, and whether their personality fits with yours. A good agent understands that your homebuying or selling needs are more important than how quickly they can close a deal or how much they'll earn on commission—they should prioritize your needs first.",
+    "sources": [
+      {
+        "doc_id": "doc_226",
+        "title": "How to find a good real estate agent for selling or buying"
+      }
+    ],
+    "notes": "Medium-length situational query with casual tone. Tests extraction of criteria for evaluating real estate agents across multiple sections.",
+    "grounding_notes": "All facts verified against source document. Each recommendation is directly stated in doc_226, including the six-month timeframe, the 10 transactions metric, the five-year experience threshold, and the characterization of what makes a good agent."
+  },
+  {
+    "id": 18,
+    "query": "credit score before applying for morgage",
+    "query_type": "process_extraction",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Before applying for a mortgage, you should review your credit report well ahead of time with the three major bureaus to determine if you need to improve your score. Your credit score is one of the main pieces of information lenders review, and it helps determine the interest rate offer and down payment requirements you'll receive.\n\nKey steps to prepare your credit include: First, check for errors in your report and notify the proper bureaus and creditors immediately, sending dispute letters via certified mail with required documentation. Lenders require disputes be resolved before you apply. Second, address delinquent accounts by bringing them current or paying them off, as payment history represents 35% of your credit score. Third, keep accounts current for several months before applying if you have delinquencies or late payments. Fourth, avoid applying for new loans, as inquiries affect your credit report and new debt raises red flags to lenders. Fifth, work to lower your debt-to-income ratio (DTI), as lenders prefer low ratios. Sixth, pay off revolving loans monthly and lower balances to 30% of your credit limit. Finally, avoid closing paid-off accounts, as this increases your credit utilization ratio, which lenders prefer to keep low as it shows financial stability.",
+    "sources": [
+      {
+        "doc_id": "doc_228",
+        "title": "9 ways to build good credit"
+      }
+    ],
+    "notes": "Short query with realistic misspelling (morgage). Tests understanding that credit score review is first step in homeownership journey.",
+    "grounding_notes": "All facts verified against source document. All percentages, specific recommendations (30% credit limit, three major bureaus, certified mail), and the DTI concept are directly stated in doc_228."
+  },
+  {
+    "id": 19,
+    "query": "ugh im trying to understand how interest rates and home prices are connected?? like when one goes up does the other go down or what",
+    "query_type": "multi_factor_analysis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Mortgage rates and home prices generally have an inverse relationship. When mortgage rates decrease, borrowing becomes cheaper, potentially creating demand for homes. This higher demand can drive up house prices. On the contrary, a high-rate market makes borrowing money more expensive, which can reduce demand and put downward pressure on the price of homes across the market.\n\nDuring periods of low mortgage rates, house prices can rise because of supply and demand. When lenders' rates are low, borrowing money is generally cheaper, which tends to stimulate the real estate market. Low rates can lead to increased demand for homes, sometimes driving prices up.\n\nHowever, the relationship depends on specific market dynamics. Local and regional housing markets can have their own nuanced supply and demand dynamics that affect home prices. If the supply of homes is limited, even a small increase in demand can significantly increase asking prices, regardless of the general rate market.\n\nIn summary, high rates can decrease housing demand and stabilize home prices, while a low-rate market can cause a surge in demand and asking prices. When mortgage rates decrease, housing demand can naturally increase, which can cause house prices to increase too.",
+    "sources": [
+      {
+        "doc_id": "doc_225",
+        "title": "Mortgage rates vs. house prices: The correlation and dynamics"
+      }
+    ],
+    "notes": "Long frustrated query testing understanding of inverse relationship between mortgage rates and home prices in supply/demand economics. Requires synthesis across explanation.",
+    "grounding_notes": "All facts verified against source document doc_225. The answer uses direct statements and examples from the document about the inverse relationship between mortgage rates and home prices, the supply and demand dynamics, and the effects of high versus low rate markets."
+  },
+  {
+    "id": 20,
+    "query": "whats that disclosure thing the seller has to give me",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A seller's disclosure is a document drafted on behalf of the seller that spells out everything the owner knows about the home, especially any outstanding issues with the property. Most states require this disclosure to be produced before a buyer is locked into their purchase.\n\nBuyers usually receive the seller's disclosure after an offer has been made, before the title is transferred, though some sellers may make disclosures available earlier. The purchase offer typically includes the buyer's requests for the seller's disclosure, including the due date and any contingencies. The seller provides the completed disclosure sometime during the closing process or before making an offer, giving the buyer an opportunity to back out before the purchase becomes binding.\n\nThe disclosure is typically several pages long and may include information such as: deaths that took place in the home, property hazards like environmental risks or proximity to toxic waste, HOA information, history of repairs, liens on the property that could affect the title, known neighborhood nuisances, and details disclosed by previous owners. Information is typically recorded in a questionnaire format using \"yes,\" \"no,\" or \"unknown\" as answers, with additional room for notes and further explanations.",
+    "sources": [
+      {
+        "doc_id": "doc_233",
+        "title": "Decoding the seller’s disclosures"
+      }
+    ],
+    "notes": "Medium casual query using everyday language instead of 'seller's disclosure'. Tests retrieval when user doesn't know technical term and understanding of purpose/timing.",
+    "grounding_notes": "All facts verified against source document doc_233. All specific details including format, timing, and content examples are directly quoted or paraphrased from the source."
+  },
+  {
+    "id": 21,
+    "query": "hidden fees moving",
+    "query_type": "ultra_short_ambiguous_cost_inquiry",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Hidden fees in moving can include unexpected costs beyond standard expenses like supplies and transportation. Some condominiums and apartment buildings charge a moving service fee, and may require new tenants to use a special service elevator or have management supervise the move. It's important to find out these details after closing.\n\nStandard moving costs include moving supplies (boxes, tape, packing peanuts) which cost anywhere from $50 to $200 on average depending on how much you have. Physical moving costs cover renting a truck or using a moving company, including hired help for heavy objects like furniture or appliances. Packing services are often offered by moving companies for an additional cost.\n\nAccording to Home Advisor, packing a home ranges from $270 to $2,200, with an average of $1,000, including materials and labor. Hiring a professional to pack and unpack runs from $370 to $3,600. Full-service moving companies may be more expensive than expected. You may also want to budget for a cleaning service if interested. The best way to avoid surprise expenses is to plan ahead and include moving costs in your preliminary budget planning.",
+    "sources": [
+      {
+        "doc_id": "doc_240",
+        "title": "Moving costs: Useful tips and hidden fees"
+      }
+    ],
+    "notes": "Ultra-short query (3 words) testing retrieval of moving cost information. Vague phrasing without specifying homebuying context.",
+    "grounding_notes": "All facts verified against source document doc_240. All numbers, ranges, and examples taken directly from the text."
+  },
+  {
+    "id": 22,
+    "query": "how much house can i actually afford on my salary",
+    "query_type": "numerical_extraction_situational",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The document doesn't provide a formula for calculating how much house you can afford based on your salary. Instead, it focuses on estimating monthly costs for a $600,000 home purchase.\n\nFor a $600,000 house with a 20% down payment ($480,000 loan principal), the monthly principal and interest payment would be approximately $3,030 for a 30-year mortgage at 6.5% interest rate, or about $4,180 for a 15-year term at the same rate.\n\nThe standard mortgage payment formula doesn't include variable expenses like private mortgage insurance (PMI), property taxes, or homeowner's insurance. Homebuyers who make a down payment of 20% or less often need to pay PMI as an additional expense until reaching 20% equity.\n\nTo determine affordability, you'll need to consider these monthly costs plus other expenses like closing costs, escrow costs, and moving expenses. The document recommends getting preapproved for a loan to help solidify your budget, which typically includes submitting financial documents including bank statements. You'll also need to check with specific lenders and dig into local figures where you're planning to buy to get closer estimates of actual costs.",
+    "sources": [
+      {
+        "doc_id": "doc_239",
+        "title": "Estimating monthly costs: Mortgage for a $600,000 house"
+      }
+    ],
+    "notes": "Straightforward budget question. User wants to understand affordability calculation. Tests extraction of budgeting guidelines from doc_239 which specifically addresses 'how much home your budget will allow for.'",
+    "grounding_notes": "All facts verified against source document. The answer acknowledges that the document doesn't directly answer the query about salary-based affordability calculations, but provides the relevant information that is available about estimating costs for a $600,000 home purchase."
+  },
+  {
+    "id": 23,
+    "query": "im moving to memphis for work whats the housing market like there and can i get a decent place",
+    "query_type": "location_specific_market_analysis",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The provided document about moving to Memphis doesn't contain specific housing market data like prices, inventory levels, or market trends. However, it does describe housing options across different neighborhoods. Downtown Memphis offers condominiums in updated pre-war buildings, suitable for individuals, couples and small families who prefer condo living in the center of the city. Midtown features homes in a mix of styles including Foursquare, Greek Revival, Tudor and simple bungalows. South Memphis has ranch-style builds from the 1950s and 1960s with small lawns. Annesdale is a historic neighborhood with ornate Victorian and Colonial style homes built between 1900 and the mid-1920s. The document notes Memphis has an affordable cost of living and mentions that first-time homebuyers and those with low-to-moderate incomes may qualify for local programs meant to make housing more accessible (availability and information subject to change). For personalized support on loan options, the document suggests reaching out to a Chase Home Lending Advisor.",
+    "sources": [
+      {
+        "doc_id": "doc_243",
+        "title": "Moving to Memphis, Tennessee"
+      }
+    ],
+    "notes": "Location-specific query with casual tone. Tests retrieval of Memphis-specific housing information and whether system can extract market conditions and home buying insights from the Memphis guide.",
+    "grounding_notes": "All facts verified against source document. The answer acknowledges the lack of specific market data while providing all available housing-related information from the document, including neighborhood descriptions, housing styles, affordability mention, and assistance programs."
+  },
+  {
+    "id": 24,
+    "query": "ugh relocating for a job what do i need to figure out about buying a house in a new place",
+    "query_type": "situational_advice_multi_factor",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When relocating for a job and buying a house in a new place, you need to figure out several key factors. First, carefully research various housing options in your new city to make sure it aligns with your lifestyle. Research the cost of living, including housing, utilities and everyday expenses to ensure your salary supports the lifestyle you want.\n\nNegotiate a comprehensive relocation package with your employer that covers specific benefits like moving expenses, temporary housing, travel costs, and importantly, help with selling your current home or finding a new one. Not all employers offer relocation assistance, so be clear about your needs during negotiations and ensure all agreements are in writing.\n\nFor planning steps, create a budget that accounts for moving costs, temporary housing and any differences in living expenses. Secure housing by arranging for temporary housing or finding a long-term rental or home before you relocate. Research the area's culture, lifestyle and amenities to see if it suits your personal preferences and interests. Organize documents by updating your address, transferring utilities and gathering documents like leases and medical records. Plan for both the logistical and emotional aspects of the move to help you settle in successfully.",
+    "sources": [
+      {
+        "doc_id": "doc_237",
+        "title": "Relocating for a job"
+      }
+    ],
+    "notes": "Frustrated emotional register. Multi-part question about job relocation and home buying. Tests if system can extract planning considerations, relocation package info, and decision factors from doc_237's job relocation context.",
+    "grounding_notes": "All facts verified against source document doc_237. Every detail about housing research, relocation package negotiation, budgeting, and planning steps is directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 25,
+    "query": "morgage calculator tools what do they actually tell you",
+    "query_type": "feature_explanation_with_typo",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Mortgage calculator tools help you estimate various costs, clarify your budget, and understand home affordability. They show you the monthly mortgage payment amount a borrower pays to repay a home loan. A mortgage payment generally consists of four main components: principal (the portion reducing the loan balance), interest (the cost of borrowing money calculated as a percentage of the remaining loan balance), taxes, and homeowners insurance. However, basic mortgage calculators using Excel's PMT function only calculate principal and interest, excluding taxes and insurance. These tools help you interpret results in several ways: a lower interest rate can significantly reduce your total payment, shorter loan terms mean higher monthly payments but lower overall interest costs, and you can experiment with different loan scenarios to compare affordability. Advanced mortgage calculator tools can provide deeper insights including amortization schedules (breaking down each payment into principal and interest components over time), extra payments analysis (determining how additional monthly payments can reduce interest costs and loan duration), and loan comparison models (comparing different loan options side by side to find the best deal). The Chase Mortgage Calculator specifically helps you explore different loan options with specific figures.",
+    "sources": [
+      {
+        "doc_id": "doc_241",
+        "title": "How to calculate your mortgage payment in Excel"
+      }
+    ],
+    "notes": "Contains natural typo ('morgage'). User wants to understand what mortgage calculators can do. Tests extraction of calculator capabilities and use cases from doc_241 which specifically discusses mortgage calculator tools and their purposes.",
+    "grounding_notes": "All facts verified against source document doc_241. Answer strictly uses information, examples, and phrasing from the provided text without adding external knowledge."
+  },
+  {
+    "id": 26,
+    "query": "house title",
+    "query_type": "ultra_short_concept_lookup",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A house title represents the legal ownership of a property and goes hand-in-hand with the deed. The house title shows that the current seller legally owns the property and has the right to sell the home to the buyer. During closing, the title will transfer to the new owner, making the sale official.\n\nThe title is a legal concept of establishing who owns a home. When you \"hold the title\" to a house, it means you have legal ownership over it. Upon selling your home, the title (and therefore, official ownership) of the home is transferred to the buyer.\n\nThere are five main components of a house title included in a deed: property description (including description, size, boundaries, address and potential visual assets), current and previous owners (the \"chain of title\"), liens (legal claims to property), restrictions and covenants (such as zoning restrictions, HOA rules, environmental restrictions or building restrictions), and other important legal notes.\n\nYou can hold the title in multiple ways. As the sole owner, you usually have complete ownership over the property and don't legally share it with anyone else. If you have joint tenancy, you share the title with one or more people, with ownership and control shared amongst this group.",
+    "sources": [
+      {
+        "doc_id": "doc_255",
+        "title": "House title: What it is and why it matters"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can retrieve correct doc about house titles from minimal 2-word signal with no context about buying/selling/ownership.",
+    "grounding_notes": "All facts verified against source document. Answer includes specific details about what a house title is, its five main components as listed in the document, and the two ownership types mentioned (sole owner and joint tenancy)."
+  },
+  {
+    "id": 27,
+    "query": "should me and my partner buy a house together before we get married or wait",
+    "query_type": "situational_decision_support",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The document provided is specifically a \"Homebuying guide for newlyweds\" and does not address the question of whether unmarried partners should buy a house together before marriage or wait until after. The guide focuses exclusively on married couples and discusses options for newlyweds purchasing homes, including whether to apply for a mortgage jointly or individually. It explains that married couples can use both incomes when applying for a mortgage, which may make them eligible for a larger mortgage. However, both credit scores and the amount of debt each person has are also included in the application. The document notes that if one spouse has excellent credit but the other has poor credit, it might make more sense to have only one spouse's name on the mortgage. For married couples with similar credit scores and financial histories, joint ownership offers benefits like combined income and assets, equal responsibility and ownership, and greater buying power. The guide does not provide information about unmarried couples or timing decisions around marriage and home purchase.",
+    "sources": [
+      {
+        "doc_id": "doc_265",
+        "title": "Homebuying guide for newlyweds"
+      }
+    ],
+    "notes": "Tests retrieval of marriage/couple homebuying content using everyday relationship language rather than formal mortgage terminology. Medium difficulty due to multi-factor consideration.",
+    "grounding_notes": "All facts verified against source. The document explicitly addresses married couples/newlyweds only and does not discuss unmarried partners or timing of purchase relative to marriage, so the answer correctly states this limitation."
+  },
+  {
+    "id": 28,
+    "query": "ugh home inspecton coming up what should i actually be worried about??",
+    "query_type": "anxious_practical_guidance",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Based on the home inspection dealbreakers document, here's what you should actually be worried about:\n\n**Foundation issues** are critical - watch for uneven floors, doors and windows that stick, and dampness in lower levels. Major foundation repairs can cost tens of thousands of dollars. Every property settles a little over time, so expect some cracks, but get an expert estimate if there are concerns.\n\n**Roof problems** matter if you'll need a new roof within the next year or two. New roofs can be expensive depending on size, material and location.\n\n**Water intrusion** can plague a property for a lifetime. Signs include visible water damage, dampness smells, or mold growth. Repairs like new drainage systems or waterproofing are expensive, and flood insurance may be difficult and expensive to obtain.\n\n**Electrical systems** in older properties can be a fire hazard. Rewiring could cost several thousand dollars, and many insurance companies will refuse coverage on homes with old electrical systems not up to code.\n\n**Plumbing issues** like old pipes or faulty sewer lines mean hefty repair bills. **Poor DIY remodeling** involving electrical, plumbing or structural work could hide bigger issues. **Low appraisals** significantly below your offer price should raise red flags.\n\nMake sure your contract includes contingencies for protection, and discuss solutions with the seller before deciding whether to walk away.",
+    "sources": [
+      {
+        "doc_id": "doc_273",
+        "title": "7 Dealbreakers when buying a home"
+      }
+    ],
+    "notes": "Emotional register (anxious), includes typo (inspecton), double question marks. Tests whether system recognizes user anxiety about inspection process and provides reassurance plus practical info.",
+    "grounding_notes": "All facts verified against source document. Used specific examples, cost descriptions, and warning signs exactly as stated in doc_273. Did not add external knowledge or invent details not present in the source."
+  },
+  {
+    "id": 29,
+    "query": "millennial homebuyer challenges different than older generations",
+    "query_type": "generational_comparison",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Millennials face several homebuying challenges that differ from previous generations. After witnessing their parents and grandparents struggle during the 2008 Great Recession, many millennials distrust the housing market and lenders. Their own student loan debt has many believing they'll never be able to afford a home.\n\nUnlike older generations, millennials are buying fewer homes and starting families later in life, often renting or living with their parents while trying to reach financial security that may not be realistic. They delay homeownership and are interested in smaller homes than their predecessors, moving away from the mini mansions that were popular years ago.\n\nMillennials are a commuting generation, buying homes many miles away from their jobs because higher wage jobs tend to be in cities with higher living expenses than suburban or rural areas. They commute or find ways to work from home to avoid the commute altogether.\n\nAdditionally, more millennials are defying convention by not waiting until marriage to buy a home, unlike previous generations who traditionally waited until marriage and often pressured their kids to do the same. The millennial housing market is being shaped by this new kind of buyer with different priorities and constraints than older generations faced.",
+    "sources": [
+      {
+        "doc_id": "doc_270",
+        "title": "5 tips for millennial homebuyers"
+      }
+    ],
+    "notes": "No question mark, tests comparison/contrast extraction. Hard difficulty because requires synthesizing multiple factors across generational perspectives mentioned in doc.",
+    "grounding_notes": "All facts verified against source document doc_270. Every claim about millennial challenges, behaviors, and differences from previous generations is directly stated in the source text."
+  },
+  {
+    "id": 30,
+    "query": "what are all the steps from deciding to buy to actually closng on a house pls",
+    "query_type": "end_to_end_process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The homebuying process involves 10 steps. First, assess your financial situation including income, debt, and credit before looking at houses. Second, determine how much you can afford for monthly mortgage payments, including principal, interest, property taxes, homeowners insurance, and any HOA fees. Financial experts usually recommend a 20% down payment, though some conventional mortgages may require as little as 3% down. Third, factor in hidden costs like renovations, maintenance fees, moving costs, and commute expenses. Fourth, get prequalified or preapproved for a home loan so your mortgage banker can review your financial situation and tell you how much you can borrow. Fifth, find a knowledgeable real estate agent who understands your target area. Sixth, start shopping for homes within your price range and location requirements. Seventh, make an offer with your agent's help by assessing comparable homes in the neighborhood. Eighth, once you reach an agreement with the seller, the house goes into escrow. During escrow, pay earnest money (1-3% down), get a home inspection, and finish underwriting by providing additional financial information to your lender. Finally, close on the home, which involves additional paperwork and closing costs including attorney fees, title insurance, and property transfer taxes.",
+    "sources": [
+      {
+        "doc_id": "doc_268",
+        "title": "How to buy a house for beginners"
+      }
+    ],
+    "notes": "Includes typo (closng), text-speak (pls), asks for comprehensive step-by-step process. Tests whether system can extract and organize sequential homebuying steps from educational content.",
+    "grounding_notes": "All facts verified against source document. All percentages (20%, 3%, 1-3%), steps, and process details are directly stated in doc_268."
+  },
+  {
+    "id": 31,
+    "query": "flood zone house",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When buying a house in a flood zone, specifically a Special Flood Hazard Area (SFHA), there are several important considerations. An SFHA is a location the government has deemed more vulnerable to severe flooding. You can determine if a home is in an SFHA by looking up the address using FEMA's flood map service, which displays the flood zone rating, boundaries, and base flood elevation (BFE). SFHAs are categorized by risk level, with zones identified by letters—high-risk zones start with A or V (such as VE, A, AE, and VO), while non-SFHA zones start with B, C, D, X, or none.\n\nKey considerations include: Most homes in SFHAs require flood insurance as part of homeowners insurance policies. While there aren't mortgages specific to SFHAs, lenders may view these properties as higher risk and require additional insurance policies for mortgage approval. You should check the seller's disclosure for any recent flooding history and can view flood loss history on FEMA's website for communities, geographical areas, or single properties. A home's significant flood history with notable damage may impact buyer interest or resale value. Safety preparations include having a flood safety package with nonperishables and water, placing important documents in high-up or waterproof containers, and keeping gutters clean to prevent water buildup.",
+    "sources": [
+      {
+        "doc_id": "doc_276",
+        "title": "Buying a house in a flood zone: 5 things to know"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can identify SFHA-related content from minimal context. Tests retrieval with almost no signal — user gives only 'flood zone house' without mentioning insurance, requirements, or specific questions.",
+    "grounding_notes": "All facts verified against source document. All specific details (FEMA's flood map service, zone letter designations, insurance requirements, safety preparations) are directly stated in doc_276."
+  },
+  {
+    "id": 32,
+    "query": "ok so i found a house i love but its in some special flood hazard area... do i NEED extra insurance or what",
+    "query_type": "eligibility_check",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, if you're buying a home in a Special Flood Hazard Area (SFHA), you will most likely need extra insurance. According to the document, most homes in SFHAs require flood insurance as a part of the homeowners insurance policies. Additionally, buying a home in an SFHA may affect how your lender views the risk associated with the property, which may result in additional insurance policies needed for mortgage approval.\n\nAn SFHA is a location that the government has deemed to be more vulnerable to severe flooding, as determined by the Federal Emergency Management Agency (FEMA). These zones are categorized by risk level, with identifications starting with letters A or V (such as VE, A, AE, and VO) for special flood hazard areas. Insurance companies may assess a home's historic and projected flood risk on a case-by-case basis to determine what policy and premium are appropriate.\n\nYou can verify whether your home is in an SFHA by looking up your address using FEMA's flood map service, which displays the flood zone rating, boundaries and base flood elevation.",
+    "sources": [
+      {
+        "doc_id": "doc_276",
+        "title": "Buying a house in a flood zone: 5 things to know"
+      }
+    ],
+    "notes": "Tests straightforward extraction about flood insurance requirements in SFHA. Casual, anxious tone with lowercase and ellipsis. Clear single-doc answer about insurance requirements.",
+    "grounding_notes": "All facts verified against source document doc_276. The answer directly addresses the eligibility question about flood insurance requirements, using specific terminology (SFHA, FEMA), zone identifications (A, V, VE, AE, VO), and the explicit statement that 'most homes in SFHAs require flood insurance' and that additional insurance policies may be 'needed for mortgage approval.'"
+  },
+  {
+    "id": 33,
+    "query": "whats the diff between conventional fha va loans for buying a home",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Conventional loans, FHA loans, and VA loans differ in several key ways:\n\n**Conventional loans** aren't insured or guaranteed by the federal government and typically require higher credit scores and larger down payments. They are popular for their flexible terms and competitive rates.\n\n**FHA loans** are offered by the Federal Housing Administration and have lower down payment requirements and more lenient credit score criteria. They are popular among first-time homebuyers and those with less-than-perfect credit.\n\n**VA loans** are available through the Department of Veterans Affairs and are designed for veterans, active-duty service members, and eligible spouses. VA loans often come with no down payment requirement and more competitive terms.\n\nThe main distinction is that conventional loans are not government-backed, while FHA and VA loans are government-backed mortgage loans insured by government agencies. This government insurance reduces the risk for lenders. As a result, government-backed loans like FHA and VA often require lower down payments compared to conventional loans. VA loans specifically offer the benefit of no down payment requirement, making them particularly accessible to eligible military members and their families.",
+    "sources": [
+      {
+        "doc_id": "doc_285",
+        "title": "Types of mortgage loans: Home financing options to consider"
+      }
+    ],
+    "notes": "Tests comparison extraction across multiple loan types. Uses text-speak ('whats', 'diff'), no question mark, lowercase throughout. Requires synthesizing information about different mortgage loan options from one document.",
+    "grounding_notes": "All facts verified against source document doc_285. Every claim about loan types, requirements, and characteristics is directly stated in the source material."
+  }
+]

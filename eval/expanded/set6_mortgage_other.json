@@ -1,0 +1,416 @@
+[
+  {
+    "id": 1,
+    "query": "check from mortgage company",
+    "query_type": "situational_explanation",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A check from your mortgage company may be an escrow refund, sometimes called an escrow overcollection. This occurs when your loan provider collected more money than necessary in your escrow account to cover your property taxes and homeowner's insurance. Throughout the year, part of your monthly mortgage payment goes into this escrow account, which your lender uses to pay tax and insurance bills on your behalf. If there is more money in your account than required, you could receive the extra amount in the form of a check or direct deposit.\n\nYou might receive an escrow refund after your loan provider completes an annual analysis of your escrow account. Common reasons include overestimation of costs (if your mortgage lender estimated your property taxes or insurance premiums higher than actual numbers), changes in insurance coverage (switching to a less expensive policy or receiving discounts), or rarely, lender error in calculating escrow payments.\n\nYour mortgage lender typically sends you a statement showing the analysis and any surplus funds you might be owed. While not guaranteed every year, refunds could happen in multiple years if your escrow account has a surplus.",
+    "sources": [
+      {
+        "doc_id": "doc_050",
+        "title": "Escrow refund: What is it and how does it work"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can identify escrow refund scenario from minimal context. Tests retrieval from vague situational fragment.",
+    "grounding_notes": "All facts verified against source document doc_050. All specific details including the definition of escrow refund, reasons for receiving one, timing of annual analysis, and notification process are directly quoted or closely paraphrased from the source material."
+  },
+  {
+    "id": 2,
+    "query": "ugh i need to change my morgage cuz of divorce what do i do",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "If you need to change your mortgage due to divorce, you'll need to remove someone from the mortgage. According to the document, showing documentation of a divorce decree is one reason a lender may approve removing a name from a mortgage.\n\nTo remove someone from a mortgage without refinancing, you should:\n1. Contact your lender to discuss available options, including a mortgage assumption or release, and what documents they require when removing someone from a mortgage\n2. Review the loan terms and assess the remaining borrower's financial situation to determine the best course of action\n\nNote that removing someone from a mortgage without refinancing means you are now solely responsible for the payments. The process typically requires lender approval and may involve assessing the remaining borrower's creditworthiness and income. It can be facilitated through a mortgage assumption (where one person \"assumes\" the responsibility of the mortgage) or release, where the remaining borrower takes over the loan obligations.\n\nYou may also need to file a quitclaim deed, which allows you to remove the name from the deed. The document recommends working closely with your lender and considering working with a lawyer to help you through this process.",
+    "sources": [
+      {
+        "doc_id": "doc_053",
+        "title": "How to add, change or remove a name on a mortgage"
+      }
+    ],
+    "notes": "Tests emotional register (frustrated), misspelling (morgage), life event scenario requiring mortgage modification guidance. Medium-length with personal context.",
+    "grounding_notes": "All facts verified against source document doc_053. Specific steps, requirements, and the divorce decree reference are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 3,
+    "query": "how do i actually know where my property ends and neighbors begins for legal purposes",
+    "query_type": "process_extraction",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To legally identify where your property ends and your neighbor's begins, you need to use official methods rather than relying on visual markers. Property lines are defined in legal documents, and there are several official resources you can use:\n\n1. **Property deed**: This document contains a legal description of your property's boundaries, including measurements and angles that define your land's perimeter. The descriptions might use certain landmarks too.\n\n2. **Plat map**: Your deed may refer to a plat map, which is a detailed subdivision map with individual property lines. If it's not in your property deed, you may find a plat map at your county assessor or recorder's office, where you can request one.\n\n3. **Professional surveys**: These provide official, accurate information about your property boundaries and are usually required to document changes.\n\n4. **Online government resources**: Government maps can help identify your property lines officially.\n\nWhile physical markers like fences, walls, sidewalks and curbs might visually indicate boundaries, these aren't exact and might not match legal property lines. Discussing lines with neighbors can provide insights, especially if they've recently conducted surveys, but this isn't legally definitive. For legal purposes, official resources like deeds, plat maps, and professional surveys are generally more helpful than your own measurements, physical markers, and neighbors' opinions.",
+    "sources": [
+      {
+        "doc_id": "doc_055",
+        "title": "How to find your property lines"
+      }
+    ],
+    "notes": "Tests understanding of property line determination process. Uses everyday phrasing (where property ends) rather than technical term (property boundary survey).",
+    "grounding_notes": "All facts verified against source document doc_055. All specific details (property deed, plat map, county assessor/recorder's office, professional surveys, government resources) are directly stated in the source. The distinction between visual markers and legal documentation is explicitly made in the document."
+  },
+  {
+    "id": 4,
+    "query": "can i get rid of pmi on a duplex or is it diff than regular house",
+    "query_type": "eligibility_check",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, PMI requirements and removal guidelines are different for multiunit properties (like duplexes) compared to single-family homes. According to Chase's PMI removal policy, multiunit properties may have different PMI requirements and guidelines for removing the insurance. The standard PMI removal eligibility criteria specifically apply to Chase-owned primary single residence and second homes that are single-family dwellings or units occupied by the owner. For a property to be eligible for PMI removal under the standard guidelines, your home must be a single-family dwelling or unit, and your property must be occupied by you, the owner. Since a duplex is a multiunit property, it would not meet these single-family dwelling requirements, meaning the removal process and eligibility would differ from a regular house. To understand the specific PMI removal options for your duplex, you would need to contact Chase at 1-800-848-9136 or send a written request to Chase, Attn: PMI Department, P.O. Box 24726, Columbus, OH 43224, and they will send you a letter with the requirements specific to your loan type and property.",
+    "sources": [
+      {
+        "doc_id": "doc_056",
+        "title": "How to request PMI removal with Chase"
+      }
+    ],
+    "notes": "Tests understanding of PMI removal for multiunit properties. Uses text-speak (diff, pls implied urgency). Requires nuanced understanding of property type variations.",
+    "grounding_notes": "All facts verified against source document. The answer directly addresses that multiunit properties (duplexes) have different PMI requirements than single-family homes, cites the specific eligibility criteria that requires single-family dwellings, and provides the contact information from the document."
+  },
+  {
+    "id": 5,
+    "query": "whats that active under contract thing mean when im looking at houses online??",
+    "query_type": "definition_plus_process",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "\"Active under contract\" is a status on home listings that means a seller has accepted an offer from a buyer, but the sale hasn't closed yet. Before this status, homes are typically labeled \"active\" on the Multiple Listing Service (MLS). Once the seller accepts an offer, the agent changes the status to active under contract.\n\nThe deal is most likely in its early stages, with both parties waiting for certain progress and contingencies to be met before moving further into the sale. Common reasons include: the seller waiting on the buyer to secure financing, the buyer waiting on a home inspection or appraisal, or the buyer having a contingency requiring their current home to sell first.\n\nYou can typically still make offers on active under contract homes, though your offer will be considered a backup. Sellers can't typically exit their contract for the sole purpose of money, but if the deal falls through, they may consider backup offers.\n\nActive under contract differs from \"pending\" status. Pending typically comes after active under contract, when all conditions have been met and the house is nearing closing. How long a home stays active under contract depends on the deal and number of potential contingencies.",
+    "sources": [
+      {
+        "doc_id": "doc_173",
+        "title": "What does “active under contract” mean in real estate?"
+      }
+    ],
+    "notes": "Tests explanation of real estate listing status. Casual tone with double question marks showing confusion. Uses everyday context (looking at houses online) rather than technical real estate terminology.",
+    "grounding_notes": "All facts verified against source document doc_173. All specific details (MLS, contingency types, status progression, backup offer rules) are directly stated in the source."
+  },
+  {
+    "id": 6,
+    "query": "hoa fees",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "HOA fees (homeowner's association fees) are payments made by homeowners living in properties governed by a homeowner's association. These fees are paid monthly, quarterly or annually, depending on the community's bylaws. They fund maintenance and management of common spaces and amenities within communities like condo complexes, townhouse developments or single-family home neighborhoods.\n\nHOA fees typically cover: landscaping maintenance of lawns, gardens and trees; snow plowing of streets and sidewalks; amenities upkeep including swimming pools, gym equipment and clubhouses; utilities for common areas like hallways or parking lots; insurance coverage for common areas; and reserve fund contributions for major repairs and unexpected costs.\n\nThe cost varies widely—HOA fees can be as little as $50, or more than $2,000 per month, depending on location, property type and amenities provided. Fees can increase over time due to inflation, rising maintenance costs or unforeseen repairs. Some situations require additional expenses called \"special assessments\" for costs not covered by the regular budget, like repairing a deteriorated roof or upgrading outdated facilities.\n\nFailing to pay HOA fees can lead to serious consequences, including late fees, restricted access to amenities, property liens or even foreclosure.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal signal. User wants to know what HOA fees are. Tests if system can match basic concept to the right document about HOA fees in housing communities.",
+    "grounding_notes": "All facts verified against source document doc_177. All specific dollar amounts ($50, $2,000), examples (deteriorated roof, outdated facilities), and consequences mentioned are directly from the source text."
+  },
+  {
+    "id": 7,
+    "query": "my house value went up can i use that somehow for renovations",
+    "query_type": "situational_advice",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, when your home's value increases through appreciation, you can potentially use that increased equity for renovations. The document explains that home appreciation is when a property's value rises over time, which builds equity in your home. Strategic home improvements like kitchen renovations, bathroom remodels, and energy-efficient features can boost your property's value. Renovating to open floor plans or finishing a basement can increase usable space or square footage and elevate a home's value. For example, if you purchased a home for $300,000 and after five years the market value is now $350,000, you've gained $50,000 in appreciation (a 16.67% increase). The document emphasizes that understanding home appreciation helps you make smart real estate decisions, maximize investment returns, and build long-term financial growth. Working with a home lending advisor can help you maximize your investment. Regular maintenance and upkeep are also key to preserving your home's value and preventing depreciation, with well-maintained properties being more attractive and competitive in the market.",
+    "sources": [
+      {
+        "doc_id": "doc_178",
+        "title": "What is home appreciation?"
+      }
+    ],
+    "notes": "Medium-length situational query using everyday language ('went up', 'use that somehow') instead of technical terms like 'home equity' or 'appreciation'. Tests if system can connect user's situation to content about growing home value.",
+    "grounding_notes": "All facts verified against source document doc_178. The answer addresses how home appreciation builds equity and discusses renovations as value-boosting improvements, using the specific $300,000 to $350,000 example and 16.67% calculation provided in the document."
+  },
+  {
+    "id": 8,
+    "query": "ugh want to add a separate living space for my parents whats that called and how much does it cost??",
+    "query_type": "definition_plus_cost_breakdown",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A separate living space for your parents is called a mother-in-law suite, also known as a granny flat, an in-law suite, or accessory dwelling unit (ADU). It's a living space attached to or located on the same property as a primary residence, often intended to provide convenient and private housing to family members as they age.\n\nThere are several types you can consider: an attached mother-in-law suite (part of the primary residence with its own entrance, bathroom, sleeping area, and kitchen or kitchenette), a detached suite (a separate structure like a standalone cottage or guest house), a garage conversion suite (transforming garage space into livable space), or a basement conversion suite (modifying a pre-existing basement area).\n\nRegarding cost, the document states that the cost of a mother-in-law suite varies depending on the type of unit, whether it's a new construction or conversion, as well as the quality of materials, the professionals hired, and local permit fees. However, no specific dollar amounts are provided. The document recommends consulting with a real estate professional to help demystify potential costs. For financing, you can explore options such as home equity loans, cash-out refinancing, construction loans, or manufacturer financing.",
+    "sources": [
+      {
+        "doc_id": "doc_183",
+        "title": "Mother-in-law suites, explained"
+      }
+    ],
+    "notes": "Emotional query (frustrated/anxious tone with 'ugh' and '??'). User describes situation without using term 'mother-in-law suite'. Tests vocabulary diversity and whether system can match user's plain description to technical concept.",
+    "grounding_notes": "All facts verified against source document doc_183. No specific cost figures were provided in the source, so the answer accurately reflects that costs vary based on multiple factors without inventing numbers."
+  },
+  {
+    "id": 9,
+    "query": "giving my house to my kids while im still alive what paperwork",
+    "query_type": "process_extraction",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "To transfer your house to your kids while you're still alive, several paperwork options are available. A **quitclaim deed** is one of the simplest methods, enabling transfer of ownership without providing guarantees about the title. It's highly advisable to speak with an attorney to ensure the deed is executed correctly and recorded properly. Alternatively, **warranty deeds** offer greater security by guaranteeing the transfer of the title, while **gift deeds** provide a way to transfer property without a sale, often with tax implications to consider.\n\nYou can also establish a **living trust** to hold the property for future generations. This requires designating a trustee who is responsible for managing the property. You can be the trustee during your lifetime, with a successor trustee appointed to take over after death. It's imperative to periodically update the living trust to reflect changes in ownership or beneficiaries, and work with an attorney to assure compliance with state laws and address tax implications.\n\nAnother option is creating a **life estate**, which allows you to grant family members the right to live in the property for their lifetime while retaining ownership rights to pass on to heirs after their passing. Consulting an attorney is critical for effective property transfer to help navigate tax implications and develop strategies to preserve value for your heirs.",
+    "sources": [
+      {
+        "doc_id": "doc_179",
+        "title": "How to transfer property & keep it in the family"
+      }
+    ],
+    "notes": "No question mark, casual phrasing. Tests if system can match 'giving my house to my kids' to property transfer concepts. Hard difficulty because requires understanding intergenerational transfer context.",
+    "grounding_notes": "All facts verified against source document doc_179. All methods, definitions, and recommendations are directly stated in the source material."
+  },
+  {
+    "id": 10,
+    "query": "green morgage loan is that a real thing or just marketing",
+    "query_type": "validation",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The provided document does not mention green mortgage loans at all. The document is a homeowner's guide focused exclusively on green heating and cooling systems, including air-source heat pumps, geothermal heat pumps, and solar heating and cooling systems. It covers topics such as how these systems work, their installation costs, energy efficiency benefits, and pros and cons of each option. The document does mention that geothermal heat pumps \"may be eligible for government financial incentives,\" but it does not discuss any mortgage products, loan programs, or financing mechanisms specifically designed for green home improvements. Therefore, based solely on this source document, there is no information available to confirm whether green mortgage loans are real products or just marketing.",
+    "sources": [
+      {
+        "doc_id": "doc_181",
+        "title": "Green heating and cooling: A homeowner's guide"
+      }
+    ],
+    "notes": "Skeptical tone, contains realistic misspelling ('morgage'). User is questioning legitimacy of green/energy-efficient home loans. Tests system's ability to validate and explain specialized loan products.",
+    "grounding_notes": "All facts verified against source. The document contains no information about green mortgage loans or any mortgage/loan products. The only financial mention is about government incentives for geothermal heat pumps. Answer accurately reflects the absence of relevant information in the source document."
+  },
+  {
+    "id": 11,
+    "query": "selling house as is",
+    "query_type": "concept_explanation",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Selling a house \"as is\" means the homeowner is offering a property in its current condition, without making any repairs or improvements before the sale. The \"as is\" clause is a legal definition that aims to protect sellers from future liability for known issues with property post-sale. It informs the buyer that the property will come in its existing condition and the seller will not be responsible for any repairs or modifications.\n\nA common misconception is that an \"as is\" clause always means the property is in poor condition. However, despite selling \"as is,\" sellers are likely still obligated to disclose any known problems that could potentially affect the home's value.\n\nThe process operates much like a traditional home sale but requires clearly mentioning \"as is\" in the property listing and disclosing any known material defects. While sellers generally won't complete repairs or improvements, buyers might still request inspections and use findings to negotiate the price, though it's up to the seller to decide if they're willing to adjust.\n\nTo make an \"as is\" property more attractive, sellers can focus on curb appeal through basic lawn care and window cleaning, deep clean and declutter the home, document and share known issues, and highlight the property's best features like great location or large backyard.",
+    "sources": [
+      {
+        "doc_id": "doc_185",
+        "title": "Selling your house \"as is\": What to know"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. Tests whether system can identify the as-is selling concept from just 3 words.",
+    "grounding_notes": "All facts verified against source document doc_185. Every statement is directly supported by the text, including the definition, legal protections, disclosure requirements, process steps, and preparation tips."
+  },
+  {
+    "id": 12,
+    "query": "whats the diff between deed of trust and regular morgage",
+    "query_type": "comparison",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A deed of trust and a mortgage are both legal agreements used to secure a loan in real estate transactions, but they have key differences. A mortgage involves two parties: the borrower (who holds the home's title during repayment) and the lender. The mortgage creates a lien on the property, giving the lender a legal claim if the borrower defaults. If foreclosure occurs, it typically happens judicially—filed in a court of law—which requires more time and resources.\n\nA deed of trust involves three parties: the trustor (borrower), the beneficiary (lender), and a trustee. The primary difference is that with a deed of trust, the title is held by a third-party trustee during the loan's repayment period, rather than by the borrower. Foreclosure of a deed of trust is often completed non-judicially, meaning the court is not involved.\n\nWhich document is used often depends on the state or region, largely due to differences in foreclosure laws and processes. Some states predominantly use deeds of trust, while others use mortgages. For month-to-month repayment, having a deed of trust versus a mortgage typically isn't a regular factor in your loan repayment.",
+    "sources": [
+      {
+        "doc_id": "doc_187",
+        "title": "Know the difference: Deed of trust vs. mortgage"
+      }
+    ],
+    "notes": "Tests comparison understanding with misspelling (morgage). User asking about property transaction documents using casual language.",
+    "grounding_notes": "All facts verified against source document doc_187. All specific details including the three parties (trustor, beneficiary, trustee), judicial vs. non-judicial foreclosure processes, and state-dependent usage are directly stated in the source."
+  },
+  {
+    "id": 13,
+    "query": "my arm is about to adjust and im freaking out what are my options here",
+    "query_type": "situational_advice",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "When your ARM is about to adjust, you have several options. Refinancing is a solution available to homeowners in this situation. You can refinance your ARM to a fixed-rate mortgage, which allows you to lock in more predictable payments and stabilize your interest rate for the remainder of the loan term. This provides financial consistency even as rates change.\n\nBefore refinancing, consider that it comes with closing costs and fees similar to the original loan process, covering expenses like credit reports, appraisals, and title services. Some ARMs may charge a prepayment penalty if you refinance within the first 3-5 years, which could be a fixed amount or a percentage of your loan balance. Calculate how long it will take to recover these costs through savings.\n\nTo refinance, you'll need to meet lender requirements for credit score, debt-to-income ratio, and home equity (potentially up to 20% equity depending on the loan product). The process involves choosing a lender, applying with financial documentation, getting an appraisal, and getting approved.\n\nRefinancing is particularly attractive when current rates are lower than what your ARM is set to adjust to, or if you've improved your credit score since getting your ARM loan. However, if you're planning to move in the next few years or can aggressively pay down your loan balance, refinancing might not be necessary.",
+    "sources": [
+      {
+        "doc_id": "doc_188",
+        "title": "What to know about refinancing an ARM loan"
+      }
+    ],
+    "notes": "Emotional, anxious query about adjustable-rate mortgage adjustment. Tests situational advice extraction when user describes problem in everyday terms (not using 'adjustable-rate mortgage' explicitly).",
+    "grounding_notes": "All facts verified against source document doc_188. All specific details (20% equity, 3-5 year prepayment penalty window, closing costs components, lender requirements) are directly stated in the source."
+  },
+  {
+    "id": 14,
+    "query": "how does pmi work and can i avoid paying it",
+    "query_type": "definition_plus_process",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Private mortgage insurance (PMI) is an additional fee mortgage lenders usually require if your down payment is less than 20% of the home's value. PMI protects the lender in case you default on the loan, and it increases your monthly mortgage payments.\n\nYou can avoid or remove PMI through several strategies:\n\n1. **Make a 20% down payment**: PMI is typically required only when your down payment is less than 20% of the home's purchase price on a conventional mortgage.\n\n2. **Wait for automatic termination**: Loan providers are required to automatically cancel PMI once your loan-to-value (LTV) ratio reaches 78% of the original home value or when the loan reaches the midpoint of its amortization period, whichever occurs first.\n\n3. **Request PMI cancellation**: You can request cancellation once your LTV ratio reaches 80% of the property's original value or lower by submitting a formal request with documentation such as proof of home value and payment history.\n\n4. **Pay down your mortgage earlier**: Making additional mortgage payments can accelerate the reduction of your mortgage balance.\n\n5. **Reappraise your home**: Request a professional appraisal to determine current market value.\n\n6. **Increase home value**: Invest in home improvement projects to increase your home's market value.\n\nNote: FHA loans require Mortgage Insurance Premium (MIP) instead of PMI, which remains for the life of the loan if the down payment is less than 10%.",
+    "sources": [
+      {
+        "doc_id": "doc_200",
+        "title": "How to help get rid of PMI (Private Mortgage Insurance)"
+      }
+    ],
+    "notes": "Two-part query asking both what PMI is and how to avoid it. Tests multi-part answer extraction from single document.",
+    "grounding_notes": "All facts verified against source document. All percentages, thresholds, and strategies are directly stated in doc_200."
+  },
+  {
+    "id": 15,
+    "query": "is it better to close at the begining or end of the month for saving money on intrest and stuff",
+    "query_type": "decision_support",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "For saving money on interest at closing, it's better to close at the **end of the month**. When you close later in the month, you owe less interest upfront because you have to pay all interest due from your closing date to the end of the month as part of closing costs. For example, if you close on January 28, you pay three days of interest for January. If you close on January 10, you'll pay for 21 days' worth of interest in January. You're still paying interest for all the days you own the house, but closing later means you won't have to pay as much interest at closing.\n\nHowever, if you close at the **beginning of the month**, you won't have a mortgage payment for almost two months, which could free up money for moving expenses and closing costs. Your first mortgage payment is typically due on the first day of the second month after closing.\n\nFor **refinancing**, the opposite is true: close as early as possible in the month to save money, since you'll pay less interest with your new, reduced rate.",
+    "sources": [
+      {
+        "doc_id": "doc_220",
+        "title": "When is the best time to close on a house?"
+      }
+    ],
+    "notes": "Decision support query with multiple misspellings (begining, intrest). Tests whether system can extract timing advice and financial implications from document about closing dates.",
+    "grounding_notes": "All facts verified against source document. Used exact examples from the document (January 28 vs January 10). Included the specific guidance about refinancing being different. All claims are directly supported by the text."
+  },
+  {
+    "id": 16,
+    "query": "neighbor tree",
+    "query_type": "ultra_short_ambiguous",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Tree law governs the rights homeowners have regarding trees on or around their property, including issues with neighbor trees. A boundary tree sits on the boundary line of two properties, with sides that encroach equally on both properties. In most cases, each neighbor is responsible for the upkeep of their side of the tree. Boundary trees can create legal disputes if they become costly to maintain or remove. If you plant a tree on a boundary line, you don't always have exclusive rights to it—if the trunk remains on the border, it's technically your neighbor's tree too, and you'll most likely need your neighbor's approval.\n\nOverhanging trees have trunks within one property but leaves or branches hanging over into the neighbor's yard. For example, a neighbor's boundary tree might shed leaves into your pool. While ownership is often determined by the trunk's location, the neighbor may have the right to trim branches over their lawn. It's best to begin by having a discussion with your neighbor. If planting near but not on a property line, planting a few feet away should help give your tree room to grow without encroaching on a neighbor's space.",
+    "sources": [
+      {
+        "doc_id": "doc_261",
+        "title": "Tree law: What homeowners need to know"
+      }
+    ],
+    "notes": "Ultra-short query testing retrieval with minimal context. User likely has a problem with a neighbor's tree but gives almost no signal. Tests whether system can identify tree law document from just two words.",
+    "grounding_notes": "All facts verified against source document doc_261. All examples (pool, leaves), specific details (boundary line, trunk location, few feet away), and guidance (neighbor approval, discussion) are directly from the source text."
+  },
+  {
+    "id": 17,
+    "query": "skipped my morgage payment last month what happens now",
+    "query_type": "situational_advice",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "After skipping your mortgage payment last month, several things will likely happen. Most mortgage contracts include a certain window to make payments before the payment is actually considered \"late,\" and there's typically a 30-day period before a payment is officially considered past due. Once you officially miss a mortgage payment, your lender will typically first send a notice that includes a charged late fee. They may then report the missed payment to the three major credit bureaus (Experian™, Equifax® and TransUnion®), which may, in turn, have a negative impact on your credit score. If the 30 days pass and you remain behind, the payment is late and your lender may be required to notify the credit bureaus, which can have a negative impact on your credit score. If you're in danger of missing a mortgage payment or have already missed one, consider contacting your lender — they may be able to help you work out a new payment plan. There may be opportunities to make up for missed payments by communicating with your lender and figuring out a game plan. In some cases, payments may be rectified by working with your lender before receiving a final notice.",
+    "sources": [
+      {
+        "doc_id": "doc_256",
+        "title": "What is foreclosure?"
+      }
+    ],
+    "notes": "Tests extraction of consequences and next steps after missing a payment. Natural misspelling of 'mortgage'. Anxious emotional register.",
+    "grounding_notes": "All facts verified against source document doc_256. Answer includes specific details about the 30-day period, the three credit bureaus by name, the sequence of events (late fee notice, credit bureau reporting), and the advice to contact the lender for a payment plan."
+  },
+  {
+    "id": 18,
+    "query": "is buying a 2nd home actually worth it or am i just gonna lose money",
+    "query_type": "balanced_analysis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Buying a second home involves both potential rewards and significant risks. On the upside, you can rent it out when you're not staying there using sites like Vrbo® and Airbnb, which can help cover your second mortgage payments. Ideally, both the home's value and your equity will grow over time, adding a tangible asset to your investment portfolio that can be passed down to your family. You'll also have your own vacation home without worrying about booking accommodations.\n\nHowever, there are substantial downsides. Whether it's a large down payment or an all-cash purchase, purchasing a second home requires a considerable amount of money, and it may take years to see a positive return on your investment. Taking out another mortgage will significantly increase your debt load, impacting your debt-to-income ratio and potentially limiting other investment opportunities. If you're unable to make payments, you could face foreclosure and lose one of your properties. Monthly expenses add up quickly, including potential HOA fees, extra insurance, property taxes, repairs and maintenance, and property management fees if you rent the home. You also need to account for seasonal events like hurricane damage in coastal areas. The document emphasizes this is a big decision with ample opportunity for reward but also significant upfront investment and risk.",
+    "sources": [
+      {
+        "doc_id": "doc_235",
+        "title": "Should you buy a second home? Here’s what to consider"
+      }
+    ],
+    "notes": "Tests ability to extract both upsides and risks/downsides from document. Skeptical tone. Requires synthesizing pros and cons from multiple sections.",
+    "grounding_notes": "All facts verified against source document. Answer includes specific examples mentioned in the text (Vrbo, Airbnb, hurricane damage in coastal areas) and accurately represents both the potential benefits and risks as presented in the document."
+  },
+  {
+    "id": 19,
+    "query": "whats the deal w HOA rules can they really tell me what to do with my own house??",
+    "query_type": "concept_explanation",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, HOAs can enforce rules on your property. When you purchase a home within a community that has an HOA, you must become a member, pay the required fees, and abide by the rules. HOAs outline their policies in a charter called the Declaration of Covenants, Conditions and Restrictions (CC&R). For standalone houses, rules typically apply only to property exteriors, while for condos, rules may also govern interiors. HOA rules may cover roofing or fencing materials, exterior paint colors, landscaping and gardening, rentals and sublets, and type or number of pets. The CC&Rs also list consequences for violating rules, which may include anything from a fee to legal action. Depending on the policies outlined in the CC&R, the HOA may be able to take homeowners to court to get them to comply. In some cases, HOAs can fine homeowners who fail to comply with their rules, and if homeowners refuse to pay fines or fall behind on monthly fees, the HOA may be able to foreclose on their homes, though most HOAs only pursue this as a last resort.",
+    "sources": [
+      {
+        "doc_id": "doc_258",
+        "title": "How homeowners associations work"
+      }
+    ],
+    "notes": "Tests explanation of HOA authority and rule-making. Uses text-speak abbreviation 'w'. Frustrated/confused emotional register with double question marks.",
+    "grounding_notes": "All facts verified against source document doc_258. All specific examples, rules, and consequences are directly stated in the source material."
+  },
+  {
+    "id": 20,
+    "query": "flood insurance do i NEED it and how do they decide if my area is high risk",
+    "query_type": "multi_factor_analysis",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Flood insurance is required by lenders if your property is located in a special flood hazard area (SFHA) as designated by FEMA. If you live in a high flood risk area, your insurer may also require you to have a flood insurance policy as part of your overall homeowners insurance. However, flood insurance is usually required when a home is in a high-risk federal or local flood zone, with each home assessed on a case-by-case basis based on current FEMA guidelines.\n\nInsurance companies determine if your area is high risk by assessing your home's historic and projected flood risk. This assessment is used to determine policies and premiums. Flood risk is defined as the statistical likelihood that your home is in an area susceptible to flooding and flood damage.\n\nEven if not required, some insurers may recommend flood insurance based on your home's projected risk, or you can opt-in to a flood insurance policy voluntarily. Note that flood insurance often raises your premium because it serves as increased coverage and has a higher deductible. If you already own a home and want to add flood insurance, you can speak to your insurer about adding it to your homeowner's insurance policy.",
+    "sources": [
+      {
+        "doc_id": "doc_278",
+        "title": "The basics guide to flood insurance"
+      }
+    ],
+    "notes": "Multi-part query testing both necessity/requirement and risk assessment process. ALL CAPS emphasis on 'NEED'. Requires extracting information about flood risk assessment and insurance requirements.",
+    "grounding_notes": "All facts verified against source document doc_278. Each statement is directly supported by the text, including the FEMA SFHA designation, the assessment criteria (historic and projected flood risk), the case-by-case evaluation based on FEMA guidelines, and the note about premiums and deductibles."
+  },
+  {
+    "id": 21,
+    "query": "sold mortgage",
+    "query_type": "ultra_short_ambiguous_concept",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "A sold mortgage refers to when your mortgage loan is transferred from one company to another. This is a normal part of how the mortgage system works. Lenders sell mortgages to free up capital, manage financial risk, and continue lending to other homebuyers. Rather than waiting 15 or 30 years for repayment, lenders earn immediate revenue by selling mortgages, which can be reinvested into other financial products or services.\n\nMortgages are often bundled with thousands of other loans and sold to investors in the secondary mortgage market. When your mortgage is sold, your loan terms stay the same—the new owner must honor the original terms, including your interest rate and monthly payment. The main difference is you'll send payments to a different company.\n\nYou'll receive a \"Goodbye Letter\" from your current servicer and a \"Welcome Letter\" from your new servicer, which are legally required. Federal law provides a 60-day grace period after transfer, during which you cannot be charged a late fee if you accidentally send payment to the old servicer. You must update automatic payments to the new servicer's information and verify the transfer details. If you have an escrow account, the funds should transfer to the new servicer.",
+    "sources": [
+      {
+        "doc_id": "doc_286",
+        "title": "Why do mortgages get sold?"
+      }
+    ],
+    "notes": "Ultra-short query testing whether system can identify the concept of mortgage servicing transfer from minimal user input. Tests retrieval with almost no context — user just types two words without explaining their situation.",
+    "grounding_notes": "All facts verified against source document doc_286. All specific details (15-year/30-year mortgages, 60-day grace period, letter names, secondary mortgage market, escrow transfer) are directly stated in the source."
+  },
+  {
+    "id": 22,
+    "query": "do property tax exemptions actually save you money and who qualifies for them",
+    "query_type": "definition_plus_eligibility",
+    "difficulty": "easy",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, property tax exemptions actually save you money by reducing your property's assessed value for tax purposes, which lowers or eliminates your property tax payment. For example, if your city has a mill rate of 1 and you own a home with an assessed value of $200,000, you will owe $2,000 in property tax. An exemption reduces this assessed value, directly lowering what you owe.\n\nEligible groups typically include:\n\n- **Seniors**: Many localities offer relief for those over a certain age (often over 65), sometimes with income criteria\n- **Veterans**: Some areas provide relief for all veterans, while others limit it based on service nature or disability\n- **Those with disabilities**: Individuals meeting certain criteria, typically including proof of disability\n- **Religious groups**: Buildings used regularly or exclusively for religious gatherings (churches, synagogues, mosques)\n- **Charitable organizations**: Property used for charitable purposes, including nonprofit headquarters or community housing\n- **Schools**: Public schools generally don't pay property tax; private schools may be exempt if they meet criteria like nonprofit status\n- **New builds**: Some areas offer temporary exemptions for newly constructed homes\n\nThe application process varies by locality, with applications often due before the fiscal year starts. You may need documentation confirming age, disability, or veteran status. Check eligibility and application steps with your local tax assessor.",
+    "sources": [
+      {
+        "doc_id": "doc_280",
+        "title": "Property tax exemptions, explained"
+      }
+    ],
+    "notes": "Tests straightforward extraction of both the benefit (cost reduction) and eligibility criteria for property tax exemptions. Uses conversational phrasing 'actually save you money' rather than technical language.",
+    "grounding_notes": "All facts verified against source document. Used the exact $200,000 home example with mill rate of 1 equaling $2,000 in property tax as provided. All eligible groups and their criteria are directly quoted or closely paraphrased from the source. Application process details match the document's description."
+  },
+  {
+    "id": 23,
+    "query": "ugh just closed on my house what am i supposed to do now besides move in?? feel like theres stuff im forgetting",
+    "query_type": "situational_advice_post_milestone",
+    "difficulty": "medium",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Congratulations on closing! Besides moving in, you need to prepare for your first mortgage payment. Your first payment will be due the first full month after closing - look out 30 days from your closing date, then jump to the 1st day of the next month. So if you closed on June 23, your first payment would be due on August 1. Your first payment must be made within 60 days of closing.\n\nBefore your first payment, set up your payment system with your lender or mortgage servicer. Provide any requested paperwork, set up online accounts, and link your checking or savings account. Common payment methods include auto pay, online payment portal, mailing a check, or calling by phone - check your lender's preferred method.\n\nImportant: You usually can't put your mortgage payment on a credit card, so have your first month's payment set aside in savings or checking before closing. Your payment will include principal, interest, property taxes and insurance (PITI). HOA fees are usually handled separately.\n\nBudget for unexpected expenses like additional moving costs, home repairs and improvements, and furniture. If you're concerned about making payments on time, contact your lender immediately - they may adjust your payment schedule or you may qualify for mortgage assistance programs.",
+    "sources": [
+      {
+        "doc_id": "doc_284",
+        "title": "When is your first mortgage payment due?"
+      }
+    ],
+    "notes": "Tests extraction of post-closing responsibilities and next steps. Query uses frustrated/overwhelmed emotional register with misspelling ('theres'), casual language, and situational framing rather than asking about 'post-closing tasks' directly. Tests whether system can match lived experience to process documentation.",
+    "grounding_notes": "All facts verified against source document. Used the exact June 23/August 1 example from the text. Included specific details about 30-day calculation, 60-day payment requirement, PITI components, HOA fees being separate, and credit card restriction. All advice comes directly from the document's recommendations."
+  }
+]

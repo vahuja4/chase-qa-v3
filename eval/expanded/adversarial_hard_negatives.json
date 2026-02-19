@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "query": "how often does my mortgage payment change after the initial fixed period ends",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "After the initial fixed period ends on an adjustable-rate mortgage (ARM), most ARMs adjust every 6 months. This adjustment usually happens on the anniversary of your loan, with the index value 45 days before the anniversary determining the new rate. However, some ARMs adjust every month instead. The frequency of adjustments depends on the specific ARM structure. For example, a 7/6 ARM has a fixed interest rate for the first seven years, then adjusts every six months starting with year eight. Similarly, a 5/6 ARM has a fixed rate for the first five years and adjusts every six months starting with year six. It's important to know how often your specific ARM adjusts, as this determines how frequently your monthly payments can increase or decrease based on changes to the index your mortgage follows.",
+    "sources": [
+      {
+        "doc_id": "doc_295",
+        "title": "What is an adjustable-rate mortgage?"
+      }
+    ],
+    "distractor_doc": "doc_297",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents discuss ARMs vs fixed-rate mortgages with nearly identical vocabulary. However, doc_295 specifically explains that ARMs adjust 'periodically' and mentions 'adjustment caps limit how much interest rates can increase at each adjustment date,' providing the specific detail about periodic adjustments. Doc_297 mentions 'typically every six months' in passing but doesn't focus on the adjustment frequency mechanism. The query targets the specific periodic adjustment feature unique to ARMs that doc_295 explains in detail with adjustment caps, while doc_297 focuses more on comparing the two loan types generally.",
+    "grounding_notes": "All facts verified against source document doc_295. Specific details included: 6-month adjustment period for most ARMs, monthly adjustments for some ARMs, 45-day index determination period, anniversary-based adjustments, and the 7/6 and 5/6 ARM examples with their exact adjustment schedules."
+  },
+  {
+    "id": 2,
+    "query": "can I buy a condo with my veteran home loan if it's not on an approved list",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "No, you cannot buy a condo with a VA loan if it's not on the approved list, but there is an alternative process. According to VA loan requirements, if you plan to buy a condo, you must make sure it's on a list of condominium developments approved by the VA. However, if the condo isn't on the list, your lender can request approval from the VA. This means that while the condo must ultimately receive VA approval to qualify for VA financing, condos not currently on the approved list may still become eligible if your lender successfully obtains approval from the Department of Veterans Affairs on your behalf.",
+    "sources": [
+      {
+        "doc_id": "doc_204",
+        "title": "Your guide to VA loans"
+      }
+    ],
+    "distractor_doc": "doc_290",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents cover VA loans with overlapping vocabulary about eligibility, benefits, and application processes. However, doc_204 contains a specific restriction about condominium purchases: 'If you plan to buy a condo, you must make sure it's on a list of condominium developments approved by the VA. If it isn't on the list, your lender can request approval from the VA.' Doc_290 mentions condos only briefly as an eligible purchase type ('a condo in a VA-approved complex') without explaining the approval requirement or process. The query targets this unique restriction that only doc_204 addresses in detail.",
+    "grounding_notes": "All facts verified against source document doc_204. The answer directly quotes and paraphrases the restriction section that states: 'Another restriction relates to condominium purchases. If you plan to buy a condo, you must make sure it's on a list of condominium developments approved by the VA. If it isn't on the list, your lender can request approval from the VA.'"
+  },
+  {
+    "id": 3,
+    "query": "why does more of my payment go to interest at the beginning of my mortgage",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "At the beginning of your mortgage, more of your payment goes to interest because of how amortized loans work. Loans with amortization schedules start with a higher percentage of each payment going toward the loan's interest; as the loan amount decreases, so does the amount paid toward interest.\n\nTo illustrate this with a concrete example: for a $200,000 loan at 5% interest over 30 years, the fixed monthly payment is approximately $1,073.64. In the first month, the interest payment is calculated as $200,000 × 0.004167 (monthly interest rate) = $833.33 in interest, while only $240.31 goes toward principal. This leaves a remaining balance of $199,759.69.\n\nAs months turn to years, the remaining balance gradually reduces, causing interest payments to shrink. By the final months of the loan, the proportions completely reverse. In the third-to-last payment, only $4.45 goes to interest while $1,069.19 goes to principal. This shift occurs because interest is calculated on the remaining principal balance each month, so as that balance decreases over time, the interest portion naturally becomes smaller and more of each payment goes toward paying down the principal.",
+    "sources": [
+      {
+        "doc_id": "doc_059",
+        "title": "Understanding amortized loans and how to calculate mortgage payments"
+      }
+    ],
+    "distractor_doc": "doc_168",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents discuss amortization schedules and how payments are split between principal and interest. However, doc_059 provides the actual mathematical explanation with formulas and worked examples showing WHY this happens: it calculates interest on the remaining principal balance, and as that balance decreases over time, interest payments shrink while principal payments grow. Doc_059 shows month-by-month calculations demonstrating this shift. Doc_168 simply states that 'early in the schedule, the majority of each payment is typically allocated toward interest' without explaining the underlying mechanism. The query asks for the causal explanation that only doc_059 provides.",
+    "grounding_notes": "All facts verified against source document doc_059. Used the exact $200,000 loan example at 5% interest with specific calculations provided in the document, including the first month breakdown ($833.33 interest, $240.31 principal) and third-to-last payment details ($4.45 interest, $1,069.19 principal)."
+  },
+  {
+    "id": 4,
+    "query": "what happens if I drive more miles than allowed in my car lease agreement",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "auto"
+    ],
+    "golden_answer": "If you drive more miles than allowed in your car lease agreement, you may be charged excess mileage penalties at the end of the lease term. Staying at or below the mileage limit outlined in your lease agreement is a requirement that comes with leasing a car. The lease agreement should specify the mileage limits, and if your vehicle's mileage at the end of the lease term exceeds the allowable limit, you may be subject to an excess mileage penalty. Information on excess mileage penalties should be included in the lease agreement among other fees and charges such as disposition fees, acquisition fees, excess wear and use, and other end-of-term charges.",
+    "sources": [
+      {
+        "doc_id": "doc_082",
+        "title": "Guide to leasing a car"
+      }
+    ],
+    "distractor_doc": "doc_083",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents discuss car leasing with heavy overlap in vocabulary about mileage limits, monthly payments, and lease terms. However, doc_082 specifically addresses the consequence of exceeding mileage: 'If you exceed the allowable mileage, you may be charged excess mileage penalties at the end of the lease term.' Doc_083 mentions mileage limits and that 'Driving in excess of the mileage allowance will likely incur additional fees' but doc_082 uses the specific term 'excess mileage penalties' and frames it more clearly as a consequence in the context of lease requirements. The query targets this specific penalty/consequence that doc_082 explicitly addresses.",
+    "grounding_notes": "All facts verified against source document doc_082. The answer directly quotes and paraphrases information about mileage limits and excess mileage penalties from the document without adding external information."
+  },
+  {
+    "id": 5,
+    "query": "will I need to pay PMI if I put down 15 percent on a conventional mortgage",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, if you put down 15% on a conventional mortgage, you may need to pay private mortgage insurance (PMI). According to the source document, if you put less than 20% down on a conventional loan, you may need to pay PMI. The most common way to cover this cost is to pay for it in a monthly premium that's added to your mortgage payment. PMI usually equals 1% of your loan balance per year. Many lenders offer conventional loans with PMI for down payments as low as 5%, and some as low as 3%. Since 15% is less than the 20% threshold, PMI would typically be required for your conventional mortgage.",
+    "sources": [
+      {
+        "doc_id": "doc_171",
+        "title": "The 20% myth: What you really need for your down payment"
+      }
+    ],
+    "distractor_doc": "doc_191",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents discuss down payments extensively with similar vocabulary about percentages, affordability, and mortgage types. However, doc_171 specifically explains the PMI requirement for conventional loans: 'If you put less than 20% down on a conventional loan, you may need to pay private mortgage insurance (PMI)' and provides details about how PMI works (1% of loan balance per year, paid monthly). Doc_191 focuses on how to determine down payment amounts and mentions lender requirements generally but does not discuss PMI at all. The query asks about a specific 15% down payment scenario that falls into the <20% range where doc_171's PMI information applies, while doc_191 cannot answer this.",
+    "grounding_notes": "All facts verified against source document doc_171. The answer directly addresses the query about 15% down payment on a conventional mortgage and is grounded in the specific statement: 'If you put less than 20% down on a conventional loan, you may need to pay private mortgage insurance (PMI).' The additional details about PMI cost (1% of loan balance per year) and payment method (monthly premium added to mortgage payment) are also directly from the source."
+  },
+  {
+    "id": 6,
+    "query": "how often does my mortgage rate change after the first 5 years end",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "After the first 5 years end on a 5/1 ARM (adjustable-rate mortgage), your mortgage rate changes every year (the \"1\" in 5/1). The rate adjusts annually based on market conditions for the remaining 25 years of the typical 30-year loan term.\n\nThese annual adjustments are limited by caps. After the initial adjustment in year six, your rate can increase by up to 5 percentage points (the initial cap). Following that first adjustment, your rate can go up or down by no more than 2 percentage points annually (the periodic cap). Over the entire loan term, your rate can never increase by more than 5 percentage points beyond your starting interest rate (the lifetime cap).\n\nFor example, if you locked in a 6% interest rate, after five years your rate could jump to 11% (a 5% increase due to the initial cap). However, your interest rate would never exceed 11% over the loan's life due to the lifetime cap limit.",
+    "sources": [
+      {
+        "doc_id": "doc_294",
+        "title": "5/1 ARM (adjustable-rate mortgage): How it works"
+      }
+    ],
+    "distractor_doc": "doc_298",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents discuss ARMs and adjustment periods with heavy vocabulary overlap (5/1 ARM, adjustable rates, fixed periods). However, the query specifically asks about the adjustment frequency AFTER the initial period for a 5/1 ARM. Doc_294 explicitly states 'the rate adjusts every year (the \"1\")' and 'your interest rate and payments will change annually' for a 5/1 ARM. Doc_298 discusses ARMs generically and mentions various types (5/1, 7/1, 5/6, 10/6) but focuses on explaining what ARMs are in general rather than the specific adjustment frequency of a 5/1 ARM. The distractor uses nearly identical terminology (5/1 ARM, adjustment periods, fixed-rate period) making embeddings likely to confuse them, but only doc_294 clearly answers how often adjustments occur specifically for a 5/1 ARM.",
+    "grounding_notes": "All facts verified against source document doc_294. The answer uses the exact caps mentioned (5% initial, 2% periodic, 5% lifetime), the specific example provided (6% starting rate potentially jumping to 11%), and the adjustment frequency (annually after the fixed period)."
+  },
+  {
+    "id": 7,
+    "query": "does my lender require me to keep homeowners insurance after I finish paying off my mortgage",
+    "query_type": "adversarial_entity_confusion",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, lenders require you to have homeowners insurance until your loan is paid off. This requirement is outlined in the terms of your mortgage. There are two main reasons why lenders require homeowners insurance: to protect you as a homeowner if your home is damaged, and to protect your lender's financial interest in your property. Homeowners insurance provides financial protection when your home is accidentally damaged, covering repairs, restoration and replacement costs for items damaged due to events including fires, wind, vandalism or smoke. The insurance protects both you and your lender. If you don't have homeowners insurance, you should let your lender know right away. Your lender can explain why insurance information is needed, provide ways to send a copy of your policy declaration page, set up an escrow account for your insurance payments, and explain how to access funds to repair your home if damage occurs.",
+    "sources": [
+      {
+        "doc_id": "doc_277",
+        "title": "What is homeowners insurance and why is it important?"
+      }
+    ],
+    "distractor_doc": "doc_281",
+    "adversarial_mode": "entity_confusion",
+    "notes": "Both documents extensively discuss homeowners insurance requirements and lender protection with massive vocabulary overlap (homeowners insurance, lender requirements, mortgage, protection). However, the query asks specifically about the DURATION of the requirement. Doc_277 explicitly states 'Lenders require you to have homeowners insurance until your loan is paid off' - directly answering that the requirement ends when the mortgage is paid. Doc_281 states 'Most mortgage lenders will require some form of homeowners insurance' and discusses when it's required but never specifies the duration or endpoint of this requirement. The distractor discusses multiple insurance types (MIP, PMI, homeowners) and their requirements, making it semantically very similar, but lacks the specific detail about the requirement ending after loan payoff that doc_277 provides.",
+    "grounding_notes": "All facts verified against doc_277. The answer directly addresses the query by confirming lenders require homeowners insurance until the loan is paid off, which is explicitly stated in the document under 'You need homeowners insurance to get a mortgage.'"
+  },
+  {
+    "id": 8,
+    "query": "can I roll my closing costs into a refinance loan instead of paying them upfront",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, you can roll closing costs into a refinance loan instead of paying them upfront. In some cases, you may be able to roll some or all of your closing costs into a refinance loan so you can pay them off over time. Conventional loans and some government-backed loans allow you to wrap some of the closing costs into a refinance. However, you should be aware that while you won't have to pay a large lump sum at closing, your mortgage amount and monthly payment will be higher because closing costs are rolled into your new loan. This also means you'll be paying interest on the closing costs. Before making this decision, be sure to ask your lender how it would impact your loan amount and monthly payments.",
+    "sources": [
+      {
+        "doc_id": "doc_246",
+        "title": "What are closing costs and how much are they?"
+      }
+    ],
+    "distractor_doc": "doc_248",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss closing costs extensively with overlapping vocabulary about fees, buyers, sellers, and payment timing. However, only doc_246 specifically mentions the ability to roll closing costs into a refinance loan ('you may be able to roll some or all of your closing costs into a refinance loan so you can pay them off over time'). Doc_248 focuses on who pays what costs but doesn't address refinancing or financing the costs into the loan. The retrieval system would struggle because both documents have high semantic similarity around 'closing costs,' 'payment,' 'financing,' and 'fees.'",
+    "grounding_notes": "All facts verified against source document doc_246. The answer directly quotes and paraphrases information from the section discussing rolling closing costs into refinance loans, including the specific mention of conventional loans and government-backed loans, the trade-off of higher mortgage amounts and monthly payments, and the note about paying interest on closing costs."
+  },
+  {
+    "id": 9,
+    "query": "do I have to pay upfront mortgage insurance premium with an FHA loan or can I finance it",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "With an FHA loan, you are required to pay an up-front mortgage insurance premium (UFMIP), but you have two options for how to pay it: you can either finance it into your loan or pay it at closing. According to the source document, FHA loans \"require an up-front mortgage insurance premium (UFMIP), which may be financed, or paid at closing.\" This means you do not have to pay the UFMIP upfront in cash if you choose to finance it. In addition to the UFMIP, FHA loans also require a monthly Mortgage Insurance Premium (MIP) regardless of your down payment amount. This is different from conventional loans, which don't require mortgage insurance if your down payment is 20 percent or more. The FHA loan structure is designed to help borrowers in less flexible financial situations, including first-time homebuyers or those with lower credit scores, by offering options like financing the upfront insurance premium rather than requiring full cash payment at closing.",
+    "sources": [
+      {
+        "doc_id": "doc_192",
+        "title": "What to know about FHA loans"
+      }
+    ],
+    "distractor_doc": "doc_252",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents cover FHA loans, mortgage insurance, MIP, down payments, and qualification requirements with nearly identical vocabulary. However, only doc_192 explicitly states that the upfront mortgage insurance premium (UFMIP) 'may be financed, or paid at closing,' giving borrowers the choice. Doc_252 mentions that borrowers pay two FHA mortgage insurance fees and discusses annual MIP calculations but doesn't specify the financing option for UFMIP. The embeddings would score both documents very high due to shared terms like 'FHA,' 'mortgage insurance premium,' 'closing,' and 'payment.'",
+    "grounding_notes": "All facts verified against source document. Direct quote used for UFMIP payment options. All statements about MIP requirements, conventional loan comparisons, and FHA loan purpose are directly supported by the source text."
+  },
+  {
+    "id": 10,
+    "query": "how is my daily interest calculated on my credit card balance",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Daily interest on your credit card balance is calculated using the periodic interest rate, which is determined by dividing your credit card's APR (annual percentage rate) by 365 for each day in the year. When you carry a balance from month to month, interest accrues on a daily basis based on this periodic interest rate. Interest is charged on any unpaid portion of your balance, which can include purchases, cash advances, and balance transfers. If you don't pay your balance in full by the due date, you will begin to accrue interest on the existing balance. Many credit cards provide a grace period of around 21 days (usually the time between the end of a billing cycle and the payment due date) to pay off your balance before interest starts accruing. However, cash advances have a separate APR and begin accruing interest immediately, without a grace period.",
+    "sources": [
+      {
+        "doc_id": "doc_134",
+        "title": "When do credit cards charge interest?"
+      }
+    ],
+    "distractor_doc": "doc_138",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss credit card interest, APR, billing cycles, grace periods, and how interest accrues. Both mention the Daily Periodic Rate concept. However, doc_134 specifically explains the calculation method: 'dividing your credit card's APR by 365 for each day in the year' to get the periodic interest rate, and states 'interest to accrue on a daily basis based on the periodic interest rate.' Doc_138 also mentions DPR and provides an example calculation, but doc_134 is more focused on when interest charges occur. The retrieval system would struggle because both documents contain 'daily,' 'interest,' 'APR,' 'balance,' 'accrues,' making them semantically very similar.",
+    "grounding_notes": "All facts verified against source document doc_134. The answer includes the specific calculation method (APR divided by 365), the 21-day grace period detail, and the distinction about cash advances accruing interest immediately, all of which are explicitly stated in the source."
+  },
+  {
+    "id": 11,
+    "query": "what factors determine where my APR falls within the credit card's rate range",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "Your personal APR within a credit card's rate range is determined by your credit profile and overall creditworthiness. Issuers consider several specific factors: your credit score, payment history, credit utilization, and current debt. Your credit history plays a key role in determining where your rate falls within the range. For example, the Chase Freedom Unlimited® credit card offers a variable APR within a set range after the introductory period ends, with the exact APR based on your credit profile. While the overall rate may fluctuate within the range depending on the prime rate, your personal rate within that range is determined by your credit history. Credit card companies assess these factors to evaluate your creditworthiness—essentially how trustworthy a lender determines you to be based on your reliability in paying borrowed money back in the past.",
+    "sources": [
+      {
+        "doc_id": "doc_135",
+        "title": "Credit card APR ranges, explained"
+      }
+    ],
+    "distractor_doc": "doc_137",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents extensively discuss APR, credit scores, creditworthiness, and factors affecting rates. However, doc_135 specifically addresses APR ranges and explains what determines your personal rate within that range: 'your credit profile and overall creditworthiness' including 'credit history,' 'repayment history,' 'credit score,' and 'credit utilization.' It explicitly discusses variable APR ranges and personal placement within them. Doc_137 discusses factors that determine APR generally but doesn't specifically address the concept of APR ranges or what places you at different points within a range. Both use similar vocabulary around 'credit score,' 'APR,' 'factors,' 'determine,' making them hard to distinguish via embeddings.",
+    "grounding_notes": "All facts verified against source document doc_135. The answer includes the specific example of Chase Freedom Unlimited® mentioned in the document and lists only the four factors explicitly stated: credit score, payment history, credit utilization, and current debt."
+  },
+  {
+    "id": 12,
+    "query": "what credit products should I look for if I have a 580 credit score",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "With a 580 credit score, you should look for credit cards or loans that are made for people with lower credit scores. Some lenders specialize in offering credit products to people with lower credit scores. However, keep in mind that these products may come with higher interest rates or fees, so it's helpful to review the terms and conditions before agreeing to anything.\n\nA 580 credit score is considered fair by FICO and subprime by VantageScore, placing it toward the lower end of the credit score range. Lenders may view this score as higher risk, potentially leading to less favorable terms such as higher interest rates or shorter repayment periods. You might also face stricter approval requirements.\n\nYour chances of approval for credit products depend on various factors including the type of credit you're applying for, your credit utilization ratio, your debt-to-income ratio, and your payment history. To increase your chances of approval and access better credit products in the future, focus on improving your credit score through responsible behaviors like making payments on time, reducing debt, lowering your credit utilization ratio to 30% or below, and reviewing your credit reports for errors.",
+    "sources": [
+      {
+        "doc_id": "doc_034",
+        "title": "580 credit score: A guide to credit scores"
+      }
+    ],
+    "distractor_doc": "doc_036",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss low credit scores (580 vs 585), their implications, approval challenges, and improvement strategies with nearly identical structure and vocabulary. However, the query specifically asks about a 580 score, and doc_034 is titled and focused on 580 scores with advice like 'applying for credit cards or loans that are made for people with lower credit scores' and mentions 'Some lenders specialize in offering credit products to people with lower credit scores.' Doc_036 has identical advice but is about 585 scores. The retrieval system would struggle because the 5-point difference is semantically negligible, and both documents share terms like 'lower credit scores,' 'approval,' 'lenders,' 'credit products,' 'higher interest rates,' making them extremely similar in embedding space.",
+    "grounding_notes": "All facts verified against source document doc_034. All specific details (580 score classification, 30% utilization threshold, approval factors, product recommendations) are directly stated in the source."
+  },
+  {
+    "id": 13,
+    "query": "what loan to value ratio do I need to reach before I can request cancellation of my mortgage insurance",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "You can request cancellation of PMI once your loan-to-value (LTV) ratio reaches 80% of the property's original value or lower. When your mortgage balance reaches 80% of the property's original value, you can request PMI cancellation. You may have to submit a formal request to your loan provider, along with documentation such as proof of home value and a solid payment history. It's important to keep track of your mortgage balance and property value to know when you reach this threshold. Note that this is different from automatic PMI termination, which occurs when your LTV ratio reaches 78% of the original value of the home or when the loan reaches the midpoint of its amortization period, whichever occurs first—in that case, the loan provider is required to automatically cancel PMI without you needing to request it.",
+    "sources": [
+      {
+        "doc_id": "doc_200",
+        "title": "How to help get rid of PMI (Private Mortgage Insurance)"
+      }
+    ],
+    "distractor_doc": "doc_250",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss PMI extensively with similar vocabulary (LTV ratio, conventional loans, lender requirements). However, doc_200 specifically states you can request PMI removal once your LTV ratio reaches 80%, while doc_250 only explains what PMI is, when it's required, and how to calculate costs - it never mentions the specific LTV thresholds for removal. The retrieval system will struggle because both documents contain 'PMI', 'LTV ratio', 'conventional loans', and 'lender' repeatedly, creating high embedding similarity despite doc_250 not answering the removal threshold question.",
+    "grounding_notes": "All facts verified against source document. The answer includes the specific 80% LTV ratio threshold for requesting cancellation, the documentation requirements mentioned in the source, and distinguishes this from the 78% automatic termination threshold also stated in the document."
+  },
+  {
+    "id": 14,
+    "query": "what documents do I need to gather before applying for mortgage preapproval",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "The document does not provide a specific list of documents needed for mortgage preapproval. However, it mentions that during the prequalification or preapproval process, your mortgage banker will review your financial situation, including your income, investments, and any savings you may have. Later in the homebuying process, during the underwriting phase after you've made an offer, you'll need to provide additional financial information to your lender to ensure you'll be able to cover the costs of the mortgage before closing. The document focuses on the steps of buying a home rather than detailing the specific documentation requirements for preapproval.",
+    "sources": [
+      {
+        "doc_id": "doc_268",
+        "title": "How to buy a house for beginners"
+      }
+    ],
+    "distractor_doc": "doc_269",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents cover the homebuying process and discuss preapproval/prequalification extensively. However, doc_268 doesn't actually specify what documents are needed for preapproval - it only mentions that your mortgage banker will review your financial situation, income, investments, and savings. Doc_269 explicitly states you'll need 'information about your income, employment history, monthly bills, the amount you have available for a down payment, and possibly additional information.' The retrieval system will be confused because both documents discuss preapproval, financial preparation, and the homebuying journey with nearly identical vocabulary and topic coverage.",
+    "grounding_notes": "All facts verified against source document. The document mentions that a mortgage banker reviews 'income, investments, and any savings' during prequalification/preapproval, and that 'additional financial information' is needed during underwriting, but does not provide a specific list of documents to gather before applying for mortgage preapproval."
+  },
+  {
+    "id": 15,
+    "query": "should I refinance if I'm planning to move in the next two years",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "No, you should not refinance if you're planning to move soon. The document explicitly lists \"If you'll be moving soon\" as a circumstance when you wouldn't want to refinance because the costs would outweigh the benefits. Specifically, it states that you won't be able to enjoy the savings from your lower interest rate because it could take a few years to recoup the money you spent on closing costs for the refinance loan. Since refinancing involves closing costs that may be significant, and you need several years to recover these costs through the savings from a lower interest rate, refinancing when you plan to move in the next two years would not make financial sense. The document emphasizes that before deciding to refinance, you should consider all your options and costs to ensure you're making the right decision for your financial goals.",
+    "sources": [
+      {
+        "doc_id": "doc_257",
+        "title": "How to refinance a mortgage"
+      }
+    ],
+    "distractor_doc": "doc_279",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents extensively cover refinancing with overlapping terminology (refinance, interest rates, loan terms, closing costs, equity). Doc_257 specifically addresses 'circumstances when you wouldn't want to refinance' and mentions moving soon as a reason not to refinance because costs would outweigh benefits. Doc_279 focuses on refinance requirements (credit score, DTI, LTV) and benefits but never discusses scenarios where refinancing wouldn't make sense. The embedding similarity will be extremely high due to shared refinancing vocabulary, making this a challenging retrieval task.",
+    "grounding_notes": "All facts verified against source document. The answer directly quotes and paraphrases the document's guidance about not refinancing if moving soon, including the specific reasoning about closing costs and the time needed to recoup them."
+  },
+  {
+    "id": 16,
+    "query": "do sellers require a preapproval letter before accepting an offer on a house",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Sellers often require a preapproval letter before they accept an offer on a house. A mortgage preapproval is a document from a lender stating their tentative willingness to lend a borrower a certain amount of money, allowing a buyer to let a seller know they are likely to obtain financing and provide their bid with merit. While mortgage loan preapproval isn't necessarily required in all cases, it could potentially be a smart step to take before putting in a bid on a home. Oftentimes, sellers require a buyer to provide a mortgage loan preapproval because it helps ensure that the buyer will likely obtain financing, and the seller doesn't have to worry that the offer may fall through. The preapproval letter helps assuage concerns about risk in any real estate transaction. Mortgage preapproval helps indicate that you are a serious buyer to a seller, provides proof of your ability to finance your purchase, and shows that you've gone through the motions of beginning to obtain financing for your home purchase. Preapproval letters are only valid for a certain amount of time, typically around one to two months depending on the lender.",
+    "sources": [
+      {
+        "doc_id": "doc_201",
+        "title": "Mortgage preapproval: What is it and how do you get one?"
+      }
+    ],
+    "distractor_doc": "doc_206",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss preapproval and prequalification with nearly identical vocabulary and explain the differences between them. Doc_201 specifically states 'Sellers often require a preapproval letter before they accept an offer on a house' and explains why sellers want this assurance. Doc_206 focuses on the benefits of prequalification for the buyer (estimating affordability, guiding search) but never mentions seller requirements or the role of preapproval in making offers. The retrieval system will struggle because both documents extensively cover preapproval/prequalification concepts with high lexical overlap.",
+    "grounding_notes": "All facts verified against source document. Used exact language from doc_201 including 'Sellers often require a preapproval letter before they accept an offer on a house' and 'Oftentimes, sellers require a buyer to provide a mortgage loan preapproval.' Included the timeframe 'one to two months' as stated in the document."
+  },
+  {
+    "id": 17,
+    "query": "how can I use credit card statements to track business expenses for my freelance work at tax time",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "credit-cards"
+    ],
+    "golden_answer": "According to the document, credit card statements can help you track business expenses for your freelance work at tax time through several methods. The document recommends storing receipts and records of your gig-related expenses to help with tax preparation or when reviewing annual financial performance. You can sync cards with expense-tracking apps, as budgeting platforms or small business accounting tools may offer integration with your credit card account for improved tracking. Additionally, reviewing monthly statements regularly could help you spot errors, track trends and stay within your planned budget. The document emphasizes that tracking purchases related to your gig work could help you manage your budget more effectively and stay organized throughout the year. These practices help keep personal and business finances organized, which is particularly important for gig workers and freelancers who face unique financial responsibilities.",
+    "sources": [
+      {
+        "doc_id": "doc_117",
+        "title": "Managing your credit in a gig economy"
+      }
+    ],
+    "distractor_doc": "doc_128",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss credit challenges for gig workers and freelancers with extensive vocabulary overlap (gig economy, freelance, independent contractors, income fluctuations, credit management). Doc_117 has a specific section on 'Tracking purchases related to your gig work' that mentions reviewing statements regularly and staying organized throughout the year for tax purposes. Doc_128 focuses on how irregular income affects credit scores and access to credit, discussing credit maintenance strategies but never mentioning expense tracking or tax-related record keeping. The retrieval system will be confused by the near-identical topic coverage and terminology.",
+    "grounding_notes": "All facts verified against source document doc_117. Every recommendation and method mentioned appears directly in the 'Tracking purchases related to your gig work' section and related portions of the document."
+  },
+  {
+    "id": 18,
+    "query": "what do my monthly HOA payments actually pay for",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "HOA fees cover the costs of maintaining and managing shared spaces and community amenities. Specifically, they typically fund:\n\n- **Landscaping**: Maintenance of lawns, gardens, trees and other common green spaces\n- **Snow plowing**: Clearing streets and sidewalks in winter to keep the community safe\n- **Amenities upkeep**: Maintenance and operation of facilities like swimming pools, gym equipment and clubhouses\n- **Utilities for common areas**: Paying for electricity, water and other utilities in spaces like hallways or parking lots\n- **Insurance**: Coverage for common areas, so all shared spaces within the community are financially protected\n- **Reserve fund contributions**: Allocations toward savings for major repairs and unexpected costs\n\nWithout these fees, the burden of upkeep for necessary tasks like landscaping or snow plowing would fall directly on individual homeowners. HOAs gather resources from all members so everyone benefits equally. Many associations maintain reserve funds to cover emergencies, major repairs or large-scale improvements. For example, if a storm damages the roof of the clubhouse, the HOA might be able to draw from its reserves to fix it, rather than springing a surprise bill on homeowners.",
+    "sources": [
+      {
+        "doc_id": "doc_177",
+        "title": "What is an HOA fee and why does it matter?"
+      }
+    ],
+    "distractor_doc": "doc_258",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents discuss HOA fees and what they cover, creating strong topical overlap. However, doc_177 specifically explains what HOA fees fund (landscaping, clubhouse maintenance, swimming pools, snow plowing, reserve funds for emergencies) with concrete examples. Doc_258 mentions that HOAs collect fees and lists amenities members can access, but doesn't explicitly detail what the fees pay for - it focuses more on HOA rules, governance structure, and how HOAs work organizationally. The query uses natural language ('actually pay for') that would match both documents' vocabulary around fees and amenities, making this a classic hard negative where the retrieval system would struggle to distinguish between a document that answers 'what do fees cover' versus 'how do HOAs work'.",
+    "grounding_notes": "All facts verified against source document doc_177. All bullet points, examples, and explanations are directly quoted or paraphrased from the source material."
+  },
+  {
+    "id": 19,
+    "query": "how much would I pay monthly for an 800k house with 10 percent down",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "For an $800,000 home with 10% down, you would have a down payment of $80,000, making the loan principal $720,000. According to the document's example, for a conventional 30-year fixed-rate mortgage at 6.5% interest with 10% down, the monthly payment would be around $4,550. This estimate represents the principal and interest payment.\n\nHowever, this is not your total monthly cost. Most lenders typically require private mortgage insurance (PMI) for a 10% down payment, which would add to your monthly payment. Additionally, depending on your loan and lender, you may be required to make escrow payments that could include property taxes, insurance, and other expenses.\n\nThe document notes that the exact loan and property details will affect the costs of the mortgage, and recommends using a mortgage calculator or the standard payment formula to get a more precise estimate based on your specific situation. The $4,550 figure is specifically for the mortgage payment itself at the stated terms, but your actual total monthly housing cost would be higher once PMI and escrow payments are included.",
+    "sources": [
+      {
+        "doc_id": "doc_154",
+        "title": "Monthly costs for a mortgage on an $800,000 home"
+      }
+    ],
+    "distractor_doc": "doc_239",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents provide mortgage payment calculations with similar formulas, interest rates (6.5%), and loan terms, creating extremely high embedding similarity. However, doc_154 specifically addresses $800,000 homes and includes a detailed example with 10% down payment ($720,000 loan principal, approximately $4,550 monthly). Doc_239 only covers $600,000 homes with examples using 20% down payments. The query's specific combination of '$800k' and '10 percent down' is only answerable from doc_154, but the retrieval system would be confused because both documents share nearly identical vocabulary (monthly payment, interest rate, loan term, down payment, PMI) and mathematical formulas. The distractor discusses the same concepts but with different numbers that don't answer the user's specific question.",
+    "grounding_notes": "All facts verified against source document. Used the specific example provided for 10% down ($80,000 down payment, $720,000 principal, $4,550 monthly payment at 6.5% for 30 years). Included the caveat about PMI being required for 10% down and escrow payments as additional costs, both explicitly stated in the document."
+  },
+  {
+    "id": 20,
+    "query": "what happens if I can't make my mortgage payments and default",
+    "query_type": "adversarial_hard_negative",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "If you are unable to meet your mortgage payment obligations, the lender retains the legal right to repossess the property through a process known as foreclosure. This is because a mortgage uses the property itself as collateral, which is distinct from unsecured loans. In practical terms, foreclosure means the lender can take back the home when a borrower defaults on their payments. This is a fundamental aspect of how mortgages work: the property secures the loan, and failure to make payments gives the lender the right to reclaim it.",
+    "sources": [
+      {
+        "doc_id": "doc_061",
+        "title": "What is a mortgage: A guide for new homebuyers"
+      }
+    ],
+    "distractor_doc": "doc_224",
+    "adversarial_mode": "hard_negative",
+    "notes": "Both documents are comprehensive guides about mortgages for new homebuyers, covering the mortgage process, applications, and requirements. They share extensive vocabulary overlap (mortgage application, lender, credit score, DTI, down payment, loan approval). However, doc_061 specifically explains what happens if a borrower cannot meet payment obligations: the lender can repossess the property through foreclosure because the property serves as collateral. Doc_224 focuses on how to GET a mortgage (credit scores, DTI ratios, savings, choosing loan types) but doesn't address default or foreclosure consequences. The query about payment default would trigger high similarity scores for both documents since they discuss payment obligations and lending, but only doc_061 contains the actual answer about foreclosure. This creates a hard negative where the distractor appears highly relevant but lacks the specific information requested.",
+    "grounding_notes": "All facts verified against doc_061. The document explicitly states that 'if a borrower is unable to meet the payment obligations, the lender retains the legal right to repossess the property through a process known as foreclosure' and that 'a mortgage uses the property itself as collateral.' No additional information beyond what is stated in the source document was included."
+  },
+  {
+    "id": 21,
+    "query": "will lenders question why my income suddenly jumped when I apply for a home loan",
+    "query_type": "adversarial_keyword_bait",
+    "difficulty": "hard",
+    "category": [
+      "mortgage"
+    ],
+    "golden_answer": "Yes, lenders will question why your income suddenly jumped when you apply for a home loan. According to the document, lenders look at the history and trajectory of your debt-to-income ratio. For example, if you increased your income from $100,000 to $250,000 in one year, a home lender may not automatically underwrite a much larger loan—they'll want to understand the why behind the jump. They will investigate whether it was a big salary increase, a one-time sale of a house or stocks, and whether that $250,000 income will continue. This scrutiny is part of how lenders assess your financial health and creditworthiness to determine if you'll be able to manage your monthly payments with minimal issues.",
+    "sources": [
+      {
+        "doc_id": "doc_267",
+        "title": "What is debt-to-income ratio (DTI) and how does it affect your mortgage?"
+      }
+    ],
+    "distractor_doc": "doc_283",
+    "adversarial_mode": "keyword_bait",
+    "notes": "Both documents discuss DTI and income in lending contexts, creating strong topical overlap. The query contains keywords like 'income', 'lenders', and 'apply' that match both docs. However, only doc_267 specifically addresses how lenders evaluate the history and trajectory of income changes, explaining that they want to understand if a sudden income jump (e.g., $100k to $250k) is sustainable or one-time. Doc_283 only discusses DTI calculation and thresholds generically for credit cards and loans, without addressing income volatility or lender scrutiny of income changes. The retrieval system would likely favor doc_283 due to its focus on 'credit worthiness' and 'lenders' assessing your situation, but the specific answer about income trajectory scrutiny is only in doc_267.",
+    "grounding_notes": "All facts verified against source document doc_267. The answer uses the exact example provided ($100,000 to $250,000 income increase) and the specific questions lenders ask as stated in the document."
+  }
+]
